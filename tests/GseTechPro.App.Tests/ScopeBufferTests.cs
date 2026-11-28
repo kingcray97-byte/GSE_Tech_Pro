@@ -20,6 +20,7 @@ public sealed class ScopeBufferTests
             scopeDeviceFactory: new ScopeDeviceFactory());
         await vm.ReloadDatabaseRecordsAsync();
         vm.SelectToolbarAction("Scope");
+        await vm.WaitForScopePageLoadAsync();
 
         Assert.Equal("— / 64", vm.ScopeBufferPositionText);
         Assert.False(vm.ScopeBufferPreviousCommand.CanExecute(null));

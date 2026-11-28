@@ -113,6 +113,7 @@ public sealed class SidebarNavigationTests
 
         // "Overview" prefers the active section's own overview
         vm.SelectToolbarAction("Scope");
+        await vm.WaitForScopePageLoadAsync();
         Assert.Equal("Scope", vm.FindSidebarItem("Overview")!.ParentKey);
     }
 
@@ -136,6 +137,7 @@ public sealed class SidebarNavigationTests
         await using var vm = await CreateViewModelAsync();
 
         vm.SelectToolbarAction("Scope");
+        await vm.WaitForScopePageLoadAsync();
         Assert.Equal("Scope", vm.ModuleNavTitle);
         Assert.Equal(new[] { "Overview", "ScopeChannels", "GuidedTests", "OneTapTests", "RefWaveforms" }, vm.CurrentModuleNavItems.Select(i => i.Key));
         Assert.Equal(Visibility.Visible, vm.ModuleNavVisibility);

@@ -188,20 +188,27 @@ public class SimulatorTests : IAsyncLifetime
         {
             await adapter.ConnectAsync();
 
+            // Events arrive on the stream loop's thread, so count them atomically.
             int eventCount = 0;
-            adapter.LiveDataReceived += (s, e) => eventCount++;
+            var firstEvent = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+            adapter.LiveDataReceived += (s, e) =>
+            {
+                Interlocked.Increment(ref eventCount);
+                firstEvent.TrySetResult();
+            };
 
-            // Wait for some events
-            await Task.Delay(250);
-            var countBeforeDisconnect = eventCount;
-            Assert.True(countBeforeDisconnect > 0, "Should have received live data events");
+            // Wait for streaming to start (generous limit for a busy, cold test run).
+            await firstEvent.Task.WaitAsync(TimeSpan.FromSeconds(10));
+            Assert.True(Volatile.Read(ref eventCount) > 0, "Should have received live data events");
 
-            // Disconnect
+            // DisconnectAsync waits for the stream loop to end, so the count read after it returns
+            // is final. (Reading it before Disconnect raced with the 100 ms tick still in flight.)
             await adapter.DisconnectAsync();
+            var countAfterDisconnect = Volatile.Read(ref eventCount);
 
-            // Wait and verify no more events
-            await Task.Delay(250);
-            Assert.Equal(countBeforeDisconnect, eventCount);
+            // Wait well past several sample periods and verify no more events.
+            await Task.Delay(350);
+            Assert.Equal(countAfterDisconnect, Volatile.Read(ref eventCount));
         }
         finally
         {

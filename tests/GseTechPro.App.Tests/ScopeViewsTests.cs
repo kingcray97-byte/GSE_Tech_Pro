@@ -21,6 +21,7 @@ public sealed class ScopeViewsTests
             scopeDeviceFactory: new ScopeDeviceFactory());
         await vm.ReloadDatabaseRecordsAsync();
         vm.SelectToolbarAction("Scope");
+        await vm.WaitForScopePageLoadAsync();
 
         vm.ScopeChannel2.IsEnabled = true;
         vm.ScopeChannel2.Label = "Cam sensor";

@@ -20,6 +20,7 @@ public sealed class ScopeOneTapTests
             scopeDeviceFactory: new ScopeDeviceFactory());
         await vm.ReloadDatabaseRecordsAsync();
         vm.SelectToolbarAction("Scope");
+        await vm.WaitForScopePageLoadAsync();
         await vm.SelectNavRailItem("OneTapTests");
         return vm;
     }

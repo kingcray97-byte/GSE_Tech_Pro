@@ -21,6 +21,7 @@ public sealed class ScopeGuidedLibraryTests
             scopeDeviceFactory: new ScopeDeviceFactory());
         await vm.ReloadDatabaseRecordsAsync();
         vm.SelectToolbarAction("Scope");
+        await vm.WaitForScopePageLoadAsync();
         await vm.ReloadScopeCatalogAsync();
 
         // Our six topics; every installed test is in one, so there is no "Other tests" topic.

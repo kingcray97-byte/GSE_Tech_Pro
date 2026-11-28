@@ -566,7 +566,30 @@ public sealed partial class MainShellViewModel
         }
     }
 
-    public async Task EnsureScopeCatalogAndDevicesLoadedAsync()
+    // The scope page load that is running now (or the last one). Opening the page starts it without
+    // waiting, so a second open, or a caller that needs the page ready, shares it instead of running
+    // discovery, catalog and waveform reloads twice at the same time.
+    private Task _scopePageLoad = Task.CompletedTask;
+
+    /// <summary>
+    /// Loads scope devices, the guided-test catalog and the work order's saved waveforms. While a load
+    /// is still running, returns that same load instead of starting another.
+    /// </summary>
+    public Task EnsureScopeCatalogAndDevicesLoadedAsync()
+    {
+        var current = _scopePageLoad;
+        if (!current.IsCompleted)
+            return current;
+
+        var load = LoadScopeCatalogAndDevicesAsync();
+        _scopePageLoad = load;
+        return load;
+    }
+
+    /// <summary>Waits for the scope page load started by opening the page (no-op when none is running).</summary>
+    public Task WaitForScopePageLoadAsync() => _scopePageLoad;
+
+    private async Task LoadScopeCatalogAndDevicesAsync()
     {
         if (AvailableScopeDevices.Count <= 1)
         {
@@ -1550,35 +1573,44 @@ public sealed partial class MainShellViewModel
         return waveform;
     }
 
+    // Bumped by every waveform reload; a reload that finishes after a newer one started drops its rows.
+    private int _waveformReloadGeneration;
+
     [RelayCommand]
     public async Task ReloadWorkOrderWaveformsAsync(string? explicitWorkOrderId = null)
     {
         try
         {
+            var generation = Interlocked.Increment(ref _waveformReloadGeneration);
             var woId = explicitWorkOrderId ?? ResolveActiveWorkOrderInMemory()?.Id;
-            WorkOrderWaveforms.Clear();
 
             // Photos and recordings belong to the same work order record set (Phase 7.1).
             await ReloadWorkOrderAttachmentsAsync(woId);
 
-            if (string.IsNullOrWhiteSpace(woId))
+            // Read everything first, then swap the list with no await in between, so two reloads
+            // that overlap (opening the scope page while saving a capture) cannot both add rows.
+            var newRows = new List<SavedWaveformRowViewModel>();
+            if (!string.IsNullOrWhiteSpace(woId))
             {
-                OnPropertyChanged(nameof(HasNoWorkOrderWaveforms));
-                OnPropertyChanged(nameof(NoWorkOrderWaveformsVisibility));
-                return;
+                var rows = await _dataServices.Waveforms.GetByWorkOrderAsync(woId);
+                foreach (var row in rows.Where(w => w.DeletedAt is null).OrderByDescending(w => w.CreatedAt, StringComparer.Ordinal))
+                {
+                    string? testName = null;
+                    if (!string.IsNullOrWhiteSpace(row.GuidedTestId) &&
+                        _guidedTestsById.TryGetValue(row.GuidedTestId!, out var gt))
+                    {
+                        testName = gt.Name;
+                    }
+                    newRows.Add(new SavedWaveformRowViewModel(row, testName));
+                }
             }
 
-            var rows = await _dataServices.Waveforms.GetByWorkOrderAsync(woId);
-            foreach (var row in rows.Where(w => w.DeletedAt is null).OrderByDescending(w => w.CreatedAt, StringComparer.Ordinal))
-            {
-                string? testName = null;
-                if (!string.IsNullOrWhiteSpace(row.GuidedTestId) &&
-                    _guidedTestsById.TryGetValue(row.GuidedTestId!, out var gt))
-                {
-                    testName = gt.Name;
-                }
-                WorkOrderWaveforms.Add(new SavedWaveformRowViewModel(row, testName));
-            }
+            if (generation != Volatile.Read(ref _waveformReloadGeneration))
+                return; // a newer reload owns the list
+
+            WorkOrderWaveforms.Clear();
+            foreach (var row in newRows)
+                WorkOrderWaveforms.Add(row);
 
             OnPropertyChanged(nameof(HasNoWorkOrderWaveforms));
             OnPropertyChanged(nameof(NoWorkOrderWaveformsVisibility));

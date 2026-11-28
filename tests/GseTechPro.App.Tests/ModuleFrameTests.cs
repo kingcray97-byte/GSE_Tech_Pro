@@ -113,6 +113,7 @@ public sealed class ModuleFrameTests
         await using var vm = await CreateViewModelAsync();
         vm.IsConnected = true; // diagnostic adapter connected, scope not
         vm.SelectToolbarAction("Scope");
+        await vm.WaitForScopePageLoadAsync();
 
         Assert.False(vm.IsModuleConnected);
         Assert.Equal("No Scope Connection", vm.ModuleConnectionText);
@@ -162,6 +163,7 @@ public sealed class ModuleFrameTests
     {
         await using var vm = await CreateViewModelAsync();
         vm.SelectToolbarAction("Scope");
+        await vm.WaitForScopePageLoadAsync();
 
         vm.OpenBreadcrumbRootCommand.Execute(null);
 

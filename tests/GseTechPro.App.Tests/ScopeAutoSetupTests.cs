@@ -20,6 +20,7 @@ public sealed class ScopeAutoSetupTests
             scopeDeviceFactory: new ScopeDeviceFactory());
         await vm.ReloadDatabaseRecordsAsync();
         vm.SelectToolbarAction("Scope");
+        await vm.WaitForScopePageLoadAsync();
         return vm;
     }
 

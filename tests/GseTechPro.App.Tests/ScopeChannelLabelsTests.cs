@@ -21,6 +21,7 @@ public sealed class ScopeChannelLabelsTests
             scopeDeviceFactory: new ScopeDeviceFactory());
         await vm.ReloadDatabaseRecordsAsync();
         vm.SelectToolbarAction("Scope");
+        await vm.WaitForScopePageLoadAsync();
 
         Assert.Equal("", vm.ScopeChannelLabelLegend);
 

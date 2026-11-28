@@ -21,6 +21,7 @@ public sealed class ScopeSafetyAcknowledgeTests
             scopeDeviceFactory: new ScopeDeviceFactory());
         await vm.ReloadDatabaseRecordsAsync();
         vm.SelectToolbarAction("Scope");
+        await vm.WaitForScopePageLoadAsync();
 
         // No test: nothing to acknowledge.
         vm.AcknowledgeScopeSafetyWarnings();
@@ -65,6 +66,7 @@ public sealed class ScopeSafetyAcknowledgeTests
             scopeDeviceFactory: new ScopeDeviceFactory());
         await vm.ReloadDatabaseRecordsAsync();
         vm.SelectToolbarAction("Scope");
+        await vm.WaitForScopePageLoadAsync();
 
         // Manual setup (no guided test, no warnings list): Run works as before.
         await vm.RunScopeAsync();

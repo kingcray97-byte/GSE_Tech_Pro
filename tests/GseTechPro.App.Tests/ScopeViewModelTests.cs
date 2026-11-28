@@ -32,6 +32,7 @@ public sealed class ScopeViewModelTests
 
             await vm.ReloadDatabaseRecordsAsync();
             vm.SelectToolbarAction("Scope");
+            await vm.WaitForScopePageLoadAsync();
 
             Assert.True(vm.IsScopeViewVisible);
             Assert.Equal(Visibility.Visible, vm.ScopeViewVisibility);

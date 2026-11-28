@@ -119,14 +119,17 @@ public class UdsRawClientTests
 
         var ecuTask = Task.Run(async () =>
         {
-            var received = await ecu.ReceiveAsync(1000);
+            var received = await ecu.ReceiveAsync(5000);
             Assert.Equal(request, received);
-            await ecu.SendAsync(pendingResponse, 1000);
+            await ecu.SendAsync(pendingResponse, 5000);
         });
 
+        // The budget covers the first reply too, so it must leave room for the fake ECU's task to
+        // start on a busy machine (300 ms was not always enough). The ECU then stays silent, so the
+        // client returns the 0x78 negative once the budget runs out.
         var client = new UdsRawClient(tool);
-        var response = await client.RequestAsync(request, 300);
-        await ecuTask.WaitAsync(TimeSpan.FromSeconds(2));
+        var response = await client.RequestAsync(request, 1500);
+        await ecuTask.WaitAsync(TimeSpan.FromSeconds(10));
 
         Assert.True(response.IsNegative);
         Assert.Equal(UdsNrc.RequestCorrectlyReceivedResponsePending, response.Negative!.Nrc);

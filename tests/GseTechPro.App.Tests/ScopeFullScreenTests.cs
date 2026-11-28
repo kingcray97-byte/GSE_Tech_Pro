@@ -28,6 +28,7 @@ public sealed class ScopeFullScreenTests
         Assert.False(vm.ExitScopeFullScreen());
 
         vm.SelectToolbarAction("Scope");
+        await vm.WaitForScopePageLoadAsync();
         Assert.True(vm.IsScopeViewVisible);
         var navBefore = vm.ModuleNavVisibility;
         Assert.Equal(Visibility.Visible, vm.AppChromeVisibility);

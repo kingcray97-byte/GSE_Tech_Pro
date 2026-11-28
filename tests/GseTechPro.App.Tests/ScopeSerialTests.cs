@@ -20,6 +20,7 @@ public sealed class ScopeSerialTests
             scopeDeviceFactory: new ScopeDeviceFactory());
         await vm.ReloadDatabaseRecordsAsync();
         vm.SelectToolbarAction("Scope");
+        await vm.WaitForScopePageLoadAsync();
 
         vm.IsScopeSerialEnabled = true;
         await vm.RefreshScopeSerialAsync();

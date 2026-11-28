@@ -20,6 +20,7 @@ public sealed class ScopeNotesTests
             scopeDeviceFactory: new ScopeDeviceFactory());
         await vm.ReloadDatabaseRecordsAsync();
         vm.SelectToolbarAction("Scope");
+        await vm.WaitForScopePageLoadAsync();
 
         Assert.False(vm.HasScopeNotes);
         Assert.Equal($"0 / {CaptureNotes.MaxLength} characters", vm.ScopeNotesCountText);

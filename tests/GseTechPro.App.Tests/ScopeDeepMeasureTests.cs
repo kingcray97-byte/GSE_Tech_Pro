@@ -20,6 +20,7 @@ public sealed class ScopeDeepMeasureTests
             scopeDeviceFactory: new ScopeDeviceFactory());
         await vm.ReloadDatabaseRecordsAsync();
         vm.SelectToolbarAction("Scope");
+        await vm.WaitForScopePageLoadAsync();
 
         await vm.StartScopeCaptureAsync();
         Assert.Null(vm.ScopeDeepMeasureResult); // off by default: nothing computed per capture

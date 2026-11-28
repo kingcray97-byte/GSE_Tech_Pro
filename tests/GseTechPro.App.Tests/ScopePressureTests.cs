@@ -22,6 +22,7 @@ public sealed class ScopePressureTests
             scopeDeviceFactory: new ScopeDeviceFactory());
         await vm.ReloadDatabaseRecordsAsync();
         vm.SelectToolbarAction("Scope");
+        await vm.WaitForScopePageLoadAsync();
 
         vm.SelectedSimulatorPreset = SimulatedSignalPreset.PressureTransducer;
         vm.ApplyCaptureRequestToUi(SimulatedScopePresets.GetCanonicalRequest(SimulatedSignalPreset.PressureTransducer));

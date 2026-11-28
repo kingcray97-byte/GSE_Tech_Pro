@@ -19,6 +19,7 @@ public sealed class ScopeActionsTests
             scopeDeviceFactory: new ScopeDeviceFactory());
         await vm.ReloadDatabaseRecordsAsync();
         vm.SelectToolbarAction("Scope");
+        await vm.WaitForScopePageLoadAsync();
         await vm.StartScopeCaptureAsync();
         Assert.NotNull(vm.LastScopeCapture);
         return vm;
