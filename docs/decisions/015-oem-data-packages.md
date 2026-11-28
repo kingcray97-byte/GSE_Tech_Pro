@@ -125,6 +125,37 @@ Consequences: an OEM package that needs an OBD II reading the engine does not su
 example mode `$06` monitor results or mode `$07` pending codes) gets it by adding that mode to the
 built-in OBD II path, not through the package.
 
+### 5b. Real-device raw channels are read-only by construction (noted 2026-11-28)
+
+The four-gate check in §5 runs only on the simulator. On real hardware no state-changing or unknown
+service can reach the bus, whatever a package, the app policy or the user says, because none of the
+gate inputs ever reach real-device code:
+
+- **IPC carries no gate inputs.** `open-channel` takes only device, protocol and addressing, and
+  `send-request` only the channel id, payload and timeout (ADR-007 amendment). The capability, app
+  policy, safety warning and confirmation stay in the app's `PolicyGatedRawChannel` and are never
+  sent to the 32-bit host.
+- **Four default-deny checks, all with no enable switch**, all using `RawRequestGuard`
+  (`UdsPolicy.Classify(payload[0]) == ReadOnly` or refuse with `policyRefused`):
+  1. the app-side `HostDiagnosticAdapter`, before the request is written to the pipe;
+  2. the host's `send-request` handler, against both the protocol asked for at open and the one the
+     channel reported;
+  3. `ReadOnlyRawChannel`, which `J2534DiagnosticAdapter` always wraps its raw channel in;
+  4. `J2534RawChannel` itself, which treats every payload as UDS.
+- **Protocols:** `J2534RawChannel` opens only UDS and OBD II channels; RP1210 raw channels are not
+  implemented (`unsupported`). So J1939 raw requests, which the guard does not classify, cannot reach
+  a real device either.
+- **Simulator only:** `SimulatedRawChannel.SetAllowStateChanging` is an in-process, per-handle
+  switch, off by default, with no IPC command. Responses are flagged `IsSimulated`. State-changing
+  OEM services (clear `0x14`, routines `0x31`, actuator tests `0x2F`, …) therefore work end to end
+  only against the simulator.
+
+Consequence: enabling a state-changing OEM service on real hardware needs a new ADR. It has to decide
+how the gate inputs (or a host-side re-check of them) cross IPC without letting the app, a package
+or another pipe client grant itself the capability, and it has to keep §5a (OBD II modes never on
+raw channels) and the clear-DTCs confirmation. Until then, real-device raw channels are reads only:
+UDS `0x10`, `0x3E`, `0x19`, `0x22`.
+
 ### 6. DTC identity
 
 DTCs are keyed by **(package id, display code)**, never by numeric trouble code. Numeric codes are

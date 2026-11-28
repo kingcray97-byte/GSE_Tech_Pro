@@ -46,6 +46,16 @@ version (default `0` for a pre-amendment peer). An older host replies `unknown_c
 commands, so the client can probe and degrade. Payload bytes cross the JSON control channel as base64.
 See ADR-015 §9.
 
+**Amendment (2026-11-28) — raw channels on real devices are read-only.** `open-channel` and
+`send-request` carry no safety-gate inputs (package capability, app policy, safety warning, user
+confirmation), and none will be added without a new ADR. So the host forwards only read-only UDS
+services (`0x10`, `0x3E`, `0x19`, `0x22`) on UDS and OBD II channels, checked against both the
+requested and the reported protocol, and answers everything else with a `policyRefused` negative
+response, never touching the bus. The app-side adapter and the J2534 raw channel apply the same
+check, J2534 raw channels open only UDS and OBD II, and RP1210 raw channels are `unsupported`.
+State-changing OEM services work only against the in-process simulator. Details and reasons:
+ADR-015 §5b.
+
 **Amendment (2026-11-28) — `clear-dtcs` needs confirmation.** `clear-dtcs` now takes
 `ClearDTCsParams { confirmed, technician? }` and `IDiagnosticAdapter.ClearDTCsAsync` takes the same record.
 The host, the app-side `HostDiagnosticAdapter`, the simulator and the J2534/RP1210 adapters all run
