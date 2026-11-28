@@ -47,8 +47,12 @@ public interface IDiagnosticAdapter
     /// <summary>Read all DTCs currently reported by the ECU/bus.</summary>
     Task<IReadOnlyList<DtcReadout>> ReadDTCsAsync(CancellationToken cancellationToken = default);
 
-    /// <summary>Clear DTCs. May be rejected by the device/ECU; throws on failure.</summary>
-    Task ClearDTCsAsync(CancellationToken cancellationToken = default);
+    /// <summary>
+    /// Clear DTCs. Implementations must refuse (throw, without touching the bus) unless
+    /// <paramref name="request"/>.<see cref="ClearDTCsParams.Confirmed"/> is true.
+    /// May also be rejected by the device/ECU; throws on failure.
+    /// </summary>
+    Task ClearDTCsAsync(ClearDTCsParams request, CancellationToken cancellationToken = default);
 
     /// <summary>Read a one-shot snapshot of the requested PIDs by name. Empty list = adapter's default set.</summary>
     Task<IReadOnlyList<PidValue>> ReadLiveDataAsync(IReadOnlyList<string> pidNames, CancellationToken cancellationToken = default);

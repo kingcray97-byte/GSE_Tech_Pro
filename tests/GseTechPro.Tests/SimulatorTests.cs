@@ -1,3 +1,4 @@
+using GseTechPro.Core.Contracts;
 using GseTechPro.Core.Enums;
 using GseTechPro.Core.Units;
 using GseTechPro.Devices;
@@ -122,6 +123,20 @@ public class SimulatorTests : IAsyncLifetime
     }
 
     [Fact]
+    public async Task ClearDTCsAsync_Unconfirmed_IsRefused_AndCodesStay()
+    {
+        await _adapter!.ConnectAsync();
+
+        var ex = await Assert.ThrowsAsync<GseTechPro.Devices.Ipc.HostIpcException>(
+            () => _adapter.ClearDTCsAsync(new ClearDTCsParams { Confirmed = false }));
+        Assert.Equal(HostErrorCodes.ConfirmationRequired, ex.Code);
+        await Assert.ThrowsAsync<GseTechPro.Devices.Ipc.HostIpcException>(() => _adapter.ClearDTCsAsync(null!));
+
+        var after = await _adapter.ReadDTCsAsync();
+        Assert.Contains(after, d => d.Status == DtcStatus.Active);
+    }
+
+    [Fact]
     public async Task ClearDTCsAsync_LeavesOnlyStoredCodes()
     {
         await _adapter!.ConnectAsync();
@@ -132,7 +147,7 @@ public class SimulatorTests : IAsyncLifetime
         Assert.Contains(before, d => d.Status == DtcStatus.Pending);
 
         // Clear DTCs
-        await _adapter.ClearDTCsAsync();
+        await _adapter.ClearDTCsAsync(new ClearDTCsParams { Confirmed = true });
 
         // After clear: only Stored codes remain
         var after = await _adapter.ReadDTCsAsync();

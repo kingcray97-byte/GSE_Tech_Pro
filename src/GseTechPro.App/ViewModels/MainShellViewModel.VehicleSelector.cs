@@ -1,4 +1,4 @@
-using GseTechPro.Core.Abstractions;
+﻿using GseTechPro.Core.Abstractions;
 using GseTechPro.Core.Contracts;
 using GseTechPro.Core.Enums;
 
@@ -106,8 +106,17 @@ public sealed partial class MainShellViewModel
             oemMessage = $"OEM module could not be loaded: {ex.Message} Generic diagnostics loaded.";
         }
 
-        var selected = $"Vehicle selected: {OrUnknown(profile.Make)} {profile.Model ?? ""} ({profile.Year?.ToString() ?? UnknownText})".Replace("  ", " ");
+        // Back on the UI context here: show the package (if any) and re-describe DTCs already listed.
+        var packageLabel = ShowActiveOemPackage(profile);
+
+        // Component entries (e.g. Allison Gen 3) have no model year by design: show "Allison Gen 3", not "(Unknown)".
+        var yearText = profile.Year is null && !string.IsNullOrWhiteSpace(profile.Make) && !string.IsNullOrWhiteSpace(profile.Model)
+            ? ""
+            : $" ({profile.Year?.ToString() ?? UnknownText})";
+        var selected = $"Vehicle selected: {OrUnknown(profile.Make)} {profile.Model ?? ""}{yearText}".Replace("  ", " ");
         StatusBannerMessage = oemMessage is null ? selected : $"{selected}. {oemMessage}";
+        if (packageLabel is not null)
+            StatusBannerMessage = $"{StatusBannerMessage}. {packageLabel}";
     }
 
     private void ClearPendingVehicleSelection()
@@ -125,3 +134,4 @@ public sealed partial class MainShellViewModel
         }
     }
 }
+

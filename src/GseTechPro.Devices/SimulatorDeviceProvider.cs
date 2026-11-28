@@ -12,6 +12,17 @@ namespace GseTechPro.Devices;
 /// </summary>
 public sealed class SimulatorDeviceProvider : IHostDeviceProvider
 {
+    /// <summary>
+    /// Opens a raw channel on a simulator adapter. The adapter must implement
+    /// <see cref="IRawChannelSource"/> (the in-process simulator does).
+    /// </summary>
+    public Task<IRawDiagnosticChannel> OpenChannelAsync(IDiagnosticAdapter adapter, DiagnosticChannelAddressing addressing, CancellationToken cancellationToken = default)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        if (adapter is IRawChannelSource source)
+            return source.OpenRawChannelAsync(addressing, cancellationToken);
+        throw new HostIpcException(HostErrorCodes.Unsupported, "Raw channels are only supported by simulator adapters.");
+    }
     public const string SimulatorDeviceId = "simulator";
     public const int DefaultSeed = 12345;
 

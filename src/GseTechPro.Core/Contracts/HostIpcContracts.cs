@@ -14,6 +14,14 @@ public static class HostProtocol
     /// <summary>Control-protocol version. The host rejects a mismatched major version on hello.</summary>
     public const int Version = 1;
 
+    /// <summary>
+    /// Additive minor version (ADR-015 §9). Bumped when new commands/fields are added without breaking
+    /// the major <see cref="Version"/> hello check. The raw-channel commands (<c>open-channel</c>,
+    /// <c>send-request</c>, <c>close-channel</c>) arrived in minor 1; a pre-minor peer advertises 0 and
+    /// replies <c>unknown_command</c> to them.
+    /// </summary>
+    public const int MinorVersion = 1;
+
     /// <summary>Pipe name prefix; the app appends a per-session GUID (see <see cref="PipeNamePattern"/>).</summary>
     public const string PipeNamePrefix = "GseTechPro.Devices.Host32";
 
@@ -57,6 +65,9 @@ public static class HostCommands
     public const string ReadFreezeFrame = "read-freeze-frame";
     public const string GetVehicleInfo = "get-vehicle-info";
     public const string Ping = "ping";
+    public const string OpenChannel = "open-channel";
+    public const string SendRequest = "send-request";
+    public const string CloseChannel = "close-channel";
 }
 
 /// <summary>Error codes returned in <see cref="HostError.Code"/>.</summary>
@@ -69,6 +80,8 @@ public static class HostErrorCodes
     public const string DeviceNotConnected = "device_not_connected";
     public const string DeviceError = "device_error";
     public const string Unsupported = "unsupported";
+    /// <summary>A state-changing command (e.g. <c>clear-dtcs</c>) arrived without the technician's confirmation.</summary>
+    public const string ConfirmationRequired = "confirmation_required";
     public const string Timeout = "timeout";
     public const string Internal = "internal";
 }
@@ -89,6 +102,8 @@ public sealed record HostHello
 {
     public string Type { get; init; } = "hello";
     public int Version { get; init; } = HostProtocol.Version;
+    /// <summary>Additive minor version (see <see cref="HostProtocol.MinorVersion"/>); 0 = pre-minor peer.</summary>
+    public int MinorVersion { get; init; }
     /// <summary>Per-launch token (lowercase hex).</summary>
     public string Token { get; init; } = "";
     public string Client { get; init; } = "GseTechPro.App";
@@ -101,6 +116,8 @@ public sealed record HostHelloAck
     public string Type { get; init; } = "hello-ack";
     public bool Accepted { get; init; }
     public string? HostVersion { get; init; }
+    /// <summary>Additive minor version (see <see cref="HostProtocol.MinorVersion"/>); 0 = pre-minor peer.</summary>
+    public int MinorVersion { get; init; }
     /// <summary>Set to <see cref="HostErrorCodes.Unauthorized"/> (or a version code) when rejected.</summary>
     public string? Error { get; init; }
 }
@@ -208,6 +225,22 @@ public sealed record ReadDTCsResult
     public IReadOnlyList<DtcReadout> Dtcs { get; init; } = Array.Empty<DtcReadout>();
 }
 
+/// <summary>
+/// Parameters for <c>clear-dtcs</c> and <see cref="Abstractions.IDiagnosticAdapter.ClearDTCsAsync"/>.
+/// Clearing codes erases the MIL, active/pending codes, freeze frame and readiness status, so every
+/// adapter and the host refuse the request unless <see cref="Confirmed"/> is true. Only set it after
+/// the technician answers "Yes" to the clear-codes confirmation dialog. A request with no params
+/// deserializes to <c>Confirmed = false</c> and is refused with <see cref="HostErrorCodes.ConfirmationRequired"/>.
+/// </summary>
+public sealed record ClearDTCsParams
+{
+    /// <summary>True only when the technician confirmed the clear in the UI.</summary>
+    public bool Confirmed { get; init; }
+
+    /// <summary>Who confirmed the clear (for the host log); optional.</summary>
+    public string? Technician { get; init; }
+}
+
 public sealed record ClearDTCsResult
 {
     /// <summary>Number of active/pending codes cleared (0 when there were none).</summary>
@@ -256,6 +289,55 @@ public sealed record PingResult
 {
     public string Pong { get; init; } = "pong";
     public long UptimeMs { get; init; }
+}
+
+// ---- Raw diagnostic channel (ADR-015 §9) ----
+
+public sealed record OpenChannelParams
+{
+    public string DeviceId { get; init; } = "";
+    public ProtocolType Protocol { get; init; }
+    /// <summary>CAN identifier to send the physical request to; null when unknown.</summary>
+    public uint? RequestId { get; init; }
+    /// <summary>CAN identifier the ECU responds on; null = derive from request id.</summary>
+    public uint? ResponseId { get; init; }
+    /// <summary>True when the CAN ids are 29-bit (J1939).</summary>
+    public bool IsExtended { get; init; }
+    /// <summary>J1939 destination address; null when unknown.</summary>
+    public byte? TargetAddress { get; init; }
+    /// <summary>J1939 source address; null when unknown.</summary>
+    public byte? SourceAddress { get; init; }
+}
+
+public sealed record OpenChannelResult
+{
+    public string ChannelId { get; init; } = "";
+    public bool IsSimulated { get; init; }
+}
+
+public sealed record SendRequestParams
+{
+    public string ChannelId { get; init; } = "";
+    /// <summary>Raw request payload, base64-encoded over the JSON control channel.</summary>
+    public string PayloadBase64 { get; init; } = "";
+    /// <summary>Response wait budget in milliseconds (the host may still return a negative response earlier).</summary>
+    public int TimeoutMs { get; init; } = 3000;
+}
+
+public sealed record SendRequestResult
+{
+    /// <summary>True when the response is positive (see <see cref="DataBase64"/>); false = negative.</summary>
+    public bool IsPositive { get; init; }
+    /// <summary>Positive response payload, base64-encoded; null when negative.</summary>
+    public string? DataBase64 { get; init; }
+    /// <summary>Decoded negative response; null when positive.</summary>
+    public DiagnosticNegativeResponse? Negative { get; init; }
+    public bool IsSimulated { get; init; }
+}
+
+public sealed record CloseChannelParams
+{
+    public string ChannelId { get; init; } = "";
 }
 
 /// <summary>Payload for a <see cref="HostStreamFrame"/> of kind <see cref="HostStreamKinds.LiveData"/>.</summary>

@@ -77,7 +77,7 @@ public class VehicleIdentifierTests
         public Task ConnectAsync(CancellationToken cancellationToken = default) => Task.CompletedTask;
         public Task DisconnectAsync() => Task.CompletedTask;
         public Task<IReadOnlyList<DtcReadout>> ReadDTCsAsync(CancellationToken cancellationToken = default) => Task.FromResult<IReadOnlyList<DtcReadout>>(Array.Empty<DtcReadout>());
-        public Task ClearDTCsAsync(CancellationToken cancellationToken = default) => Task.CompletedTask;
+        public Task ClearDTCsAsync(ClearDTCsParams request, CancellationToken cancellationToken = default) => Task.CompletedTask;
         public Task<IReadOnlyList<PidValue>> ReadLiveDataAsync(IReadOnlyList<string> pidNames, CancellationToken cancellationToken = default) => Task.FromResult<IReadOnlyList<PidValue>>(Array.Empty<PidValue>());
         public Task<FreezeFrameData?> ReadFreezeFrameAsync(CancellationToken cancellationToken = default) => Task.FromResult<FreezeFrameData?>(null);
         public Task<VehicleInfo> GetVehicleInfoAsync(CancellationToken cancellationToken = default) => Task.FromResult(new VehicleInfo { Vin = null, Protocol = ProtocolType.OBD2 });
@@ -94,7 +94,7 @@ public class VehicleIdentifierTests
         public Task ConnectAsync(CancellationToken cancellationToken = default) => Task.FromException(new InvalidOperationException("Unit-test connect failure"));
         public Task DisconnectAsync() => Task.CompletedTask;
         public Task<IReadOnlyList<DtcReadout>> ReadDTCsAsync(CancellationToken cancellationToken = default) => throw new NotImplementedException();
-        public Task ClearDTCsAsync(CancellationToken cancellationToken = default) => Task.CompletedTask;
+        public Task ClearDTCsAsync(ClearDTCsParams request, CancellationToken cancellationToken = default) => Task.CompletedTask;
         public Task<IReadOnlyList<PidValue>> ReadLiveDataAsync(IReadOnlyList<string> pidNames, CancellationToken cancellationToken = default) => throw new NotImplementedException();
         public Task<FreezeFrameData?> ReadFreezeFrameAsync(CancellationToken cancellationToken = default) => throw new NotImplementedException();
         public Task<VehicleInfo> GetVehicleInfoAsync(CancellationToken cancellationToken = default) => throw new NotImplementedException();

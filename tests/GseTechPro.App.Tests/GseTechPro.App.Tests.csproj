@@ -24,12 +24,14 @@
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
+    <PackageReference Include="Xunit.SkippableFact" Version="1.5.23" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\GseTechPro.Core\GseTechPro.Core.csproj" />
     <ProjectReference Include="..\..\src\GseTechPro.Data\GseTechPro.Data.csproj" />
     <ProjectReference Include="..\..\src\GseTechPro.Devices\GseTechPro.Devices.csproj" />
+    <ProjectReference Include="..\..\src\GseTechPro.Oem\GseTechPro.Oem.csproj" />
     <ProjectReference Include="..\..\src\GseTechPro.Scope\GseTechPro.Scope.csproj" />
     <ProjectReference Include="..\..\src\GseTechPro.App\GseTechPro.App.csproj" />
   </ItemGroup>

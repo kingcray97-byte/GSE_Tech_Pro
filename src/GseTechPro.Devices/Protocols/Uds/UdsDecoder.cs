@@ -65,6 +65,17 @@ public static class UdsDtcCodec
 
     /// <summary>Decodes a 3-byte UDS DTC to a five-character code (high/middle only; low is reserved).</summary>
     public static string Decode3Byte(byte high, byte middle, byte low) => Obd2DtcCodec.Decode(high, middle);
+
+    /// <summary>
+    /// Encodes a five-character display code (e.g. "C1312") to the 3-byte UDS DTC representation
+    /// used by ISO 14229-1. The high and middle bytes are the ISO 15031-6 (OBD-II) 2-byte encoding;
+    /// the low byte is reserved and set to 0x00.
+    /// </summary>
+    public static (byte High, byte Middle, byte Low) Encode3Byte(string code)
+    {
+        var (high, middle) = Obd2DtcCodec.Encode(code);
+        return (high, middle, 0x00);
+    }
 }
 
 /// <summary>UDS read/clear diagnostic subset decode/encode.</summary>

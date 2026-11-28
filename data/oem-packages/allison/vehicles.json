@@ -1,0 +1,35 @@
+[
+  {
+    "year": null,
+    "make": "Allison",
+    "model": "Gen 3",
+    "region": "heavy_duty",
+    "engine": null,
+    "ecu_ids": [
+      "TCM"
+    ],
+    "source": "NEXIQ Allison_Gen_3.BIN + Allison_Gen_3.EN: transmission family 'Gen 3' (component-level entry, not an OEM vehicle application; year and engine TODO: needs spec from manual)"
+  },
+  {
+    "year": null,
+    "make": "Allison",
+    "model": "Gen 4 1K/2K",
+    "region": "heavy_duty",
+    "engine": null,
+    "ecu_ids": [
+      "TCM"
+    ],
+    "source": "NEXIQ Allison_Gen_4_1K2K.BIN + Allison_Gen_4.EN: transmission family 'Gen 4 1K/2K' (component-level entry, not an OEM vehicle application; year and engine TODO: needs spec from manual)"
+  },
+  {
+    "year": null,
+    "make": "Allison",
+    "model": "Gen 4 3K/4K",
+    "region": "heavy_duty",
+    "engine": null,
+    "ecu_ids": [
+      "TCM"
+    ],
+    "source": "NEXIQ Allison_Gen_4_3K4K.BIN + Allison_Gen_4.EN: transmission family 'Gen 4 3K/4K' (component-level entry, not an OEM vehicle application; year and engine TODO: needs spec from manual)"
+  }
+]

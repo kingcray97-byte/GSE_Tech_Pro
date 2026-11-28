@@ -1,4 +1,4 @@
-<ContentDialog
+﻿<ContentDialog
     x:Class="GseTechPro.App.VehicleSelectorDialog"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -27,7 +27,7 @@
                 <ListView
                     x:Name="YearsList"
                     AutomationProperties.Name="Model years"
-                    ItemsSource="{x:Bind Model.Years}"
+                    ItemsSource="{x:Bind Model.YearItems}"
                     SelectedIndex="{x:Bind Model.SelectedYearIndex, Mode=TwoWay}"
                     SelectionMode="Single"
                     ItemContainerStyle="{StaticResource VehicleSelectorItemStyle}" />
@@ -60,3 +60,4 @@
             AutomationProperties.Name="Current vehicle selection" />
     </StackPanel>
 </ContentDialog>
+

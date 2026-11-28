@@ -1,0 +1,81 @@
+{
+  "kind": "merge",
+  "package_id": "allison",
+  "families": [
+    {
+      "id": "allison.gen3",
+      "sources": [
+        "Allison_Gen_3.BIN",
+        "Allison_Gen_3.EN"
+      ],
+      "dtcs": 148,
+      "pids": 250
+    },
+    {
+      "id": "allison.gen4_1k2k",
+      "sources": [
+        "Allison_Gen_4_1K2K.BIN",
+        "Allison_Gen_4.EN"
+      ],
+      "dtcs": 171,
+      "pids": 360
+    },
+    {
+      "id": "allison.gen4_3k4k",
+      "sources": [
+        "Allison_Gen_4_3K4K.BIN",
+        "Allison_Gen_4.EN"
+      ],
+      "dtcs": 171,
+      "pids": 371
+    }
+  ],
+  "conflicts_left_null": [
+    "P0122: 'Pedal Position Sensor Circuit Low Voltage' vs 'Pedal Position Sensor Low Voltage'",
+    "P0123: 'Pedal Position Sensor Circuit High Voltage' vs 'Pedal Position Sensor High Voltage'",
+    "P0602: 'Control Module Programming Error' vs 'TCM Not Programmed (Transmission Control Module)'",
+    "P0706: 'Transmission Range Sensor Circuit Range/ Performan' vs 'Transmission Range Sensor Circuit Range/Perf (start in wrong range)'",
+    "P0751: '1-2 Shift Solenoid Valve - Stuck Off' vs 'Shift Solenoid  1 Valve Performance - Stuck Off'",
+    "P0752: '1-2 Shift Solenoid Stuck On' vs 'Shift Solenoid  1 Valve Performance - Stuck On'",
+    "P0756: '2-3 Shift Solenoid Valve - Stuck Off' vs 'Shift Solenoid  2 Valve Performance - Stuck Off'",
+    "P0757: '2-3 Shift Solenoid Valve - Stuck On' vs 'Shift Solenoid  2 Valve Performance - Stuck On'",
+    "P0776: 'Pressure Solenoid B Controlled Clutch Stuck Off' vs 'Pressure Control Solenoid 2 Controlled Clutch Stuck Off'",
+    "P0777: 'Pressure Solenoid B Controlled Clutch Stuck On' vs 'Pressure Control Solenoid 2 Controlled Clutch Stuck On'",
+    "P0842: 'Transmission Pressure Switch Solenoid C Circuit Stuck Closed' vs 'Transmission Pressure Switch Solenoid 1 Circuit Low'",
+    "P0843: 'Transmission Pressure Switch Solenoid C Circuit High' vs 'Transmission Pressure Switch Solenoid 1 Circuit High'",
+    "P0847: 'Transmission Pressure Switch Solenoid D Circuit Stuck Closed' vs 'Transmission Pressure Switch Solenoid 2 Circuit Low'",
+    "P0848: 'Transmission Pressure Switch Solenoid D Circuit High' vs 'Transmission Pressure Switch Solenoid 2 Circuit High'",
+    "P0872: 'Transmission Pressure Switch Solenoid E Circuit Stuck Closed' vs 'Transmission Pressure Switch Solenoid 3 Circuit Low'",
+    "P0873: 'Transmission Pressure Switch Solenoid \"E\" Circuit' vs 'Transmission Pressure Switch Solenoid 3 Circuit High'",
+    "P0880: 'TCM Power Input Signal' vs 'TCM  Power Input Signal (Transmission Control Module)'",
+    "P0960: 'Pressure Control Solenoid Control Circuit' vs 'Main Pressure Modulation Solenoid Control Circuit Open'",
+    "P1688: 'Unmanaged Engine Torque Delivered To TCM Signal' vs 'Unmanaged Engine Torque Delivered to TCM Signal (Transmission Control Module)'",
+    "P1779: 'Engine Torque Delivered to TCM Signal' vs 'Engine Torque Delivered to TCM Signal (Transmission Control Module)'",
+    "P1891: 'Throttle Position Sensor PWM Signal Low Input' vs 'Throttle Position Sensor PWM Signal Low Input (Pulse Width Modulation)'",
+    "P1892: 'Throttle Position Sensor PWM Signal High Input' vs 'Throttle Position Sensor PWM Signal High Input (Pulse Width Modulation)'",
+    "P2773: 'Torque Control Request Ignored - ECM/ TCM' vs 'Four Wheel Drive Low Switch Circuit Low'",
+    "U0073: 'CAN Bus Reset Counter Overrun' vs 'CAN Bus Reset Counter Overrun (CAN2/GMLAN)'",
+    "U0100: 'Lost CAN Communication With Engine Control System' vs 'Lost Communication with ECM/PCM A (CAN2/GMLAN or J1587) (Engine Control Module / Powertrain Control Module)'",
+    "U1016: 'Class 2 Powertrain Controller State Of Health Failure' vs 'Class 2 Powertrain Controller State of Health Failure'",
+    "U1041: 'Class 2 ABS Controller State Of Heath Failure' vs 'Class 2 ABS Controller State of Health Failure'",
+    "U1064: 'Class 2 TBC Controller State Of Heath Failure' vs 'Class 2 TBC Controller State of Health Failure'",
+    "U1096: 'Class 2 IPC Controller State Of Heath Failure' vs 'Class 2 IPC Controller State of Health Failure'",
+    "U1300: 'Serial Data Communication Link Low (Class II)' vs 'Class II Communication Link Low'",
+    "U1301: 'Serial Data Communication Link High (Class II)' vs 'Class II Communication Link High'"
+  ],
+  "stats": {
+    "vehicles": 3,
+    "dtc_total": 257,
+    "dtc_described": 216,
+    "dtc_confidence": {
+      "conflicting": 32,
+      "corroborated": 108,
+      "none": 9,
+      "single": 108
+    },
+    "pid_total": 682,
+    "pid_units": 0,
+    "pid_range_hints": 57
+  },
+  "tier": 0
+}

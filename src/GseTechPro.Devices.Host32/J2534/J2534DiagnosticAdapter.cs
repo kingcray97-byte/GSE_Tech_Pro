@@ -9,6 +9,7 @@ using GseTechPro.Devices.Protocols.IsoTp;
 using GseTechPro.Devices.Protocols.J1939;
 using GseTechPro.Devices.Protocols.Obd2;
 using GseTechPro.Devices.Protocols.Uds;
+using GseTechPro.Devices.RawChannels;
 
 namespace GseTechPro.Devices.Host32.J2534;
 
@@ -19,7 +20,7 @@ namespace GseTechPro.Devices.Host32.J2534;
 /// J1979/ISO 15031-5, ISO 15765-2, ISO 14229-1); the exact on-the-wire sequence against a specific
 /// vehicle is verified on hardware (RLink X3), not asserted here.
 /// </summary>
-public sealed class J2534DiagnosticAdapter : IDiagnosticAdapter
+public sealed class J2534DiagnosticAdapter : IDiagnosticAdapter, IRawChannelSource
 {
     /// <summary>J1939 source address used by the tool ("Off-Board Diagnostics #1", J1939-81).</summary>
     private const byte ToolSourceAddress = 0xF9;
@@ -35,6 +36,12 @@ public sealed class J2534DiagnosticAdapter : IDiagnosticAdapter
     private bool _released;
 
     private static readonly ProtocolType[] Supported = { ProtocolType.J1939, ProtocolType.J1708, ProtocolType.OBD2, ProtocolType.UDS };
+
+    private static readonly Dictionary<ProtocolType, (uint RequestId, uint ResponseId, bool Extended)> DefaultCanIds = new()
+    {
+        [ProtocolType.UDS] = (0x7E0, 0x7E8, false),
+        [ProtocolType.OBD2] = (0x7DF, 0x7E8, false),
+    };
 
     internal J2534DiagnosticAdapter(J2534PassThru passThru, J2534DeviceDescriptor descriptor, ProtocolType protocol)
     {
@@ -122,8 +129,9 @@ public sealed class J2534DiagnosticAdapter : IDiagnosticAdapter
         };
     }
 
-    public async Task ClearDTCsAsync(CancellationToken cancellationToken = default)
+    public async Task ClearDTCsAsync(ClearDTCsParams request, CancellationToken cancellationToken = default)
     {
+        DtcClearGuard.RequireConfirmed(request);
         EnsureConnected();
         switch (_protocol)
         {
@@ -400,6 +408,26 @@ public sealed class J2534DiagnosticAdapter : IDiagnosticAdapter
         ProtocolType.J1708 => (J2534Protocol.SciAEngine, 0, 9_600),
         _ => throw new HostIpcException(HostErrorCodes.Unsupported, $"No J2534 protocol mapping for '{protocol}'."),
     };
+
+    /// <summary>Opens a raw channel on this J2534 adapter using software ISO-TP over raw CAN.</summary>
+    public Task<IRawDiagnosticChannel> OpenRawChannelAsync(DiagnosticChannelAddressing addressing, CancellationToken cancellationToken = default)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        EnsureConnected();
+
+        if (addressing.Protocol is not (ProtocolType.UDS or ProtocolType.OBD2))
+            throw new HostIpcException(HostErrorCodes.Unsupported, $"Raw channels are not implemented for '{addressing.Protocol}' over J2534 in this round.");
+
+        var defaults = DefaultCanIds[addressing.Protocol];
+        var requestId = addressing.RequestId ?? defaults.RequestId;
+        var responseId = addressing.ResponseId ?? defaults.ResponseId;
+        var isExtended = addressing.IsExtended || defaults.Extended;
+
+        // Read-only on real hardware: no enable knob exists, and the channel refuses non-read-only
+        // services itself as well (two independent layers).
+        return Task.FromResult<IRawDiagnosticChannel>(
+            new ReadOnlyRawChannel(new J2534RawChannel(_passThru, _channelId, requestId, responseId, isExtended)));
+    }
 
     private void EnsureConnected()
     {

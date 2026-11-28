@@ -25,6 +25,9 @@ public sealed partial class MainShellViewModel
     {
         ActiveVehicle = profile;
 
+        // A different vehicle never inherits the previous vehicle's OEM package; the load hooks set it again.
+        ClearActiveOemPackage();
+
         if (profile is null)
         {
             VehicleVinText = "VIN: <not connected>";

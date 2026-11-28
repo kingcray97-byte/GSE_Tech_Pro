@@ -43,4 +43,20 @@ public sealed class CompositeDeviceProvider : IHostDeviceProvider
         }
         throw new HostIpcException(HostErrorCodes.DeviceNotFound, $"Unknown device '{deviceId}'.");
     }
+
+    public async Task<IRawDiagnosticChannel> OpenChannelAsync(IDiagnosticAdapter adapter, DiagnosticChannelAddressing addressing, CancellationToken cancellationToken = default)
+    {
+        foreach (var provider in _providers)
+        {
+            try
+            {
+                return await provider.OpenChannelAsync(adapter, addressing, cancellationToken).ConfigureAwait(false);
+            }
+            catch (HostIpcException ex) when (ex.Code == HostErrorCodes.DeviceNotFound)
+            {
+                // Not this provider's adapter; try the next one.
+            }
+        }
+        throw new HostIpcException(HostErrorCodes.Unsupported, "Raw diagnostic channels are not supported by this device.");
+    }
 }

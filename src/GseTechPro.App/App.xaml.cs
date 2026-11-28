@@ -26,10 +26,13 @@ public partial class App : Application
         DataServices = new DataServices();
         AdapterFactory = new DiagnosticAdapterFactory();
         ScopeDeviceFactory = new ScopeDeviceFactory();
-        var oemModules = new OemModuleRegistry();
-        // Specific OEM modules register before this; the generic fallback is always last.
-        oemModules.Register(new GenericOemModule());
-        OemModules = oemModules;
+        // OEM data packages (ADR-015): the package set registers before the generic fallback, which is always
+        // last. A missing or invalid package folder never stops startup; the generic module still works.
+        OemPackages = OemPackageServices.Bootstrap(
+            new OemModuleRegistry(),
+            new VehicleCatalog(),
+            log: message => System.Diagnostics.Debug.WriteLine(message));
+        OemModules = OemPackages.Registry;
         AiLauncher = new AiServiceLauncher();
         AiClient = new AiServiceClient(
             new AiServiceConfig { BaseUrl = AiLauncher.BaseUrl },
@@ -46,13 +49,15 @@ public partial class App : Application
 
     public IOemModuleRegistry OemModules { get; }
 
+    public OemPackageServices OemPackages { get; }
+
     public AiServiceLauncher AiLauncher { get; }
 
     public IAiClient AiClient { get; }
 
     protected override async void OnLaunched(LaunchActivatedEventArgs args)
     {
-        _window = new MainWindow(DataServices, AdapterFactory, AiClient, AiLauncher, ScopeDeviceFactory, OemModules);
+        _window = new MainWindow(DataServices, AdapterFactory, AiClient, AiLauncher, ScopeDeviceFactory, OemModules, OemPackages);
         _window.Activate();
         await _window.InitializeShellAsync();
     }

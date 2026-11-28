@@ -12,6 +12,7 @@ using GseTechPro.Data;
 using GseTechPro.Devices;
 using GseTechPro.Devices.Protocols;
 using GseTechPro.Devices.Abstractions;
+using GseTechPro.Devices.Simulator;
 using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
@@ -88,12 +89,14 @@ public sealed partial class MainShellViewModel : ObservableObject, IAsyncDisposa
         ISpeechOutput? speechOutput = null,
         IOemModuleRegistry? oemModuleRegistry = null,
         IVehicleIdentifier? vehicleIdentifier = null,
-        IVehicleCatalog? vehicleCatalog = null)
+        IVehicleCatalog? vehicleCatalog = null,
+        OemPackageServices? oemPackages = null)
     {
         _dataServices = dataServices;
-        _vehicleCatalog = vehicleCatalog ?? new GseTechPro.Data.VehicleCatalog();
+        _vehicleCatalog = vehicleCatalog ?? oemPackages?.VehicleCatalog ?? new GseTechPro.Data.VehicleCatalog();
         _vehicleIdentifier = vehicleIdentifier ?? new GseTechPro.Devices.VehicleIdentifier();
-        OemModules = oemModuleRegistry ?? CreateDefaultOemModuleRegistry();
+        OemModules = oemModuleRegistry ?? oemPackages?.Registry ?? CreateDefaultOemModuleRegistry();
+        InitializeOemPackages(oemPackages);
         _adapterFactory = adapterFactory;
         _scopeDeviceFactory = scopeDeviceFactory ?? new Scope.ScopeDeviceFactory();
         _cameraSourceFactory = cameraSourceFactory ?? new Services.WindowsCameraSourceFactory();
@@ -741,9 +744,23 @@ public sealed partial class MainShellViewModel : ObservableObject, IAsyncDisposa
             },
             isInProcessSimulator: true);
 
+        var allisonSim = new SelectableDeviceItem(
+            new DeviceInfo
+            {
+                Id = AllisonSimulatorDeviceId,
+                Name = "Allison Transmission Simulator (J1939 demo DTCs)",
+                Kind = "simulator",
+                Protocols = new[] { ProtocolType.J1939 },
+                IsSimulated = true,
+            },
+            isInProcessSimulator: true);
+
         AvailableDevices.Add(inProcSim);
+        AvailableDevices.Add(allisonSim);
         SelectedDevice = inProcSim;
     }
+
+    private const string AllisonSimulatorDeviceId = "inproc-simulator-allison";
 
     [RelayCommand]
     public async Task DiscoverDevicesAsync()
@@ -810,7 +827,9 @@ public sealed partial class MainShellViewModel : ObservableObject, IAsyncDisposa
             else
             {
                 // In-process simulator path
-                _activeAdapter = _adapterFactory.CreateSimulator(SelectedProtocol, seed: null);
+                _activeAdapter = chosen?.Id == AllisonSimulatorDeviceId
+                    ? new SimulatedDiagnosticAdapter(SelectedProtocol, seed: DiagnosticAdapterFactory.DefaultSeed, overrideObd2Dtcs: AllisonSimEcu.DemoDtcs)
+                    : _adapterFactory.CreateSimulator(SelectedProtocol, seed: null);
                 _activeAdapter.LiveDataReceived += OnAdapterLiveDataReceived;
                 await _activeAdapter.ConnectAsync();
                 AdapterKindBadge = "SIMULATOR (IN-PROC)";
@@ -830,7 +849,7 @@ public sealed partial class MainShellViewModel : ObservableObject, IAsyncDisposa
 
             var vehicleInfo = await _activeAdapter.GetVehicleInfoAsync();
             var decoded = VinDecoder.Decode(vehicleInfo.Vin);
-            SetActiveVehicle(new VehicleProfile
+            var autoProfile = new VehicleProfile
             {
                 Vin = vehicleInfo.Vin,
                 Make = decoded?.Make,
@@ -840,7 +859,9 @@ public sealed partial class MainShellViewModel : ObservableObject, IAsyncDisposa
                 Year = decoded?.Year,
                 Protocol = vehicleInfo.Protocol,
                 Source = VehicleProfileSource.Auto,
-            });
+            };
+            SetActiveVehicle(autoProfile);
+            await LoadOemPackageSessionAsync(autoProfile, _activeAdapter);
 
             DiscoveredEcus.Clear();
             foreach (var ecu in vehicleInfo.Ecus)
@@ -1026,7 +1047,7 @@ public sealed partial class MainShellViewModel : ObservableObject, IAsyncDisposa
                 match = proprietary;
                 spnOnly = true;
             }
-            Dtcs.Add(new DtcRowViewModel(dtc, match, adapterSim, IsDarkTheme, IsSunlightMode, spnOnly));
+            Dtcs.Add(new DtcRowViewModel(dtc, match, adapterSim, IsDarkTheme, IsSunlightMode, spnOnly, ActiveOemPackageSession));
         }
         OnPropertyChanged(nameof(HasNoDtcs));
         OnPropertyChanged(nameof(NoDtcsVisibility));
@@ -1880,7 +1901,8 @@ public sealed partial class MainShellViewModel : ObservableObject, IAsyncDisposa
 
         RecordClearDtcsAuditNote();
 
-        await _activeAdapter.ClearDTCsAsync();
+        // Confirmed is set only here, after the technician pressed "Yes, Clear" above.
+        await _activeAdapter.ClearDTCsAsync(new ClearDTCsParams { Confirmed = true, Technician = SelectedTechnician });
         await RefreshDiagnosticsAsync();
         StatusBannerMessage = $"Active and Pending {(IsCurrentDataSimulated ? "SIMULATED " : "")}DTCs cleared (stored history retained).";
     }
@@ -5563,6 +5585,7 @@ public sealed partial class MainShellViewModel : ObservableObject, IAsyncDisposa
     {
         _uiThrottleTimer?.Stop();
         _playbackTimer?.Stop();
+        DetachOemPackages();
         await CloseCameraAsync();
         await CloseMicrophoneAsync();
         (_speechOutput as IDisposable)?.Dispose();

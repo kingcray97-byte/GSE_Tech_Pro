@@ -121,11 +121,56 @@ public class HostIpcTests : IAsyncLifetime
         await using var adapter = new HostDiagnosticAdapter(connection, SimulatorDeviceProvider.SimulatorDevice, ProtocolType.J1939);
 
         await adapter.ConnectAsync();
-        await adapter.ClearDTCsAsync();
+        await adapter.ClearDTCsAsync(new ClearDTCsParams { Confirmed = true });
 
         var after = await adapter.ReadDTCsAsync();
         Assert.NotEmpty(after);
         Assert.All(after, d => Assert.Equal(DtcStatus.Stored, d.Status));
+    }
+
+    [Fact]
+    public async Task ClearDTCs_WithoutParams_IsRefusedByHost_AndCodesStay()
+    {
+        await using var connection = await ConnectAsync();
+        await using var adapter = new HostDiagnosticAdapter(connection, SimulatorDeviceProvider.SimulatorDevice, ProtocolType.J1939);
+        await adapter.ConnectAsync();
+
+        // A raw clear-dtcs with no params (an old or misbehaving client) must not clear anything.
+        var response = await connection.SendAsync(HostCommands.ClearDTCs, null);
+
+        Assert.False(response.Ok);
+        Assert.Equal(HostErrorCodes.ConfirmationRequired, response.Error!.Code);
+        var after = await adapter.ReadDTCsAsync();
+        Assert.Contains(after, d => d.Status is DtcStatus.Active or DtcStatus.Pending);
+    }
+
+    [Fact]
+    public async Task ClearDTCs_ConfirmedFalse_IsRefusedByHost_AndCodesStay()
+    {
+        await using var connection = await ConnectAsync();
+        await using var adapter = new HostDiagnosticAdapter(connection, SimulatorDeviceProvider.SimulatorDevice, ProtocolType.J1939);
+        await adapter.ConnectAsync();
+
+        var response = await connection.SendAsync(HostCommands.ClearDTCs, new ClearDTCsParams { Confirmed = false });
+
+        Assert.False(response.Ok);
+        Assert.Equal(HostErrorCodes.ConfirmationRequired, response.Error!.Code);
+        var after = await adapter.ReadDTCsAsync();
+        Assert.Contains(after, d => d.Status is DtcStatus.Active or DtcStatus.Pending);
+    }
+
+    [Fact]
+    public async Task ClearDTCs_Unconfirmed_IsRefusedByAppSideAdapter()
+    {
+        await using var connection = await ConnectAsync();
+        await using var adapter = new HostDiagnosticAdapter(connection, SimulatorDeviceProvider.SimulatorDevice, ProtocolType.J1939);
+        await adapter.ConnectAsync();
+
+        var ex = await Assert.ThrowsAsync<HostIpcException>(() => adapter.ClearDTCsAsync(new ClearDTCsParams()));
+
+        Assert.Equal(HostErrorCodes.ConfirmationRequired, ex.Code);
+        var after = await adapter.ReadDTCsAsync();
+        Assert.Contains(after, d => d.Status is DtcStatus.Active or DtcStatus.Pending);
     }
 
     [Fact]

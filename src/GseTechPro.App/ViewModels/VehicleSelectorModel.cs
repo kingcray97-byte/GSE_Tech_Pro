@@ -1,4 +1,4 @@
-using System.Collections.ObjectModel;
+﻿using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using GseTechPro.Core.Abstractions;
 using GseTechPro.Core.Contracts;
@@ -17,6 +17,8 @@ public sealed class VehicleSelectorModel : ObservableObject
     private int _selectedMakeIndex = -1;
     private int _selectedModelIndex = -1;
     private bool _initialized;
+    private Dictionary<string, List<string>> _yearlessModelsByMake = new(StringComparer.OrdinalIgnoreCase);
+    private List<string> _yearlessMakes = new();
 
     public VehicleSelectorModel(IVehicleCatalog catalog, VehicleRegion region, string? systemName = null)
     {
@@ -34,7 +36,25 @@ public sealed class VehicleSelectorModel : ObservableObject
 
     public string Title => BuildTitle(SystemName);
 
+    /// <summary>Real model years, newest first (no "year not specified" entry; see <see cref="YearItems"/>).</summary>
     public ObservableCollection<int> Years { get; } = new();
+
+    /// <summary>
+    /// What the Years tab shows: every year in <see cref="Years"/> followed, only when the region's catalog has
+    /// year-less (component / equipment) entries, by <see cref="YearNotSpecifiedText"/>. Indexes below
+    /// <c>Years.Count</c> are identical in both collections.
+    /// </summary>
+    public ObservableCollection<string> YearItems { get; } = new();
+
+    /// <summary>Label of the explicit year-less choice. We never invent a model year for component entries.</summary>
+    public const string YearNotSpecifiedText = "Year not specified";
+
+    /// <summary>True when the region has year-less entries and <see cref="YearItems"/> ends with the year-less choice.</summary>
+    public bool HasYearNotSpecifiedOption => _yearlessMakes.Count > 0;
+
+    /// <summary>True when the "Year not specified" entry is the selected one.</summary>
+    public bool IsYearNotSpecifiedSelected =>
+        HasYearNotSpecifiedOption && _selectedYearIndex == Years.Count && _selectedYearIndex >= 0;
 
     public ObservableCollection<string> Makes { get; } = new();
 
@@ -50,7 +70,7 @@ public sealed class VehicleSelectorModel : ObservableObject
         get => _selectedYearIndex;
         set
         {
-            value = Normalize(value, Years.Count);
+            value = Normalize(value, YearItems.Count);
             if (!SetProperty(ref _selectedYearIndex, value))
                 return;
 
@@ -64,6 +84,11 @@ public sealed class VehicleSelectorModel : ObservableObject
             {
                 foreach (var make in Catalog.GetMakes(Region, year))
                     Makes.Add(make.Name);
+            }
+            else if (IsYearNotSpecifiedSelected)
+            {
+                foreach (var make in _yearlessMakes)
+                    Makes.Add(make);
             }
 
             OnPropertyChanged(nameof(SelectedMakeIndex));
@@ -85,10 +110,18 @@ public sealed class VehicleSelectorModel : ObservableObject
             _selectedModelIndex = -1;
             Models.Clear();
 
-            if (SelectedYear is int year && SelectedMake is string make)
+            if (SelectedMake is string make)
             {
-                foreach (var model in Catalog.GetModels(Region, year, make))
-                    Models.Add(model.Name);
+                if (SelectedYear is int year)
+                {
+                    foreach (var model in Catalog.GetModels(Region, year, make))
+                        Models.Add(model.Name);
+                }
+                else if (IsYearNotSpecifiedSelected && _yearlessModelsByMake.TryGetValue(make, out var yearless))
+                {
+                    foreach (var model in yearless)
+                        Models.Add(model);
+                }
             }
 
             OnPropertyChanged(nameof(SelectedModelIndex));
@@ -116,7 +149,7 @@ public sealed class VehicleSelectorModel : ObservableObject
 
     public string? SelectedModel => InRange(_selectedModelIndex, Models.Count) ? Models[_selectedModelIndex] : null;
 
-    /// <summary>True when a year, make and model are all chosen.</summary>
+    /// <summary>True when a year (or "Year not specified"), a make and a model are all chosen.</summary>
     public bool IsSaveEnabled => _selectedYearIndex >= 0 && _selectedMakeIndex >= 0 && _selectedModelIndex >= 0;
 
     /// <summary>One-line "2024 › Ford › F-150" summary of the current choice for the dialog footer.</summary>
@@ -126,6 +159,7 @@ public sealed class VehicleSelectorModel : ObservableObject
         {
             var parts = new List<string>();
             if (SelectedYear is int y) parts.Add(y.ToString());
+            else if (IsYearNotSpecifiedSelected) parts.Add(YearNotSpecifiedText);
             if (SelectedMake is string make) parts.Add(make);
             if (SelectedModel is string model) parts.Add(model);
             return parts.Count == 0 ? "Choose a year, make and model." : string.Join(" › ", parts);
@@ -140,9 +174,25 @@ public sealed class VehicleSelectorModel : ObservableObject
 
         await Catalog.LoadAsync(cancellationToken);
 
+        var years = Catalog.GetYears().Select(y => y.Year).Distinct().OrderByDescending(y => y).ToList();
+
+        // Finding the year-less entries walks the (in-memory) catalog once per year; keep it off the UI thread.
+        var yearless = await Task.Run(() => FindYearlessEntries(years), cancellationToken);
+        _yearlessMakes = yearless.Makes;
+        _yearlessModelsByMake = yearless.ModelsByMake;
+
         Years.Clear();
-        foreach (var year in Catalog.GetYears().Select(y => y.Year).OrderByDescending(y => y))
+        YearItems.Clear();
+        foreach (var year in years)
+        {
             Years.Add(year);
+            YearItems.Add(year.ToString());
+        }
+
+        if (HasYearNotSpecifiedOption)
+            YearItems.Add(YearNotSpecifiedText);
+
+        OnPropertyChanged(nameof(HasYearNotSpecifiedOption));
 
         _initialized = true;
     }
@@ -150,7 +200,12 @@ public sealed class VehicleSelectorModel : ObservableObject
     /// <summary>Builds the manual profile for the current choice, or <c>null</c> when the choice is incomplete.</summary>
     public VehicleProfile? BuildProfile()
     {
-        if (!IsSaveEnabled || SelectedYear is not int year)
+        if (!IsSaveEnabled)
+            return null;
+
+        // A concrete year, or null for the explicit "Year not specified" choice (component entries have no year).
+        int? year = SelectedYear;
+        if (year is null && !IsYearNotSpecifiedSelected)
             return null;
 
         return new VehicleProfile
@@ -165,6 +220,40 @@ public sealed class VehicleSelectorModel : ObservableObject
         };
     }
 
+    /// <summary>
+    /// Makes and models of the current region that exist in the catalog only without a model year: present in an
+    /// unfiltered query (<c>year = null</c> means "all") but in no year-filtered query. Seeded makes with years
+    /// therefore never show up here, so the seeded flow is unchanged.
+    /// </summary>
+    private (List<string> Makes, Dictionary<string, List<string>> ModelsByMake) FindYearlessEntries(IReadOnlyList<int> years)
+    {
+        var makes = new List<string>();
+        var modelsByMake = new Dictionary<string, List<string>>(StringComparer.OrdinalIgnoreCase);
+
+        var makesByYear = years.ToDictionary(y => y, y => new HashSet<string>(
+            Catalog.GetMakes(Region, y).Select(m => m.Name), StringComparer.OrdinalIgnoreCase));
+
+        foreach (var make in Catalog.GetMakes(Region, null).Select(m => m.Name).Distinct(StringComparer.OrdinalIgnoreCase))
+        {
+            var withYear = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            foreach (var year in years)
+            {
+                if (makesByYear[year].Contains(make))
+                    withYear.UnionWith(Catalog.GetModels(Region, year, make).Select(m => m.Name));
+            }
+
+            var models = Catalog.GetModels(Region, null, make).Select(m => m.Name)
+                .Distinct(StringComparer.OrdinalIgnoreCase).Where(n => !withYear.Contains(n)).ToList();
+            if (models.Count == 0)
+                continue;
+
+            makes.Add(make);
+            modelsByMake[make] = models;
+        }
+
+        return (makes, modelsByMake);
+    }
+
     private void RaiseSelectionChanged()
     {
         OnPropertyChanged(nameof(IsSaveEnabled));
@@ -175,3 +264,4 @@ public sealed class VehicleSelectorModel : ObservableObject
 
     private static int Normalize(int index, int count) => InRange(index, count) ? index : -1;
 }
+

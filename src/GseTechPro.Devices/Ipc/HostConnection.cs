@@ -12,7 +12,7 @@ namespace GseTechPro.Devices.Ipc;
 /// reader that correlates <c>response</c> frames by id and routes <c>stream</c> frames to
 /// <see cref="LiveDataReceived"/>, and serializes outgoing writes.
 /// </summary>
-public sealed class HostConnection : IAsyncDisposable
+public class HostConnection : IAsyncDisposable
 {
     private const int ConnectTimeoutMs = 5000;
     private static readonly TimeSpan DefaultRequestTimeout = TimeSpan.FromSeconds(30);
@@ -24,8 +24,15 @@ public sealed class HostConnection : IAsyncDisposable
     private Task? _readerTask;
     private int _disposed;
     private int _disconnectedRaised;
+    private int _negotiatedMinorVersion;
 
-    private HostConnection(NamedPipeClientStream pipe) => _pipe = pipe;
+    internal HostConnection(NamedPipeClientStream pipe) => _pipe = pipe;
+
+    /// <summary>
+    /// The host's advertised minor version, negotiated during the hello handshake. A pre-minor host
+    /// advertises 0 and replies <see cref="HostErrorCodes.UnknownCommand"/> to raw-channel commands.
+    /// </summary>
+    public int NegotiatedMinorVersion => Volatile.Read(ref _negotiatedMinorVersion);
 
     /// <summary>Raised for each live-data PID carried by an incoming JSON <c>stream</c> frame.</summary>
     public event EventHandler<LiveDataUpdateEventArgs>? LiveDataReceived;
@@ -50,7 +57,7 @@ public sealed class HostConnection : IAsyncDisposable
         var connection = new HostConnection(pipe);
         try
         {
-            var hello = new HostHello { Token = token, Client = "GseTechPro.App", ClientVersion = "0.2.0" };
+            var hello = new HostHello { Token = token, Client = "GseTechPro.App", ClientVersion = "0.2.0", MinorVersion = HostProtocol.MinorVersion };
             await connection.WriteJsonAsync(JsonSerializer.Serialize(hello, HostJson.Options), ct).ConfigureAwait(false);
 
             var ackJson = await connection.ReadJsonAsync(ct).ConfigureAwait(false);
@@ -58,6 +65,7 @@ public sealed class HostConnection : IAsyncDisposable
             if (ack is null || !ack.Accepted)
                 throw new UnauthorizedAccessException($"Device host rejected the session: {ack?.Error ?? "unauthorized"}.");
 
+            Interlocked.Exchange(ref connection._negotiatedMinorVersion, ack.MinorVersion);
             connection.StartReader();
             return connection;
         }
@@ -142,7 +150,7 @@ public sealed class HostConnection : IAsyncDisposable
         _writeGate.Dispose();
     }
 
-    private async Task WriteJsonAsync(string json, CancellationToken ct)
+    internal async Task WriteJsonAsync(string json, CancellationToken ct = default)
     {
         await _writeGate.WaitAsync(ct).ConfigureAwait(false);
         try
@@ -155,7 +163,7 @@ public sealed class HostConnection : IAsyncDisposable
         }
     }
 
-    private async Task<string> ReadJsonAsync(CancellationToken ct)
+    internal async Task<string> ReadJsonAsync(CancellationToken ct = default)
     {
         var frame = await PipeFrame.ReadAsync(_pipe, ct).ConfigureAwait(false);
         if (frame.Kind != HostFrameKind.Json)
@@ -163,7 +171,7 @@ public sealed class HostConnection : IAsyncDisposable
         return Encoding.UTF8.GetString(frame.Payload);
     }
 
-    private void StartReader() => _readerTask = Task.Run(ReaderLoopAsync);
+    internal void StartReader() => _readerTask = Task.Run(ReaderLoopAsync);
 
     private async Task ReaderLoopAsync()
     {

@@ -25,7 +25,8 @@ public sealed partial class MainWindow : Window
         IAiClient? aiClient = null,
         AiServiceLauncher? aiLauncher = null,
         IScopeDeviceFactory? scopeDeviceFactory = null,
-        IOemModuleRegistry? oemModuleRegistry = null)
+        IOemModuleRegistry? oemModuleRegistry = null,
+        OemPackageServices? oemPackages = null)
     {
         ViewModel = new MainShellViewModel(
             dataServices,
@@ -35,7 +36,8 @@ public sealed partial class MainWindow : Window
             aiLauncher,
             aiStateService: null,
             scopeDeviceFactory: scopeDeviceFactory,
-            oemModuleRegistry: oemModuleRegistry);
+            oemModuleRegistry: oemModuleRegistry,
+            oemPackages: oemPackages);
         InitializeComponent();
 
         RootGrid.DataContext = ViewModel;
@@ -61,6 +63,7 @@ public sealed partial class MainWindow : Window
         ViewModel.PickPhotoFileAsync = PickPhotoFileAsync;
         ViewModel.PickManualFilesAsync = PickManualFilesAsync;
         ViewModel.PickManualFolderAsync = PickManualFolderAsync;
+        ViewModel.PickOemPackageFileAsync = PickOemPackageFileAsync;
         ViewModel.ConfirmRemoveManualAsync = ConfirmRemoveManualAsync;
         ViewModel.ConfirmDeletePhotoAsync = ConfirmDeletePhotoAsync;
         HookAnnotationSurface();
@@ -140,6 +143,32 @@ public sealed partial class MainWindow : Window
         WinRT.Interop.InitializeWithWindow.Initialize(picker, WinRT.Interop.WindowNative.GetWindowHandle(this));
         var folder = await picker.PickSingleFolderAsync();
         return folder?.Path;
+    }
+
+    /// <summary>Settings › OEM packages › Install package…: one .gseoem file (opens in Documents).</summary>
+    private async Task<string?> PickOemPackageFileAsync()
+    {
+        var picker = new Windows.Storage.Pickers.FileOpenPicker
+        {
+            SuggestedStartLocation = Windows.Storage.Pickers.PickerLocationId.DocumentsLibrary,
+            ViewMode = Windows.Storage.Pickers.PickerViewMode.List,
+        };
+        picker.FileTypeFilter.Add(".gseoem");
+        WinRT.Interop.InitializeWithWindow.Initialize(picker, WinRT.Interop.WindowNative.GetWindowHandle(this));
+        var file = await picker.PickSingleFileAsync();
+        return file?.Path;
+    }
+
+    private async void OnRemoveOemPackageClick(object sender, RoutedEventArgs e)
+    {
+        if ((sender as FrameworkElement)?.DataContext is OemPackageRowViewModel row)
+            await ViewModel.RemoveOemPackageAsync(row);
+    }
+
+    private async void OnRollbackOemPackageClick(object sender, RoutedEventArgs e)
+    {
+        if ((sender as FrameworkElement)?.DataContext is OemPackageRowViewModel row)
+            await ViewModel.RollbackOemPackageAsync(row);
     }
 
     private async void OnRemoveManualClick(object sender, RoutedEventArgs e)

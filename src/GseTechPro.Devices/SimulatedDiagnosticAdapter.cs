@@ -4,7 +4,10 @@ using GseTechPro.Core.Contracts;
 using GseTechPro.Core.Enums;
 using GseTechPro.Core.Models;
 using GseTechPro.Core.Units;
+using GseTechPro.Devices.Ipc;
 using GseTechPro.Devices.Protocols;
+using GseTechPro.Devices.Protocols.Uds;
+using GseTechPro.Devices.Simulator;
 
 namespace GseTechPro.Devices;
 
@@ -28,8 +31,9 @@ namespace GseTechPro.Devices;
 /// in <see cref="UnitConverter"/>, reported literally).</item>
 /// </list>
 /// </summary>
-public sealed class SimulatedDiagnosticAdapter : IDiagnosticAdapter
+public sealed class SimulatedDiagnosticAdapter : IDiagnosticAdapter, IRawDiagnosticChannel, IRawChannelSource
 {
+    private readonly SimulatedRawChannel _rawChannel = new();
     private const double SamplePeriodSeconds = 0.1;
 
     /// <summary>
@@ -49,6 +53,7 @@ public sealed class SimulatedDiagnosticAdapter : IDiagnosticAdapter
     private readonly ProtocolType _protocol;
     private readonly int _seed;
     private readonly IReadOnlyList<SimPid> _pids;
+    private readonly IReadOnlyList<SimulatedUdsDtc>? _overrideObd2Dtcs;
 
     // Stream RNG: consumed only by the background StreamLoopAsync for per-tick PID noise. The
     // one-shot read path (ReadLiveDataAsync / ReadFreezeFrameAsync) never touches this, so a read's
@@ -67,8 +72,16 @@ public sealed class SimulatedDiagnosticAdapter : IDiagnosticAdapter
     private CancellationTokenSource? _streamCts;
     private Task? _streamTask;
 
-    /// <summary>Creates a simulator for one protocol.</summary>
-    public SimulatedDiagnosticAdapter(ProtocolType protocol, int seed)
+    /// <summary>
+    /// Creates a simulator for one protocol.
+    /// </summary>
+    /// <param name="overrideObd2Dtcs">
+    /// Optional display codes to return from <see cref="ReadDTCsAsync"/> when the protocol is
+    /// <see cref="ProtocolType.OBD2"/> or <see cref="ProtocolType.J1939"/>. This lets package-level
+    /// tests and the Allison demo simulator serve a code such as <c>C1312</c>. The J1708 set and
+    /// protocols without an override keep their default simulated DTCs.
+    /// </param>
+    public SimulatedDiagnosticAdapter(ProtocolType protocol, int seed, IReadOnlyList<SimulatedUdsDtc>? overrideObd2Dtcs = null)
     {
         _protocol = protocol switch
         {
@@ -77,6 +90,7 @@ public sealed class SimulatedDiagnosticAdapter : IDiagnosticAdapter
                 nameof(protocol), protocol, "Only J1939, J1708/J1587, and OBD II are simulated."),
         };
         _seed = seed;
+        _overrideObd2Dtcs = overrideObd2Dtcs;
         _random = new Random(seed);
         _pids = BuildPids(protocol);
         _readNoiseUnits = BuildReadNoiseUnits(seed, _pids.Count);
@@ -99,6 +113,33 @@ public sealed class SimulatedDiagnosticAdapter : IDiagnosticAdapter
 
     /// <inheritdoc />
     public IReadOnlyList<ProtocolType> SupportedProtocols => SimulatedProtocols;
+
+    // ---- IRawDiagnosticChannel ----
+
+    IReadOnlyList<ProtocolType> IRawDiagnosticChannel.SupportedProtocols => _rawChannel.SupportedProtocols;
+
+    bool IRawDiagnosticChannel.IsSimulated => _rawChannel.IsSimulated;
+
+    Task<DiagnosticChannelHandle> IRawDiagnosticChannel.OpenChannelAsync(DiagnosticChannelAddressing addressing, CancellationToken cancellationToken)
+        => _rawChannel.OpenChannelAsync(addressing, cancellationToken);
+
+    Task<RawDiagnosticResponse> IRawDiagnosticChannel.SendRequestAsync(DiagnosticChannelHandle channel, byte[] payload, int timeoutMs, CancellationToken cancellationToken)
+        => _rawChannel.SendRequestAsync(channel, payload, timeoutMs, cancellationToken);
+
+    Task IRawDiagnosticChannel.CloseAsync(DiagnosticChannelHandle channel, CancellationToken cancellationToken)
+        => _rawChannel.CloseAsync(channel, cancellationToken);
+
+    /// <summary>
+    /// Simulator-only knob (off by default) that lets state-changing and unknown UDS requests and J1939
+    /// DM3/DM11 reach the simulated ECU on a channel. Every response stays flagged simulated. No other
+    /// adapter (J2534, RP1210, host IPC) has an equivalent; they refuse such services unconditionally.
+    /// </summary>
+    public void SetAllowStateChanging(DiagnosticChannelHandle handle, bool allow)
+        => _rawChannel.SetAllowStateChanging(handle, allow);
+
+    /// <summary>Opens a raw channel on this simulator adapter.</summary>
+    Task<IRawDiagnosticChannel> IRawChannelSource.OpenRawChannelAsync(DiagnosticChannelAddressing addressing, CancellationToken cancellationToken)
+        => Task.FromResult<IRawDiagnosticChannel>(_rawChannel);
 
     /// <summary>The protocol this instance currently simulates.</summary>
     public ProtocolType Protocol => _protocol;
@@ -160,11 +201,11 @@ public sealed class SimulatedDiagnosticAdapter : IDiagnosticAdapter
     }
 
     /// <inheritdoc />
-    public Task ClearDTCsAsync(CancellationToken cancellationToken = default)
+    public Task ClearDTCsAsync(ClearDTCsParams request, CancellationToken cancellationToken = default)
     {
         cancellationToken.ThrowIfCancellationRequested();
-        // Simulated: real clear requires UI confirmation (enforced by the caller) and is logged
-        // on the host in Phase 2. Here we just drop active/pending, leaving stored history.
+        DtcClearGuard.RequireConfirmed(request);
+        // Simulated: drop active/pending, leaving stored history.
         _cleared = true;
         Debug.WriteLine($"[{Name}] Clear DTCs requested (SIMULATED — active/pending cleared, stored retained).");
         return Task.CompletedTask;
@@ -320,21 +361,41 @@ public sealed class SimulatedDiagnosticAdapter : IDiagnosticAdapter
         return units;
     }
 
-    private IReadOnlyList<DtcReadout> BuildDtcList() => (_protocol switch
+    private IReadOnlyList<DtcReadout> BuildDtcList()
     {
-        ProtocolType.J1939 => J1939Dtcs,
-        ProtocolType.J1708 => J1708Dtcs,
-        _ => Obd2Dtcs,
-    }).Select(d => d with
-    {
-        // Regenerate the J1939 code string from its structured SPN/FMI fields via the same canonical
-        // formatter the real J1939 decoders use, so simulated and real DTCs share one code format
-        // (data/dtc/README.md §1). J1708/OBD2 literals below are already written in canonical form.
-        Code = d.Protocol == ProtocolType.J1939 && d.Spn is int spn && d.Fmi is int fmi
-            ? DtcCodes.J1939(spn, fmi)
-            : d.Code,
-        IsSimulated = true,
-    }).ToList();
+        var baseList = _protocol switch
+        {
+            ProtocolType.J1939 => _overrideObd2Dtcs is null
+                ? J1939Dtcs
+                : _overrideObd2Dtcs.Select(d => new DtcReadout
+                {
+                    Code = d.Code,
+                    Protocol = ProtocolType.J1939,
+                    Status = UdsDtcStatus.ToDtcStatus(d.Status),
+                }).ToList(),
+            ProtocolType.J1708 => J1708Dtcs,
+            ProtocolType.OBD2 => _overrideObd2Dtcs is null
+                ? Obd2Dtcs
+                : _overrideObd2Dtcs.Select(d => new DtcReadout
+                {
+                    Code = d.Code,
+                    Protocol = ProtocolType.OBD2,
+                    Status = UdsDtcStatus.ToDtcStatus(d.Status),
+                }).ToList(),
+            _ => Array.Empty<DtcReadout>(),
+        };
+
+        return baseList.Select(d => d with
+        {
+            // Regenerate the J1939 code string from its structured SPN/FMI fields via the same canonical
+            // formatter the real J1939 decoders use, so simulated and real DTCs share one code format
+            // (data/dtc/README.md §1). J1708/OBD2 literals below are already written in canonical form.
+            Code = d.Protocol == ProtocolType.J1939 && d.Spn is int spn && d.Fmi is int fmi
+                ? DtcCodes.J1939(spn, fmi)
+                : d.Code,
+            IsSimulated = true,
+        }).ToList();
+    }
 
     private IReadOnlyList<EcuInfo> BuildEcus() => _protocol switch
     {

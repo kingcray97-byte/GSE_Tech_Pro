@@ -1,9 +1,11 @@
 using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
+using GseTechPro.App.Services;
 using GseTechPro.Core.Contracts;
 using GseTechPro.Core.Enums;
 using GseTechPro.Core.Models;
 using GseTechPro.Core.Units;
+using GseTechPro.Oem;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Media;
 using Windows.Foundation;
@@ -149,7 +151,8 @@ public sealed class DtcRowViewModel
         bool adapterIsSimulated,
         bool isDarkTheme,
         bool isSunlightMode,
-        bool isProprietarySpnMatch = false)
+        bool isProprietarySpnMatch = false,
+        OemPackageSession? oemPackage = null)
     {
         Readout = readout;
         LibraryMatch = libraryMatch;
@@ -197,7 +200,24 @@ public sealed class DtcRowViewModel
             SourceCitation = "no library match";
         }
 
-        Severity = libraryMatch?.Severity ?? readout.Severity ?? "—";
+        // Active OEM package (ADR-015): its description wins when it has one; otherwise the library text above
+        // stays and a quiet note says the package had nothing for this code. Never invented.
+        var packageText = OemDtcText.Resolve(oemPackage, readout.Code);
+        if (packageText is { HasPackageText: true })
+        {
+            HasPackageMatch = true;
+            Description = packageText.Description!;
+            if (packageText.System is not null)
+                SystemName = packageText.System;
+            LikelyCauses = "—";
+            SourceCitation = packageText.Citation;
+        }
+        else if (packageText is not null)
+        {
+            SourceCitation = $"{SourceCitation} · {packageText.Note}";
+        }
+
+        Severity = packageText?.Severity ?? libraryMatch?.Severity ?? readout.Severity ?? "—";
         StatusLabel = readout.Status switch
         {
             DtcStatus.Active => "Active / Confirmed",
@@ -230,9 +250,13 @@ public sealed class DtcRowViewModel
     public string Protocol => Readout.Protocol.ToString();
     public string RawIdentifiers { get; }
     public bool HasLibraryMatch { get; }
-    public string LibraryMatchLabel => IsProprietarySpnMatch
-        ? "SPN-only match · PCS TCM only"
-        : HasLibraryMatch ? "Library Match" : "no library match";
+    /// <summary>True when the description came from the active OEM package (not the DTC library).</summary>
+    public bool HasPackageMatch { get; private set; }
+    public string LibraryMatchLabel => HasPackageMatch
+        ? "OEM package match"
+        : IsProprietarySpnMatch
+            ? "SPN-only match · PCS TCM only"
+            : HasLibraryMatch ? "Library Match" : "no library match";
     public string HasFreezeFrame { get; }
     public string Description { get; }
     public string SystemName { get; }

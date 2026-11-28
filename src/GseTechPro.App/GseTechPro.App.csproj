@@ -55,6 +55,7 @@
     <ProjectReference Include="..\GseTechPro.Core\GseTechPro.Core.csproj" />
     <ProjectReference Include="..\GseTechPro.Data\GseTechPro.Data.csproj" />
     <ProjectReference Include="..\GseTechPro.Devices\GseTechPro.Devices.csproj" />
+    <ProjectReference Include="..\GseTechPro.Oem\GseTechPro.Oem.csproj" />
     <ProjectReference Include="..\GseTechPro.Scope\GseTechPro.Scope.csproj" />
   </ItemGroup>
 

@@ -1,6 +1,7 @@
 using GseTechPro.App.Services;
 using GseTechPro.Core.Abstractions;
 using GseTechPro.Core.Contracts;
+using GseTechPro.Oem;
 
 namespace GseTechPro.App.ViewModels;
 
@@ -36,7 +37,8 @@ public sealed partial class MainShellViewModel
         if (module is not null && adapter is not null)
             await module.LoadAsync(profile, adapter, ct).ConfigureAwait(false);
 
-        if (module is null || module.SupportedMakes.Count == 0)
+        // A matching OEM package set is specific even when its packages accept any make.
+        if (module is null || (module.SupportedMakes.Count == 0 && module is not PackageOemModuleSet))
             return $"No OEM module installed for {(string.IsNullOrWhiteSpace(profile.Make) ? "this vehicle" : profile.Make)}. Generic diagnostics loaded.";
 
         return null;

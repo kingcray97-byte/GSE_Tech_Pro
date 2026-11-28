@@ -16,7 +16,7 @@ namespace GseTechPro.Devices.Host32.Rp1210;
 /// decoders. The exact message byte framing and connect-status bitfield are vendor-specific and
 /// confirmed on hardware (Nexiq USB-Link / Noregon DLA+), not asserted here.
 /// </summary>
-public sealed class Rp1210DiagnosticAdapter : IDiagnosticAdapter
+public sealed class Rp1210DiagnosticAdapter : IDiagnosticAdapter, IRawChannelSource
 {
     /// <summary>J1939 source address used by the tool.</summary>
     private const byte ToolSourceAddress = 0xF9;
@@ -103,8 +103,9 @@ public sealed class Rp1210DiagnosticAdapter : IDiagnosticAdapter
         };
     }
 
-    public async Task ClearDTCsAsync(CancellationToken cancellationToken = default)
+    public async Task ClearDTCsAsync(ClearDTCsParams request, CancellationToken cancellationToken = default)
     {
+        DtcClearGuard.RequireConfirmed(request);
         EnsureConnected();
         switch (_protocol)
         {
@@ -254,6 +255,16 @@ public sealed class Rp1210DiagnosticAdapter : IDiagnosticAdapter
         ProtocolType.OBD2 => "ISO15765",
         _ => throw new HostIpcException(HostErrorCodes.Unsupported, $"No RP1210 protocol string for '{protocol}'."),
     };
+
+    /// <summary>
+    /// Raw channels over RP1210 are not implemented in this round; the simulator path exercises
+    /// J1939/UDS raw requests. Real RP1210 raw support is future hardware-verified work.
+    /// </summary>
+    public Task<IRawDiagnosticChannel> OpenRawChannelAsync(DiagnosticChannelAddressing addressing, CancellationToken cancellationToken = default)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        throw new HostIpcException(HostErrorCodes.Unsupported, "Raw diagnostic channels are not implemented for RP1210 in this round.");
+    }
 
     private void EnsureConnected()
     {

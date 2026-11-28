@@ -35,3 +35,22 @@ The wire DTOs/constants live in `src/GseTechPro.Core/Contracts/HostIpcContracts.
 - Until `device-comms` adds `SimulatedDiagnosticAdapter.IsSimulated => true` (and sets `IsSimulated = true` on its `PidValue`/`DtcReadout`), the simulator still reports `IsSimulated = false` — a known, temporary labeling gap, not a build break.
 - The frame `kind` byte is settled once now, so the same framing serves scope streaming (Phase 6) and CAN capture (Phase 7) without a second redesign.
 - Referenced from `docs/ARCHITECTURE.md` §1.1, §1.1.1, §2.2, and the decision-records list.
+
+## Amendment (2026-11-27, ADR-015)
+
+The OEM data-package work adds a raw-request path. Three **additive** commands —
+`open-channel` / `send-request` / `close-channel` — join the command set (typed DTOs in
+`HostIpcContracts.cs`), and `HostProtocol` gains a `MinorVersion` constant (currently `1`). The major
+`Version` (`1`) and its hello check are unchanged; `HostHello`/`HostHelloAck` also advertise the minor
+version (default `0` for a pre-amendment peer). An older host replies `unknown_command` to the new
+commands, so the client can probe and degrade. Payload bytes cross the JSON control channel as base64.
+See ADR-015 §9.
+
+**Amendment (2026-11-28) — `clear-dtcs` needs confirmation.** `clear-dtcs` now takes
+`ClearDTCsParams { confirmed, technician? }` and `IDiagnosticAdapter.ClearDTCsAsync` takes the same record.
+The host, the app-side `HostDiagnosticAdapter`, the simulator and the J2534/RP1210 adapters all run
+`DtcClearGuard.RequireConfirmed` first and refuse with the new error code `confirmation_required` when
+`confirmed` is false or params are missing, without touching the bus. The app sets `confirmed = true`
+only after the technician presses "Yes, Clear" in the confirmation dialog. `MinorVersion` stays `1`:
+no command was added, and an older client that sends `clear-dtcs` without params is refused rather
+than clearing codes (app and host always ship together).

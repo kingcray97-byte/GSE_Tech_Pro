@@ -1,0 +1,172 @@
+# ADR-015 — OEM support via versioned, declarative data packages (`.gseoem`)
+
+- **Status:** Accepted
+- **Date:** 2026-11-27
+- **Owner:** architect
+
+## Context
+
+Heavy- and medium-duty OEM coverage (Allison, Cummins, CAT, Bendix/WABCO, WTEC, Volvo/Mack, …) is
+data, not code: DTC descriptions, PID names/scaling, ECU addressing, and service/procedure templates
+are large, change frequently, and vary per make, model, year and region. Compiling every OEM's data
+into the app would make every OEM update a full recompile + reinstall. The plan
+(`oem-data-packages.md`, approved 2026-11-27) splits a **compiled protocol engine** (J2534/RP1210,
+ISO-TP, UDS client, J1939/J1587 — unchanged) from **versioned, declarative packages on disk**, so an
+OEM update is a new `.gseoem` file, never a code change.
+
+Ground truth (verified in code, 2026-11-27):
+
+- The hook already exists: `IOemModule` / `IOemModuleRegistry` (`Core/Abstractions`), resolved by
+  first `CanHandle` match when a `VehicleProfile` is saved (ADR-014). A `PackageOemModule : IOemModule`
+  slots in with no UI change.
+- `IDiagnosticAdapter` has **no raw-request path**: the host IPC (ADR-007,
+  `HostProtocol.Version = 1`) only does list/connect/read-dtcs/clear-dtcs/live-data/freeze-frame/
+  vehicle-info/ping. OEM live data and actuator/service requests need a new `open-channel` /
+  `send-request` / `close-channel` path.
+- Reference data (`Reference/Heavy duty OEM`, read-only, never bundled) gives DTC strings and PID
+  names/scaling hints **but not** CAN addressing, UDS DIDs or request definitions. Unknown fields stay
+  null / `TODO: needs spec from manual` (AGENTS.md rule 5), and the package **tier** reflects that.
+- PDX/BIN files reuse numeric trouble codes heavily; display codes are unique. DTCs must be keyed by
+  (package, display code), never by numeric code.
+
+## Decision
+
+### 1. Container and on-disk layout
+
+A package is a **`.gseoem` zip** of JSON files plus a `manifest.json` carrying SHA-256 hashes for
+every file. It is **declarative only** — it never contains executable code, scripts, DLLs, or model
+weights. The loader refuses any entry that is not a known JSON/text/asset file.
+
+Unpacked layout under `%ProgramData%\GseTechPro\oem\<id>\<version>\`:
+
+```
+manifest.json       package id, name, version, engineApi range, tier, match rules, priority,
+                    capabilities, per-file SHA-256 + size, format version, optional source/coverage
+ecus.json           OemEcu[]  — CAN ids, J1939 addresses, protocols (addressing is nullable)
+dtcs.json           OemDtc[]  — display code (unique), description, numeric code, SPN/FMI, protocol
+pids.json           OemPid[]  — name, unit, scaling (linear scale/offset, enum table, bitfield, string)
+services.json       OemServiceTemplate[] — engine-known service id + parameter template, read-only vs
+                    state-changing flag, required capability, safety-warning refs
+procedures/         OemProcedure.json (one per file) — steps, safety-warning refs, citation
+vehicles.json       OemVehicleEntry[] — make/model/year/region/engine → package, merged into the catalog
+strings/            optional localized display strings (not used in the first slice)
+```
+
+A SQLite **FTS5 index** (keyed by package id + version) is **built at install time**, never shipped
+inside the zip.
+
+### 2. Versioning and `engineApi` range
+
+- Package `version` is **SemVer** (`major.minor.patch`); the manifest also has a small integer
+  `format_version` for the package *schema* (the two are independent).
+- `engine_api_min` / `engine_api_max` (both SemVer, inclusive) bound the **compiled engine** the
+  package was authored against. The loader rejects a package whose range does not contain the running
+  engine's API version (reported over the host hello / `HostProtocol`). This is the mechanism that
+  lets the engine move (risk 3) without a rewrite: a package declares the range it knows, and an
+  engine outside it refuses to open the package rather than mis-parse it.
+- `HostProtocol` gains an **additive `MinorVersion`** (see below); the engine API version it advertises
+  is independent of the package `format_version`.
+
+### 3. Install and rollback
+
+- Install unpacks to the versioned directory and keeps the previous version in place, so a failed or
+  bad install never leaves the tablet without a working package.
+- The FTS5 index is rebuilt at install; a failed index build rolls back to the previous version.
+- **Rollback** re-activates the previous version; **remove** deactivates (soft — the directory is kept,
+  per rule 10, until the user/installer cleans up). Packages are activated/deactivated, never mutated
+  in place.
+- A `reload` event on the store lets the app re-resolve modules without restarting.
+
+### 4. Quality tiers (shown in the UI)
+
+| Tier | Content | Meaning |
+|---|---|---|
+| 0 | DTC descriptions only | read DTCs + descriptions |
+| 1 | + PID names/units | list PIDs, show units |
+| 2 | + addressing + live-data requests | real live data over the raw channel |
+| 3 | + procedures / actuator tests | full service/procedure templates |
+
+Allison from NEXIQ data is **tier 0–1**. The tier is in the manifest and drives a badge; the engine
+never guesses beyond what the package declares.
+
+### 5. Safety tiers (enforced by the engine, not trusted to the package)
+
+- **Read-only default** (no gate): UDS `0x10`, `0x3E`, `0x19`, `0x22`; J1939 request + DM reads;
+  J1587 reads.
+- **State-changing** (`0x14`, `0x2E`, `0x2F`, `0x31`, `0x11`, `0x27`): the engine **refuses** unless
+  **all four** hold: (a) the manifest declares a matching capability, (b) the app policy allows
+  state-changing requests, (c) the service template carries a safety-warning reference, and (d) the
+  user has explicitly confirmed. The policy is a pure, testable check (`UdsPolicy`) in Core shared by
+  the host and the app; a package can only *request* a state-changing capability, never grant itself
+  one. Read-only first is the mitigation for risk 4 (a wrong clear/actuation on a real ECU).
+
+### 6. DTC identity
+
+DTCs are keyed by **(package id, display code)**, never by numeric trouble code. Numeric codes are
+shared across OEMs; display codes are unique within a package. The composite key is a documented
+string helper (`OemPackageKeys.DtcKey`) so the data layer, FTS index, and `PackageOemModule` all use
+one rule.
+
+### 7. Unknowns are null / `TODO`, never invented
+
+Any spec the reference data does not provide — scaling, addressing, units, torque/pressure values,
+procedures — is `null` in JSON and `TODO: needs spec from manual` where the UI needs a placeholder.
+Nothing is synthesized (AGENTS.md rule 5). A `source`/`coverage_note` field records where the data
+came from and what is still missing.
+
+### 8. Folder ownership (recorded in AGENTS.md)
+
+| Path | Owner |
+|---|---|
+| `src/GseTechPro.Oem/`, `tests/GseTechPro.Oem.Tests/` (loader, validator, store) | `database` |
+| `tools/oem-packager/` (developer-side PDX/BIN/OTX → `.gseoem` importer) | `rag-ingest` |
+| `data/oem-packages/` (package source content) | `gse-domain-expert` |
+
+The PDX/BIN/OTX importer is **developer-side only and never ships** on the tablet; `odxtools` is never
+a runtime dependency (plan decision 2).
+
+### 9. Host IPC additions (additive, ADR-007 amended)
+
+Three new commands — `open-channel`, `send-request`, `close-channel` — plus typed param/result DTOs in
+`HostIpcContracts.cs`, and a new `HostProtocol.MinorVersion = 1` constant. The existing major
+`HostProtocol.Version = 1` and its hello check are **unchanged**; the hello frames also advertise the
+minor version (default `0` for a peer that predates it). Payload bytes cross the JSON control channel
+as base64. An older host replies `unknown_command` to the new commands, so the client can probe and
+degrade (the raw path is only needed when an OEM package declares tier-2+ addressing).
+
+### 10. Core contracts (this phase, Phase 1)
+
+- `OemPackageManifest`, `OemMatchRules`, `OemFileEntry`, `OemEcu`, `OemDtc`, `OemPid`,
+  `OemServiceTemplate`, `OemProcedure`, `OemVehicleEntry`, plus `OemPackageJson` (snake_case helpers
+  mirroring `ScopeJson`), `SemanticVersion` + `EngineApiRange`.
+- `IOemPackageStore` (install/list/get/remove/rollback/reload event), `IOemPackageLoader`
+  (validate + open), `IRawDiagnosticChannel` (open-channel/send-request/close), `IUdsServicePolicy`
+  (`UdsPolicy` pure engine + `UdsPolicyRequest`/`UdsPolicyDecision`), and the raw-channel response /
+  negative-response (NRC) model.
+
+## Alternatives considered
+
+- **Compile OEM data into the app**: rejected — every OEM update is a recompile + reinstall and the
+  data is large; the whole point is versioned data packages.
+- **Store OEM data in the main SQLite DB (not packages)**: rejected — mixes versioned, replaceable
+  content with per-tablet user data, complicates rollback, and couples the DB migration path to OEM
+  releases.
+- **Ship code in packages (plugin DLLs / Lua)**: rejected — violates the "no code in packages" rule,
+  defeats the safety gate (the engine must be the only place that issues bus writes), and is a
+  supply-chain/signing risk.
+- **A separate process for the loader**: rejected — the loader is plain C# (zip + JSON + hash); it
+  belongs in `src/GseTechPro.Oem/` and runs in the app, off the UI thread (tablet limits, rule 7).
+- **Key DTCs by numeric trouble code**: rejected — numeric codes are reused across OEMs (plan
+  ground-truth); display codes are unique per package.
+
+## Consequences
+
+- `device-comms` (Phase 2) implements the raw-request path against `IRawDiagnosticChannel` +
+  `HostCommands.OpenChannel/SendRequest/CloseChannel`, the ISO-TP segmenter/reassembler, the UDS client
+  over the `UdsServices` whitelist, the safety gate via `UdsPolicy`, and a simulator ECU fixture.
+- `database` (Phase 3) implements `IOemPackageLoader`/`IOemPackageStore` in `src/GseTechPro.Oem/`,
+  the FTS5 index, and `PackageOemModule : IOemModule` (registered before `GenericOemModule`).
+- `rag-ingest` builds the developer-side `tools/oem-packager/`; `gse-domain-expert` authors
+  `data/oem-packages/allison/`.
+- `architect` owns this ADR, the Core contracts, and the amended ADR-007 note.
+- Referenced from `docs/ARCHITECTURE.md` §1.1.1 (host IPC) when the raw path is wired in Phase 2.

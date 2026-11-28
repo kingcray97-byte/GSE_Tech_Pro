@@ -117,6 +117,7 @@ public sealed partial class MainShellViewModel
         }
 
         SetActiveVehicle(profile);
+        await LoadOemPackageSessionAsync(profile, adapter);
         StatusBannerMessage = $"Vehicle identified: {OrUnknown(profile.Make)} ({OrUnknown(profile.Vin)})";
     }
 }

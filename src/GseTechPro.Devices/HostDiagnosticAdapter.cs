@@ -2,6 +2,7 @@ using GseTechPro.Core.Abstractions;
 using GseTechPro.Core.Contracts;
 using GseTechPro.Core.Enums;
 using GseTechPro.Devices.Ipc;
+using GseTechPro.Devices.RawChannels;
 
 namespace GseTechPro.Devices;
 
@@ -14,8 +15,13 @@ namespace GseTechPro.Devices;
 /// Unlike the in-process simulator (which streams automatically once connected), live-data streaming
 /// over the pipe must be started with <see cref="SubscribeLiveDataAsync"/> and stopped with
 /// <see cref="UnsubscribeLiveDataAsync"/>.
+///
+/// The <see cref="IRawDiagnosticChannel"/> implementation is read-only by construction: it has no
+/// enable knob. State-changing and unknown UDS/OBD2 services are refused client-side and again by the
+/// host, because no safety-gate inputs travel over IPC. Only <c>SimulatedRawChannel</c> (in-process,
+/// every response flagged simulated) has an explicit opt-in.
 /// </summary>
-public sealed class HostDiagnosticAdapter : IDiagnosticAdapter, IAsyncDisposable
+public sealed class HostDiagnosticAdapter : IDiagnosticAdapter, IRawDiagnosticChannel, IAsyncDisposable
 {
     private readonly HostConnection _connection;
     private readonly DeviceInfo _device;
@@ -45,6 +51,98 @@ public sealed class HostDiagnosticAdapter : IDiagnosticAdapter, IAsyncDisposable
 
     /// <inheritdoc />
     public IReadOnlyList<ProtocolType> SupportedProtocols => _device.Protocols;
+
+    // ---- IRawDiagnosticChannel ----
+
+    IReadOnlyList<ProtocolType> IRawDiagnosticChannel.SupportedProtocols => _device.Protocols;
+
+    bool IRawDiagnosticChannel.IsSimulated => _device.IsSimulated;
+
+    async Task<DiagnosticChannelHandle> IRawDiagnosticChannel.OpenChannelAsync(DiagnosticChannelAddressing addressing, CancellationToken cancellationToken)
+    {
+        EnsureConnected();
+
+        var result = await _connection.SendTypedAsync<OpenChannelResult>(HostCommands.OpenChannel,
+            new OpenChannelParams
+            {
+                DeviceId = addressing.DeviceId,
+                Protocol = addressing.Protocol,
+                RequestId = addressing.RequestId,
+                ResponseId = addressing.ResponseId,
+                IsExtended = addressing.IsExtended,
+                TargetAddress = addressing.TargetAddress,
+                SourceAddress = addressing.SourceAddress,
+            }, cancellationToken).ConfigureAwait(false);
+
+        var handle = new DiagnosticChannelHandle
+        {
+            ChannelId = result.ChannelId,
+            DeviceId = _device.Id,
+            Protocol = addressing.Protocol,
+            IsSimulated = result.IsSimulated,
+        };
+        _rawChannels[handle.ChannelId] = handle;
+        return handle;
+    }
+
+    async Task<RawDiagnosticResponse> IRawDiagnosticChannel.SendRequestAsync(DiagnosticChannelHandle channel, byte[] payload, int timeoutMs, CancellationToken cancellationToken)
+    {
+        EnsureConnected();
+        if (!_rawChannels.ContainsKey(channel.ChannelId))
+            throw new InvalidOperationException("Channel is not open on this adapter.");
+
+        // Client-side defense-in-depth. The host also enforces this, but a caller casting the adapter
+        // directly to IRawDiagnosticChannel must not be able to bypass the policy gate. No gate inputs
+        // travel over IPC, so anything that is not a whitelisted read-only UDS/OBD2 service is refused
+        // here, for simulated and real targets alike.
+        var refusal = RawRequestGuard.TryRefuse(channel.Protocol, payload, channel.IsSimulated);
+        if (refusal is not null)
+            return refusal;
+
+        var result = await _connection.SendTypedAsync<SendRequestResult>(HostCommands.SendRequest,
+            new SendRequestParams
+            {
+                ChannelId = channel.ChannelId,
+                PayloadBase64 = Convert.ToBase64String(payload),
+                TimeoutMs = timeoutMs,
+            }, cancellationToken).ConfigureAwait(false);
+
+        if (result.IsPositive)
+        {
+            return new RawDiagnosticResponse
+            {
+                Data = Convert.FromBase64String(result.DataBase64 ?? ""),
+                IsNegative = false,
+                IsSimulated = result.IsSimulated,
+            };
+        }
+
+        return new RawDiagnosticResponse
+        {
+            IsNegative = true,
+            Negative = result.Negative,
+            IsSimulated = result.IsSimulated,
+        };
+    }
+
+    async Task IRawDiagnosticChannel.CloseAsync(DiagnosticChannelHandle channel, CancellationToken cancellationToken)
+    {
+        EnsureConnected();
+        if (!_rawChannels.Remove(channel.ChannelId))
+            return;
+
+        try
+        {
+            await _connection.SendTypedAsync<HostAck>(HostCommands.CloseChannel,
+                new CloseChannelParams { ChannelId = channel.ChannelId }, cancellationToken).ConfigureAwait(false);
+        }
+        catch
+        {
+            // Best-effort close; the channel will be cleaned up on the host when the connection drops.
+        }
+    }
+
+    private readonly Dictionary<string, DiagnosticChannelHandle> _rawChannels = new(StringComparer.Ordinal);
 
     /// <inheritdoc />
     public event EventHandler<LiveDataUpdateEventArgs>? LiveDataReceived;
@@ -99,10 +197,12 @@ public sealed class HostDiagnosticAdapter : IDiagnosticAdapter, IAsyncDisposable
     }
 
     /// <inheritdoc />
-    public async Task ClearDTCsAsync(CancellationToken cancellationToken = default)
+    public async Task ClearDTCsAsync(ClearDTCsParams request, CancellationToken cancellationToken = default)
     {
+        // Checked here too so an unconfirmed clear never reaches the pipe; the host checks again.
+        DtcClearGuard.RequireConfirmed(request);
         EnsureConnected();
-        await _connection.SendTypedAsync<ClearDTCsResult>(HostCommands.ClearDTCs, null, cancellationToken).ConfigureAwait(false);
+        await _connection.SendTypedAsync<ClearDTCsResult>(HostCommands.ClearDTCs, request, cancellationToken).ConfigureAwait(false);
     }
 
     /// <inheritdoc />
@@ -173,6 +273,14 @@ public sealed class HostDiagnosticAdapter : IDiagnosticAdapter, IAsyncDisposable
 
         _connection.LiveDataReceived -= OnLiveData;
         _connection.Disconnected -= OnDisconnected;
+
+        foreach (var handle in _rawChannels.Values.ToList())
+        {
+            try { await ((IRawDiagnosticChannel)this).CloseAsync(handle, CancellationToken.None).ConfigureAwait(false); }
+            catch { }
+        }
+        _rawChannels.Clear();
+
         try { await DisconnectAsync().ConfigureAwait(false); }
         catch { }
         await _connection.DisposeAsync().ConfigureAwait(false);

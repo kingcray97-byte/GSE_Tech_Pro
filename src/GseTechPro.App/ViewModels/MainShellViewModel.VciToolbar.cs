@@ -71,7 +71,10 @@ public sealed partial class MainShellViewModel
         {
             var profile = await _vehicleIdentifier.IdentifyAsync(adapter);
             if (profile is not null)
+            {
                 SetActiveVehicle(profile);
+                await LoadOemPackageSessionAsync(profile, adapter);
+            }
         }
         catch (Exception ex)
         {

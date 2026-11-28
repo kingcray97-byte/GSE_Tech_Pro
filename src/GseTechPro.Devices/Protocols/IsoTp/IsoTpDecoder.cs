@@ -24,6 +24,15 @@ public sealed class IsoTpDecoder
     private int _received;
     private int _expectedSequence;
 
+    /// <summary>True when a multi-frame transfer is in progress (first frame received).</summary>
+    public bool IsReassembling => _buffer is not null;
+
+    /// <summary>Total bytes expected in the current transfer; 0 when not reassembling.</summary>
+    public int TotalLength => _totalLength;
+
+    /// <summary>Bytes received so far; 0 when not reassembling.</summary>
+    public int Received => _received;
+
     /// <summary>Feeds one ISO-TP frame (including its PCI byte); returns a completed payload, or null.</summary>
     public byte[]? Feed(ReadOnlySpan<byte> frame)
     {
