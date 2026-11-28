@@ -249,7 +249,12 @@ public sealed partial class MainWindow : Window
 
     public MainShellViewModel ViewModel { get; }
 
-    public Task InitializeShellAsync() => ViewModel.InitializeAsync();
+    /// <summary>Initializes the shell, then opens the Home screen (same as the toolbar's Home button).</summary>
+    public async Task InitializeShellAsync()
+    {
+        await ViewModel.InitializeAsync();
+        ViewModel.SelectToolbarAction("Home");
+    }
 
     private async void OnMainWindowClosed(object sender, WindowEventArgs args)
     {

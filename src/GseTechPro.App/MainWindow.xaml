@@ -82,14 +82,6 @@
                     <MenuFlyoutItem Text="Manual Readings" Tag="Readings" Click="OnNavRailButtonClick" />
                     <MenuFlyoutItem Text="Manual Search" Tag="ManualSearch" Click="OnNavRailButtonClick" />
                 </MenuBarItem>
-                <MenuBarItem Title="Data">
-                    <MenuFlyoutItem Text="Trouble Codes" Tag="DTCs" Click="OnNavRailButtonClick" />
-                    <MenuFlyoutItem Text="Freeze Frames" Tag="FreezeFrames" Click="OnNavRailButtonClick" />
-                    <MenuFlyoutItem Text="Readiness" Tag="Readiness" Click="OnNavRailButtonClick" />
-                    <MenuFlyoutItem Text="Monitors" Tag="Monitors" Click="OnNavRailButtonClick" />
-                    <MenuFlyoutSeparator />
-                    <MenuFlyoutItem Text="Trigger Setup…" Click="OnOpenTriggerSetupClick" />
-                </MenuBarItem>
                 <MenuBarItem Title="Setup">
                     <MenuFlyoutItem Text="Scan Tool / VCI Setup…" Click="OnOpenDeviceSetupDialogClick" />
                     <MenuFlyoutItem Text="Find 32-bit Devices" Click="OnDiscoverDevicesClick" />
@@ -280,23 +272,6 @@
                                 </Border>
                                 <TextBlock Grid.Row="1" Text="VCI" HorizontalAlignment="Center" FontSize="12" />
                                 <Rectangle Grid.Row="2" Height="3" Width="28" RadiusX="1.5" RadiusY="1.5" Fill="{ThemeResource AppAccentBrush}" Visibility="{x:Bind vm:MainShellViewModel.ToolbarIndicator(ViewModel.ActiveTool, 'OemDiagnostics'), Mode=OneWay}" />
-                            </Grid>
-                        </Button>
-                        <Button Style="{StaticResource ToolbarTileButtonStyle}" Tag="Diagnostics" Click="OnToolbarButtonClick"
-                                AutomationProperties.Name="Scan" ToolTipService.ToolTip="Scan: equipment health, codes and live data">
-                            <Grid RowSpacing="3">
-                                <Grid.RowDefinitions>
-                                    <RowDefinition Height="Auto" />
-                                    <RowDefinition Height="Auto" />
-                                    <RowDefinition Height="3" />
-                                </Grid.RowDefinitions>
-                                <Border Width="30" Height="30" CornerRadius="6" HorizontalAlignment="Center"
-                                        Background="{ThemeResource ToolTileModuleBrush}">
-                                    <FontIcon FontFamily="{StaticResource IconFontFamily}" Glyph="&#xE9D9;" FontSize="16"
-                                              Foreground="{ThemeResource ToolTileGlyphBrush}" />
-                                </Border>
-                                <TextBlock Grid.Row="1" Text="Scan" HorizontalAlignment="Center" FontSize="12" />
-                                <Rectangle Grid.Row="2" Height="3" Width="28" RadiusX="1.5" RadiusY="1.5" Fill="{ThemeResource AppAccentBrush}" Visibility="{x:Bind vm:MainShellViewModel.ToolbarIndicator(ViewModel.ActiveTool, 'Diagnostics'), Mode=OneWay}" />
                             </Grid>
                         </Button>
                         <Button Style="{StaticResource ToolbarTileButtonStyle}" Tag="HeavyDuty" Click="OnToolbarButtonClick"
