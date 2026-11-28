@@ -23,14 +23,32 @@
 
     <StackPanel Spacing="8" MinWidth="{StaticResource VehicleSelectorDialogWidth}">
         <!-- Engine / Trans / ABS: controller-only connection (no vehicle year). Hidden for Truck and regions. -->
-        <InfoBar
-            x:Name="ConnectionHintBar"
-            IsOpen="{x:Bind Model.IsControllerOnly}"
-            IsClosable="False"
-            Severity="Informational"
-            Title="Direct to controller"
-            Message="{x:Bind Model.ConnectionHint}"
-            AutomationProperties.Name="Controller-only connection instructions" />
+        <!-- A plain wrapping panel (not InfoBar, whose message clipped at the dialog edge). MaxWidth keeps it
+             inside the dialog's content area, which is narrower than the StackPanel's MinWidth. -->
+        <Border
+            x:Name="ConnectionHintPanel"
+            Visibility="{x:Bind Model.IsControllerOnly}"
+            MaxWidth="480"
+            HorizontalAlignment="Left"
+            Padding="12,10"
+            CornerRadius="4"
+            BorderThickness="1"
+            BorderBrush="{ThemeResource AppSubtleBorderBrush}"
+            Background="{ThemeResource AppSurfaceBrush}"
+            AutomationProperties.Name="Controller-only connection instructions">
+            <StackPanel Spacing="4">
+                <TextBlock
+                    Text="Direct to controller"
+                    FontWeight="SemiBold"
+                    FontSize="{StaticResource FontSizeBody}"
+                    Foreground="{ThemeResource AppTextPrimaryBrush}" />
+                <TextBlock
+                    Text="{x:Bind Model.ConnectionHint}"
+                    TextWrapping="Wrap"
+                    FontSize="{StaticResource FontSizeBody}"
+                    Foreground="{ThemeResource AppTextSecondaryBrush}" />
+            </StackPanel>
+        </Border>
 
         <Pivot x:Name="SelectorPivot" Height="{StaticResource VehicleSelectorListHeight}">
             <PivotItem x:Name="YearsPivotItem" Header="Years" AutomationProperties.Name="Years tab">
