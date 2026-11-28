@@ -1,4 +1,4 @@
-using System.Collections.ObjectModel;
+﻿using System.Collections.ObjectModel;
 using System.ComponentModel;
 using GseTechPro.App.ViewModels;
 using GseTechPro.Core.Abstractions;
@@ -11,15 +11,12 @@ namespace GseTechPro.App;
 
 /// <summary>
 /// Vehicle/VCI selection plan, Step 9: the manual vehicle selector. Tabs Years / Makes / Models,
-/// Save (enabled once all three are chosen) and Close (discards). The cascade logic lives in
+/// Save (enabled once all three are chosen) and Close (discards). For the HD Engine / Trans / ABS actions it is a
+/// controller-only picker instead: Manufacturers / Controllers, no year, with a direct-connection hint. The cascade logic lives in
 /// <see cref="VehicleSelectorModel"/>; this class is the WinUI shell around it.
 /// </summary>
 public sealed partial class VehicleSelectorDialog : ContentDialog
 {
-    private const int YearsTab = 0;
-    private const int MakesTab = 1;
-    private const int ModelsTab = 2;
-
     public VehicleSelectorDialog(
         IVehicleCatalog catalog,
         VehicleRegion region,
@@ -33,6 +30,10 @@ public sealed partial class VehicleSelectorDialog : ContentDialog
         Model = new VehicleSelectorModel(catalog, region, systemName);
 
         InitializeComponent();
+
+        // Controller-only (Engine / Trans / ABS): no year step, the dialog opens on the manufacturer list.
+        if (Model.IsControllerOnly)
+            SelectorPivot.Items.Remove(YearsPivotItem);
 
         Title = Model.Title;
         PrimaryButtonText = "Save";
@@ -122,10 +123,10 @@ public sealed partial class VehicleSelectorDialog : ContentDialog
 
             // Move to the next tab after a choice so a gloved tap flows Year -> Make -> Model.
             case nameof(VehicleSelectorModel.SelectedYearIndex) when Model.SelectedYearIndex >= 0:
-                SelectorPivot.SelectedIndex = MakesTab;
+                SelectorPivot.SelectedItem = MakesPivotItem;
                 break;
             case nameof(VehicleSelectorModel.SelectedMakeIndex) when Model.SelectedMakeIndex >= 0:
-                SelectorPivot.SelectedIndex = ModelsTab;
+                SelectorPivot.SelectedItem = ModelsPivotItem;
                 break;
         }
     }

@@ -34,7 +34,23 @@ public sealed class VehicleSelectorModel : ObservableObject
     /// <summary>HD system name (Engine / Trans / ABS / Truck) or <c>null</c> for a plain vehicle selection.</summary>
     public string? SystemName { get; }
 
-    public string Title => BuildTitle(SystemName);
+    public string Title => IsControllerOnly ? ControllerCatalog.BuildTitle(SystemName!) : BuildTitle(SystemName);
+
+    /// <summary>
+    /// True for Engine / Trans / ABS: the VCI is connected straight to one controller, so the selector lists
+    /// component manufacturers and controllers (no year step). Truck and the light-duty regions keep the full
+    /// Year / Make / Model cascade.
+    /// </summary>
+    public bool IsControllerOnly => ControllerCatalog.IsControllerOnly(SystemName);
+
+    /// <summary>Header of the manufacturer list.</summary>
+    public string MakesHeader => IsControllerOnly ? "Manufacturers" : "Makes";
+
+    /// <summary>Header of the second list: Models, or Engines / Transmissions / ABS Controllers.</summary>
+    public string ModelsHeader => IsControllerOnly ? ControllerCatalog.ControllersHeader(SystemName) : "Models";
+
+    /// <summary>Wiring hint for controller-only connections; empty otherwise.</summary>
+    public string ConnectionHint => ControllerCatalog.ConnectionHint(SystemName);
 
     /// <summary>Real model years, newest first (no "year not specified" entry; see <see cref="YearItems"/>).</summary>
     public ObservableCollection<int> Years { get; } = new();
@@ -112,7 +128,12 @@ public sealed class VehicleSelectorModel : ObservableObject
 
             if (SelectedMake is string make)
             {
-                if (SelectedYear is int year)
+                if (IsControllerOnly)
+                {
+                    foreach (var controller in ControllersFor(make))
+                        Models.Add(controller);
+                }
+                else if (SelectedYear is int year)
                 {
                     foreach (var model in Catalog.GetModels(Region, year, make))
                         Models.Add(model.Name);
@@ -150,7 +171,7 @@ public sealed class VehicleSelectorModel : ObservableObject
     public string? SelectedModel => InRange(_selectedModelIndex, Models.Count) ? Models[_selectedModelIndex] : null;
 
     /// <summary>True when a year (or "Year not specified"), a make and a model are all chosen.</summary>
-    public bool IsSaveEnabled => _selectedYearIndex >= 0 && _selectedMakeIndex >= 0 && _selectedModelIndex >= 0;
+    public bool IsSaveEnabled => (IsControllerOnly || _selectedYearIndex >= 0) && _selectedMakeIndex >= 0 && _selectedModelIndex >= 0;
 
     /// <summary>One-line "2024 › Ford › F-150" summary of the current choice for the dialog footer.</summary>
     public string SelectionSummary
@@ -158,6 +179,15 @@ public sealed class VehicleSelectorModel : ObservableObject
         get
         {
             var parts = new List<string>();
+            if (IsControllerOnly)
+            {
+                if (SelectedMake is string m) parts.Add(m);
+                if (SelectedModel is string c) parts.Add(c);
+                return parts.Count == 0
+                    ? "Choose a manufacturer, then a controller."
+                    : "Controller only › " + string.Join(" › ", parts);
+            }
+
             if (SelectedYear is int y) parts.Add(y.ToString());
             else if (IsYearNotSpecifiedSelected) parts.Add(YearNotSpecifiedText);
             if (SelectedMake is string make) parts.Add(make);
@@ -183,6 +213,17 @@ public sealed class VehicleSelectorModel : ObservableObject
 
         Years.Clear();
         YearItems.Clear();
+
+        if (IsControllerOnly)
+        {
+            // No year step: list this system's manufacturers straight away.
+            Makes.Clear();
+            foreach (var manufacturer in ControllerCatalog.GetManufacturers(SystemName))
+                Makes.Add(manufacturer.Name);
+            _initialized = true;
+            return;
+        }
+
         foreach (var year in years)
         {
             Years.Add(year);
@@ -202,6 +243,22 @@ public sealed class VehicleSelectorModel : ObservableObject
     {
         if (!IsSaveEnabled)
             return null;
+
+        if (IsControllerOnly)
+        {
+            var controller = SelectedModel == ControllerCatalog.OtherControllerText ? GenericControllerText : SelectedModel;
+            return new VehicleProfile
+            {
+                Vin = null,
+                Make = SelectedMake,
+                Model = controller,
+                Year = null, // a controller-only connection has no vehicle model year
+                Engine = SystemName == ControllerCatalog.EngineSystem ? $"{SelectedMake} {controller}" : null,
+                Region = Region,
+                Source = VehicleProfileSource.Manual,
+                Protocol = null,
+            };
+        }
 
         // A concrete year, or null for the explicit "Year not specified" choice (component entries have no year).
         int? year = SelectedYear;
@@ -252,6 +309,33 @@ public sealed class VehicleSelectorModel : ObservableObject
         }
 
         return (makes, modelsByMake);
+    }
+
+    /// <summary>Model saved for the "Other / not listed" choice: generic diagnostics for that manufacturer.</summary>
+    public const string GenericControllerText = "Generic controller";
+
+    /// <summary>
+    /// Controllers of <paramref name="manufacturer"/>: entries from installed OEM packages first (they carry
+    /// OEM data, e.g. Allison Gen 3), then the built-in list, then <see cref="ControllerCatalog.OtherControllerText"/>.
+    /// </summary>
+    private IEnumerable<string> ControllersFor(string manufacturer)
+    {
+        var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        if (_yearlessModelsByMake.TryGetValue(manufacturer, out var packaged))
+        {
+            foreach (var name in packaged)
+                if (seen.Add(name)) yield return name;
+        }
+
+        var builtIn = ControllerCatalog.GetManufacturers(SystemName)
+            .FirstOrDefault(m => string.Equals(m.Name, manufacturer, StringComparison.OrdinalIgnoreCase));
+        if (builtIn is not null)
+        {
+            foreach (var name in builtIn.Controllers)
+                if (seen.Add(name)) yield return name;
+        }
+
+        yield return ControllerCatalog.OtherControllerText;
     }
 
     private void RaiseSelectionChanged()

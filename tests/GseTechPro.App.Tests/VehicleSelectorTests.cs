@@ -1,4 +1,4 @@
-using GseTechPro.App.Services;
+﻿using GseTechPro.App.Services;
 using GseTechPro.App.ViewModels;
 using GseTechPro.Core.Abstractions;
 using GseTechPro.Core.Contracts;
@@ -200,7 +200,6 @@ public sealed class VehicleSelectorTests
 
     [Theory]
     [InlineData(null, "Select Vehicle")]
-    [InlineData("Engine", "Select Vehicle for Engine Diagnostics")]
     [InlineData("Truck", "Select Vehicle for Truck Diagnostics")]
     public void Title_NamesSystemWhenGiven(string? system, string expected)
     {
