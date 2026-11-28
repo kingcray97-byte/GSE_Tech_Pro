@@ -38,6 +38,10 @@ public class UdsRawClientTests
         }
     }
 
+    // The fake ECU answers in every test but the last, so long timeouts cost nothing there: the client
+    // returns as soon as the reply arrives. They only matter on a busy machine, where the ECU's task
+    // can start late (1 s was not always enough under parallel test runs).
+
     [Fact]
     public async Task PositiveResponse_ReturnsData()
     {
@@ -47,14 +51,14 @@ public class UdsRawClientTests
 
         var ecuTask = Task.Run(async () =>
         {
-            var received = await ecu.ReceiveAsync(1000);
+            var received = await ecu.ReceiveAsync(10000);
             Assert.Equal(request, received);
-            await ecu.SendAsync(expectedResponse, 1000);
+            await ecu.SendAsync(expectedResponse, 10000);
         });
 
         var client = new UdsRawClient(tool);
-        var response = await client.RequestAsync(request, 1000);
-        await ecuTask.WaitAsync(TimeSpan.FromSeconds(2));
+        var response = await client.RequestAsync(request, 10000);
+        await ecuTask.WaitAsync(TimeSpan.FromSeconds(15));
 
         Assert.False(response.IsNegative);
         Assert.Equal(expectedResponse, response.Data);
@@ -69,14 +73,14 @@ public class UdsRawClientTests
 
         var ecuTask = Task.Run(async () =>
         {
-            var received = await ecu.ReceiveAsync(1000);
+            var received = await ecu.ReceiveAsync(10000);
             Assert.Equal(request, received);
-            await ecu.SendAsync(negativeResponse, 1000);
+            await ecu.SendAsync(negativeResponse, 10000);
         });
 
         var client = new UdsRawClient(tool);
-        var response = await client.RequestAsync(request, 1000);
-        await ecuTask.WaitAsync(TimeSpan.FromSeconds(2));
+        var response = await client.RequestAsync(request, 10000);
+        await ecuTask.WaitAsync(TimeSpan.FromSeconds(15));
 
         Assert.True(response.IsNegative);
         Assert.NotNull(response.Negative);
@@ -95,16 +99,16 @@ public class UdsRawClientTests
 
         var ecuTask = Task.Run(async () =>
         {
-            var received = await ecu.ReceiveAsync(1000);
+            var received = await ecu.ReceiveAsync(10000);
             Assert.Equal(request, received);
-            await ecu.SendAsync(pendingResponse, 1000);
+            await ecu.SendAsync(pendingResponse, 10000);
             await Task.Delay(50);
-            await ecu.SendAsync(realResponse, 1000);
+            await ecu.SendAsync(realResponse, 10000);
         });
 
         var client = new UdsRawClient(tool);
-        var response = await client.RequestAsync(request, 1000);
-        await ecuTask.WaitAsync(TimeSpan.FromSeconds(2));
+        var response = await client.RequestAsync(request, 10000);
+        await ecuTask.WaitAsync(TimeSpan.FromSeconds(15));
 
         Assert.False(response.IsNegative);
         Assert.Equal(realResponse, response.Data);

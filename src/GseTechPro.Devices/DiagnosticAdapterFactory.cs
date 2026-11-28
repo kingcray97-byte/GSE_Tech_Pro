@@ -29,7 +29,7 @@ public sealed class DiagnosticAdapterFactory : IDiagnosticAdapterFactory
     public async Task<IReadOnlyList<DeviceInfo>> ListDevicesAsync(CancellationToken cancellationToken = default)
     {
         var host = await EnsureHostAsync(cancellationToken).ConfigureAwait(false);
-        await using var connection = await HostConnection.ConnectAsync(host.PipeName, host.Token, cancellationToken).ConfigureAwait(false);
+        await using var connection = await host.ConnectAsync(cancellationToken).ConfigureAwait(false);
         var result = await connection.SendTypedAsync<ListDevicesResult>(HostCommands.ListDevices, null, cancellationToken).ConfigureAwait(false);
         return result.Devices;
     }
@@ -39,7 +39,7 @@ public sealed class DiagnosticAdapterFactory : IDiagnosticAdapterFactory
     {
         ArgumentNullException.ThrowIfNull(device);
         var host = await EnsureHostAsync(cancellationToken).ConfigureAwait(false);
-        var connection = await HostConnection.ConnectAsync(host.PipeName, host.Token, cancellationToken).ConfigureAwait(false);
+        var connection = await host.ConnectAsync(cancellationToken).ConfigureAwait(false);
         return new HostDiagnosticAdapter(connection, device, protocol);
     }
 

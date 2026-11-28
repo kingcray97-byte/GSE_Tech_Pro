@@ -44,15 +44,33 @@ public class HostConnection : IAsyncDisposable
     /// </summary>
     public event EventHandler? Disconnected;
 
-    /// <summary>Connects to the host pipe and completes the token handshake.</summary>
+    /// <summary>Connects to the host pipe (waiting up to 5 s for it) and completes the token handshake.</summary>
     /// <exception cref="UnauthorizedAccessException">The host rejected the token.</exception>
-    public static async Task<HostConnection> ConnectAsync(string pipeName, string token, CancellationToken ct = default)
+    public static Task<HostConnection> ConnectAsync(string pipeName, string token, CancellationToken ct = default) =>
+        ConnectAsync(pipeName, token, TimeSpan.FromMilliseconds(ConnectTimeoutMs), ct);
+
+    /// <summary>
+    /// Connects to the host pipe, waiting up to <paramref name="connectTimeout"/> for the host to open
+    /// it, and completes the token handshake. Use the longer wait only for a host that was just started
+    /// (see <see cref="HostProcess.ConnectAsync"/>, which also stops waiting if that process exits).
+    /// </summary>
+    /// <exception cref="UnauthorizedAccessException">The host rejected the token.</exception>
+    /// <exception cref="TimeoutException">The pipe did not open in time.</exception>
+    public static async Task<HostConnection> ConnectAsync(string pipeName, string token, TimeSpan connectTimeout, CancellationToken ct = default)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(pipeName);
         ArgumentException.ThrowIfNullOrWhiteSpace(token);
 
         var pipe = new NamedPipeClientStream(".", pipeName, PipeDirection.InOut, PipeOptions.Asynchronous | PipeOptions.WriteThrough);
-        await pipe.ConnectAsync(ConnectTimeoutMs, ct).ConfigureAwait(false);
+        try
+        {
+            await pipe.ConnectAsync((int)Math.Clamp(connectTimeout.TotalMilliseconds, 1, int.MaxValue), ct).ConfigureAwait(false);
+        }
+        catch
+        {
+            await pipe.DisposeAsync().ConfigureAwait(false);
+            throw;
+        }
 
         var connection = new HostConnection(pipe);
         try

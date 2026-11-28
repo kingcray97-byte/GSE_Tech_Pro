@@ -5583,6 +5583,8 @@ public sealed partial class MainShellViewModel : ObservableObject, IAsyncDisposa
 
     public async ValueTask DisposeAsync()
     {
+        // Finish pending preference writes so a change made just before closing is not lost.
+        await FlushVoicePreferencesAsync();
         _uiThrottleTimer?.Stop();
         _playbackTimer?.Stop();
         DetachOemPackages();

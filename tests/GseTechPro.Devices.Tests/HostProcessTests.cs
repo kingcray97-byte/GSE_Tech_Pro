@@ -54,7 +54,7 @@ public class HostProcessTests
             return;
 
         await using var host = HostProcess.Start();
-        await using var connection = await HostConnection.ConnectAsync(host.PipeName, host.Token);
+        await using var connection = await host.ConnectAsync();
         await using var adapter = new HostDiagnosticAdapter(connection, SimulatorDeviceProvider.SimulatorDevice, ProtocolType.J1939);
 
         await adapter.ConnectAsync();

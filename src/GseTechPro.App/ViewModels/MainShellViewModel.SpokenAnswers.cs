@@ -68,16 +68,16 @@ public sealed partial class MainShellViewModel
     {
         if (!value)
             _speechOutput.Stop();
-        _ = SaveVoicePreferencesAsync();
+        QueueVoicePreferencesSave();
     }
 
-    partial void OnIsVoiceReadBackSpokenChanged(bool value) => _ = SaveVoicePreferencesAsync();
+    partial void OnIsVoiceReadBackSpokenChanged(bool value) => QueueVoicePreferencesSave();
 
     partial void OnPushToTalkKeyChanged(string value)
     {
         OnPropertyChanged(nameof(SelectedPushToTalkKeyIndex));
         OnPropertyChanged(nameof(PushToTalkHintText));
-        _ = SaveVoicePreferencesAsync();
+        QueueVoicePreferencesSave();
     }
 
     public async Task LoadVoicePreferencesAsync()
@@ -104,24 +104,39 @@ public sealed partial class MainShellViewModel
         }
     }
 
-    private async Task SaveVoicePreferencesAsync()
+    // Voice preference saves run one after another, each writing the values as they were when it was
+    // queued. Running them side by side let an older save finish last and overwrite a newer choice.
+    private Task _voicePreferencesSave = Task.CompletedTask;
+
+    private void QueueVoicePreferencesSave()
     {
         if (_loadingVoicePreferences)
             return;
+
+        var prefs = new VoicePreferences
+        {
+            ReadChatAnswersAloud = IsChatAnswerSpoken,
+            ReadBackSpoken = IsVoiceReadBackSpoken,
+            PushToTalkKey = PushToTalkKey,
+        };
+        _voicePreferencesSave = SaveVoicePreferencesAfterAsync(_voicePreferencesSave, prefs);
+    }
+
+    private async Task SaveVoicePreferencesAfterAsync(Task previous, VoicePreferences prefs)
+    {
+        await previous.ConfigureAwait(false); // never faults: each save catches its own errors
         try
         {
-            await _dataServices.Settings.SetAsync(VoicePreferencesKey, new VoicePreferences
-            {
-                ReadChatAnswersAloud = IsChatAnswerSpoken,
-                ReadBackSpoken = IsVoiceReadBackSpoken,
-                PushToTalkKey = PushToTalkKey,
-            });
+            await _dataServices.Settings.SetAsync(VoicePreferencesKey, prefs).ConfigureAwait(false);
         }
         catch (Exception ex)
         {
             System.Diagnostics.Debug.WriteLine($"[GSE Tech Pro] voice preferences not saved: {ex.Message}");
         }
     }
+
+    /// <summary>Waits until every queued voice preference save has been written (also run on dispose).</summary>
+    public Task FlushVoicePreferencesAsync() => _voicePreferencesSave;
 
     /// <summary>
     /// The push-to-talk key (from the window's key handler; <paramref name="keyName"/> is the <c>VirtualKey</c> name).

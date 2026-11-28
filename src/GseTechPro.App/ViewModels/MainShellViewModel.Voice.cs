@@ -54,7 +54,24 @@ public sealed partial class MainShellViewModel
     /// <summary>Microphone, or Stop while recording.</summary>
     public string TalkButtonGlyph => IsVoiceListening ? "" : "";
 
-    public async Task RefreshMicrophonesAsync()
+    // The microphone refresh running now (or the last one). Opening AI Tech Chat starts one without
+    // waiting and the guided page starts another, so an overlapping call shares the running refresh
+    // instead of clearing and refilling the list twice at once.
+    private Task _microphoneRefresh = Task.CompletedTask;
+
+    /// <summary>Lists the microphones again; while a refresh is running, returns that same refresh.</summary>
+    public Task RefreshMicrophonesAsync()
+    {
+        var current = _microphoneRefresh;
+        if (!current.IsCompleted)
+            return current;
+
+        var refresh = RefreshMicrophonesCoreAsync();
+        _microphoneRefresh = refresh;
+        return refresh;
+    }
+
+    private async Task RefreshMicrophonesCoreAsync()
     {
         IReadOnlyList<MicrophoneInfo> found;
         try

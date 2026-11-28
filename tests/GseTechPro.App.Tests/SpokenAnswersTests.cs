@@ -124,7 +124,7 @@ public sealed class SpokenAnswersTests
             vm.IsVoiceReadBackSpoken = false;
             vm.SelectedPushToTalkKeyIndex = MainShellViewModel.PushToTalkKeys.ToList().IndexOf("F13");
             Assert.Equal("F13", vm.PushToTalkKey);
-            await Task.Delay(200); // saves are fire-and-forget
+            // No delay: disposing the view model waits for the queued saves.
         }
 
         var (vm2, _, _, _, _) = await CreateAsync(dbPath);
@@ -133,6 +133,29 @@ public sealed class SpokenAnswersTests
         Assert.False(vm2.IsVoiceReadBackSpoken);
         Assert.Equal("F13", vm2.PushToTalkKey);
         Assert.Contains("F13", vm2.PushToTalkHintText);
+    }
+
+    [Fact]
+    public async Task Preferences_RapidChanges_SaveTheLastChoice()
+    {
+        var (vm, _, _, _, dbPath) = await CreateAsync();
+        await using (vm)
+        {
+            // Saves are queued one after another, so the last change is the one written.
+            for (var i = 0; i < 9; i++)
+            {
+                vm.IsChatAnswerSpoken = !vm.IsChatAnswerSpoken;
+                vm.IsVoiceReadBackSpoken = !vm.IsVoiceReadBackSpoken;
+            }
+            vm.SelectedPushToTalkKeyIndex = MainShellViewModel.PushToTalkKeys.ToList().IndexOf("F13");
+            await vm.FlushVoicePreferencesAsync();
+        }
+
+        var (vm2, _, _, _, _) = await CreateAsync(dbPath);
+        await using var __ = vm2;
+        Assert.True(vm2.IsChatAnswerSpoken);   // default off, toggled 9 times
+        Assert.False(vm2.IsVoiceReadBackSpoken); // default on, toggled 9 times
+        Assert.Equal("F13", vm2.PushToTalkKey);
     }
 
     [Fact]

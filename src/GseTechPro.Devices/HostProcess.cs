@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using System.Security.Cryptography;
 using GseTechPro.Core.Contracts;
+using GseTechPro.Devices.Ipc;
 
 namespace GseTechPro.Devices;
 
@@ -106,4 +107,64 @@ public sealed class HostProcess : IAsyncDisposable, IDisposable
     }
 
     public void Dispose() => DisposeAsync().AsTask().GetAwaiter().GetResult();
+
+    /// <summary>
+    /// How long a just-started host gets to open its pipe. A cold .NET start of the 32-bit host can take
+    /// well over 5 s on a slow or busy machine (the 7220's i5, or parallel test runs).
+    /// </summary>
+    public static readonly TimeSpan StartupConnectTimeout = TimeSpan.FromSeconds(30);
+
+    /// <summary>
+    /// Connects to this host, waiting up to <see cref="StartupConnectTimeout"/> for it to start, but
+    /// failing at once if the process exits first (a missing x86 runtime or a crash then reports in
+    /// well under a second instead of waiting the full time).
+    /// </summary>
+    /// <exception cref="InvalidOperationException">The host process exited before accepting a connection.</exception>
+    /// <exception cref="TimeoutException">The host did not open its pipe in time.</exception>
+    public async Task<HostConnection> ConnectAsync(CancellationToken cancellationToken = default)
+    {
+        Process process;
+        lock (_gate)
+            process = _process ?? throw new ObjectDisposedException(nameof(HostProcess));
+
+        using var linked = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+        var connectTask = HostConnection.ConnectAsync(PipeName, Token, StartupConnectTimeout, linked.Token);
+        var exitTask = process.WaitForExitAsync(linked.Token);
+
+        if (await Task.WhenAny(connectTask, exitTask).ConfigureAwait(false) == exitTask
+            && exitTask.IsCompletedSuccessfully)
+        {
+            linked.Cancel();
+            try { await connectTask.ConfigureAwait(false); } catch { /* replaced by the exit error below */ }
+            throw new InvalidOperationException(
+                $"The 32-bit device host exited (code {SafeExitCode(process)}) before accepting a connection.{DescribeExit(process)}");
+        }
+
+        linked.Cancel(); // stop watching for exit
+        try { await exitTask.ConfigureAwait(false); } catch (OperationCanceledException) { }
+        return await connectTask.ConfigureAwait(false);
+    }
+
+    private static string SafeExitCode(Process process)
+    {
+        try { return $"0x{unchecked((uint)process.ExitCode):X8}"; }
+        catch { return "unknown"; }
+    }
+
+    // 0x80008081–0x800080A2 are the .NET host's own startup errors (hostfxr/hostpolicy), raised before
+    // any of our code runs: usually a missing or damaged x86 .NET 8 runtime next to the app.
+    private static string DescribeExit(Process process)
+    {
+        try
+        {
+            var code = unchecked((uint)process.ExitCode);
+            return code is >= 0x80008081 and <= 0x800080A2
+                ? " The .NET runtime could not start the host; check that the x86 .NET 8 runtime is installed and not damaged."
+                : "";
+        }
+        catch
+        {
+            return "";
+        }
+    }
 }

@@ -182,21 +182,44 @@ public class HostIpcTests : IAsyncLifetime
         await adapter.ConnectAsync();
 
         var received = 0;
-        EventHandler<LiveDataUpdateEventArgs> handler = (_, _) => Interlocked.Increment(ref received);
+        var firstFrame = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        EventHandler<LiveDataUpdateEventArgs> handler = (_, _) =>
+        {
+            Interlocked.Increment(ref received);
+            firstFrame.TrySetResult();
+        };
         adapter.LiveDataReceived += handler;
 
         var streamId = await adapter.SubscribeLiveDataAsync(Array.Empty<string>(), 100);
         Assert.False(string.IsNullOrEmpty(streamId));
 
-        await Task.Delay(400);
+        // Wait for the first frame instead of a fixed delay (generous limit for a busy, cold run).
+        await firstFrame.Task.WaitAsync(TimeSpan.FromSeconds(10));
         Assert.True(Volatile.Read(ref received) > 0, "Expected live-data stream frames while subscribed.");
 
         await adapter.UnsubscribeLiveDataAsync(streamId);
-        await Task.Delay(200);
+
+        // Frames already in the pipe may still be delivered after the ack. Wait until the count has
+        // not changed for 300 ms (at most 5 s), then check that nothing more arrives.
+        var quietFor = TimeSpan.FromMilliseconds(300);
+        var giveUpAt = DateTime.UtcNow + TimeSpan.FromSeconds(5);
         var snapshot = Volatile.Read(ref received);
-        await Task.Delay(400);
+        var lastChange = DateTime.UtcNow;
+        while (DateTime.UtcNow - lastChange < quietFor && DateTime.UtcNow < giveUpAt)
+        {
+            await Task.Delay(50);
+            var now = Volatile.Read(ref received);
+            if (now != snapshot)
+            {
+                snapshot = now;
+                lastChange = DateTime.UtcNow;
+            }
+        }
+        Assert.True(DateTime.UtcNow - lastChange >= quietFor, "Live-data frames kept arriving after unsubscribe.");
+
+        await Task.Delay(500); // five stream periods
         var delta = Volatile.Read(ref received) - snapshot;
-        Assert.True(delta < 10, $"Expected streaming to stop after unsubscribe, but got {delta} more events.");
+        Assert.Equal(0, delta);
 
         adapter.LiveDataReceived -= handler;
     }

@@ -42,6 +42,10 @@ public class IsoTpTransceiverTests
         }
     }
 
+    // Every test but the last expects a reply or a specific error, so long timeouts cost nothing there:
+    // they only matter on a busy machine, where the fake ECU's task can start late (1 s was not always
+    // enough under parallel test runs). The last test expects a timeout and keeps a short one.
+
     [Theory]
     [InlineData(1)]
     [InlineData(3)]
@@ -54,12 +58,12 @@ public class IsoTpTransceiverTests
         var (tool, ecu) = CreatePair();
         var ecuTask = Task.Run(async () =>
         {
-            var request = await ecu.ReceiveAsync(1000);
-            await ecu.SendAsync(request, 1000);
+            var request = await ecu.ReceiveAsync(10000);
+            await ecu.SendAsync(request, 10000);
         });
 
-        var response = await tool.SendAndReceiveAsync(payload, 1000);
-        await ecuTask.WaitAsync(TimeSpan.FromSeconds(2));
+        var response = await tool.SendAndReceiveAsync(payload, 10000);
+        await ecuTask.WaitAsync(TimeSpan.FromSeconds(15));
 
         Assert.Equal(payload, response);
     }
@@ -73,12 +77,12 @@ public class IsoTpTransceiverTests
         var (tool, ecu) = CreatePair();
         var ecuTask = Task.Run(async () =>
         {
-            var request = await ecu.ReceiveAsync(1000);
-            await ecu.SendAsync(request, 1000);
+            var request = await ecu.ReceiveAsync(10000);
+            await ecu.SendAsync(request, 10000);
         });
 
-        var response = await tool.SendAndReceiveAsync(payload, 1000);
-        await ecuTask.WaitAsync(TimeSpan.FromSeconds(2));
+        var response = await tool.SendAndReceiveAsync(payload, 10000);
+        await ecuTask.WaitAsync(TimeSpan.FromSeconds(15));
 
         Assert.Equal(payload, response);
     }
@@ -96,13 +100,13 @@ public class IsoTpTransceiverTests
 
         var ecuTask = Task.Run(async () =>
         {
-            var request = await ecu.ReceiveAsync(1000);
+            var request = await ecu.ReceiveAsync(10000);
             Assert.Equal(payload, request);
-            await ecu.SendAsync(request, 1000);
+            await ecu.SendAsync(request, 10000);
         });
 
-        var response = await tool.SendAndReceiveAsync(payload, 1000);
-        await ecuTask.WaitAsync(TimeSpan.FromSeconds(2));
+        var response = await tool.SendAndReceiveAsync(payload, 10000);
+        await ecuTask.WaitAsync(TimeSpan.FromSeconds(15));
 
         Assert.Equal(payload, response);
 
@@ -124,12 +128,12 @@ public class IsoTpTransceiverTests
 
         var ecuTask = Task.Run(async () =>
         {
-            var request = await ecu.ReceiveAsync(1000);
-            await ecu.SendAsync(request, 1000);
+            var request = await ecu.ReceiveAsync(10000);
+            await ecu.SendAsync(request, 10000);
         });
 
-        var response = await tool.SendAndReceiveAsync(payload, 1000);
-        await ecuTask.WaitAsync(TimeSpan.FromSeconds(2));
+        var response = await tool.SendAndReceiveAsync(payload, 10000);
+        await ecuTask.WaitAsync(TimeSpan.FromSeconds(15));
 
         Assert.Equal(payload, response);
 
@@ -182,8 +186,8 @@ public class IsoTpTransceiverTests
             await ecu.TxWriter.WriteAsync(new byte[] { 0x32, 0x00, 0x00 });
         });
 
-        await Assert.ThrowsAsync<InvalidOperationException>(() => tool.SendAndReceiveAsync(payload, 1000));
-        await ecuTask.WaitAsync(TimeSpan.FromSeconds(2));
+        await Assert.ThrowsAsync<InvalidOperationException>(() => tool.SendAndReceiveAsync(payload, 10000));
+        await ecuTask.WaitAsync(TimeSpan.FromSeconds(15));
     }
 
     [Fact]
