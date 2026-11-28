@@ -1,7 +1,7 @@
 ---
 description: Database engineer. Builds the SQLite database (schema, migrations, FTS5 full-text, sqlite-vec vectors), repositories for fleet/asset/work order/repair history data, backups, and sync-ready design. Use for any data storage or query work.
 mode: subagent
-model: lmstudio/qwen3.8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp
+model: opencode/deepseek-v4.1-flash-free
 color: "#8764B8"
 permissions:
   - action: edit
