@@ -11,6 +11,8 @@ namespace GseTechPro.Devices.RawChannels;
 /// (<see cref="UdsPolicy.Classify"/> == ReadOnly) pass; state-changing and unknown/non-whitelisted
 /// services are refused. The full four-gate decision lives in <see cref="PolicyGatedRawChannel"/>.
 /// J1939 PGN request payloads are not classified by <c>payload[0]</c>, so they are not checked here.
+/// OBD II modes ($01–$0A) are refused on every UDS/OBD2 raw channel, including mode $04 clear and
+/// mode $08 control (ADR-015 §5a): OBD II goes through the built-in adapter path only.
 /// </summary>
 public static class RawRequestGuard
 {

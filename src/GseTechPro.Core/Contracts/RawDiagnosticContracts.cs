@@ -213,6 +213,19 @@ public static class UdsPolicy
         _ => OemServiceSafetyClass.Unknown,
     };
 
+    /// <summary>First and last SAE J1979 / ISO 15031-5 OBD II mode ($01–$0A).</summary>
+    public const byte FirstObdMode = 0x01;
+    public const byte LastObdMode = 0x0A;
+
+    /// <summary>
+    /// True for an SAE J1979 OBD II mode byte ($01–$0A). These are never sent on a raw channel, on
+    /// any protocol (ADR-015 §5a): OBD II is served only by the built-in adapter path
+    /// (<c>IDiagnosticAdapter</c> / <c>Obd2Decoder</c>), so mode $04 (clear) always goes through the
+    /// clear-DTCs confirmation and mode $08 (on-board control) is never reachable. They classify as
+    /// <see cref="OemServiceSafetyClass.Unknown"/>, which no package capability can unlock.
+    /// </summary>
+    public static bool IsObdMode(byte serviceId) => serviceId is >= FirstObdMode and <= LastObdMode;
+
     /// <summary>True when <paramref name="serviceId"/> is in the read-only whitelist.</summary>
     public static bool IsReadOnly(byte serviceId) => Classify(serviceId) == OemServiceSafetyClass.ReadOnly;
 
@@ -243,7 +256,9 @@ public static class UdsPolicy
                 {
                     Allowed = false,
                     Classification = classification,
-                    Reason = $"Service 0x{request.ServiceId:X2} is not in the engine whitelist.",
+                    Reason = IsObdMode(request.ServiceId)
+                        ? $"OBD II mode ${request.ServiceId:X2} is not allowed on raw channels; use the built-in OBD II functions (ADR-015 §5a)."
+                        : $"Service 0x{request.ServiceId:X2} is not in the engine whitelist.",
                 };
 
             default: // StateChanging

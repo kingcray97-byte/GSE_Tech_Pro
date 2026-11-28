@@ -166,6 +166,36 @@ public class UdsPolicyTests
         Assert.Contains("whitelist", decision.Reason);
     }
 
+    [Theory]
+    [InlineData((byte)0x01)] [InlineData((byte)0x02)] [InlineData((byte)0x03)] [InlineData((byte)0x04)]
+    [InlineData((byte)0x05)] [InlineData((byte)0x06)] [InlineData((byte)0x07)] [InlineData((byte)0x08)]
+    [InlineData((byte)0x09)] [InlineData((byte)0x0A)]
+    public void Check_ObdMode_RefusedEvenWithAllGates(byte mode)
+    {
+        // ADR-015 §5a: OBD II modes never go through raw channels, whatever the package or user says.
+        var decision = UdsPolicy.Check(new UdsPolicyRequest
+        {
+            ServiceId = mode,
+            PackageCapabilities = new[] { "obd" },
+            RequiredCapability = "obd",
+            AppPolicyAllowsStateChanging = true,
+            HasSafetyWarning = true,
+            UserConfirmed = true,
+        });
+
+        Assert.True(UdsPolicy.IsObdMode(mode));
+        Assert.False(decision.Allowed);
+        Assert.Equal(OemServiceSafetyClass.Unknown, decision.Classification);
+        Assert.Contains("built-in OBD II", decision.Reason);
+    }
+
+    [Theory]
+    [InlineData((byte)0x00)] [InlineData((byte)0x0B)] [InlineData((byte)0x10)] [InlineData((byte)0x22)]
+    public void IsObdMode_OnlyCoversModes01To0A(byte serviceId)
+    {
+        Assert.False(UdsPolicy.IsObdMode(serviceId));
+    }
+
     [Fact]
     public void Check_StateChanging_RefusedWhenAnyGateMissing()
     {

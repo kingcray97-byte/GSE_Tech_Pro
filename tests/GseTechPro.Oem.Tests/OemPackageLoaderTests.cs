@@ -275,6 +275,18 @@ public class OemPackageLoaderTests
         AssertError(Validate(b), "not in the engine whitelist");
     }
 
+    [Theory]
+    [InlineData("uds.0x01")]
+    [InlineData("uds.0x04")]
+    [InlineData("uds.0x08")]
+    [InlineData("uds.0x0A")]
+    public void ObdModeServiceId_IsRejected(string serviceId)
+    {
+        var b = PackageBuilder.Default().SetServices(Service(serviceId, true, "obd", "warn-1"));
+        b.Capabilities.Add("obd");
+        AssertError(Validate(b), "OBD II mode");
+    }
+
     [Fact]
     public void NonUdsServiceId_IsRejected()
     {

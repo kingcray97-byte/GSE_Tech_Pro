@@ -39,6 +39,26 @@ public class RawRequestSafetyGateTests
 
     // ---- RawRequestGuard ----
 
+    public static TheoryData<byte> ObdModes => new()
+    {
+        0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, 0x09, 0x0A,
+    };
+
+    [Theory]
+    [MemberData(nameof(ObdModes))]
+    public void Guard_RefusesEveryObdMode_OnUdsAndObd2(byte mode)
+    {
+        // ADR-015 §5a: J1979 modes (read ones too) are served only by the built-in OBD II path.
+        foreach (var protocol in new[] { ProtocolType.UDS, ProtocolType.OBD2 })
+        {
+            var refusal = RawRequestGuard.TryRefuse(protocol, new byte[] { mode, 0x00 }, isSimulated: false);
+
+            Assert.NotNull(refusal);
+            Assert.Equal(mode, refusal!.Negative!.ServiceId);
+            Assert.Equal("policyRefused", refusal.Negative.Name);
+        }
+    }
+
     [Theory]
     [MemberData(nameof(RefusedServices))]
     public void Guard_RefusesNonReadOnly_OnUdsAndObd2(byte service)

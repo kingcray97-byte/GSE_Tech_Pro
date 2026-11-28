@@ -496,6 +496,10 @@ public sealed class OemPackageLoader : IOemPackageLoader
 
         switch (UdsPolicy.Classify(sid))
         {
+            case OemServiceSafetyClass.Unknown when UdsPolicy.IsObdMode(sid):
+                errors.Add($"services.json: '{id}' uses OBD II mode ${sid:X2}; packages cannot carry OBD II modes, which the built-in OBD II functions handle (ADR-015 §5a).");
+                break;
+
             case OemServiceSafetyClass.Unknown:
                 errors.Add($"services.json: '{id}' uses service 0x{sid:X2}, which is not in the engine whitelist.");
                 break;

@@ -100,6 +100,31 @@ never guesses beyond what the package declares.
   the host and the app; a package can only *request* a state-changing capability, never grant itself
   one. Read-only first is the mitigation for risk 4 (a wrong clear/actuation on a real ECU).
 
+### 5a. OBD II modes stay off raw channels (decided 2026-11-28)
+
+SAE J1979 / ISO 15031-5 OBD II modes (`$01`–`$0A`) are **never** sent through a raw channel, on any
+protocol, read modes included. OBD II is served only by the built-in adapter path
+(`IDiagnosticAdapter` → `Obd2Decoder` / the J2534 and RP1210 adapters). `UdsPolicy.IsObdMode` names
+the range; the modes classify as `Unknown`, so no capability, app policy, safety warning or user
+confirmation can unlock them. `RawRequestGuard` (host `send-request`, `HostDiagnosticAdapter`,
+`J2534RawChannel`, simulator) refuses them with `policyRefused`, and the package loader rejects any
+`services.json` entry that names one.
+
+Why:
+- **One implementation of a public standard.** J1979 is generic, not OEM data, so it belongs in the
+  compiled engine, not in packages. A second route through packages would need its own scaling and
+  tests and could disagree with the built-in readings.
+- **Safety.** Mode `$04` (clear) must always pass the clear-DTCs confirmation (`ClearDTCsParams`,
+  ADR-007 amendment 2026-11-28), and mode `$08` (control of on-board systems) has no reviewed
+  use case. A raw route would get around both.
+- **Byte overlap.** UDS services start at `0x10`, so `$01`–`$0A` cannot be confused with a whitelisted
+  UDS service; refusing the range takes nothing away from OEM packages. Enhanced data sent on an
+  OBD II channel (`0x22`, `0x19`) is UDS and follows §5 unchanged.
+
+Consequences: an OEM package that needs an OBD II reading the engine does not support yet (for
+example mode `$06` monitor results or mode `$07` pending codes) gets it by adding that mode to the
+built-in OBD II path, not through the package.
+
 ### 6. DTC identity
 
 DTCs are keyed by **(package id, display code)**, never by numeric trouble code. Numeric codes are
