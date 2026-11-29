@@ -10,15 +10,77 @@ Runtime dependencies: Python 3.12+ standard library. `pytest` is for tests only.
 
 ```
 python -m oem_packager import-nexiq --bin <X.BIN> [--en <X.EN>] --id <id> --name <name> --version <semver> [--model <family>] --out <dir>
+python -m oem_packager import-pdx --pdx <X.pdx|extracted-dir> [--pdx ...] --id <id> --name <name> --version <semver> --make <make> [--model <name>] [--protocol <name> ...] --out <dir>
+python scripts/inventory_coverage.py [--coverage-dir <dir>] [--out <file.csv>]   # read-only; one row per ODX module
 python -m oem_packager merge --src <dir> [--src <dir> ...] --id <id> --name <name> --version <semver> --out <dir>
 python -m oem_packager build --src <dir> --out <file.gseoem>
 python -m oem_packager validate <file.gseoem | dir> [--json]
-python scripts/make_allison.py          # regenerates data/oem-packages/allison end to end
-python -m pytest                        # 87 tests; the real-data tests skip when Reference/ is absent
+python -m oem_packager generate-families [--families data/oem-packages/families.json] [--coverage-root <dir>] [--only <id>[,<id>...]] [--out-root data/oem-packages] [--json]
+python scripts/make_allison.py          # regenerates data/oem-packages/allison (0.1.0, frozen) end to end. Do not run for 0.2.0
+python -m pytest                        # the real-data tests skip when Reference/ is absent
 ```
 
 `import-nexiq` loads `parser.py` / `en_parser.py` **by path** from `Reference/Heavy duty OEM/bin_parser`
 (override with `--reference-dir` or `--parser-dir`). It does not copy them.
+
+## ODX / PDX import (vendor coverage)
+
+`import-pdx` reads ASAM ODX 2.2 from a `.pdx` (zip with `index.xml` and `*.odx-d`) or from an extracted folder.
+It is stdlib only (`zipfile`, `xml.etree`); `odxtools` must never become a dependency. Inputs are read in place and
+never copied into the repo. The source is the vendor pipeline output in `Reference/Heavy duty OEM/output/coverage`.
+
+What ODX gives: DTC display codes and numeric trouble codes (an integer in the file, a decimal string in
+`dtcs.json`), and DATA-OBJECT-PROP names with bit length, coded type and sometimes constraint limits. What it does
+not give: units, scaling, CAN addressing, requests, or descriptions. Each `TEXT` repeats the display code, so
+descriptions stay null. Packages built from it are **tier 0**.
+
+- One ECU per DIAG-LAYER-CONTAINER. Its name is the module's own SHORT-NAME. A container id shared by several
+  modules is qualified with the family id (`800023000000.CATENGINE`).
+- Numeric family ids (for example `800023000000`) mean there is no family name. The import says so in the source
+  text and does not invent one.
+- Identical module files in different families keep their own ECUs. DTC and PID records are deduplicated.
+- Conflicts (same DTC with a different numeric code or TEXT, same PID name with a different bit length or
+  constraint) are left null, or the hint is omitted, and listed in `import_report.json`.
+- Refusals name the file: unreadable zip, missing `index.xml`, an index that lists a missing or unsafe file,
+  malformed XML, a root that is not `<ODX>`, a DOCTYPE or ENTITY declaration.
+- **Size limit:** the loader takes 8 MB per file and 32 MB total. The whole 230-module coverage (about 18 MB of
+  `pids.json`) is refused. Import one family per package. Every single family fits. `build` also refuses
+  oversize content before it writes anything.
+
+`scripts/inventory_coverage.py` re-measures the coverage folder (read-only). Measured 2026-11-28: 230 modules,
+86,434 DTC rows, 92,301 PID rows, 0 errors. The 230 modules are 230 vendor folders. Grouping them into families is a
+domain decision (`data/oem-packages/` owner).
+
+## Family batch (`generate-families`)
+
+`generate-families` turns the decision table `data/oem-packages/families.json` into one package per family. The table
+is authoritative for name, version, priority, tier, match rules (`match.makes` is the whole list), coverage wording,
+vehicle entries and source labels. `import_make` is recorded in the report only.
+
+- **Paths.** Relative paths (`--families`, `--coverage-root`, `--out-root`, the table's `source_root` and each
+  `base_package.path`) are relative to the repo root, so the command works from any folder. Absolute paths are kept.
+- **Output.** For each family, `<out-root>/<output_dir without the data/oem-packages/ prefix>/` gets `manifest.json`,
+  `ecus.json`, `dtcs.json`, `pids.json`, `services.json`, `vehicles.json`, `import_report.json`, `COVERAGE.md` and
+  `<id>-<version>.gseoem`.
+- **Dedupe.** Each distinct ODX document is imported once, keyed by SHA-256. Every source label that carries it is
+  kept in provenance. The two WTEC labels are one document, so they contribute 243 DTC codes, not 486.
+- **DTCs.** Keyed by display code, case-insensitive. A numeric trouble code or ODX TEXT that disagrees across
+  documents is left null and listed in `import_report.json` and `COVERAGE.md`. Descriptions come only from TEXT that
+  says more than the code.
+- **PIDs.** Same id and same name: one row, provenance joined. Same id and different name: the second name gets a
+  source-scoped id (`<id>_<sha1-8>`), and the collision is reported.
+- **Allison 0.2.0 (`base_package`).** The 0.1.0 JSON is the base and is never regenerated. The WTEC document is merged
+  in with these rules: a base row and its non-null description are kept; provenance is appended; a numeric code that
+  is absent from the base row or disagrees with it is left null and reported. `data/oem-packages/allison/` is read
+  only.
+- **Zero-DTC families.** These build with an empty `dtcs.json`, get `capabilities: []` (no read_dtc claim), and carry
+  the `zero_dtc` coverage suffix.
+- **Refusal.** Every selected family is read, merged, and checked in memory first. If any family fails (missing
+  module, malformed ODX, tier claim the content does not support, schema error, or a generated JSON over the 8 MiB cap),
+  nothing is written, and the error names the family. The generated `.gseoem` is checked with `validate` before the
+  command reports success.
+- **Determinism.** Collections are sorted, zip timestamps are fixed, and no clock values are written. Two runs are
+  byte-identical, including the `.gseoem`.
 
 ## Layout written (ADR-015 section 1)
 

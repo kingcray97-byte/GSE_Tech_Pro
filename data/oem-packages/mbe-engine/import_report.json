@@ -1,0 +1,64 @@
+{
+  "kind": "family",
+  "family_id": "mbe-engine",
+  "name": "MBE Engine (manufacturer unverified)",
+  "version": "0.1.0",
+  "table_schema_version": 1,
+  "source_root": "Reference/Heavy duty OEM/output/coverage",
+  "import_make": "MBE",
+  "tier": 0,
+  "base_package": null,
+  "sources": [
+    {
+      "label": "MBE",
+      "file": "MBE.pdx",
+      "kind": "pdx",
+      "file_sha256": "839e0b2dcb8a7622ecbebac5bafde8e9830b3b0799f4abe9d20f1a60b55609e3",
+      "documents": [
+        "49639a607863a9667f76d15e5ff6690113b2eb34e6273ecc074e528a1dc53e4d"
+      ],
+      "dtc_rows": 0,
+      "pid_rows": 39,
+      "unlisted_odx_d": [],
+      "unsupported_index_entries": []
+    }
+  ],
+  "documents": [
+    {
+      "sha256": "49639a607863a9667f76d15e5ff6690113b2eb34e6273ecc074e528a1dc53e4d",
+      "file": "MBE.odx-d",
+      "labels": [
+        "MBE"
+      ],
+      "modules": [
+        "MBE"
+      ],
+      "dtc_rows": 0,
+      "pid_rows": 39
+    }
+  ],
+  "counts": {
+    "source_labels": 1,
+    "module_inputs": 1,
+    "distinct_documents": 1,
+    "deduplicated_inputs": 0,
+    "input_dtc_rows_all_labels": 0,
+    "input_pid_rows_all_labels": 39,
+    "unique_dtc_codes": 0,
+    "dtc_with_numeric_code": 0,
+    "dtc_with_description": 0,
+    "unique_pid_names": 39,
+    "pid_with_unit": 0,
+    "ecus": 1,
+    "base_ecus": 0,
+    "base_dtcs": 0,
+    "base_pids": 0,
+    "vehicles": 1,
+    "services": 0
+  },
+  "dtc_without_display_code": 0,
+  "dop_without_name": 0,
+  "conflicts_left_null": [],
+  "base_collisions": [],
+  "non_integer_trouble_codes": []
+}

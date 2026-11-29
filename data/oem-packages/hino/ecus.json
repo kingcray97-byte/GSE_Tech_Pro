@@ -1,0 +1,13 @@
+[
+  {
+    "id": "Hino",
+    "name": "Hino",
+    "description": null,
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [],
+    "source": "ODX hino / Hino.odx-d: DIAG-LAYER-CONTAINER Hino; addressing TODO: needs spec from manual; ODX SDG protocol ISO15765 (recorded, not mapped)"
+  }
+]

@@ -1,0 +1,35 @@
+[
+  {
+    "id": "International.International",
+    "name": "International",
+    "description": null,
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [],
+    "source": "ODX International / International.odx-d: DIAG-LAYER-CONTAINER International; addressing TODO: needs spec from manual; container id shared by several modules, so the id is qualified with International; ODX SDG protocol J1708 (recorded, not mapped)"
+  },
+  {
+    "id": "InternationalEx",
+    "name": "InternationalEx",
+    "description": null,
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [],
+    "source": "ODX InternationalEx / InternationalEx.odx-d: DIAG-LAYER-CONTAINER InternationalEx; addressing TODO: needs spec from manual; ODX SDG protocol J1939 (recorded, not mapped)"
+  },
+  {
+    "id": "InternationalExA26.International",
+    "name": "International",
+    "description": null,
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [],
+    "source": "ODX InternationalExA26 / International.odx-d: DIAG-LAYER-CONTAINER International; addressing TODO: needs spec from manual; container id shared by several modules, so the id is qualified with InternationalExA26; ODX SDG protocol J1939 (recorded, not mapped)"
+  }
+]

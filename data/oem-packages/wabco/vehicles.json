@@ -1,0 +1,47 @@
+[
+  {
+    "year": null,
+    "make": "WABCO",
+    "model": "WABCO",
+    "region": "heavy_duty",
+    "engine": null,
+    "ecu_ids": [],
+    "source": "WABCO coverage module; component-level source-family entry, not a vehicle application; year, ECU ids and fitment TODO: needs spec from manual"
+  },
+  {
+    "year": null,
+    "make": "WABCO",
+    "model": "WabcoEx",
+    "region": "heavy_duty",
+    "engine": null,
+    "ecu_ids": [],
+    "source": "WabcoEx coverage module; source label retained without expansion; component-level entry, not a vehicle application; year, ECU ids and fitment TODO: needs spec from manual"
+  },
+  {
+    "year": null,
+    "make": "WABCO",
+    "model": "WabcoHabsE",
+    "region": "heavy_duty",
+    "engine": null,
+    "ecu_ids": [],
+    "source": "WabcoHabsE coverage module; source label retained without expansion; component-level entry, not a vehicle application; year, ECU ids and fitment TODO: needs spec from manual"
+  },
+  {
+    "year": null,
+    "make": "WABCO",
+    "model": "WabcoHpbD",
+    "region": "heavy_duty",
+    "engine": null,
+    "ecu_ids": [],
+    "source": "WabcoHpbD coverage module; source label retained without expansion; component-level entry, not a vehicle application; year, ECU ids and fitment TODO: needs spec from manual"
+  },
+  {
+    "year": null,
+    "make": "WABCO",
+    "model": "WabcoHpbE",
+    "region": "heavy_duty",
+    "engine": null,
+    "ecu_ids": [],
+    "source": "WabcoHpbE coverage module; source label retained without expansion; component-level entry, not a vehicle application; year, ECU ids and fitment TODO: needs spec from manual"
+  }
+]

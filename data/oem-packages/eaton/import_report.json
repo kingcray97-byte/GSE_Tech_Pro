@@ -1,0 +1,89 @@
+{
+  "kind": "family",
+  "family_id": "eaton",
+  "name": "Eaton ABS",
+  "version": "0.1.0",
+  "table_schema_version": 1,
+  "source_root": "Reference/Heavy duty OEM/output/coverage",
+  "import_make": "Eaton",
+  "tier": 0,
+  "base_package": null,
+  "sources": [
+    {
+      "label": "EatonABS4",
+      "file": "EatonABS4.pdx",
+      "kind": "pdx",
+      "file_sha256": "3481b1c17fde89aba391d73208dcf6e12bc9ffdaba20e8d52100749e84732919",
+      "documents": [
+        "e0d7a83aae028e552bd798fde0941698edb4032cc9f30c717d26a1c11d06e95c"
+      ],
+      "dtc_rows": 0,
+      "pid_rows": 10,
+      "unlisted_odx_d": [],
+      "unsupported_index_entries": []
+    },
+    {
+      "label": "EatonABS5",
+      "file": "EatonABS5.pdx",
+      "kind": "pdx",
+      "file_sha256": "b29013dc3c8763ce58c7b3ebce1c8b9350204dd74264bee0ba6b673bcc82c380",
+      "documents": [
+        "084badc2032c46964f8e690e0e71360045ed8ddaf5c383455006dfa2437abe4f"
+      ],
+      "dtc_rows": 0,
+      "pid_rows": 11,
+      "unlisted_odx_d": [],
+      "unsupported_index_entries": []
+    }
+  ],
+  "documents": [
+    {
+      "sha256": "e0d7a83aae028e552bd798fde0941698edb4032cc9f30c717d26a1c11d06e95c",
+      "file": "EatonABS4.odx-d",
+      "labels": [
+        "EatonABS4"
+      ],
+      "modules": [
+        "EatonABS4"
+      ],
+      "dtc_rows": 0,
+      "pid_rows": 10
+    },
+    {
+      "sha256": "084badc2032c46964f8e690e0e71360045ed8ddaf5c383455006dfa2437abe4f",
+      "file": "EatonABS5.odx-d",
+      "labels": [
+        "EatonABS5"
+      ],
+      "modules": [
+        "EatonABS5"
+      ],
+      "dtc_rows": 0,
+      "pid_rows": 11
+    }
+  ],
+  "counts": {
+    "source_labels": 2,
+    "module_inputs": 2,
+    "distinct_documents": 2,
+    "deduplicated_inputs": 0,
+    "input_dtc_rows_all_labels": 0,
+    "input_pid_rows_all_labels": 21,
+    "unique_dtc_codes": 0,
+    "dtc_with_numeric_code": 0,
+    "dtc_with_description": 0,
+    "unique_pid_names": 18,
+    "pid_with_unit": 0,
+    "ecus": 2,
+    "base_ecus": 0,
+    "base_dtcs": 0,
+    "base_pids": 0,
+    "vehicles": 2,
+    "services": 0
+  },
+  "dtc_without_display_code": 0,
+  "dop_without_name": 0,
+  "conflicts_left_null": [],
+  "base_collisions": [],
+  "non_integer_trouble_codes": []
+}

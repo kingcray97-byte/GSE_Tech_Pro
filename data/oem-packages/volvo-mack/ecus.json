@@ -1,0 +1,46 @@
+[
+  {
+    "id": "VolvoMack",
+    "name": "VolvoMack",
+    "description": null,
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [],
+    "source": "ODX VolvoMack / VolvoMack.odx-d: DIAG-LAYER-CONTAINER VolvoMack; addressing TODO: needs spec from manual; ODX SDG protocol ISO15765 (recorded, not mapped)"
+  },
+  {
+    "id": "VolvoMackEBS",
+    "name": "VolvoMackEBS",
+    "description": null,
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [],
+    "source": "ODX VolvoMackEBS / VolvoMackEBS.odx-d: DIAG-LAYER-CONTAINER VolvoMackEBS; addressing TODO: needs spec from manual; ODX SDG protocol ISO15765 (recorded, not mapped)"
+  },
+  {
+    "id": "VolvoMackTCM",
+    "name": "VolvoMackTCM",
+    "description": null,
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [],
+    "source": "ODX VolvoMackTCM / VolvoMackTCM.odx-d: DIAG-LAYER-CONTAINER VolvoMackTCM; addressing TODO: needs spec from manual; ODX SDG protocol ISO15765 (recorded, not mapped)"
+  },
+  {
+    "id": "VolvoMackVMS",
+    "name": "VolvoMackVMS",
+    "description": null,
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [],
+    "source": "ODX VolvoMackVMS / VolvoMackVMS.odx-d: DIAG-LAYER-CONTAINER VolvoMackVMS; addressing TODO: needs spec from manual; ODX SDG protocol ISO15765 (recorded, not mapped)"
+  }
+]

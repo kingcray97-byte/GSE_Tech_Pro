@@ -1,0 +1,155 @@
+{
+  "kind": "family",
+  "family_id": "ford",
+  "name": "Ford (HCAN / ISO / SCP / MDX)",
+  "version": "0.1.0",
+  "table_schema_version": 1,
+  "source_root": "Reference/Heavy duty OEM/output/coverage",
+  "import_make": "Ford",
+  "tier": 0,
+  "base_package": null,
+  "sources": [
+    {
+      "label": "Ford_HCAN",
+      "file": "Ford_HCAN.pdx",
+      "kind": "pdx",
+      "file_sha256": "b80552e69750b25d83064adc65ba9f139dff7111568433cd7d92bb6d13b8edd4",
+      "documents": [
+        "6425453d7eb227f36177f800712ff47920d8d4705968ca5392903d861d2bdb84"
+      ],
+      "dtc_rows": 7626,
+      "pid_rows": 1006,
+      "unlisted_odx_d": [],
+      "unsupported_index_entries": []
+    },
+    {
+      "label": "Ford_ISO",
+      "file": "Ford_ISO.pdx",
+      "kind": "pdx",
+      "file_sha256": "723b6ce39edc31802241adcf974e2bda4be3de90dc73342b827ba3acfbc4833f",
+      "documents": [
+        "805b4c72e8e340385a9b0629cc253e360a093518e18df286d0e714ce5d09a0ef"
+      ],
+      "dtc_rows": 6245,
+      "pid_rows": 59,
+      "unlisted_odx_d": [],
+      "unsupported_index_entries": []
+    },
+    {
+      "label": "Ford_SCP",
+      "file": "Ford_SCP.pdx",
+      "kind": "pdx",
+      "file_sha256": "d87bdf0e1f37878111998f413e5cecdd5a1a6507f58e0158d23e60d842b6e68a",
+      "documents": [
+        "38d2c644868c9beb93206f894a9b8eb7a87ddae4a3142e41dfb6cd36c1334931"
+      ],
+      "dtc_rows": 6245,
+      "pid_rows": 125,
+      "unlisted_odx_d": [],
+      "unsupported_index_entries": []
+    },
+    {
+      "label": "FORD_MDX",
+      "file": "FORD_MDX.pdx",
+      "kind": "pdx",
+      "file_sha256": "ce6ec09209605ff1812bcd23d8231326dc6451eaa6f0189822d9e2967354787f",
+      "documents": [
+        "c78b928cd29fbf08cb5f86e98c96100ad77c99546118fc701292031c5eb1e933"
+      ],
+      "dtc_rows": 7648,
+      "pid_rows": 8,
+      "unlisted_odx_d": [],
+      "unsupported_index_entries": []
+    }
+  ],
+  "documents": [
+    {
+      "sha256": "6425453d7eb227f36177f800712ff47920d8d4705968ca5392903d861d2bdb84",
+      "file": "Ford_HCAN.odx-d",
+      "labels": [
+        "Ford_HCAN"
+      ],
+      "modules": [
+        "Ford_HCAN"
+      ],
+      "dtc_rows": 7626,
+      "pid_rows": 1006
+    },
+    {
+      "sha256": "805b4c72e8e340385a9b0629cc253e360a093518e18df286d0e714ce5d09a0ef",
+      "file": "Ford_ISO.odx-d",
+      "labels": [
+        "Ford_ISO"
+      ],
+      "modules": [
+        "Ford_ISO"
+      ],
+      "dtc_rows": 6245,
+      "pid_rows": 59
+    },
+    {
+      "sha256": "38d2c644868c9beb93206f894a9b8eb7a87ddae4a3142e41dfb6cd36c1334931",
+      "file": "Ford_SCP.odx-d",
+      "labels": [
+        "Ford_SCP"
+      ],
+      "modules": [
+        "Ford_SCP"
+      ],
+      "dtc_rows": 6245,
+      "pid_rows": 125
+    },
+    {
+      "sha256": "c78b928cd29fbf08cb5f86e98c96100ad77c99546118fc701292031c5eb1e933",
+      "file": "FORD_MDX.odx-d",
+      "labels": [
+        "FORD_MDX"
+      ],
+      "modules": [
+        "FORD_MDX"
+      ],
+      "dtc_rows": 7648,
+      "pid_rows": 8
+    }
+  ],
+  "counts": {
+    "source_labels": 4,
+    "module_inputs": 4,
+    "distinct_documents": 4,
+    "deduplicated_inputs": 0,
+    "input_dtc_rows_all_labels": 27764,
+    "input_pid_rows_all_labels": 1198,
+    "unique_dtc_codes": 7648,
+    "dtc_with_numeric_code": 7648,
+    "dtc_with_description": 0,
+    "unique_pid_names": 1159,
+    "pid_with_unit": 0,
+    "ecus": 4,
+    "base_ecus": 0,
+    "base_dtcs": 0,
+    "base_pids": 0,
+    "vehicles": 0,
+    "services": 0
+  },
+  "dtc_without_display_code": 0,
+  "dop_without_name": 0,
+  "conflicts_left_null": [
+    "PID PID_0004_ENGINE_LOAD: ODX bit length/type/limits differ across documents; hint omitted",
+    "PID PID_094A_UNFILTERED_TURBINE_SHAFT_SPEED: ODX bit length/type/limits differ across documents; hint omitted",
+    "PID PID_1158_SHORT_TERM_FUEL_TRIM_1: ODX bit length/type/limits differ across documents; hint omitted",
+    "PID PID_115A_ENGINE_LOAD: ODX bit length/type/limits differ across documents; hint omitted",
+    "PID PID_11B0_TORQUE_CONVERTER_CLUTCH_SOLENOID_1: ODX bit length/type/limits differ across documents; hint omitted",
+    "PID PID_11B5_OUTPUT_SHAFT_SPEED: ODX bit length/type/limits differ across documents; hint omitted",
+    "PID PID_1639_FUEL_TANK_PRESSURE_1: ODX bit length/type/limits differ across documents; hint omitted",
+    "PID PID_163B_GEAR_RATIO_MEASURED: ODX bit length/type/limits differ across documents; hint omitted",
+    "PID PID_1679_HEATER_CURRENT_MONITOR_FOR_HEATED_EX: ODX bit length/type/limits differ across documents; hint omitted",
+    "PID PID_168B_FUEL_RAIL_PRESSURE: ODX bit length/type/limits differ across documents; hint omitted",
+    "PID PID_16D5_VEHICLE_SPEED_AT_TIME_OF_MISFIRE: ODX bit length/type/limits differ across documents; hint omitted",
+    "PID PID_16EF_4X4_LOW_RANGE_INPUT: ODX bit length/type/limits differ across documents; hint omitted",
+    "PID PID_2905_LEFT_FRONT_INLET_VALVE_STATE: ODX bit length/type/limits differ across documents; hint omitted",
+    "PID PID_2905_LEFT_REAR_INLET_VALVE_STATE: ODX bit length/type/limits differ across documents; hint omitted",
+    "PID PID_A211_4X4_LOW: ODX bit length/type/limits differ across documents; hint omitted"
+  ],
+  "base_collisions": [],
+  "non_integer_trouble_codes": []
+}

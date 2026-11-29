@@ -1,0 +1,26 @@
+{
+  "format_version": 1,
+  "id": "trw-355",
+  "name": "TRW 355 (source family)",
+  "version": "0.1.0",
+  "engine_api_min": "1.0.0",
+  "engine_api_max": "1.9.0",
+  "tier": 0,
+  "match": {
+    "makes": [
+      "TRW"
+    ],
+    "year_min": null,
+    "year_max": null,
+    "regions": [
+      "heavy_duty"
+    ],
+    "protocols": [],
+    "ecu_ids": []
+  },
+  "priority": 10,
+  "capabilities": [],
+  "files": [],
+  "source": "ODX 2.2 PDX/ODX-D modules (developer-side import from Reference/Heavy duty OEM/output/coverage; TRW_355); vendor pipeline output; no vendor binaries bundled; Reference/ not copied",
+  "coverage_note": "The source has zero DTC rows. The value 355 remains an unexpanded source-family label, not a verified controller model or braking-system application. Tier 0 only: this is a PID-name reference with no package DTC descriptions; PID names have no units or scaling, and there are no verified addresses, request templates, procedures, or live diagnostic capability. TODO: needs spec from manual: applicable DTC reference/descriptions, SPN/FMI, PID units/scaling, ECU addressing, request templates, procedures, safety warnings, protocol mapping, and verified model/year/application coverage."
+}

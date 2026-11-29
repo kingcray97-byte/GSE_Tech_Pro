@@ -8,7 +8,7 @@ import re
 import sys
 from pathlib import Path
 
-from . import model, reference, source
+from . import families, model, pdx_import, reference, source
 from .package import PackageError, build_package, validate_path
 
 SEMVER_TEXT = re.compile(r"^[0-9]+\.[0-9]+\.[0-9]+$")
@@ -49,6 +49,21 @@ def build_parser() -> argparse.ArgumentParser:
     imp.add_argument("--out", type=Path, required=True, help="output source-tree folder")
     _add_reference_args(imp)
 
+    pdx = sub.add_parser("import-pdx", help="import ODX/PDX modules (.pdx files or extracted folders) into one source tree")
+    pdx.add_argument("--pdx", type=Path, action="append", required=True,
+                     help="a .pdx file or an extracted folder holding index.xml (repeatable)")
+    pdx.add_argument("--id", required=True, help="package id, e.g. paccar")
+    pdx.add_argument("--name", required=True, help="display name")
+    pdx.add_argument("--version", required=True, type=_semver, help="package SemVer, e.g. 0.1.0")
+    pdx.add_argument("--make", required=True,
+                     help="make matched by the package (required: the ODX data does not say which vehicles it fits)")
+    pdx.add_argument("--model", default=None, help="component-level vehicle model name (default: --name)")
+    pdx.add_argument("--region", default="heavy_duty", choices=model.REGIONS)
+    pdx.add_argument("--priority", type=int, default=10)
+    pdx.add_argument("--protocol", action="append", default=[], choices=model.PROTOCOLS,
+                     help="protocol for the ECUs and match rules (repeatable; not read from the ODX)")
+    pdx.add_argument("--out", type=Path, required=True, help="output source-tree folder")
+
     mrg = sub.add_parser("merge", help="merge family source trees into one package source tree")
     mrg.add_argument("--src", type=Path, action="append", required=True, help="family source tree (repeatable)")
     _add_identity_args(mrg, required=True)
@@ -59,6 +74,18 @@ def build_parser() -> argparse.ArgumentParser:
     bld = sub.add_parser("build", help="build a deterministic .gseoem from a source tree")
     bld.add_argument("--src", type=Path, required=True)
     bld.add_argument("--out", type=Path, required=True, help="output .gseoem file")
+
+    gen = sub.add_parser("generate-families",
+                         help="generate, build and validate one package per family in families.json")
+    gen.add_argument("--families", type=Path, default=Path(families.DEFAULT_TABLE),
+                     help="decision table (default: data/oem-packages/families.json)")
+    gen.add_argument("--coverage-root", type=Path, default=None,
+                     help="read-only vendor coverage folder (default: source_root in the table)")
+    gen.add_argument("--only", action="append", default=None,
+                     help="family id(s), comma-separated and repeatable (default: every family)")
+    gen.add_argument("--out-root", type=Path, default=Path(families.DEFAULT_OUT_ROOT),
+                     help="folder that receives each family's output_dir name (default: data/oem-packages)")
+    gen.add_argument("--json", action="store_true", help="print the per-family results as JSON")
 
     val = sub.add_parser("validate", help="validate a .gseoem file or an unpacked folder")
     val.add_argument("path", type=Path)
@@ -101,6 +128,21 @@ def main(argv: list[str] | None = None) -> int:
             print(f"  confidence {s['dtc_confidence']}")
             return 0
 
+        if args.command == "import-pdx":
+            report = pdx_import.import_pdx(
+                pdx_paths=args.pdx, out_dir=args.out, package_id=args.id, name=args.name, version=args.version,
+                make=args.make, region=args.region, priority=args.priority, protocols=args.protocol,
+                model_name=args.model,
+            )
+            s = report["stats"]
+            print(f"imported {args.id} -> {args.out}")
+            print(f"  tier {report['tier']}; modules {s['modules']} ({s['modules_anonymous']} anonymous numeric ids); "
+                  f"DTCs {s['dtc_total']} ({s['dtc_described']} described, {s['dtc_numeric']} with numeric code); "
+                  f"PIDs {s['pid_total']} ({s['pid_units']} units)")
+            print(f"  identical module files (kept; records deduplicated): {s['identical_module_files']}; "
+                  f"conflicts left null or omitted: {len(report['conflicts_left_null'])}")
+            return 0
+
         if args.command == "merge":
             report = source.merge_trees(
                 args.src, args.out, package_id=args.id, name=args.name, version=args.version,
@@ -120,7 +162,31 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"  warning: {warn}")
             report = validate_path(args.out)
             _print_report(report, as_json=False)
+            if not report.ok:
+                args.out.unlink(missing_ok=True)  # never leave an invalid package behind
+                print(f"removed invalid output {args.out}", file=sys.stderr)
             return 0 if report.ok else 1
+
+        if args.command == "generate-families":
+            only = None
+            if args.only is not None:
+                only = [part.strip() for chunk in args.only for part in chunk.split(",") if part.strip()]
+                if not only:
+                    print("error: --only needs at least one family id", file=sys.stderr)
+                    return 2
+            results = families.generate_families(
+                families_path=args.families, coverage_root=args.coverage_root, only=only, out_root=args.out_root)
+            if args.json:
+                print(json.dumps(results, indent=2))
+                return 0
+            for r in results:
+                print(f"{r['id']} {r['version']}: tier {r['tier']}; DTCs {r['dtcs']}; PIDs {r['pids']}; "
+                      f"ECUs {r['ecus']}; validate {'OK' if r['validate_ok'] else 'FAILED'}")
+                print(f"  {r['gseoem']} ({r['bytes']} bytes) sha256 {r['sha256']}")
+                for warn in r["warnings"]:
+                    print(f"  warning: {warn}")
+            print(f"generated {len(results)} package(s)")
+            return 0
 
         if args.command == "validate":
             report = validate_path(args.path)

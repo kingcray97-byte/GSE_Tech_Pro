@@ -1,0 +1,139 @@
+{
+  "kind": "family",
+  "family_id": "volvo-mack",
+  "name": "Volvo / Mack Heavy Duty",
+  "version": "0.1.0",
+  "table_schema_version": 1,
+  "source_root": "Reference/Heavy duty OEM/output/coverage",
+  "import_make": "Volvo",
+  "tier": 0,
+  "base_package": null,
+  "sources": [
+    {
+      "label": "VolvoMack",
+      "file": "VolvoMack.pdx",
+      "kind": "pdx",
+      "file_sha256": "569a7a6617429db72520a090acd3c7f77d9a37e6778e94d417db8a5c8da065e8",
+      "documents": [
+        "ffd195a13f1f6b805a605dadf8342f645f4e9e33e8656e6221c3234d4c6d8e18"
+      ],
+      "dtc_rows": 417,
+      "pid_rows": 4563,
+      "unlisted_odx_d": [],
+      "unsupported_index_entries": []
+    },
+    {
+      "label": "VolvoMackTCM",
+      "file": "VolvoMackTCM.pdx",
+      "kind": "pdx",
+      "file_sha256": "e864b25b6d67021596fd8d17aa26dbe20980727bb8008da1f7eb26464a520580",
+      "documents": [
+        "5cadcd4c9e3832c9a9ce0211ffdbed7868994927a10b605bedbc0926c9fa6fd3"
+      ],
+      "dtc_rows": 444,
+      "pid_rows": 2072,
+      "unlisted_odx_d": [],
+      "unsupported_index_entries": []
+    },
+    {
+      "label": "VolvoMackVMS",
+      "file": "VolvoMackVMS.pdx",
+      "kind": "pdx",
+      "file_sha256": "e79478d8591f4a322b081dbc6514517afba33e6e4094aeb1aca5fa0156b2cafe",
+      "documents": [
+        "fdf1512c41d610b40edcaf94ac19862324c3bc3f93cd23e49dbdfdb5b2e60050"
+      ],
+      "dtc_rows": 313,
+      "pid_rows": 6030,
+      "unlisted_odx_d": [],
+      "unsupported_index_entries": []
+    },
+    {
+      "label": "VolvoMackEBS",
+      "file": "VolvoMackEBS.pdx",
+      "kind": "pdx",
+      "file_sha256": "9bcf1c0c890b5faa5c188cfc05c9e6ddf1bbab99e15d3a4685344d481167470f",
+      "documents": [
+        "028cadc0335e645bbd6e9675797ea56e7a7abba930da833d0b34aec3fac75c68"
+      ],
+      "dtc_rows": 144,
+      "pid_rows": 1896,
+      "unlisted_odx_d": [],
+      "unsupported_index_entries": []
+    }
+  ],
+  "documents": [
+    {
+      "sha256": "ffd195a13f1f6b805a605dadf8342f645f4e9e33e8656e6221c3234d4c6d8e18",
+      "file": "VolvoMack.odx-d",
+      "labels": [
+        "VolvoMack"
+      ],
+      "modules": [
+        "VolvoMack"
+      ],
+      "dtc_rows": 417,
+      "pid_rows": 4563
+    },
+    {
+      "sha256": "5cadcd4c9e3832c9a9ce0211ffdbed7868994927a10b605bedbc0926c9fa6fd3",
+      "file": "VolvoMackTCM.odx-d",
+      "labels": [
+        "VolvoMackTCM"
+      ],
+      "modules": [
+        "VolvoMackTCM"
+      ],
+      "dtc_rows": 444,
+      "pid_rows": 2072
+    },
+    {
+      "sha256": "fdf1512c41d610b40edcaf94ac19862324c3bc3f93cd23e49dbdfdb5b2e60050",
+      "file": "VolvoMackVMS.odx-d",
+      "labels": [
+        "VolvoMackVMS"
+      ],
+      "modules": [
+        "VolvoMackVMS"
+      ],
+      "dtc_rows": 313,
+      "pid_rows": 6030
+    },
+    {
+      "sha256": "028cadc0335e645bbd6e9675797ea56e7a7abba930da833d0b34aec3fac75c68",
+      "file": "VolvoMackEBS.odx-d",
+      "labels": [
+        "VolvoMackEBS"
+      ],
+      "modules": [
+        "VolvoMackEBS"
+      ],
+      "dtc_rows": 144,
+      "pid_rows": 1896
+    }
+  ],
+  "counts": {
+    "source_labels": 4,
+    "module_inputs": 4,
+    "distinct_documents": 4,
+    "deduplicated_inputs": 0,
+    "input_dtc_rows_all_labels": 1318,
+    "input_pid_rows_all_labels": 14561,
+    "unique_dtc_codes": 1029,
+    "dtc_with_numeric_code": 1029,
+    "dtc_with_description": 0,
+    "unique_pid_names": 14425,
+    "pid_with_unit": 0,
+    "ecus": 4,
+    "base_ecus": 0,
+    "base_dtcs": 0,
+    "base_pids": 0,
+    "vehicles": 0,
+    "services": 0
+  },
+  "dtc_without_display_code": 0,
+  "dop_without_name": 0,
+  "conflicts_left_null": [],
+  "base_collisions": [],
+  "non_integer_trouble_codes": []
+}

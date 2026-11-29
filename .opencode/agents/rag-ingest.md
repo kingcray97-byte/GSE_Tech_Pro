@@ -16,6 +16,12 @@ permissions:
   - action: edit
     resource: tests/ai-service/rag/**
     effect: allow
+  - action: edit
+    resource: tools/oem-packager/**
+    effect: allow
+  - action: edit
+    resource: data/oem-packages/**
+    effect: allow
   - action: shell
     resource: "*"
     effect: ask
@@ -24,6 +30,12 @@ permissions:
     effect: allow
   - action: shell
     resource: "python -m pytest*"
+    effect: allow
+  - action: shell
+    resource: "python -m oem_packager*"
+    effect: allow
+  - action: shell
+    resource: "python scripts/*"
     effect: allow
   - action: shell
     resource: "git push*"

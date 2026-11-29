@@ -1,0 +1,13 @@
+[
+  {
+    "id": "Chrysler",
+    "name": "Chrysler",
+    "description": null,
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [],
+    "source": "ODX Chrysler / Chrysler.odx-d: DIAG-LAYER-CONTAINER Chrysler; addressing TODO: needs spec from manual"
+  }
+]

@@ -183,6 +183,11 @@ def build_package(src: Path, out: Path) -> dict:
         raise PackageError("manifest errors after hashing:\n  " + "\n  ".join(m_errors))
 
     entries = [(model.MANIFEST_NAME, json_bytes(out_manifest))] + [(n, files[n]) for n in sorted(files)]
+    total = sum(len(data) for _name, data in entries)
+    too_big = [name for name, data in entries if len(data) > MAX_ENTRY_BYTES]
+    if too_big or total > MAX_TOTAL_BYTES:
+        raise PackageError(f"package would exceed the loader size limits (entries over {MAX_ENTRY_BYTES} bytes: "
+                           f"{too_big or 'none'}; total {total} bytes, limit {MAX_TOTAL_BYTES}); nothing was written")
     out.parent.mkdir(parents=True, exist_ok=True)
     tmp = out.with_suffix(out.suffix + ".tmp")
     with zipfile.ZipFile(tmp, "w", compression=zipfile.ZIP_DEFLATED) as zf:

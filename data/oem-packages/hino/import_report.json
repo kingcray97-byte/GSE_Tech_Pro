@@ -1,0 +1,64 @@
+{
+  "kind": "family",
+  "family_id": "hino",
+  "name": "Hino",
+  "version": "0.1.0",
+  "table_schema_version": 1,
+  "source_root": "Reference/Heavy duty OEM/output/coverage",
+  "import_make": "Hino",
+  "tier": 0,
+  "base_package": null,
+  "sources": [
+    {
+      "label": "hino",
+      "file": "hino.pdx",
+      "kind": "pdx",
+      "file_sha256": "631f0f545bec9e34c270a0c97dd6c9469f5c676b2abbac35c7c8d931ab4b5be7",
+      "documents": [
+        "3f023c57a9dcbbe947f9904ee44057223b575e3d93cb3e495560aa3a125d761a"
+      ],
+      "dtc_rows": 503,
+      "pid_rows": 2366,
+      "unlisted_odx_d": [],
+      "unsupported_index_entries": []
+    }
+  ],
+  "documents": [
+    {
+      "sha256": "3f023c57a9dcbbe947f9904ee44057223b575e3d93cb3e495560aa3a125d761a",
+      "file": "Hino.odx-d",
+      "labels": [
+        "hino"
+      ],
+      "modules": [
+        "Hino"
+      ],
+      "dtc_rows": 503,
+      "pid_rows": 2366
+    }
+  ],
+  "counts": {
+    "source_labels": 1,
+    "module_inputs": 1,
+    "distinct_documents": 1,
+    "deduplicated_inputs": 0,
+    "input_dtc_rows_all_labels": 503,
+    "input_pid_rows_all_labels": 2366,
+    "unique_dtc_codes": 503,
+    "dtc_with_numeric_code": 503,
+    "dtc_with_description": 0,
+    "unique_pid_names": 2366,
+    "pid_with_unit": 0,
+    "ecus": 1,
+    "base_ecus": 0,
+    "base_dtcs": 0,
+    "base_pids": 0,
+    "vehicles": 0,
+    "services": 0
+  },
+  "dtc_without_display_code": 0,
+  "dop_without_name": 0,
+  "conflicts_left_null": [],
+  "base_collisions": [],
+  "non_integer_trouble_codes": []
+}

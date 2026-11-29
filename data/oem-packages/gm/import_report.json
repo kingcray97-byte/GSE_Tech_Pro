@@ -1,0 +1,324 @@
+{
+  "kind": "family",
+  "family_id": "gm",
+  "name": "General Motors (Chevrolet / GMC)",
+  "version": "0.1.0",
+  "table_schema_version": 1,
+  "source_root": "Reference/Heavy duty OEM/output/coverage",
+  "import_make": "General Motors",
+  "tier": 0,
+  "base_package": null,
+  "sources": [
+    {
+      "label": "GMLAN",
+      "file": "GMLAN.pdx",
+      "kind": "pdx",
+      "file_sha256": "6a8809de695ed3e7101b8c0bc1a6e63f0b020c05aa98acedb1835f7fb767879d",
+      "documents": [
+        "4c39c7a3e0e5762974733f60fefd221d79991931383b083111c2599634871fe2"
+      ],
+      "dtc_rows": 6074,
+      "pid_rows": 4288,
+      "unlisted_odx_d": [],
+      "unsupported_index_entries": []
+    },
+    {
+      "label": "GMLAN_ABS",
+      "file": "GMLAN_ABS.pdx",
+      "kind": "pdx",
+      "file_sha256": "c4a5c09c52a3f54084b7cf355d75d69f6b438240c9fe6917d19c1be30ea89d58",
+      "documents": [
+        "7538a3fac573d5ac7bcae17885698c667f350652c951f078e95c924403ae5f22"
+      ],
+      "dtc_rows": 6074,
+      "pid_rows": 454,
+      "unlisted_odx_d": [],
+      "unsupported_index_entries": []
+    },
+    {
+      "label": "GMLAN_AIRBAG",
+      "file": "GMLAN_AIRBAG.pdx",
+      "kind": "pdx",
+      "file_sha256": "90ed3d089ef6d724a7574bc55d8aa633bf4840e9148be1c0f2d2dcf2d8b4e19b",
+      "documents": [
+        "8ce307f5ea164c9bbc32f78d3d6ba7ee4d9db87d3d66676b9797a679562a67c1"
+      ],
+      "dtc_rows": 6074,
+      "pid_rows": 153,
+      "unlisted_odx_d": [],
+      "unsupported_index_entries": []
+    },
+    {
+      "label": "GMLAN_BODY",
+      "file": "GMLAN_BODY.pdx",
+      "kind": "pdx",
+      "file_sha256": "8c7863c4000858510bb9c3855c375287d05ec08ec188332a0844af91e0e01be8",
+      "documents": [
+        "2b53fc3c09808f95b99b29f5b7933709a0ca0b3e7dc9a84cdca4b6e54564cdba"
+      ],
+      "dtc_rows": 6074,
+      "pid_rows": 730,
+      "unlisted_odx_d": [],
+      "unsupported_index_entries": []
+    },
+    {
+      "label": "GMLAN_CHASSIS",
+      "file": "GMLAN_CHASSIS.pdx",
+      "kind": "pdx",
+      "file_sha256": "c792498afdcf044e35be2bbcb938fe22eec6dd304b4607ba99a29a16f724e86e",
+      "documents": [
+        "16a3b54abf39834662cbd17a38b3b68788da351d37f4b43ff7836932b9379d36"
+      ],
+      "dtc_rows": 6074,
+      "pid_rows": 787,
+      "unlisted_odx_d": [],
+      "unsupported_index_entries": []
+    },
+    {
+      "label": "GMLAN_CLUSTER",
+      "file": "GMLAN_CLUSTER.pdx",
+      "kind": "pdx",
+      "file_sha256": "763ad1ac4209c2481db48fde55d1c4690cf6082a805c9d96d6e664a1feb99282",
+      "documents": [
+        "d4ada4ac8ae1eae24d820a4e59a22506bc0129248e4c7abfe4d4621ba703ca26"
+      ],
+      "dtc_rows": 6074,
+      "pid_rows": 89,
+      "unlisted_odx_d": [],
+      "unsupported_index_entries": []
+    },
+    {
+      "label": "GMLAN_HVAC",
+      "file": "GMLAN_HVAC.pdx",
+      "kind": "pdx",
+      "file_sha256": "4b6cbd0ce9e970796ea75e3c0f6b7974f0bd68048dd552c5fad7d2355f6ea125",
+      "documents": [
+        "5e71140be0a30d61e73f07325922093cf6f127b3e84f39952534e6d178873d2d"
+      ],
+      "dtc_rows": 6073,
+      "pid_rows": 169,
+      "unlisted_odx_d": [],
+      "unsupported_index_entries": []
+    },
+    {
+      "label": "GMLAN_TRANS",
+      "file": "GMLAN_TRANS.pdx",
+      "kind": "pdx",
+      "file_sha256": "a2bbb0c8bdcb56abbe64db14264a2ba6b76f565384643cf47dd1ce7457a995dc",
+      "documents": [
+        "f7506e9ba8d6599be1b2f24010ded166ba1146e466163ad21eb40464209fafd5"
+      ],
+      "dtc_rows": 6074,
+      "pid_rows": 644,
+      "unlisted_odx_d": [],
+      "unsupported_index_entries": []
+    },
+    {
+      "label": "GM1850",
+      "file": "GM1850.pdx",
+      "kind": "pdx",
+      "file_sha256": "972227505edb26ca1480f5e324893f6a5e30fa28350788edf65961b57de13662",
+      "documents": [
+        "6ca2a38c31db71d5da8fd024101419b8d292d4f010595a2e1d8a974ad6ad5e78"
+      ],
+      "dtc_rows": 2954,
+      "pid_rows": 653,
+      "unlisted_odx_d": [],
+      "unsupported_index_entries": []
+    }
+  ],
+  "documents": [
+    {
+      "sha256": "4c39c7a3e0e5762974733f60fefd221d79991931383b083111c2599634871fe2",
+      "file": "GMLAN.odx-d",
+      "labels": [
+        "GMLAN"
+      ],
+      "modules": [
+        "GMLAN"
+      ],
+      "dtc_rows": 6074,
+      "pid_rows": 4288
+    },
+    {
+      "sha256": "7538a3fac573d5ac7bcae17885698c667f350652c951f078e95c924403ae5f22",
+      "file": "GMLAN_ABS.odx-d",
+      "labels": [
+        "GMLAN_ABS"
+      ],
+      "modules": [
+        "GMLAN_ABS"
+      ],
+      "dtc_rows": 6074,
+      "pid_rows": 454
+    },
+    {
+      "sha256": "8ce307f5ea164c9bbc32f78d3d6ba7ee4d9db87d3d66676b9797a679562a67c1",
+      "file": "GMLAN_AIRBAG.odx-d",
+      "labels": [
+        "GMLAN_AIRBAG"
+      ],
+      "modules": [
+        "GMLAN_AIRBAG"
+      ],
+      "dtc_rows": 6074,
+      "pid_rows": 153
+    },
+    {
+      "sha256": "2b53fc3c09808f95b99b29f5b7933709a0ca0b3e7dc9a84cdca4b6e54564cdba",
+      "file": "GMLAN_BODY.odx-d",
+      "labels": [
+        "GMLAN_BODY"
+      ],
+      "modules": [
+        "GMLAN_BODY"
+      ],
+      "dtc_rows": 6074,
+      "pid_rows": 730
+    },
+    {
+      "sha256": "16a3b54abf39834662cbd17a38b3b68788da351d37f4b43ff7836932b9379d36",
+      "file": "GMLAN_CHASSIS.odx-d",
+      "labels": [
+        "GMLAN_CHASSIS"
+      ],
+      "modules": [
+        "GMLAN_CHASSIS"
+      ],
+      "dtc_rows": 6074,
+      "pid_rows": 787
+    },
+    {
+      "sha256": "d4ada4ac8ae1eae24d820a4e59a22506bc0129248e4c7abfe4d4621ba703ca26",
+      "file": "GMLAN_CLUSTER.odx-d",
+      "labels": [
+        "GMLAN_CLUSTER"
+      ],
+      "modules": [
+        "GMLAN_CLUSTER"
+      ],
+      "dtc_rows": 6074,
+      "pid_rows": 89
+    },
+    {
+      "sha256": "5e71140be0a30d61e73f07325922093cf6f127b3e84f39952534e6d178873d2d",
+      "file": "GMLAN_HVAC.odx-d",
+      "labels": [
+        "GMLAN_HVAC"
+      ],
+      "modules": [
+        "GMLAN_HVAC"
+      ],
+      "dtc_rows": 6073,
+      "pid_rows": 169
+    },
+    {
+      "sha256": "f7506e9ba8d6599be1b2f24010ded166ba1146e466163ad21eb40464209fafd5",
+      "file": "GMLAN_TRANS.odx-d",
+      "labels": [
+        "GMLAN_TRANS"
+      ],
+      "modules": [
+        "GMLAN_TRANS"
+      ],
+      "dtc_rows": 6074,
+      "pid_rows": 644
+    },
+    {
+      "sha256": "6ca2a38c31db71d5da8fd024101419b8d292d4f010595a2e1d8a974ad6ad5e78",
+      "file": "GMJ1850.odx-d",
+      "labels": [
+        "GM1850"
+      ],
+      "modules": [
+        "GMJ1850"
+      ],
+      "dtc_rows": 2954,
+      "pid_rows": 653
+    }
+  ],
+  "counts": {
+    "source_labels": 9,
+    "module_inputs": 9,
+    "distinct_documents": 9,
+    "deduplicated_inputs": 0,
+    "input_dtc_rows_all_labels": 51545,
+    "input_pid_rows_all_labels": 7967,
+    "unique_dtc_codes": 6074,
+    "dtc_with_numeric_code": 6074,
+    "dtc_with_description": 0,
+    "unique_pid_names": 7571,
+    "pid_with_unit": 0,
+    "ecus": 9,
+    "base_ecus": 0,
+    "base_dtcs": 0,
+    "base_pids": 0,
+    "vehicles": 0,
+    "services": 0
+  },
+  "dtc_without_display_code": 0,
+  "dop_without_name": 0,
+  "conflicts_left_null": [
+    "PID PID_0004_ENGINE_LOAD: ODX bit length/type/limits differ across documents; hint omitted",
+    "PID pid_0005_ect_sensor: 'PID_0005_ECT_SENSOR' differs from 'PID_0005_ECT_Sensor'; retained as pid_0005_ect_sensor_fb925e16",
+    "PID PID_0008_SHORT_TERM_FT_BANK_2: ODX bit length/type/limits differ across documents; hint omitted",
+    "PID PID_000C_ENGINE_SPEED_1: ODX bit length/type/limits differ across documents; hint omitted",
+    "PID PID_000D_VEHICLE_SPEED_SENSOR: ODX bit length/type/limits differ across documents; hint omitted",
+    "PID pid_000f_iat_sensor: 'PID_000F_IAT_SENSOR' differs from 'PID_000F_IAT_Sensor'; retained as pid_000f_iat_sensor_dc530ed5",
+    "PID PID_0010_MAF_SENSOR: ODX bit length/type/limits differ across documents; hint omitted",
+    "PID pid_0023_fuel_rail_pressure_sensor: 'PID_0023_FUEL_RAIL_PRESSURE_SENSOR' differs from 'PID_0023_Fuel_Rail_Pressure_Sensor'; retained as pid_0023_fuel_rail_pressure_sensor_4d2f6d26",
+    "PID PID_002C_Desired_EGR_Position: ODX bit length/type/limits differ across documents; hint omitted",
+    "PID pid_0042_ignition_1_signal: 'PID_0042_Ignition_1_Signal' differs from 'PID_0042_IGNITION_1_SIGNAL'; retained as pid_0042_ignition_1_signal_664e2bb1",
+    "PID pid_0045_iaf_valve_position: 'PID_0045_IAF_Valve_Position' differs from 'PID_0045_IAF_VALVE_POSITION'; retained as pid_0045_iaf_valve_position_f01f66ca",
+    "PID PID_1100_CRUISE_CONTROL_ACTIVE: ODX bit length/type/limits differ across documents; hint omitted",
+    "PID pid_1100_cruise_release_brake_pedal_switch: 'PID_1100_Cruise_Release_Brake_Pedal_Switch' differs from 'PID_1100_CRUISE_RELEASE_BRAKE_PEDAL_SWITCH'; retained as pid_1100_cruise_release_brake_pedal_switch_bb379506",
+    "PID PID_1100_CRUISE_SET_COAST_SWITCH: ODX bit length/type/limits differ across documents; hint omitted",
+    "PID pid_1100_starter_relay_command: 'PID_1100_Starter_Relay_Command' differs from 'PID_1100_STARTER_RELAY_COMMAND'; retained as pid_1100_starter_relay_command_605b969a",
+    "PID PID_1102_SHIFT_SOLENOID_2: ODX bit length/type/limits differ across documents; hint omitted",
+    "PID PID_1103_EXHAUST_BRAKE_RELAY_COMMAND: ODX bit length/type/limits differ across documents; hint omitted",
+    "PID PID_1103_PTO_ENGINE_SHUTDOWN_SIGNAL: ODX bit length/type/limits differ across documents; hint omitted",
+    "PID PID_1103_PTO_FEEDBACK_SIGNAL: ODX bit length/type/limits differ across documents; hint omitted",
+    "PID pid_1106_ecm_reset: 'PID_1106_ECM_Reset' differs from 'PID_1106_ECM_RESET'; retained as pid_1106_ecm_reset_dd53e8b7",
+    "PID pid_1107_clutch_pedal_switch: 'PID_1107_CLUTCH_PEDAL_SWITCH' differs from 'PID_1107_Clutch_Pedal_Switch'; retained as pid_1107_clutch_pedal_switch_571cfb69",
+    "PID PID_1141_IGNITION_1_SIGNAL: ODX bit length/type/limits differ across documents; hint omitted",
+    "PID pid_1192_desired_idle_speed: 'PID_1192_DESIRED_IDLE_SPEED' differs from 'PID_1192_Desired_Idle_Speed'; retained as pid_1192_desired_idle_speed_795aea32",
+    "PID PID_1193_INJECTOR_1_COMMAND: ODX bit length/type/limits differ across documents; hint omitted",
+    "PID PID_1195_INJECTOR_3_COMMAND: ODX bit length/type/limits differ across documents; hint omitted",
+    "PID PID_11F9_MISFIRE_HISTORY_CYL_6: ODX bit length/type/limits differ across documents; hint omitted",
+    "PID PID_11FB_MISFIRE_HISTORY_CYL_8: ODX bit length/type/limits differ across documents; hint omitted",
+    "PID PID_1232_WARM_UPS_WO_EMISSION_FAULTS: ODX bit length/type/limits differ across documents; hint omitted",
+    "PID PID_12EE_VTD_AUTO_LEARN_TIMER: ODX bit length/type/limits differ across documents; hint omitted",
+    "PID PID_12EE_VTD_FUEL_DISABLE_UNTIL_IGN_OFF: ODX bit length/type/limits differ across documents; hint omitted",
+    "PID PID_131C_CRUISE_DISENGAGE_8_HISTORY: ODX bit length/type/limits differ across documents; hint omitted",
+    "PID pid_1337_torque_delivered_signal: 'PID_1337_TORQUE_DELIVERED_SIGNAL' differs from 'PID_1337_Torque_Delivered_Signal'; retained as pid_1337_torque_delivered_signal_7aeeceb2",
+    "PID PID_147C_FRP_REGULATOR_COMMAND: ODX bit length/type/limits differ across documents; hint omitted",
+    "PID PID_1543_TC_VANE_POSITION_SENSOR: ODX bit length/type/limits differ across documents; hint omitted",
+    "PID pid_163f_desired_fan_speed: 'PID_163F_Desired_Fan_Speed' differs from 'PID_163F_DESIRED_FAN_SPEED'; retained as pid_163f_desired_fan_speed_1921a68d",
+    "PID pid_164d_desired_frp_regulator: 'PID_164D_DESIRED_FRP_REGULATOR' differs from 'PID_164D_Desired_FRP_Regulator'; retained as pid_164d_desired_frp_regulator_b0fe57be",
+    "PID pid_164f_pilot_injection_pulse_width: 'PID_164F_Pilot_Injection_Pulse_Width' differs from 'PID_164F_PILOT_INJECTION_PULSE_WIDTH'; retained as pid_164f_pilot_injection_pulse_width_21017c1f",
+    "PID pid_1650_main_injection_command: 'PID_1650_MAIN_INJECTION_COMMAND' differs from 'PID_1650_Main_Injection_Command'; retained as pid_1650_main_injection_command_325bf5f2",
+    "PID pid_1903_tfp_switch_1: 'PID_1903_TFP_Switch_1' differs from 'PID_1903_TFP_SWITCH_1'; retained as pid_1903_tfp_switch_1_f9967ae7",
+    "PID PID_1907_COLD_SHIFT_PATTERN: ODX bit length/type/limits differ across documents; hint omitted",
+    "PID pid_1907_tow_haul_mode: 'PID_1907_TOW_HAUL_MODE' differs from 'PID_1907_Tow_Haul_Mode'; retained as pid_1907_tow_haul_mode_d01ddbfa",
+    "PID PID_1910_DRIVE_REVERSE_ADAPT_STATUS_CELL_0: ODX bit length/type/limits differ across documents; hint omitted",
+    "PID PID_1910_NEUTRAL_FIRST_ADAPT_STATUS_CELL_0: ODX bit length/type/limits differ across documents; hint omitted",
+    "PID PID_1910_REVERSE_FIRST_ADAPT_STATUS_CELL_0: ODX bit length/type/limits differ across documents; hint omitted",
+    "PID pid_1941_transmission_iss: 'PID_1941_TRANSMISSION_ISS' differs from 'PID_1941_Transmission_ISS'; retained as pid_1941_transmission_iss_776dca24",
+    "PID PID_1970_TCC_DUTY_CYCLE_1: ODX bit length/type/limits differ across documents; hint omitted",
+    "PID PID_197E_Driver_Shift_Request: ODX bit length/type/limits differ across documents; hint omitted",
+    "PID pid_19d4_turbine_speed: 'PID_19D4_TURBINE_SPEED' differs from 'PID_19D4_Turbine_Speed'; retained as pid_19d4_turbine_speed_d26295f5",
+    "PID PID_20_High_Side_Driver_2_Command: ODX bit length/type/limits differ across documents; hint omitted",
+    "PID pid_3028_tc_vane_position_sensor: 'PID_3028_TC_Vane_Position_Sensor' differs from 'PID_3028_TC_VANE_POSITION_SENSOR'; retained as pid_3028_tc_vane_position_sensor_8ba928bb",
+    "PID pid_303f_fuel_rail_pressure_sensor: 'PID_303F_Fuel_Rail_Pressure_Sensor' differs from 'PID_303F_FUEL_RAIL_PRESSURE_SENSOR'; retained as pid_303f_fuel_rail_pressure_sensor_7aef5776",
+    "PID PID_3060_PTO_Cab_Control_Disable_Switch: ODX bit length/type/limits differ across documents; hint omitted",
+    "PID PID_3060_Remote_PTO_Set_A_Switch: ODX bit length/type/limits differ across documents; hint omitted",
+    "PID PID_3060_Remote_PTO_Set_Switch: ODX bit length/type/limits differ across documents; hint omitted",
+    "PID PID_3061_EGR_Cooler_Temp_Sen_1: ODX bit length/type/limits differ across documents; hint omitted",
+    "PID PID_3070_Exhaust_Brake_Throttle_Command: ODX bit length/type/limits differ across documents; hint omitted",
+    "PID pid_3094_dpf_mode_status: 'PID_3094_DPF_MODE_STATUS' differs from 'PID_3094_DPF_Mode_Status'; retained as pid_3094_dpf_mode_status_5000aaa6",
+    "PID pid_30b0_glow_plug_control_cyl_4_circuit_status: 'PID_30B0_Glow_Plug_Control_Cyl_4_Circuit_Status' differs from 'PID_30B0_GLOW_PLUG_CONTROL_CYL_4_CIRCUIT_STATUS'; retained as pid_30b0_glow_plug_control_cyl_4_circuit_status_3784f439",
+    "PID PID_6F_PTO_MODE: ODX bit length/type/limits differ across documents; hint omitted"
+  ],
+  "base_collisions": [],
+  "non_integer_trouble_codes": []
+}

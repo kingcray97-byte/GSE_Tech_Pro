@@ -1,0 +1,11 @@
+[
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "Cummins engine (source family)",
+    "region": "heavy_duty",
+    "engine": null,
+    "ecu_ids": [],
+    "source": "Reference/Heavy duty OEM/output/coverage/Cummins.pdx and Cummins_extracted/: component-level engine entry, not an OEM vehicle application; engine model, year, ECU ids and vehicle fitment TODO: needs spec from manual"
+  }
+]

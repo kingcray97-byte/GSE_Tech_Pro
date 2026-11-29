@@ -1,0 +1,11 @@
+[
+  {
+    "year": null,
+    "make": "Wabash",
+    "model": "WabashABS",
+    "region": "heavy_duty",
+    "engine": null,
+    "ecu_ids": [],
+    "source": "WabashABS coverage module; source-labelled component/trailer-family entry, not a verified vehicle application; controller, year, ECU ids and fitment TODO: needs spec from manual"
+  }
+]

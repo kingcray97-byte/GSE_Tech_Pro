@@ -1,0 +1,62 @@
+[
+  {
+    "id": "pid_00e0_hw_version",
+    "name": "PID_00E0_HW_Version",
+    "description": null,
+    "unit": null,
+    "scaling_kind": "linear",
+    "scale": null,
+    "offset": null,
+    "enum_values": [],
+    "bits": [],
+    "source": "ODX data object in 1 module(s): WabashABS; from WabashABS; ODX bit length 8, coded type A_ASCIISTRING, category IDENTICAL; units and scaling not in ODX (TODO: needs spec from manual)"
+  },
+  {
+    "id": "pid_00f0_manufacture_date",
+    "name": "PID_00F0_Manufacture_Date",
+    "description": null,
+    "unit": null,
+    "scaling_kind": "linear",
+    "scale": null,
+    "offset": null,
+    "enum_values": [],
+    "bits": [],
+    "source": "ODX data object in 1 module(s): WabashABS; from WabashABS; ODX bit length 8, coded type A_ASCIISTRING, category IDENTICAL; units and scaling not in ODX (TODO: needs spec from manual)"
+  },
+  {
+    "id": "pid_00f2_part_number",
+    "name": "PID_00F2_Part_Number",
+    "description": null,
+    "unit": null,
+    "scaling_kind": "linear",
+    "scale": null,
+    "offset": null,
+    "enum_values": [],
+    "bits": [],
+    "source": "ODX data object in 1 module(s): WabashABS; from WabashABS; ODX bit length 8, coded type A_ASCIISTRING, category IDENTICAL; units and scaling not in ODX (TODO: needs spec from manual)"
+  },
+  {
+    "id": "pid_00f3_ecu_type",
+    "name": "PID_00F3_ECU_Type",
+    "description": null,
+    "unit": null,
+    "scaling_kind": "linear",
+    "scale": null,
+    "offset": null,
+    "enum_values": [],
+    "bits": [],
+    "source": "ODX data object in 1 module(s): WabashABS; from WabashABS; ODX bit length 8, coded type A_ASCIISTRING, category IDENTICAL; units and scaling not in ODX (TODO: needs spec from manual)"
+  },
+  {
+    "id": "pid_00f3_make",
+    "name": "PID_00F3_Make",
+    "description": null,
+    "unit": null,
+    "scaling_kind": "linear",
+    "scale": null,
+    "offset": null,
+    "enum_values": [],
+    "bits": [],
+    "source": "ODX data object in 1 module(s): WabashABS; from WabashABS; ODX bit length 8, coded type A_ASCIISTRING, category IDENTICAL; units and scaling not in ODX (TODO: needs spec from manual)"
+  }
+]

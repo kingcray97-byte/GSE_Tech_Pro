@@ -1,0 +1,11 @@
+[
+  {
+    "year": null,
+    "make": "TRW",
+    "model": "355",
+    "region": "heavy_duty",
+    "engine": null,
+    "ecu_ids": [],
+    "source": "TRW_355 coverage module; component-level source-family entry, not a vehicle application; controller type, year, ECU ids and fitment TODO: needs spec from manual"
+  }
+]

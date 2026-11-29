@@ -1,0 +1,64 @@
+{
+  "kind": "family",
+  "family_id": "chrysler",
+  "name": "Chrysler-family (Dodge / Jeep / Ram; applicability unverified)",
+  "version": "0.1.0",
+  "table_schema_version": 1,
+  "source_root": "Reference/Heavy duty OEM/output/coverage",
+  "import_make": "Chrysler",
+  "tier": 0,
+  "base_package": null,
+  "sources": [
+    {
+      "label": "Chrysler",
+      "file": "Chrysler.pdx",
+      "kind": "pdx",
+      "file_sha256": "15ad7c57ed92c4838c4d49f94751ac7db44a9c43b78dbc81a3a133ea1fefc995",
+      "documents": [
+        "f1a1c09790d0637f63b106ab7220945298f95987f47d7c26506a9e145b243d56"
+      ],
+      "dtc_rows": 1581,
+      "pid_rows": 2931,
+      "unlisted_odx_d": [],
+      "unsupported_index_entries": []
+    }
+  ],
+  "documents": [
+    {
+      "sha256": "f1a1c09790d0637f63b106ab7220945298f95987f47d7c26506a9e145b243d56",
+      "file": "Chrysler.odx-d",
+      "labels": [
+        "Chrysler"
+      ],
+      "modules": [
+        "Chrysler"
+      ],
+      "dtc_rows": 1581,
+      "pid_rows": 2931
+    }
+  ],
+  "counts": {
+    "source_labels": 1,
+    "module_inputs": 1,
+    "distinct_documents": 1,
+    "deduplicated_inputs": 0,
+    "input_dtc_rows_all_labels": 1581,
+    "input_pid_rows_all_labels": 2931,
+    "unique_dtc_codes": 1581,
+    "dtc_with_numeric_code": 1581,
+    "dtc_with_description": 0,
+    "unique_pid_names": 2931,
+    "pid_with_unit": 0,
+    "ecus": 1,
+    "base_ecus": 0,
+    "base_dtcs": 0,
+    "base_pids": 0,
+    "vehicles": 0,
+    "services": 0
+  },
+  "dtc_without_display_code": 0,
+  "dop_without_name": 0,
+  "conflicts_left_null": [],
+  "base_collisions": [],
+  "non_integer_trouble_codes": []
+}

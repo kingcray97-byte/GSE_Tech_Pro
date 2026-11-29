@@ -1,0 +1,20 @@
+[
+  {
+    "year": null,
+    "make": "Eaton",
+    "model": "ABS4",
+    "region": "heavy_duty",
+    "engine": null,
+    "ecu_ids": [],
+    "source": "EatonABS4 coverage module; component-level controller-family entry, not a vehicle application; year, ECU ids and fitment TODO: needs spec from manual"
+  },
+  {
+    "year": null,
+    "make": "Eaton",
+    "model": "ABS5",
+    "region": "heavy_duty",
+    "engine": null,
+    "ecu_ids": [],
+    "source": "EatonABS5 coverage module; component-level controller-family entry, not a vehicle application; year, ECU ids and fitment TODO: needs spec from manual"
+  }
+]

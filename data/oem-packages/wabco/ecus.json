@@ -1,0 +1,57 @@
+[
+  {
+    "id": "WABCO",
+    "name": "WABCO",
+    "description": null,
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [],
+    "source": "ODX WABCO / WABCO.odx-d: DIAG-LAYER-CONTAINER WABCO; addressing TODO: needs spec from manual; ODX SDG protocol J1708 (recorded, not mapped)"
+  },
+  {
+    "id": "WabcoEx",
+    "name": "WabcoEx",
+    "description": null,
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [],
+    "source": "ODX WabcoEx / WabcoEx.odx-d: DIAG-LAYER-CONTAINER WabcoEx; addressing TODO: needs spec from manual; ODX SDG protocol J1939 (recorded, not mapped)"
+  },
+  {
+    "id": "WabcoHabsE",
+    "name": "WabcoHabsE",
+    "description": null,
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [],
+    "source": "ODX WabcoHabsE / WabcoHabsE.odx-d: DIAG-LAYER-CONTAINER WabcoHabsE; addressing TODO: needs spec from manual; ODX SDG protocol J1587 (recorded, not mapped)"
+  },
+  {
+    "id": "WabcoHpbD",
+    "name": "WabcoHpbD",
+    "description": null,
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [],
+    "source": "ODX WabcoHpbD / WabcoHpbD.odx-d: DIAG-LAYER-CONTAINER WabcoHpbD; addressing TODO: needs spec from manual; ODX SDG protocol J1587 (recorded, not mapped)"
+  },
+  {
+    "id": "WabcoHpbE",
+    "name": "WabcoHpbE",
+    "description": null,
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [],
+    "source": "ODX WabcoHpbE / WabcoHpbE.odx-d: DIAG-LAYER-CONTAINER WabcoHpbE; addressing TODO: needs spec from manual; ODX SDG protocol J1587 (recorded, not mapped)"
+  }
+]
