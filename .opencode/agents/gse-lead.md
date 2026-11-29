@@ -1,7 +1,7 @@
 ---
 description: Lead for GSE Tech Pro. Plans each build phase, splits work into tasks, hands them to the right subagent, and checks results. Start every work session with this agent.
 mode: primary
-model: opencode/deepseek-v4.1-flash-free
+model: opencode/beam-free
 color: "#0078D4"
 permissions:
   - action: subagent

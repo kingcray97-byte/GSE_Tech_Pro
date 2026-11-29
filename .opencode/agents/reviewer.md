@@ -1,7 +1,7 @@
 ---
 description: Code reviewer. Read-only review of changes for bugs, safety, offline rules, tablet performance, folder ownership, and AI safety rules. Use on any change touching devices, the database, AI, installer, or safety content.
 mode: subagent
-model: opencode/nemotron-3.5-lightning-free
+model: lmstudio/qwen3.8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp
 color: "#A4262C"
 permissions:
   - action: edit
