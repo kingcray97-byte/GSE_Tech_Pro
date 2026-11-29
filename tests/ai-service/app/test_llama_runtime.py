@@ -4,6 +4,7 @@ config guards. No model and no network beyond 127.0.0.1."""
 
 from __future__ import annotations
 
+import re
 import subprocess
 
 import pytest
@@ -315,8 +316,11 @@ def test_installer_template_uses_the_same_lfm3_settings(tmp_path):
 
     text = (REPO / "installer" / "ai-service-config.yaml").read_text(encoding="utf-8")
     for token, value in (("@LLAMA_SERVER@", "'C:/x/llama-server.exe'"), ("@CHAT_MODEL@", "''"),
-                         ("@EMBED_MODEL@", "''"), ("@SHOP_SERVER_URL@", "''"), ("@SHOP_SERVER_ENABLED@", "false")):
+                         ("@MMPROJ@", "''"), ("@EMBED_MODEL@", "''"), ("@SHOP_SERVER_URL@", "''"),
+                         ("@SHOP_SERVER_ENABLED@", "false")):
         text = text.replace(token, value)
+    # The installer (GSE-Tech-Pro-Setup.iss) fills every placeholder; a new one must be added here too.
+    assert re.search(r"@[A-Z_]+@", text) is None, "unfilled installer placeholder in the template"
     filled = tmp_path / "config.yaml"
     filled.write_text(text, encoding="utf-8")
     cfg = load_config(filled, overrides={"token": "t"})

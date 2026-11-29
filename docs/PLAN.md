@@ -314,6 +314,7 @@ Slice 3 outcome — ✅ complete 2026-11-29 (reviewer subagent unavailable: prov
 - Tests: `tests/ai-service/tools/test_oem_lookup.py` (12) + registry. ai-service suite 502 passed / 97 skipped / 2 failed (pre-existing: installer template YAML, vision mmproj gating — unrelated).
 - Deferred (not a defect): ui-winui `AiServiceLauncher` does not pass `--oem-index`; OEM index resolves via env/ProgramData default chain. To be added with the Phase 8 full launcher.
 - Residual risk: no independent reviewer sign-off due to provider limits; manual review only.
+- ✅ The 2 pre-existing ai-service failures fixed 2026-11-29 (tests only): `test_installer_template_uses_the_same_lfm3_settings` did not fill the new `@MMPROJ@` placeholder (it now also fails on any unfilled `@X@`), and `offline_config()` did not clear the dev config's `llama_server.mmproj`, so `test_tablet_without_a_projector_cannot_inspect` failed on machines with the real projector. ai-service 504 passed / 97 skipped / 0 failed (two full runs); C# 1324 passed / 0 failed (the launcher token test passes). One full run also showed a one-off failure of `test_missing_token_is_401_on_every_endpoint[GET-/health-None]` that did not repeat in two more full runs or three file runs; likely a warm-up timing flake, not fixed.
 
 ## Phase 7 — Vision & voice 🟡 In progress (started 2026-11-21)
 

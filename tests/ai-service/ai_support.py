@@ -76,6 +76,7 @@ def offline_config(**overrides):
     values = {
         "llama_server.binary": "",
         "llama_server.model": "",
+        "llama_server.mmproj": "",
         "llama_server.embedding.model": "",
         "llama_server.port": OFFLINE_CHAT_PORT,
         "llama_server.embedding.port": OFFLINE_EMBED_PORT,
