@@ -31,7 +31,7 @@
 | 9 | Optional shop-server sync | ⬜ |
 | 10 | Owner change request 2026-11-19: llama.cpp + cloud route, Shop Foreman Pro look, GSE components, PicoScope-style scope | 🟡 Built: 10A done except real-tablet acceptance; 10B.1–10B.3 done (owner screenshot sign-off open); 10C done (10C.1–10C.5); 10D done (10D.1–10D.4), all checked in the app on the simulator (2026-11-21), real hardware still open |
 
-| 11 | Heavy/medium-duty OEM data packages (compiled engine + versioned `.gseoem` packages; spec in `C:\Users\cray1\.opencode\plan\oem-data-packages.md`, ADR 015) | ✅ **Slice 2 (widening) done 2026-11-28** — see §Phase 11 slice 2 below: 20 new families + `allison-0.2.0`, 21 tier-0 artifacts, loader-verified, 1318 C# tests + 124 packager tests pass. Slice 1 done 2026-11-27 (Phases 0–3 + Allison package, simulator only): 1225 C# tests + 87 packager tests pass; reviewer "approve with fixes", safety-gate fixes applied. ~~legacy `ClearDTCs` has no confirmation gate~~ fixed 2026-11-28 (`ClearDTCsParams{Confirmed}` in Core, `DtcClearGuard` in every adapter + host, `confirmation_required` error, app passes it only after the dialog; ADR 007 amendment). Open: real J2534/RP1210 hardware unverified; ~~OBD II modes refused on raw channels~~ decided 2026-11-28 (ADR 015 §5a); ~~raw channels read-only by construction~~ done 2026-11-28 (ADR 015 §5b + ADR 007 amendment); all packages are tier 0 (no addressing/units/descriptions for anything but Allison); slice 3 (AI `lookup_dtc`) not started; package-manager UI, installer/updates and recommender integration still open |
+| 11 | Heavy/medium-duty OEM data packages (compiled engine + versioned `.gseoem` packages; spec in `C:\Users\cray1\.opencode\plan\oem-data-packages.md`, ADR 015) | ✅ **Slice 2 (widening) done 2026-11-28** — see §Phase 11 slice 2 below: 20 new families + `allison-0.2.0`, 21 tier-0 artifacts, loader-verified, 1318 C# tests + 124 packager tests pass. Slice 1 done 2026-11-27 (Phases 0–3 + Allison package, simulator only): 1225 C# tests + 87 packager tests pass; reviewer "approve with fixes", safety-gate fixes applied. ~~legacy `ClearDTCs` has no confirmation gate~~ fixed 2026-11-28 (`ClearDTCsParams{Confirmed}` in Core, `DtcClearGuard` in every adapter + host, `confirmation_required` error, app passes it only after the dialog; ADR 007 amendment). Open: real J2534/RP1210 hardware unverified; ~~OBD II modes refused on raw channels~~ decided 2026-11-28 (ADR 015 §5a); ~~raw channels read-only by construction~~ done 2026-11-28 (ADR 015 §5b + ADR 007 amendment); all packages are tier 0 (no addressing/units/descriptions for anything but Allison); slice 3 (AI `lookup_oem_dtc`/`lookup_oem_pid`, ADR-016) done 2026-11-29 (502 ai-service tests pass, 2 pre-existing failures unrelated); package-manager UI, installer/updates and recommender integration still open |
 
 ## Phase 11 — slice 2: widening heavy/medium-duty coverage ✅ Complete 2026-11-28
 
@@ -243,6 +243,77 @@ pytest 124 passed / 1 skipped.
    state-changing capability.
 6. **Tester reliability** — its test counts were wrong on four consecutive reports (1256, 1268+1 failed,
    1317+1 failed, and a failure attributed to the wrong test). Every number in this section is mine.
+
+## Phase 11 — slice 3: AI DTC/PID lookup over installed packages ✅ Complete 2026-11-29
+
+**Goal (owner-approved 2026-11-28):** a tech asks Tech Chat "is P3750 a PACCAR code, and what is its
+numeric code?" and gets an answer that is correct, names the package and version it came from, never
+invents a description, and never implies confirmed fitment.
+
+**Facts I verified before designing (2026-11-28):**
+- The OEM data is **already in SQLite**. `OemPackageStore` builds an FTS5 index at `<root>\oem-index.db`
+  with `oem_dtc(package_id, version, display_code, numeric_code, description, system_name, severity,
+  spn, fmi, protocol, source)`, `oem_pid(...)`, `oem_package`, `oem_active`, and FTS5 shadows. A real
+  Allison-only index on disk holds 257 DTCs and 682 PIDs.
+- `IOemPackageQuery` (declared in `src/GseTechPro.Oem/OemPackageStore.cs`) already says "The UI and AI
+  tools consume this" — exact display-code lookup plus FTS search over active versions only.
+- The AI service is Python/FastAPI and already opens the main DB **read-only** (`app/api.py`,
+  `_open_content_db`); tools live in `ai-service/tools/` behind `registry.py`.
+- `CitationKind` already includes `"dtc"` (`app/models.py`, mapped in `app/chat.py`) — no new citation
+  type needed.
+- All new packages are tier 0: no descriptions, no units, no addressing. `OemDtcText.Resolve` is the
+  existing honesty mechanism (`HasPackageText=false` + "no description in package"), and the AI path
+  must not diverge from it.
+
+**Design decided (ADR-016, 2026-11-28), verified by me against the code:**
+- **Data path:** the Python service reads `<root>\oem-index.db` **read-only** (`mode=ro`). No second
+  parser, no reverse HTTP endpoint, no mixing versioned content into user data (which ADR-015 already
+  rejected). The cross-language contract is the SQLite schema, not a C# interface, so no Core change.
+- **Tool names:** `lookup_oem_dtc` and `lookup_oem_pid`. **`lookup_dtc` already exists**
+  (`ai-service/tools/gse_tools.py:286`, reads the built-in `dtc_library`) — naming the new tool
+  `lookup_dtc` would have collided with it. The existing tool is untouched.
+- **Routing:** OEM reference is *not* job data (no asset/WO/vehicle ids), so both tools join
+  `CLOUD_SAFE_TOOLS` like `search_manuals`. **Owner confirmed 2026-11-28 that OEM reference content may
+  also be used on a cloud route.**
+- **Honesty:** locks to `OemDtcText` — `has_description` flag, "no description in package" when null,
+  make-level match phrased "may apply / listed for this make" and never "confirmed for this vehicle",
+  no live-communication implication, no procedures from tier 0. Not-found says *no installed package
+  covers this code*, never "this code does not exist".
+- **Verified against reality:** `PRAGMA user_version=1` is set by `OemPackageIndex.cs:480` (SchemaVersion
+  const at line 51); the ADR's normative DDL matches a live index table-for-table, including
+  `oem_active` and both FTS5 tables; `GSETECHPRO_OEM_ROOT` and the `%ProgramData%\GseTechPro\oem`
+  default exist in `OemPackageServices.cs:16` and `OemPackageLayout.cs:21`.
+
+**Steps completed (2026-11-28):**
+1. **Config key** (`rag-ingest`): `OemConfig(index_path: str = "")` in `ai-service/rag/config.py`.
+   YAML merges through existing loader. Backward compatible (absent block defaults to ""). **Done.**
+2. **Tools** (`ai-engineer`, model switched from `nemotron-3-nano-omni` → `kimi-k2.7-code` due to
+   first two attempts writing chat text instead of files): `lookup_oem_dtc` + `lookup_oem_pid` in
+   `ai-service/tools/oem_lookup.py` (~14 KB each tool), registered in `catalog.py`, wired via
+   `--oem-index` CLI in `main.py`, added to `CLOUD_SAFE_TOOLS` in `routing.py`. FTS transform
+   mirrors C# `BuildMatch` character-by-character (non-alnum split). Open read-only (`mode=ro`),
+   `PRAGMA user_version==1` gate, `busy_timeout=5000`, never creates file. Iterative JSON trimming
+   before serialization prevents 1500-char registry clip from producing broken JSON. Verified on a
+   real C#-built index (`probe-5274a2ce…`: display-code `C1312` → `allison v0.1.0`, PID lookup,
+   numeric fallback). **Done.**
+3. **Pytest**: `tests/ai-service/tools/test_oem_lookup.py` (12 tests) + registry update test.
+   `tests/ai-service/tools -q`: **76 passed, 3 skipped**. `tests/ai-service -q`: **502 passed, 97
+   skipped, 2 failed** (pre-existing: `@MMPROJ@` YAML parse error in installer config, and vision
+   mmproj clearing). **Done.**
+4. **C# build & test**: solution clean. Oem.Tests 162 passed / 0 failed. Full suite 1317 passed,
+   1 pre-existing (`AiServiceLauncher_GeneratesPerInstallToken_AndFallsBackToDevLocalTokenOn401`).
+   No regressions. **Done.**
+5. **ui-winui step deferred**: launcher currently only passes `--port` and `--token`; OEM index path
+   resolves via env var / ProgramData default chain (independent of spawn). The `--oem-index` CLI
+   wiring will be added alongside the Phase 8 full launcher. This is not a defect — it works without it.
+
+Slice 3 outcome — ✅ complete 2026-11-29 (reviewer subagent unavailable: provider out of credits on two attempts; manual review performed by gse-lead against ADR-016):
+- Tools `lookup_oem_dtc` + `lookup_oem_pid` in `ai-service/tools/oem_lookup.py`, registered in catalog, added to CLOUD_SAFE_TOOLS, `--oem-index` CLI + `oem.index_path` config.
+- Safety/honesty verified: no invented descriptions (omitted + "no description in package" note), make-level match phrased as reference only, not-found says "no installed package lists this code" (never "code does not exist"), no live-comm or procedure actions from tier-0 data.
+- Read-only: `mode=ro` URI, fresh connection per query, `user_version==1` gate, `busy_timeout=5000`, no file creation, no schema changes from Python.
+- Tests: `tests/ai-service/tools/test_oem_lookup.py` (12) + registry. ai-service suite 502 passed / 97 skipped / 2 failed (pre-existing: installer template YAML, vision mmproj gating — unrelated).
+- Deferred (not a defect): ui-winui `AiServiceLauncher` does not pass `--oem-index`; OEM index resolves via env/ProgramData default chain. To be added with the Phase 8 full launcher.
+- Residual risk: no independent reviewer sign-off due to provider limits; manual review only.
 
 ## Phase 7 — Vision & voice 🟡 In progress (started 2026-11-21)
 

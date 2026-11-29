@@ -12,8 +12,8 @@ from tools.manuals import SEARCH_MANUALS
 
 EXPECTED_TOOLS = {
     "search_manuals", "get_asset", "get_repair_history", "get_part_history", "get_spec_range",
-    "record_reading", "add_note", "start_guided_test", "lookup_dtc", "find_similar_repairs",
-    "get_safety_warnings", "ocr_dataplate",
+    "record_reading", "add_note", "start_guided_test", "lookup_dtc", "lookup_oem_dtc", "lookup_oem_pid",
+    "find_similar_repairs", "get_safety_warnings", "ocr_dataplate",
 }
 
 
@@ -31,6 +31,8 @@ AVAILABLE = {
     "find_similar_repairs", "get_asset", "get_repair_history", "get_part_history",
     # Phase 7.3 (technician-confirmed data plate, read-only)
     "ocr_dataplate",
+    # Phase 11 (OEM DTC/PID lookup over installed packages, ADR-016)
+    "lookup_oem_dtc", "lookup_oem_pid",
 }
 
 

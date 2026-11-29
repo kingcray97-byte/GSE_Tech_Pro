@@ -1,10 +1,11 @@
 """The default tool catalog for the technician chat.
 
 Implemented: `search_manuals` (Phase 3), the Phase 4 GSE tools in tools/gse_tools.py (`get_spec_range`,
-`get_safety_warnings`, `lookup_dtc`, `start_guided_test`, `record_reading` (proposal only)), and the Phase 5
+`get_safety_warnings`, `lookup_dtc`, `start_guided_test`, `record_reading` (proposal only)), the Phase 5
 repair-history tools in tools/repair_history.py (`find_similar_repairs`, `get_asset`, `get_repair_history`,
-`get_part_history`, all read-only), and the Phase 7.3 `ocr_dataplate` in tools/dataplate.py (read-only: the
-technician-confirmed data-plate values the app saved on the asset).
+`get_part_history`, all read-only), the Phase 7.3 `ocr_dataplate` in tools/dataplate.py (read-only: the
+technician-confirmed data-plate values the app saved on the asset), and the Phase 11 OEM lookup tools in
+tools/oem_lookup.py (`lookup_oem_dtc`, `lookup_oem_pid`).
 
 `add_note` is still registered as an *unavailable* stub with a typed argument model, so the model sees the real
 tool name and gets an honest "not available yet" instead of guessing. A later phase replaces it with a real
@@ -29,6 +30,12 @@ from tools.gse_tools import (
 )
 from tools.dataplate import OCR_DATAPLATE, OcrDataplateArgs
 from tools.manuals import SEARCH_MANUALS
+from tools.oem_lookup import (
+    LOOKUP_OEM_DTC,
+    LOOKUP_OEM_PID,
+    LookupOemDtcArgs,
+    LookupOemPidArgs,
+)
 from tools.registry import ToolRegistry, ToolSpec, unavailable
 from tools.repair_history import (
     FIND_SIMILAR_REPAIRS,
@@ -50,6 +57,8 @@ __all__ = [
     "GetSafetyWarningsArgs",
     "GetSpecRangeArgs",
     "LookupDtcArgs",
+    "LookupOemDtcArgs",
+    "LookupOemPidArgs",
     "OcrDataplateArgs",
     "RecordReadingArgs",
     "StartGuidedTestArgs",
@@ -81,6 +90,8 @@ def default_specs() -> list[ToolSpec]:
         RECORD_READING,
         START_GUIDED_TEST,
         LOOKUP_DTC,
+        LOOKUP_OEM_DTC,
+        LOOKUP_OEM_PID,
         GET_SAFETY_WARNINGS,
         FIND_SIMILAR_REPAIRS,
         GET_ASSET,

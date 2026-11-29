@@ -857,12 +857,34 @@ is present (else `fallback:true`). Smoothing = **Wilson lower bound (95%)** with
 | `record_reading` | ai-engineer | Validate + convert to canonical units, save; voice readings read back first |
 | `create_note` | ai-engineer | Add a work-order / asset / technician note |
 | `start_guided_test` / `next_step` | ai-engineer | Drive the troubleshooting tree |
-| `search_dtc` | ai-engineer | SPN/FMI, OBD, manufacturer code lookup with severity + likely causes |
+| `search_dtc` | ai-engineer | SPN/FMI, OBD, manufacturer code lookup with severity + likely causes (implemented as `lookup_dtc` over the built-in `dtc_library`) |
+| `lookup_oem_dtc` | ai-engineer | OEM-package DTC reference lookup (display↔numeric code + package provenance) over `oem-index.db`; tier-0 only — never fitment or procedures (ADR-016) |
+| `lookup_oem_pid` | ai-engineer | OEM-package PID reference lookup (id, name, unit when present) over `oem-index.db` (ADR-016) |
 | `get_safety_warnings` | gse-domain-expert | Return safety warnings for a step/test point |
 | `get_manual_page` | rag-ingest | Open the PDF to the exact cited page |
 | `vision_inspect` | ai-engineer (vision) | Describe a photo (leak, worn part, harness, gauge) and match it to manual diagrams |
 | `ocr_dataplate` | ai-engineer (vision) | Offline OCR (Tesseract / Windows.Media.Ocr) of serial/data-plate text; **tech confirms** — the model never reads IDs |
 | `voice_transcribe` / `speak` | ai-engineer (voice) | Speech in / spoken answers (lfm3-omni audio first, whisper.cpp/Piper fallback) |
+
+#### 4.4.1 OEM reference lookup (`lookup_oem_dtc` / `lookup_oem_pid`) — ADR-016
+
+These two tools answer make-level reference questions ("is P3750 a Paccar code, and what is its numeric
+code?") from the shipped OEM data packages. They read `<oem-root>\oem-index.db` **read-only** — never the
+package JSONs, never the main DB — so the C# loader stays the one validation implementation. The tool
+names are distinct from the built-in `lookup_dtc` (`dtc_library`) on purpose.
+
+- **Inputs:** `code` / `pid_id` (exact, case-insensitive), optional `make` (ordering hint only), optional
+  `package_id`, optional `free_text` (FTS fallback).
+- **Outputs (per match, all nullable):** `package_id`, `version`, `display_code`, `numeric_code`,
+  `description` + `has_description`, `system`, `severity`, `spn`, `fmi`, `protocol`, `source` (DTC) or
+  `pid_id`/`name`/`unit`/`scaling_*` (PID). Citation = `"<package_id> v<version>"` (`kind="dtc"`).
+- **Ordering:** make-hint match → `package_id` → `version` desc; **cap 10**.
+- **Not found / unavailable** returns a deterministic note; the model never invents a code, meaning, or
+  description, and never implies the code doesn't exist (only that no installed package covers it).
+- **Path:** `--oem-index` CLI → `oem.index_path` config → `GSETECHPRO_OEM_ROOT` env →
+  `%ProgramData%\GseTechPro\oem\oem-index.db`.
+- **Routing:** reference content, not job data → allowed on every route including the stripped cloud
+  route (`CLOUD_SAFE_TOOLS`).
 
 ### 4.5 AI safety rules (binding on every tool and prompt)
 
@@ -871,6 +893,10 @@ is present (else `fallback:true`). Smoothing = **Wilson lower bound (95%)** with
 3. AI output is **explicitly labeled as a suggestion**; the tech makes the final call.
 4. If the answer isn't in the manuals or history, **say so** — never invent a spec value.
 5. Serial/data-plate text is read by **deterministic OCR**, never by the model, and always tech-confirmed.
+6. OEM reference lookups (`lookup_oem_dtc`/`lookup_oem_pid`) state a description **only when the package
+   has one** (`has_description`); otherwise say "no description in package". A tier-0 make-level match is
+   reference content for the make, never "confirmed for this vehicle", and never implies live
+   communication or offers clear/actuator/procedure actions (ADR-016).
 
 ### 4.6 Future scalability for AI
 
@@ -1082,4 +1108,7 @@ Key irreversible decisions are recorded as ADRs in `docs/decisions/`:
 - `011-scope-interface.md` — Phase-6 oscilloscope: x64 in-process for both brands (no host32), block-capture `IScopeDevice`/`IScopeDeviceFactory`, six measurement algorithms + units/status, `ReferenceExpectations` comparison (deterministic C#, AI only explains), `.wfm` binary persistence, guided-test flow
 - `012-llama-cpp-runtime.md` — llama.cpp `llama-server` (GGUF) replaces Ollama; service-supervised child processes, idle stop, `/health` field changes
 - `013-ai-routing-tablet-shop-cloud.md` — tablet / shop-server / cloud routes via LiteLLM, fallback order, two-key cloud opt-in, job-detail stripping, Credential Manager keys, route on every answer
+- `014-vehicle-selection-contracts.md` — vehicle-selection contracts
+- `015-oem-data-packages.md` — versioned declarative `.gseoem` packages, tiers, safety gates, DTC identity, on-disk layout + FTS5 index
+- `016-ai-dtc-lookup-over-oem-packages.md` — AI `lookup_oem_dtc`/`lookup_oem_pid` read `oem-index.db` read-only; citation + honesty rules; routing as reference (not job) data
 - `§6 feature inventory` — keep/drop/later decisions (Mitchell1/NAPA TRACS RO integration, 5-gas, NVH, and Bosch MTS hardware dropped; Mitchell1 repair-info → later) recorded inline in §6 rather than a separate ADR
