@@ -64,6 +64,9 @@ public sealed partial class MainWindow : Window
         ViewModel.PickManualFilesAsync = PickManualFilesAsync;
         ViewModel.PickManualFolderAsync = PickManualFolderAsync;
         ViewModel.PickOemPackageFileAsync = PickOemPackageFileAsync;
+        ViewModel.PickOemPackageFilesAsync = PickOemPackageFilesAsync;
+        ViewModel.PickOemPackageFolderAsync = PickOemPackageFolderAsync;
+        ViewModel.ConfirmRemoveOemPackageAsync = ConfirmRemoveOemPackageAsync;
         ViewModel.ConfirmRemoveManualAsync = ConfirmRemoveManualAsync;
         ViewModel.ConfirmDeletePhotoAsync = ConfirmDeletePhotoAsync;
         HookAnnotationSurface();
@@ -159,16 +162,60 @@ public sealed partial class MainWindow : Window
         return file?.Path;
     }
 
-    private async void OnRemoveOemPackageClick(object sender, RoutedEventArgs e)
+    /// <summary>Setup › OEM Packages › Install from file…: one or more .gseoem files (opens in Documents).</summary>
+    private async Task<IReadOnlyList<string>?> PickOemPackageFilesAsync()
     {
-        if ((sender as FrameworkElement)?.DataContext is OemPackageRowViewModel row)
-            await ViewModel.RemoveOemPackageAsync(row);
+        var picker = new Windows.Storage.Pickers.FileOpenPicker
+        {
+            SuggestedStartLocation = Windows.Storage.Pickers.PickerLocationId.DocumentsLibrary,
+            ViewMode = Windows.Storage.Pickers.PickerViewMode.List,
+        };
+        picker.FileTypeFilter.Add(".gseoem");
+        WinRT.Interop.InitializeWithWindow.Initialize(picker, WinRT.Interop.WindowNative.GetWindowHandle(this));
+        var files = await picker.PickMultipleFilesAsync();
+        return files is null || files.Count == 0 ? null : files.Select(f => f.Path).ToList();
     }
 
-    private async void OnRollbackOemPackageClick(object sender, RoutedEventArgs e)
+    /// <summary>Setup › OEM Packages › Install from folder…: a folder of .gseoem files (a USB drive, a shared folder).</summary>
+    private async Task<string?> PickOemPackageFolderAsync()
     {
-        if ((sender as FrameworkElement)?.DataContext is OemPackageRowViewModel row)
-            await ViewModel.RollbackOemPackageAsync(row);
+        var picker = new Windows.Storage.Pickers.FolderPicker
+        {
+            SuggestedStartLocation = Windows.Storage.Pickers.PickerLocationId.ComputerFolder,
+        };
+        picker.FileTypeFilter.Add("*");
+        WinRT.Interop.InitializeWithWindow.Initialize(picker, WinRT.Interop.WindowNative.GetWindowHandle(this));
+        var folder = await picker.PickSingleFolderAsync();
+        return folder?.Path;
+    }
+
+    /// <summary>OEM Packages › Remove: confirm before the package stops being used (soft; Roll back restores it).</summary>
+    private async Task<bool> ConfirmRemoveOemPackageAsync(OemPackageRowViewModel row)
+    {
+        var dialog = new ContentDialog
+        {
+            Title = "Stop using this OEM package?",
+            Content = new TextBlock
+            {
+                Text = $"{row.Title}\n\nIts trouble code text, parameters and vehicles will no longer be used. "
+                    + "Its files stay on this tablet, and Roll back brings it back.",
+                TextWrapping = TextWrapping.Wrap,
+            },
+            PrimaryButtonText = "Remove",
+            CloseButtonText = "Keep it",
+            DefaultButton = ContentDialogButton.Close,
+            XamlRoot = RootGrid.XamlRoot,
+        };
+        return await dialog.ShowAsync() == ContentDialogResult.Primary;
+    }
+
+    private void OnOemCodeSearchKeyDown(object sender, KeyRoutedEventArgs e)
+    {
+        if (e.Key != VirtualKey.Enter)
+            return;
+
+        e.Handled = true;
+        ViewModel.SearchOemCodes();
     }
 
     private async void OnRemoveManualClick(object sender, RoutedEventArgs e)

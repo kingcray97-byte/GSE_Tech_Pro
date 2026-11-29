@@ -66,6 +66,7 @@ public sealed partial class MainShellViewModel
         _oemPackages = services;
         InstalledOemPackages.CollectionChanged += (_, _) => OnPropertyChanged(nameof(NoOemPackagesVisibility));
         OemPackageErrors.CollectionChanged += (_, _) => OnPropertyChanged(nameof(OemPackageErrorsVisibility));
+        InitializeOemPackageManager();
 
         if (services?.Store is { } store)
             store.PackagesChanged += OnOemPackagesChanged;
@@ -88,11 +89,13 @@ public sealed partial class MainShellViewModel
     public void RefreshInstalledOemPackages()
     {
         InstalledOemPackages.Clear();
-        if (_oemPackages?.Store is not { } store)
-            return;
+        if (_oemPackages?.Store is { } store)
+        {
+            foreach (var row in OemPackageRowViewModel.Build(store.List()))
+                InstalledOemPackages.Add(row);
+        }
 
-        foreach (var row in OemPackageRowViewModel.Build(store.List()))
-            InstalledOemPackages.Add(row);
+        RefreshOemPackageManagerList();
     }
 
     private void OnOemPackagesChanged(object? sender, OemPackagesChangedEventArgs e) =>
@@ -263,6 +266,9 @@ public sealed partial class MainShellViewModel
     public async Task RemoveOemPackageAsync(OemPackageRowViewModel? row)
     {
         if (row is null || !row.CanRemove)
+            return;
+
+        if (ConfirmRemoveOemPackageAsync is { } confirm && !await confirm(row))
             return;
 
         await RunOemStoreActionAsync(

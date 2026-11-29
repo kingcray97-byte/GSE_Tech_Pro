@@ -85,6 +85,7 @@
                 <MenuBarItem Title="Setup">
                     <MenuFlyoutItem Text="Scan Tool / VCI Setup…" Click="OnOpenDeviceSetupDialogClick" />
                     <MenuFlyoutItem Text="Find 32-bit Devices" Click="OnDiscoverDevicesClick" />
+                    <MenuFlyoutItem Text="OEM Packages…" Tag="OemPackages" Click="OnToolbarButtonClick" />
                     <MenuFlyoutSeparator />
                     <MenuFlyoutItem Text="AI Service…" Tag="Settings" Click="OnToolbarButtonClick" />
                     <MenuFlyoutItem Text="Settings…" Tag="Settings" Click="OnToolbarButtonClick" />
@@ -6685,92 +6686,17 @@
                                            FontSize="{StaticResource FontSizeSmall}"
                                            Foreground="{ThemeResource AppTextSecondaryBrush}"
                                            Text="{x:Bind ViewModel.OemPackagesRootText}" />
-                                <TextBlock Text="No OEM packages installed."
-                                           Foreground="{ThemeResource AppTextSecondaryBrush}"
-                                           Visibility="{x:Bind ViewModel.NoOemPackagesVisibility, Mode=OneWay}" />
-                                <ItemsControl ItemsSource="{x:Bind ViewModel.InstalledOemPackages, Mode=OneWay}">
-                                    <ItemsControl.ItemTemplate>
-                                        <DataTemplate x:DataType="vm:OemPackageRowViewModel">
-                                            <Grid ColumnSpacing="10" Padding="0,6" MinHeight="{StaticResource MinTouchSize}">
-                                                <Grid.ColumnDefinitions>
-                                                    <ColumnDefinition Width="*" />
-                                                    <ColumnDefinition Width="Auto" />
-                                                </Grid.ColumnDefinitions>
-                                                <StackPanel Grid.Column="0" VerticalAlignment="Center" Spacing="2">
-                                                    <StackPanel Orientation="Horizontal" Spacing="8">
-                                                        <TextBlock Text="{x:Bind Name}" FontWeight="SemiBold" TextWrapping="Wrap" />
-                                                        <TextBlock Text="{x:Bind VersionText}" Foreground="{ThemeResource AppTextSecondaryBrush}" />
-                                                        <Border Background="{ThemeResource AppToolbarBrush}"
-                                                                BorderBrush="{ThemeResource AppSubtleBorderBrush}"
-                                                                BorderThickness="1"
-                                                                CornerRadius="{StaticResource BadgeCornerRadius}"
-                                                                Padding="8,2"
-                                                                VerticalAlignment="Center">
-                                                            <TextBlock Text="{x:Bind TierBadge}" FontSize="11" FontWeight="SemiBold" />
-                                                        </Border>
-                                                        <TextBlock Text="{x:Bind StatusText}" FontSize="{StaticResource FontSizeSmall}"
-                                                                   Foreground="{ThemeResource AppTextSecondaryBrush}" VerticalAlignment="Center" />
-                                                    </StackPanel>
-                                                    <TextBlock Text="{x:Bind PreviousText}"
-                                                               FontSize="{StaticResource FontSizeSmall}"
-                                                               TextWrapping="Wrap"
-                                                               Foreground="{ThemeResource AppTextSecondaryBrush}" />
-                                                </StackPanel>
-                                                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
-                                                    <Button Style="{StaticResource ActionTouchButtonStyle}"
-                                                            Click="OnRollbackOemPackageClick"
-                                                            IsEnabled="{x:Bind CanRollback}"
-                                                            AutomationProperties.Name="Roll back to the previous package version">
-                                                        <StackPanel Orientation="Horizontal" Spacing="6">
-                                                            <FontIcon FontFamily="{StaticResource IconFontFamily}" Glyph="&#xE7A7;" FontSize="14" />
-                                                            <TextBlock Text="Roll back" />
-                                                        </StackPanel>
-                                                    </Button>
-                                                    <Button Style="{StaticResource ActionTouchButtonStyle}"
-                                                            Click="OnRemoveOemPackageClick"
-                                                            IsEnabled="{x:Bind CanRemove}"
-                                                            AutomationProperties.Name="Remove OEM package">
-                                                        <StackPanel Orientation="Horizontal" Spacing="6">
-                                                            <FontIcon FontFamily="{StaticResource IconFontFamily}" Glyph="&#xE74D;" FontSize="14" />
-                                                            <TextBlock Text="Remove" />
-                                                        </StackPanel>
-                                                    </Button>
-                                                </StackPanel>
-                                            </Grid>
-                                        </DataTemplate>
-                                    </ItemsControl.ItemTemplate>
-                                </ItemsControl>
-                                <StackPanel Orientation="Horizontal" Spacing="8">
-                                    <Button Style="{StaticResource ActionTouchButtonStyle}"
-                                            Command="{x:Bind ViewModel.InstallOemPackageCommand}"
-                                            AutomationProperties.Name="Install OEM package from a file">
-                                        <StackPanel Orientation="Horizontal" Spacing="6">
-                                            <FontIcon FontFamily="{StaticResource IconFontFamily}" Glyph="&#xE896;" FontSize="14" />
-                                            <TextBlock Text="Install package…" />
-                                        </StackPanel>
-                                    </Button>
-                                    <Button Style="{StaticResource ActionTouchButtonStyle}"
-                                            Command="{x:Bind ViewModel.ReloadOemPackagesCommand}"
-                                            AutomationProperties.Name="Reload OEM packages from the package folder">
-                                        <StackPanel Orientation="Horizontal" Spacing="6">
-                                            <FontIcon FontFamily="{StaticResource IconFontFamily}" Glyph="&#xE72C;" FontSize="14" />
-                                            <TextBlock Text="Reload" />
-                                        </StackPanel>
-                                    </Button>
-                                </StackPanel>
                                 <TextBlock TextWrapping="Wrap"
-                                           FontWeight="SemiBold"
-                                           Visibility="{x:Bind ViewModel.OemPackagesStatusVisibility, Mode=OneWay}"
-                                           Text="{x:Bind ViewModel.OemPackagesStatusMessage, Mode=OneWay}"
-                                           AutomationProperties.LiveSetting="Polite" />
-                                <ItemsControl ItemsSource="{x:Bind ViewModel.OemPackageErrors}"
-                                              Visibility="{x:Bind ViewModel.OemPackageErrorsVisibility, Mode=OneWay}">
-                                    <ItemsControl.ItemTemplate>
-                                        <DataTemplate x:DataType="x:String">
-                                            <TextBlock Text="{x:Bind}" TextWrapping="Wrap" FontSize="{StaticResource FontSizeSmall}" Foreground="{ThemeResource DtcActiveBrush}" />
-                                        </DataTemplate>
-                                    </ItemsControl.ItemTemplate>
-                                </ItemsControl>
+                                           Text="{x:Bind ViewModel.OemPackagesSummaryText, Mode=OneWay}" />
+                                <Button Style="{StaticResource ActionTouchButtonStyle}"
+                                        Tag="OemPackages"
+                                        Click="OnToolbarButtonClick"
+                                        AutomationProperties.Name="Open the OEM package manager">
+                                    <StackPanel Orientation="Horizontal" Spacing="6">
+                                        <FontIcon FontFamily="{StaticResource IconFontFamily}" Glyph="&#xE7B8;" FontSize="14" />
+                                        <TextBlock Text="Manage OEM packages…" />
+                                    </StackPanel>
+                                </Button>
                             </StackPanel>
                         </Border>
 
@@ -6789,6 +6715,433 @@
                         </Border>
                     </StackPanel>
                 </ScrollViewer>
+
+                <!-- =============================================================== -->
+                <!-- 3H2. OEM PACKAGES (ADR-015, Phase 11): the package manager. Data only; nothing here talks to a vehicle. -->
+                <!-- =============================================================== -->
+                <Grid Grid.Row="2"
+                      Padding="16,12"
+                      RowSpacing="12"
+                      ColumnSpacing="16"
+                      Visibility="{x:Bind ViewModel.OemPackageManagerVisibility, Mode=OneWay}">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="380" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Header: what this page is, where packages live, and the install / reload buttons -->
+                    <Grid Grid.Row="0" Grid.ColumnSpan="2" ColumnSpacing="12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" Spacing="4" VerticalAlignment="Center">
+                            <TextBlock Text="OEM packages" FontSize="20" FontWeight="SemiBold" />
+                            <TextBlock TextWrapping="Wrap"
+                                       Foreground="{ThemeResource AppTextSecondaryBrush}"
+                                       Text="Trouble code text, parameters and vehicles come from package files (.gseoem). A file is checked before anything is installed; a file that fails its checks is never installed, and the package in use stays as it was." />
+                            <TextBlock TextWrapping="Wrap"
+                                       FontSize="{StaticResource FontSizeSmall}"
+                                       Foreground="{ThemeResource AppTextSecondaryBrush}">
+                                <Run Text="{x:Bind ViewModel.OemPackagesSummaryText, Mode=OneWay}" />
+                                <Run Text="  " />
+                                <Run Text="{x:Bind ViewModel.OemPackagesRootText}" />
+                            </TextBlock>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                            <Button Style="{StaticResource ActionTouchButtonStyle}"
+                                    Command="{x:Bind ViewModel.CheckOemPackageFilesCommand}"
+                                    IsEnabled="{x:Bind ViewModel.CanCheckOemPackages, Mode=OneWay}"
+                                    AutomationProperties.Name="Install OEM packages from files">
+                                <StackPanel Orientation="Horizontal" Spacing="6">
+                                    <FontIcon FontFamily="{StaticResource IconFontFamily}" Glyph="&#xE896;" FontSize="14" />
+                                    <TextBlock Text="Install from file…" />
+                                </StackPanel>
+                            </Button>
+                            <Button Style="{StaticResource ActionTouchButtonStyle}"
+                                    Command="{x:Bind ViewModel.CheckOemPackageFolderCommand}"
+                                    IsEnabled="{x:Bind ViewModel.CanCheckOemPackages, Mode=OneWay}"
+                                    AutomationProperties.Name="Install every OEM package in a folder, for example a USB drive">
+                                <StackPanel Orientation="Horizontal" Spacing="6">
+                                    <FontIcon FontFamily="{StaticResource IconFontFamily}" Glyph="&#xE8B7;" FontSize="14" />
+                                    <TextBlock Text="Install from folder…" />
+                                </StackPanel>
+                            </Button>
+                            <Button Style="{StaticResource ActionTouchButtonStyle}"
+                                    Command="{x:Bind ViewModel.ReloadOemPackagesCommand}"
+                                    AutomationProperties.Name="Reload OEM packages from the package folder">
+                                <StackPanel Orientation="Horizontal" Spacing="6">
+                                    <FontIcon FontFamily="{StaticResource IconFontFamily}" Glyph="&#xE72C;" FontSize="14" />
+                                    <TextBlock Text="Reload" />
+                                </StackPanel>
+                            </Button>
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- Status line and the errors of the last rejected action -->
+                    <StackPanel Grid.Row="1" Grid.ColumnSpan="2" Spacing="4">
+                        <TextBlock TextWrapping="Wrap"
+                                   FontWeight="SemiBold"
+                                   Visibility="{x:Bind ViewModel.OemPackagesStatusVisibility, Mode=OneWay}"
+                                   Text="{x:Bind ViewModel.OemPackagesStatusMessage, Mode=OneWay}"
+                                   AutomationProperties.LiveSetting="Polite" />
+                        <ItemsControl ItemsSource="{x:Bind ViewModel.OemPackageErrors}"
+                                      Visibility="{x:Bind ViewModel.OemPackageErrorsVisibility, Mode=OneWay}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="x:String">
+                                    <TextBlock Text="{x:Bind}" TextWrapping="Wrap" FontSize="{StaticResource FontSizeSmall}" Foreground="{ThemeResource DtcActiveBrush}" />
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+
+                    <!-- Install check: what installing each checked file would do. Nothing is installed until Install. -->
+                    <Border Grid.Row="2" Grid.ColumnSpan="2"
+                            Background="{ThemeResource AppSurfaceBrush}"
+                            BorderBrush="{ThemeResource AppAccentBrush}"
+                            BorderThickness="1"
+                            CornerRadius="{StaticResource CardCornerRadius}"
+                            Padding="16"
+                            Visibility="{x:Bind ViewModel.OemInstallCheckVisibility, Mode=OneWay}">
+                        <StackPanel Spacing="10">
+                            <Grid ColumnSpacing="12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Spacing="2" VerticalAlignment="Center">
+                                    <TextBlock Text="Install check" FontSize="16" FontWeight="SemiBold" />
+                                    <TextBlock TextWrapping="Wrap" FontSize="{StaticResource FontSizeSmall}"
+                                               Foreground="{ThemeResource AppTextSecondaryBrush}"
+                                               Text="Tick the packages to install. A newer version keeps the one it replaces for roll back." />
+                                </StackPanel>
+                                <ToggleSwitch Grid.Column="1"
+                                              MinHeight="{StaticResource MinTouchSize}"
+                                              VerticalAlignment="Center"
+                                              Header="Allow older versions"
+                                              OffContent="No"
+                                              OnContent="Yes: replace a newer version"
+                                              IsOn="{x:Bind ViewModel.AllowOemDowngrade, Mode=TwoWay}"
+                                              Visibility="{x:Bind ViewModel.OemDowngradeOptionVisibility, Mode=OneWay}" />
+                            </Grid>
+                            <ScrollViewer MaxHeight="300" VerticalScrollBarVisibility="Auto">
+                                <ItemsControl ItemsSource="{x:Bind ViewModel.OemInstallCandidates}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:OemInstallCandidateViewModel">
+                                            <Grid ColumnSpacing="10" Padding="0,6" MinHeight="{StaticResource MinTouchSize}">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="Auto" />
+                                                    <ColumnDefinition Width="*" />
+                                                </Grid.ColumnDefinitions>
+                                                <CheckBox Grid.Column="0"
+                                                          MinWidth="{StaticResource MinTouchSize}"
+                                                          MinHeight="{StaticResource MinTouchSize}"
+                                                          VerticalAlignment="Top"
+                                                          IsChecked="{x:Bind IsSelected, Mode=TwoWay}"
+                                                          IsEnabled="{x:Bind CanSelect, Mode=OneWay}"
+                                                          AutomationProperties.Name="{x:Bind Title}" />
+                                                <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
+                                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                                        <TextBlock Text="{x:Bind Title}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                                                        <Border Background="{ThemeResource AppToolbarBrush}"
+                                                                BorderBrush="{ThemeResource AppSubtleBorderBrush}"
+                                                                BorderThickness="1"
+                                                                CornerRadius="{StaticResource BadgeCornerRadius}"
+                                                                Padding="8,2"
+                                                                VerticalAlignment="Center"
+                                                                Visibility="{x:Bind HasTierBadge}">
+                                                            <TextBlock Text="{x:Bind TierBadge}" FontSize="11" FontWeight="SemiBold" />
+                                                        </Border>
+                                                    </StackPanel>
+                                                    <TextBlock Text="{x:Bind ActionText}" TextWrapping="Wrap" />
+                                                    <TextBlock Text="{x:Bind FileName}" FontSize="{StaticResource FontSizeSmall}"
+                                                               Foreground="{ThemeResource AppTextSecondaryBrush}" TextWrapping="Wrap" />
+                                                    <ItemsControl ItemsSource="{x:Bind Errors}" Visibility="{x:Bind HasErrors}">
+                                                        <ItemsControl.ItemTemplate>
+                                                            <DataTemplate x:DataType="x:String">
+                                                                <TextBlock Text="{x:Bind}" TextWrapping="Wrap" FontSize="{StaticResource FontSizeSmall}" Foreground="{ThemeResource DtcActiveBrush}" />
+                                                            </DataTemplate>
+                                                        </ItemsControl.ItemTemplate>
+                                                    </ItemsControl>
+                                                    <ItemsControl ItemsSource="{x:Bind Warnings}" Visibility="{x:Bind HasWarnings}">
+                                                        <ItemsControl.ItemTemplate>
+                                                            <DataTemplate x:DataType="x:String">
+                                                                <TextBlock Text="{x:Bind}" TextWrapping="Wrap" FontSize="{StaticResource FontSizeSmall}" Foreground="{ThemeResource AppWarningBrush}" />
+                                                            </DataTemplate>
+                                                        </ItemsControl.ItemTemplate>
+                                                    </ItemsControl>
+                                                    <TextBlock Text="{x:Bind ResultText, Mode=OneWay}" FontWeight="SemiBold" TextWrapping="Wrap"
+                                                               Visibility="{x:Bind HasResult, Mode=OneWay}" />
+                                                </StackPanel>
+                                            </Grid>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </ScrollViewer>
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <Button Style="{StaticResource AccentButtonStyle}"
+                                        MinHeight="{StaticResource MinTouchSize}"
+                                        MinWidth="120"
+                                        Command="{x:Bind ViewModel.InstallCheckedOemPackagesCommand}"
+                                        IsEnabled="{x:Bind ViewModel.CanInstallCheckedOemPackages, Mode=OneWay}"
+                                        Content="{x:Bind ViewModel.InstallCheckedOemPackagesText, Mode=OneWay}" />
+                                <Button Style="{StaticResource ActionTouchButtonStyle}"
+                                        Command="{x:Bind ViewModel.CancelOemInstallCheckCommand}"
+                                        IsEnabled="{x:Bind ViewModel.CanCheckOemPackages, Mode=OneWay}"
+                                        Content="Close" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Package list -->
+                    <Grid Grid.Row="3" Grid.Column="0" RowSpacing="8">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+                        <TextBox MinHeight="{StaticResource MinTouchSize}"
+                                 VerticalContentAlignment="Center"
+                                 PlaceholderText="Filter packages (name, id, tier)…"
+                                 Text="{x:Bind ViewModel.OemPackageFilterText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                 AutomationProperties.Name="Filter OEM packages" />
+                        <Border Grid.Row="1"
+                                Background="{ThemeResource AppSurfaceBrush}"
+                                BorderBrush="{ThemeResource AppSubtleBorderBrush}"
+                                BorderThickness="1"
+                                CornerRadius="{StaticResource CardCornerRadius}">
+                            <Grid>
+                                <TextBlock Margin="16"
+                                           TextWrapping="Wrap"
+                                           Foreground="{ThemeResource AppTextSecondaryBrush}"
+                                           Text="No OEM packages installed. Use Install from file or Install from folder."
+                                           Visibility="{x:Bind ViewModel.NoOemPackagesVisibility, Mode=OneWay}" />
+                                <ListView ItemsSource="{x:Bind ViewModel.FilteredOemPackages}"
+                                          SelectionMode="Single"
+                                          SelectedItem="{x:Bind ViewModel.SelectedOemPackage, Mode=TwoWay}"
+                                          AutomationProperties.Name="OEM packages">
+                                    <ListView.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:OemPackageRowViewModel">
+                                            <StackPanel Spacing="2" Padding="0,8" MinHeight="{StaticResource MinTouchSize}">
+                                                <TextBlock Text="{x:Bind Name}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                                    <TextBlock Text="{x:Bind VersionText}" Foreground="{ThemeResource AppTextSecondaryBrush}" VerticalAlignment="Center" />
+                                                    <Border Background="{ThemeResource AppToolbarBrush}"
+                                                            BorderBrush="{ThemeResource AppSubtleBorderBrush}"
+                                                            BorderThickness="1"
+                                                            CornerRadius="{StaticResource BadgeCornerRadius}"
+                                                            Padding="8,2"
+                                                            VerticalAlignment="Center">
+                                                        <TextBlock Text="{x:Bind TierBadge}" FontSize="11" FontWeight="SemiBold" />
+                                                    </Border>
+                                                    <TextBlock Text="{x:Bind StatusText}" FontSize="{StaticResource FontSizeSmall}"
+                                                               Foreground="{ThemeResource AppTextSecondaryBrush}" VerticalAlignment="Center" />
+                                                </StackPanel>
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </ListView.ItemTemplate>
+                                </ListView>
+                            </Grid>
+                        </Border>
+                    </Grid>
+
+                    <!-- Details of the selected package -->
+                    <Border Grid.Row="3" Grid.Column="1"
+                            Background="{ThemeResource AppSurfaceBrush}"
+                            BorderBrush="{ThemeResource AppSubtleBorderBrush}"
+                            BorderThickness="1"
+                            CornerRadius="{StaticResource CardCornerRadius}">
+                        <ScrollViewer Padding="20,16">
+                            <StackPanel Spacing="14">
+                                <TextBlock Text="Pick a package on the left to see what it holds."
+                                           Foreground="{ThemeResource AppTextSecondaryBrush}"
+                                           TextWrapping="Wrap"
+                                           Visibility="{x:Bind ViewModel.OemPackageNoSelectionVisibility, Mode=OneWay}" />
+                                <TextBlock TextWrapping="Wrap"
+                                           Text="{x:Bind ViewModel.OemPackageDetailsStatus, Mode=OneWay}"
+                                           Visibility="{x:Bind ViewModel.OemPackageDetailsStatusVisibility, Mode=OneWay}"
+                                           AutomationProperties.LiveSetting="Polite" />
+
+                                <StackPanel Spacing="14" Visibility="{x:Bind ViewModel.OemPackageDetailsContentVisibility, Mode=OneWay}">
+                                    <!-- Title, status and the two actions -->
+                                    <Grid ColumnSpacing="12">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Spacing="4" VerticalAlignment="Center">
+                                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                                <TextBlock Text="{x:Bind ViewModel.OemPackageDetails.Title, Mode=OneWay}" FontSize="18" FontWeight="SemiBold" TextWrapping="Wrap" />
+                                                <Border Background="{ThemeResource AppToolbarBrush}"
+                                                        BorderBrush="{ThemeResource AppSubtleBorderBrush}"
+                                                        BorderThickness="1"
+                                                        CornerRadius="{StaticResource BadgeCornerRadius}"
+                                                        Padding="8,2"
+                                                        VerticalAlignment="Center">
+                                                    <TextBlock Text="{x:Bind ViewModel.OemPackageDetails.TierBadge, Mode=OneWay}" FontSize="11" FontWeight="SemiBold" />
+                                                </Border>
+                                            </StackPanel>
+                                            <TextBlock Text="{x:Bind ViewModel.OemPackageDetails.Id, Mode=OneWay}" FontSize="{StaticResource FontSizeSmall}"
+                                                       Foreground="{ThemeResource AppTextSecondaryBrush}" />
+                                            <TextBlock Text="{x:Bind ViewModel.OemPackageDetails.StatusText, Mode=OneWay}" TextWrapping="Wrap" />
+                                            <TextBlock Text="{x:Bind ViewModel.OemPackageDetails.PreviousText, Mode=OneWay}" TextWrapping="Wrap"
+                                                       FontSize="{StaticResource FontSizeSmall}" Foreground="{ThemeResource AppTextSecondaryBrush}" />
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Top">
+                                            <Button Style="{StaticResource ActionTouchButtonStyle}"
+                                                    Command="{x:Bind ViewModel.RollbackSelectedOemPackageCommand}"
+                                                    IsEnabled="{x:Bind ViewModel.SelectedOemPackage.CanRollback, Mode=OneWay, FallbackValue=False}"
+                                                    AutomationProperties.Name="Roll back to the previous package version">
+                                                <StackPanel Orientation="Horizontal" Spacing="6">
+                                                    <FontIcon FontFamily="{StaticResource IconFontFamily}" Glyph="&#xE7A7;" FontSize="14" />
+                                                    <TextBlock Text="Roll back" />
+                                                </StackPanel>
+                                            </Button>
+                                            <Button Style="{StaticResource ActionTouchButtonStyle}"
+                                                    Command="{x:Bind ViewModel.RemoveSelectedOemPackageCommand}"
+                                                    IsEnabled="{x:Bind ViewModel.SelectedOemPackage.CanRemove, Mode=OneWay, FallbackValue=False}"
+                                                    AutomationProperties.Name="Remove OEM package">
+                                                <StackPanel Orientation="Horizontal" Spacing="6">
+                                                    <FontIcon FontFamily="{StaticResource IconFontFamily}" Glyph="&#xE74D;" FontSize="14" />
+                                                    <TextBlock Text="Remove" />
+                                                </StackPanel>
+                                            </Button>
+                                        </StackPanel>
+                                    </Grid>
+
+                                    <!-- What the data covers: tier, coverage note, the warning for packages that match everything -->
+                                    <StackPanel Spacing="6">
+                                        <TextBlock Text="Coverage" FontWeight="SemiBold" />
+                                        <TextBlock Text="{x:Bind ViewModel.OemPackageDetails.TierText, Mode=OneWay}" TextWrapping="Wrap" />
+                                        <Border Background="{ThemeResource AppToolbarBrush}"
+                                                BorderBrush="{ThemeResource AppWarningBrush}"
+                                                BorderThickness="1"
+                                                CornerRadius="{StaticResource CardCornerRadius}"
+                                                Padding="12,8">
+                                            <TextBlock Text="{x:Bind ViewModel.OemPackageDetails.CoverageNote, Mode=OneWay}" TextWrapping="Wrap" />
+                                        </Border>
+                                        <TextBlock TextWrapping="Wrap"
+                                                   Foreground="{ThemeResource AppWarningBrush}"
+                                                   Text="This package has no match rules, so it is offered for every vehicle."
+                                                   Visibility="{x:Bind ViewModel.OemPackageDetails.MatchesEveryVehicle, Mode=OneWay, FallbackValue=Collapsed}" />
+                                        <ItemsControl ItemsSource="{x:Bind ViewModel.OemPackageDetails.ContentLines, Mode=OneWay}">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate x:DataType="x:String">
+                                                    <TextBlock Text="{x:Bind}" TextWrapping="Wrap" />
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </StackPanel>
+
+                                    <!-- Which vehicles it is used for, and where it came from -->
+                                    <Grid ColumnSpacing="16" RowSpacing="6">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                        </Grid.RowDefinitions>
+                                        <TextBlock Grid.Row="0" Text="Makes" Foreground="{ThemeResource AppTextSecondaryBrush}" />
+                                        <TextBlock Grid.Row="0" Grid.Column="1" Text="{x:Bind ViewModel.OemPackageDetails.MakesText, Mode=OneWay}" TextWrapping="Wrap" />
+                                        <TextBlock Grid.Row="1" Text="Model years" Foreground="{ThemeResource AppTextSecondaryBrush}" />
+                                        <TextBlock Grid.Row="1" Grid.Column="1" Text="{x:Bind ViewModel.OemPackageDetails.YearsText, Mode=OneWay}" TextWrapping="Wrap" />
+                                        <TextBlock Grid.Row="2" Text="Regions" Foreground="{ThemeResource AppTextSecondaryBrush}" />
+                                        <TextBlock Grid.Row="2" Grid.Column="1" Text="{x:Bind ViewModel.OemPackageDetails.RegionsText, Mode=OneWay}" TextWrapping="Wrap" />
+                                        <TextBlock Grid.Row="3" Text="Protocols" Foreground="{ThemeResource AppTextSecondaryBrush}" />
+                                        <TextBlock Grid.Row="3" Grid.Column="1" Text="{x:Bind ViewModel.OemPackageDetails.ProtocolsText, Mode=OneWay}" TextWrapping="Wrap" />
+                                        <TextBlock Grid.Row="4" Text="Controllers" Foreground="{ThemeResource AppTextSecondaryBrush}" />
+                                        <TextBlock Grid.Row="4" Grid.Column="1" Text="{x:Bind ViewModel.OemPackageDetails.EcuMatchText, Mode=OneWay}" TextWrapping="Wrap" />
+                                        <TextBlock Grid.Row="5" Text="Capabilities" Foreground="{ThemeResource AppTextSecondaryBrush}" />
+                                        <TextBlock Grid.Row="5" Grid.Column="1" Text="{x:Bind ViewModel.OemPackageDetails.CapabilitiesText, Mode=OneWay}" TextWrapping="Wrap" />
+                                        <TextBlock Grid.Row="6" Text="Priority" Foreground="{ThemeResource AppTextSecondaryBrush}" />
+                                        <TextBlock Grid.Row="6" Grid.Column="1" Text="{x:Bind ViewModel.OemPackageDetails.PriorityText, Mode=OneWay}" />
+                                        <TextBlock Grid.Row="7" Text="App versions" Foreground="{ThemeResource AppTextSecondaryBrush}" />
+                                        <TextBlock Grid.Row="7" Grid.Column="1" Text="{x:Bind ViewModel.OemPackageDetails.EngineApiText, Mode=OneWay}" />
+                                        <TextBlock Grid.Row="8" Text="Source" Foreground="{ThemeResource AppTextSecondaryBrush}" />
+                                        <TextBlock Grid.Row="8" Grid.Column="1" Text="{x:Bind ViewModel.OemPackageDetails.SourceText, Mode=OneWay}" TextWrapping="Wrap" />
+                                        <TextBlock Grid.Row="9" Text="Folder" Foreground="{ThemeResource AppTextSecondaryBrush}" />
+                                        <TextBlock Grid.Row="9" Grid.Column="1" Text="{x:Bind ViewModel.OemPackageDetails.InstallPath, Mode=OneWay}"
+                                                   TextWrapping="Wrap" IsTextSelectionEnabled="True" FontSize="{StaticResource FontSizeSmall}" />
+                                    </Grid>
+
+                                    <!-- Look up a code or parameter in this package -->
+                                    <StackPanel Spacing="8">
+                                        <TextBlock Text="Look up a code in this package" FontWeight="SemiBold" />
+                                        <Grid ColumnSpacing="8">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBox Grid.Column="0"
+                                                     MinHeight="{StaticResource MinTouchSize}"
+                                                     VerticalContentAlignment="Center"
+                                                     PlaceholderText="Code, parameter id or words…"
+                                                     Text="{x:Bind ViewModel.OemCodeSearchText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                     KeyDown="OnOemCodeSearchKeyDown"
+                                                     AutomationProperties.Name="Code or parameter to look up" />
+                                            <ToggleSwitch Grid.Column="1"
+                                                          MinHeight="{StaticResource MinTouchSize}"
+                                                          VerticalAlignment="Center"
+                                                          OffContent="Trouble codes"
+                                                          OnContent="Parameters"
+                                                          IsOn="{x:Bind ViewModel.OemCodeSearchParameters, Mode=TwoWay}"
+                                                          AutomationProperties.Name="Search parameters instead of trouble codes" />
+                                            <Button Grid.Column="2"
+                                                    Style="{StaticResource ActionTouchButtonStyle}"
+                                                    Command="{x:Bind ViewModel.SearchOemCodesCommand}"
+                                                    AutomationProperties.Name="Search this package">
+                                                <StackPanel Orientation="Horizontal" Spacing="6">
+                                                    <FontIcon FontFamily="{StaticResource IconFontFamily}" Glyph="&#xE721;" FontSize="14" />
+                                                    <TextBlock Text="Search" />
+                                                </StackPanel>
+                                            </Button>
+                                        </Grid>
+                                        <TextBlock TextWrapping="Wrap"
+                                                   FontSize="{StaticResource FontSizeSmall}"
+                                                   Foreground="{ThemeResource AppTextSecondaryBrush}"
+                                                   Text="{x:Bind ViewModel.OemCodeSearchStatus, Mode=OneWay}"
+                                                   Visibility="{x:Bind ViewModel.OemCodeSearchStatusVisibility, Mode=OneWay}"
+                                                   AutomationProperties.LiveSetting="Polite" />
+                                        <ItemsControl ItemsSource="{x:Bind ViewModel.OemCodeHits}">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate x:DataType="vm:OemCodeHitViewModel">
+                                                    <Grid ColumnSpacing="12" Padding="0,6" BorderBrush="{ThemeResource AppSubtleBorderBrush}" BorderThickness="0,0,0,1">
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="140" />
+                                                            <ColumnDefinition Width="*" />
+                                                        </Grid.ColumnDefinitions>
+                                                        <TextBlock Text="{x:Bind Code}" FontWeight="SemiBold" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+                                                        <StackPanel Grid.Column="1" Spacing="2">
+                                                            <TextBlock Text="{x:Bind Text}" TextWrapping="Wrap" />
+                                                            <TextBlock Text="{x:Bind Detail}" TextWrapping="Wrap" FontSize="{StaticResource FontSizeSmall}"
+                                                                       Foreground="{ThemeResource AppTextSecondaryBrush}" Visibility="{x:Bind HasDetail}" />
+                                                        </StackPanel>
+                                                    </Grid>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </StackPanel>
+                                </StackPanel>
+                            </StackPanel>
+                        </ScrollViewer>
+                    </Border>
+                </Grid>
 
                 <!-- =============================================================== -->
                 <!-- ROW 3: VCR RECORDING & PLAYBACK TRANSPORT BAR (Screens 13, 17, 18) -->
