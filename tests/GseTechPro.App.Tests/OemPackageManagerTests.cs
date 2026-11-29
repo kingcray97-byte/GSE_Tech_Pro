@@ -530,6 +530,31 @@ public sealed class OemPackageManagerTests : IDisposable
     }
 
     [Fact]
+    public async Task StartupSync_InstallsPackagesThatShipWithTheApp_AndSaysSo()
+    {
+        using var services = Services();
+        var bundled = Path.Combine(_temp, "app", "oem-packages");
+        BuildPackage("0.1.0", folder: bundled);
+        BuildPackage("0.1.0", id: "test.broken", tamper: true, folder: bundled);
+        services.BundledPackagesPath = bundled;
+        var vm = await CreateViewModelAsync(services);
+
+        var result = await vm.SyncBundledOemPackagesAsync();
+
+        Assert.Equal("test.fake", Assert.Single(result.Installed).PackageId);
+        Assert.Single(result.Problems);
+        Assert.Equal("test.fake", Assert.Single(vm.InstalledOemPackages).Id);
+        Assert.StartsWith("Installed 1 OEM package that came with this version.", vm.OemPackagesStatusMessage);
+        Assert.Contains("1 bundled package file could not be installed", vm.OemPackagesStatusMessage);
+
+        // Next start: nothing new is installed; only the bad file is still reported.
+        var again = await vm.SyncBundledOemPackagesAsync();
+        Assert.Empty(again.Installed);
+        Assert.Single(again.Problems);
+        Assert.StartsWith("1 bundled package file could not be installed", vm.OemPackagesStatusMessage);
+    }
+
+    [Fact]
     public async Task Page_WithoutOemPackages_SaysNotAvailable_DoesNotThrow()
     {
         var vm = await CreateViewModelAsync(null);

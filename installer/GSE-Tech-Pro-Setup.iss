@@ -78,6 +78,7 @@ Name: "llama_cpp\model_mmproj"; Description: "LFM3-Omni image/audio projector, G
 
 ; Content
 Name: "manuals_default"; Description: "Default manual library (TUG 660-28, 600i seed)"; Types: full core
+Name: "oem_packages"; Description: "OEM data packages (trouble code / parameter reference for heavy- and medium-duty makes)"; Types: full core
 
 [Files]
 ; ============================================================================
@@ -208,8 +209,26 @@ Source: "..\Reference\models\mmproj-LFM3-Omni-2B-Q8_0.gguf"; DestDir: "{app}\mod
 
 Source: "..\docs\Manuals\*"; DestDir: "{commonappdata}\GSE Tech Pro\Manuals"; Flags: ignoreversion recursesubdirs createallsubdirs skipifsourcedoesntexist; Components: manuals_default
 
+; ============================================================================
+; OEM DATA PACKAGES (ADR-015, Phase 11) — build-installer.ps1 stages the newest .gseoem of each package in
+; installer\build\oem-packages. Setup only copies them next to the app; the app installs them into the
+; machine-wide store (%ProgramData%\GseTechPro\oem) on its next start (OemBundledPackageSync): new packages, and
+; newer versions of packages in use. It never re-adds a package a technician removed or rolled back.
+; ============================================================================
+
+Source: "build\oem-packages\*.gseoem"; DestDir: "{app}\oem-packages"; Flags: ignoreversion skipifsourcedoesntexist; Components: oem_packages
+
+[InstallDelete]
+; Only this version's bundled packages are offered (a package dropped from a later setup is not re-offered).
+; The store's installed packages in %ProgramData%\GseTechPro\oem are never touched by setup.
+Type: files; Name: "{app}\oem-packages\*.gseoem"
+
 [Dirs]
 Name: "{commonappdata}\GSE Tech Pro"
+; The OEM package store is shared by every technician account on the tablet, and the app (not elevated) writes
+; it: install / remove / roll back and the search index. Users get Modify on this folder only. Uninstall keeps it
+; (installed packages are tablet data, AGENTS.md rule 10).
+Name: "{commonappdata}\GseTechPro\oem"; Permissions: users-modify; Flags: uninsneveruninstall
 
 [Icons]
 ; Start menu shortcut with the AUMID (required for unpackaged toast notifications, ADR-001)

@@ -17,6 +17,8 @@ This guide covers installing, upgrading, and managing GSE Tech Pro across multip
 | **AI Models (GGUF)** | `C:\Program Files\GSE Tech Pro\models\` | `lfm3-omni.gguf` (LFM3-Omni-2B Q4_K_M, ~1.1 GB) + `nomic-embed-text.gguf` (v1.5), from `Reference\models\` at build time |
 | **AI service config** | `C:\Program Files\GSE Tech Pro\AiService\config\config.yaml` | Written by setup from `installer/ai-service-config.yaml` (bundled paths; cloud off; no keys) |
 | **Default manuals, first-run config** | `C:\ProgramData\GSE Tech Pro\` | `Manuals\` (default library) and `first-run-config.json` (from `/CONFIG`), machine-wide |
+| **OEM data packages (bundled)** | `C:\Program Files\GSE Tech Pro\oem-packages\` | The newest `.gseoem` of each package in `data\oem-packages` (20 heavy/medium-duty families, all tier 0: trouble codes and parameter names for reference). Component `oem_packages`, in the Full and Core types |
+| **OEM package store** | `C:\ProgramData\GseTechPro\oem\` | Created by setup with Modify for Users (every technician account writes it). The app installs the bundled packages here on its next start; installed packages, roll-back versions and the search index live here. Uninstall keeps it |
 | **Database** | `%LOCALAPPDATA%\GseTechPro\gse-tech-pro.db` | Per Windows user, created by the app on first start; setup never writes or deletes it |
 ### Runtime Dependencies
 
@@ -106,6 +108,24 @@ For shops without internet access:
 2. Copy to USB drive and transfer to tablets.
 3. Run the installer as above — it detects the existing installation and upgrades in place.
 
+### OEM Data Package Updates
+
+A new setup carries the newest OEM packages. On the app's next start each technician account's app runs the same
+check (`OemBundledPackageSync`) against the machine-wide store:
+
+- A package the tablet never had is installed. A package in use is upgraded only when the bundled version is newer
+  than every version on the tablet; the replaced version is kept for roll back.
+- A package a technician **removed** is never added back, and a **roll back** is not undone.
+- Every file is checked (hashes, schema, app version range) before anything changes; a bad file is listed in the
+  diagnostic log and the package in use stays as it was.
+
+Between app releases, packages can also be installed by hand from **Setup › OEM Packages › Install from folder…**
+(for example a USB drive with `.gseoem` files).
+
+> **Caveat:** the bundled packages are derived from vendor diagnostic data (NEXIQ ODX/PDX output). Their
+> redistribution rights are unverified, like the Hantek SDK. To ship without them, untick the component or remove the
+> `oem_packages` `[Files]` line from `installer/GSE-Tech-Pro-Setup.iss`.
+
 ## Uninstalling
 
 To uninstall GSE Tech Pro:
@@ -113,7 +133,7 @@ To uninstall GSE Tech Pro:
 - **Via Settings:** Windows Settings → Apps → Installed apps → GSE Tech Pro → Uninstall
 - **Via Control Panel:** Programs and Features → GSE Tech Pro → Uninstall
 
-Uninstall never deletes a technician's database (`%LOCALAPPDATA%\GseTechPro`). It asks whether to remove the default manuals and setup files in `C:\ProgramData\GSE Tech Pro` (default: No). A silent uninstall keeps them.
+Uninstall never deletes a technician's database (`%LOCALAPPDATA%\GseTechPro`) or the installed OEM packages (`C:\ProgramData\GseTechPro\oem`). It asks whether to remove the default manuals and setup files in `C:\ProgramData\GSE Tech Pro` (default: No). A silent uninstall keeps them.
 
 ## Pre-Staging Manuals
 

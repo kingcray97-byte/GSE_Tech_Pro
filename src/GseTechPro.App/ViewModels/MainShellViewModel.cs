@@ -577,6 +577,7 @@ public sealed partial class MainShellViewModel : ObservableObject, IAsyncDisposa
             await DiscoverDevicesAsync();
             await DiscoverScopeDevicesAsync();
             AiState.StartPolling(TimeSpan.FromSeconds(10));
+            _ = SyncBundledOemPackagesAsync(); // packages that ship with setup (background; never throws)
         }
         catch (Exception ex)
         {
