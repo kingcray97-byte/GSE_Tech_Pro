@@ -206,6 +206,15 @@ codes-only package still answers "is P3750 a Paccar code, and what is its numeri
 
 ### Slice 2 outcome — ✅ complete 2026-11-28
 
+**Committed as `ac1a3f2`** — 198 files, 27.1 MB staged (26.8 MB of generated JSON + 1.1 MB of `.gseoem`);
+`.git` grew 15.2 → 17.8 MB because the JSON packs well. `.opencode/agents/tester.md` is deliberately **not**
+in that commit: its only change is the model line the owner set, which is not part of this slice.
+
+**Nit for later:** `core.autocrlf=true`, so a fresh clone checks the generated JSON out with CRLF while the
+packager wrote LF. Nothing breaks — the loader and tests read the `.gseoem` zips, which embed the original
+bytes — but if byte-exact generated files in the tree ever matter, add `data/oem-packages/** -text` to
+`.gitattributes` and re-normalise once.
+
 **What shipped:** 20 new OEM families plus `allison-0.2.0`, 21 `.gseoem` artifacts in
 `data/oem-packages/`. Vehicle makes: Ford 7,648 DTCs, GM 6,074, Chrysler 1,581, PACCAR 1,466,
 Volvo/Mack 1,029, Hino 503, Isuzu 36, International 0/234 PIDs. Component makes: Allison 500 (257 base
