@@ -400,6 +400,12 @@ public sealed class AiServiceLauncher
             args += $" --config \"{LaunchOptions.ConfigPath}\"";
         }
 
+        // Same index the app's package store uses (ADR-016). Windows paths cannot contain '"', so quoting is safe.
+        if (!string.IsNullOrWhiteSpace(LaunchOptions.OemIndexPath))
+        {
+            args += $" --oem-index \"{LaunchOptions.OemIndexPath.Trim()}\"";
+        }
+
         string? logDir = LaunchOptions.LogDirectory;
         if (string.IsNullOrWhiteSpace(logDir))
         {

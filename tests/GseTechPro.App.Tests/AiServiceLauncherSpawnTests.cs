@@ -50,6 +50,36 @@ public sealed class AiServiceLauncherSpawnTests : IDisposable
         Assert.Contains($"--config \"{Path.Combine(_root, "AiService", "config", "config.yaml")}\"", seen.Arguments);
         Assert.True(seen.CreateNoWindow);
         Assert.False(seen.UseShellExecute);
+        Assert.DoesNotContain("--oem-index", seen.Arguments); // not set: the service uses its own fallback
+    }
+
+    [Fact]
+    public async Task Spawn_PassesTheAppsOemIndex_Quoted()
+    {
+        ProcessStartInfo? seen = null;
+        var launcher = NewLauncher(psi =>
+        {
+            seen = psi;
+            return null;
+        });
+        var index = Path.Combine(_root, "OEM packages", "oem-index.db"); // a space, and the file need not exist yet
+        launcher.LaunchOptions.OemIndexPath = index;
+
+        using var client = NewClient(launcher);
+        await launcher.EnsureServiceRunningAsync(client);
+
+        Assert.NotNull(seen);
+        Assert.Contains($"--oem-index \"{index}\"", seen!.Arguments);
+    }
+
+    [Fact]
+    public void OemIndexPath_FromThePackageStore_IsTheRootsIndexFile()
+    {
+        var root = Path.Combine(_root, "oem");
+        using var services = OemPackageServices.Bootstrap(
+            new OemModuleRegistry(), new GseTechPro.Data.VehicleCatalog(), root);
+
+        Assert.Equal(Path.Combine(Path.GetFullPath(root), "oem-index.db"), services.Store!.Index.DatabasePath);
     }
 
     [Fact]

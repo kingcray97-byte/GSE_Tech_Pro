@@ -33,7 +33,11 @@ public partial class App : Application
             new VehicleCatalog(),
             log: message => System.Diagnostics.Debug.WriteLine(message));
         OemModules = OemPackages.Registry;
-        AiLauncher = new AiServiceLauncher();
+        // The AI service reads the same OEM index as the app's package store (ADR-016), including a
+        // GSETECHPRO_OEM_ROOT override. No store (bad package folder): the service uses its own fallback.
+        var aiLaunchOptions = AiServiceLaunchOptions.ResolveDefault();
+        aiLaunchOptions.OemIndexPath = OemPackages.Store?.Index.DatabasePath;
+        AiLauncher = new AiServiceLauncher(launchOptions: aiLaunchOptions);
         AiClient = new AiServiceClient(
             new AiServiceConfig { BaseUrl = AiLauncher.BaseUrl },
             AiLauncher.Token);
