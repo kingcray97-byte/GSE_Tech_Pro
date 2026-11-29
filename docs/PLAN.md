@@ -333,6 +333,13 @@ Slice 3 outcome — ✅ complete 2026-11-29 (reviewer subagent unavailable: prov
 - Not checked: running the setup itself (Program Files / ProgramData, the `users-modify` folder from a second Windows account); the 7220.
 - Open (owner): redistribution rights of the NEXIQ-derived packages (DEPLOYMENT.md caveat), like the Hantek SDK.
 
+## Phase 8 — first-run config and --first-run-wizard ✅ 2026-11-29 (Debug app on the dev PC; setup not run)
+
+- `Services/FirstRunSetup.cs` reads setup's `%ProgramData%\GSE Tech Pro\first-run-config.json` and applies shop name, units, technicians (added, never removed), station devices (noted only) and the update choice, once per technician account per file hash. `data_dir` is not supported and cloud AI stays off; both are reported in the banner.
+- `MainShellViewModel.FirstRun.cs`: `--first-run-wizard` opens a Shop setup dialog pre-filled from the config and the database (Skip still applies setup's values); without the flag an unapplied silent-install config is applied automatically. **Setup › Shop Setup…** reopens the dialog.
+- Checked: 16 new tests (`FirstRunSetupTests`); C# 1377 passed / 0 failed. In the Debug app: the dialog opens with the flag and not without it, Save with no edits changed nothing, and Setup › Shop Setup… works. Dialog buttons are 44 px (`UseTouchButtons` sets the template buttons' height on Opened, because the template swaps the default button to `AccentButtonStyle`); the OEM remove dialog uses it too. Other older dialogs still have 32 px buttons.
+- Not checked: a real setup run writing the file (silent with `/CONFIG`, and interactive), and a second Windows account.
+
 ## Phase 7 — Vision & voice 🟡 In progress (started 2026-11-21)
 
 From `docs/PROMPT.md` (Camera capture and photo annotation; skill 2 multimodal vision; skill 3 voice-first) and `docs/ARCHITECTURE.md` §4 tools
@@ -675,7 +682,7 @@ New `installer\build-installer.ps1` publishes the app and the host to `installer
 - The setup hasn't been run (install, upgrade, uninstall).
 - The pinned GGUF models aren't on the dev PC: the LM Studio copy is Q8_0 + F16 projector, and there's no nomic GGUF.
 - Inno Setup 7.1.1 prints "Non-commercial use only", so the commercial licence is an owner decision.
-- The app doesn't read `first-run-config.json` or handle `--first-run-wizard` (`ui-winui`).
+- ~~The app doesn't read `first-run-config.json` or handle `--first-run-wizard`~~ done 2026-11-29 (see Phase 8 — first-run config above).
 - `docs\Manuals` (264 MB, third-party PDFs, more than the TUG 660-28/600i the component describes) is copied to a folder the app never scans, so redistribution rights and auto-import are open.
 
 ~~**The app does not start the AI service**~~ — stale note: auto-start landed in `fc97833` (`AiServiceLauncher.EnsureServiceRunningAsync`, called from `AiServiceStateService.RefreshOnceAsync`: attach if a service answers, else spawn `{app}\Python\python.exe -m app.main --port --token --config {app}\AiService\config\config.yaml` and wait for `/health`). **Fixed 2026-11-29:** (1) a live service the app owns that missed one health poll (busy CPU, still loading) was treated as stale — the port cleanup killed it and the app started a second one; now the launcher keeps waiting for its own live process, and `SelectStalePids` never picks this app or its own service; (2) the service now goes into a kill-on-close Windows job (`ChildProcessJob`), so it and its `llama-server` children end whenever the app ends, crash or Task Manager kill included (before, the async `Closed` handler could exit before `StopOwnedService` ran). Tests: `AiServiceLauncherSpawnTests` (6: arguments, cooldown, missing layout, no respawn + job membership, stale-PID selection). **Checked on the dev PC (HP Z8):** an installed-style layout (junctions to `ai-service\dist\python-embedded` and `ai-service`) with `GSE_AI_PYTHON`/`GSE_AI_SERVICE_DIR`; the Debug app spawned the service, `/health` answered with the persisted token, and `taskkill /F` on the app ended the service and its children and freed port 8765. **Still open:** run it from a real install; pass `--oem-index` (ADR-016, env/ProgramData default covers it today); the 30 s startup wait is unmeasured on the 7220 (the launcher keeps waiting on later polls, so a slow start is not fatal).

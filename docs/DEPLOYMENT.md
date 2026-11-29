@@ -61,7 +61,7 @@ Create a config file from `installer/config-template.ini` with shop-specific val
 
 Useful extra switches: `/VERYSILENT /SUPPRESSMSGBOXES` (no windows at all), `/LOG="C:\path\setup.log"`, and `/COMPONENTS="app,device_host,ai_service,llama_cpp,llama_cpp\model_lfm3_omni,llama_cpp\model_nomic_embed,manuals_default"` (drop the ones you do not want; `/TYPE=core` installs only the app and device host).
 
-> **Not yet:** the app does not read `first-run-config.json` or handle `--first-run-wizard` yet, so the values are not applied on first start (see PLAN.md, installer notes).
+On each technician account's first start the app applies these values without asking (see "First-Run Setup Wizard" below).
 
 #### USB Deployment Example
 
@@ -82,14 +82,18 @@ Useful extra switches: `/VERYSILENT /SUPPRESSMSGBOXES` (no windows at all), `/LO
 
 ## First-Run Setup Wizard
 
-After installation, the first-run wizard collects:
+After an interactive install, setup starts the app with `--first-run-wizard`, which opens **Shop setup**:
 
 1. **Shop name** — appears on work orders and printouts
-2. **Technician list** — names for the technician dropdown
-3. **Connected devices** — which diagnostic adapters are available at this station
-4. **Unit system preference** — imperial or metric (can be overridden per reading)
+2. **Units** — imperial or metric (can be overridden per reading)
+3. **Technicians** — one per line, for the technician dropdown. Names are only added, never removed.
+4. **Devices** — the adapters setup listed, shown for reference. Pick the default VCI in Settings › Vehicle interfaces once it is connected (device names are not matched automatically).
 
-If a silent install config file was provided, these values are pre-populated and the wizard can be skipped.
+The dialog is pre-filled from `C:\ProgramData\GSE Tech Pro\first-run-config.json` and the app's database. **Skip for now** still applies what IT put in setup. **Setup › Shop Setup…** opens the same dialog later.
+
+After a silent install (no wizard), the app applies `first-run-config.json` on each technician account's first start and says so in the status bar. Each account applies a given file once; a new `/CONFIG` (a changed file) is applied again.
+
+Not applied by the app: `data_dir` (each technician's database stays in their own profile), and `allow_cloud` (cloud AI stays off until an administrator turns it on in Settings › AI service). Both are reported in the status bar. `install_local_model` and `shop_server_url` are used by setup itself.
 
 ## Upgrading
 

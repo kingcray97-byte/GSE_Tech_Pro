@@ -86,6 +86,7 @@
                     <MenuFlyoutItem Text="Scan Tool / VCI Setup…" Click="OnOpenDeviceSetupDialogClick" />
                     <MenuFlyoutItem Text="Find 32-bit Devices" Click="OnDiscoverDevicesClick" />
                     <MenuFlyoutItem Text="OEM Packages…" Tag="OemPackages" Click="OnToolbarButtonClick" />
+                    <MenuFlyoutItem Text="Shop Setup…" Command="{x:Bind ViewModel.OpenShopSetupCommand}" />
                     <MenuFlyoutSeparator />
                     <MenuFlyoutItem Text="AI Service…" Tag="Settings" Click="OnToolbarButtonClick" />
                     <MenuFlyoutItem Text="Settings…" Tag="Settings" Click="OnToolbarButtonClick" />

@@ -4,6 +4,7 @@ using GseTechPro.Core.Contracts;
 using GseTechPro.Data;
 using GseTechPro.Devices;
 using GseTechPro.Devices.Abstractions;
+using GseTechPro.App.ViewModels;
 using GseTechPro.Scope;
 using Microsoft.UI.Xaml;
 
@@ -63,6 +64,7 @@ public partial class App : Application
     {
         _window = new MainWindow(DataServices, AdapterFactory, AiClient, AiLauncher, ScopeDeviceFactory, OemModules, OemPackages);
         _window.Activate();
-        await _window.InitializeShellAsync();
+        // After an interactive install setup starts the app with --first-run-wizard (installer [Run]).
+        await _window.InitializeShellAsync(MainShellViewModel.WantsFirstRunWizard(Environment.GetCommandLineArgs()));
     }
 }

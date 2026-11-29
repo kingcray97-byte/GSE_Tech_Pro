@@ -67,6 +67,7 @@ public sealed partial class MainWindow : Window
         ViewModel.PickOemPackageFilesAsync = PickOemPackageFilesAsync;
         ViewModel.PickOemPackageFolderAsync = PickOemPackageFolderAsync;
         ViewModel.ConfirmRemoveOemPackageAsync = ConfirmRemoveOemPackageAsync;
+        ViewModel.ShowFirstRunWizardAsync = ShowFirstRunWizardAsync;
         ViewModel.ConfirmRemoveManualAsync = ConfirmRemoveManualAsync;
         ViewModel.ConfirmDeletePhotoAsync = ConfirmDeletePhotoAsync;
         HookAnnotationSurface();
@@ -206,7 +207,42 @@ public sealed partial class MainWindow : Window
             DefaultButton = ContentDialogButton.Close,
             XamlRoot = RootGrid.XamlRoot,
         };
+        UseTouchButtons(dialog);
         return await dialog.ShowAsync() == ContentDialogResult.Primary;
+    }
+
+    /// <summary>
+    /// ContentDialog's own buttons are 32 px tall; this makes them at least 44 px (AGENTS.md rule 8, gloves).
+    /// A style is not enough: the dialog's template swaps the default button to AccentButtonStyle in a visual
+    /// state, so the height is set locally on the template's buttons once the dialog has opened.
+    /// </summary>
+    private static void UseTouchButtons(ContentDialog dialog)
+    {
+        var minTouch = (double)Application.Current.Resources["MinTouchSize"];
+        dialog.Opened += (sender, _) =>
+        {
+            foreach (var name in new[] { "PrimaryButton", "SecondaryButton", "CloseButton" })
+            {
+                if (FindDescendant<Button>(sender, name) is { } button)
+                    button.MinHeight = minTouch;
+            }
+        };
+    }
+
+    /// <summary>First element of type <typeparamref name="T"/> named <paramref name="name"/> under <paramref name="root"/>.</summary>
+    private static T? FindDescendant<T>(DependencyObject root, string name) where T : FrameworkElement
+    {
+        var count = Microsoft.UI.Xaml.Media.VisualTreeHelper.GetChildrenCount(root);
+        for (var i = 0; i < count; i++)
+        {
+            var child = Microsoft.UI.Xaml.Media.VisualTreeHelper.GetChild(root, i);
+            if (child is T match && match.Name == name)
+                return match;
+            if (FindDescendant<T>(child, name) is { } found)
+                return found;
+        }
+
+        return null;
     }
 
     private void OnOemCodeSearchKeyDown(object sender, KeyRoutedEventArgs e)
@@ -297,10 +333,88 @@ public sealed partial class MainWindow : Window
     public MainShellViewModel ViewModel { get; }
 
     /// <summary>Initializes the shell, then opens the Home screen (same as the toolbar's Home button).</summary>
-    public async Task InitializeShellAsync()
+    public async Task InitializeShellAsync(bool firstRunWizard = false)
     {
         await ViewModel.InitializeAsync();
         ViewModel.SelectToolbarAction("Home");
+        await ViewModel.RunFirstRunAsync(firstRunWizard);
+    }
+
+    /// <summary>
+    /// First-run / Setup › Shop setup dialog: shop name, units, technicians (one per line), and the devices setup
+    /// listed. Save = true, Skip = false. Built in code; every control is at least 44 px for gloves.
+    /// </summary>
+    private async Task<bool> ShowFirstRunWizardAsync(FirstRunWizardModel model)
+    {
+        if (RootGrid.XamlRoot is null)
+        {
+            var loaded = new TaskCompletionSource();
+            RoutedEventHandler? handler = null;
+            handler = (_, _) => { RootGrid.Loaded -= handler; loaded.TrySetResult(); };
+            RootGrid.Loaded += handler;
+            if (RootGrid.XamlRoot is null)
+                await loaded.Task;
+        }
+
+        var minTouch = (double)Application.Current.Resources["MinTouchSize"];
+        var shop = new TextBox
+        {
+            Header = "Shop name (shown on work orders)",
+            Text = model.ShopName,
+            PlaceholderText = "For example: Station 3 GSE shop",
+            MinHeight = minTouch,
+            MaxLength = FirstRunSetupService.MaxNameLength,
+        };
+        var metric = new ToggleSwitch
+        {
+            Header = "Units",
+            OffContent = "Imperial (psi, °F, mph)",
+            OnContent = "Metric (bar, °C, km/h)",
+            IsOn = model.IsMetric,
+            MinHeight = minTouch,
+        };
+        var techs = new TextBox
+        {
+            Header = "Technicians (one per line; names already listed are kept)",
+            Text = model.TechniciansText,
+            AcceptsReturn = true,
+            TextWrapping = TextWrapping.Wrap,
+            MinHeight = minTouch * 3,
+            MaxHeight = 220,
+        };
+        ScrollViewer.SetVerticalScrollBarVisibility(techs, ScrollBarVisibility.Auto);
+
+        var panel = new StackPanel { Spacing = 14, MinWidth = 460 };
+        panel.Children.Add(new TextBlock
+        {
+            Text = "Set up this tablet for your shop. You can change this later in Setup › Shop setup.",
+            TextWrapping = TextWrapping.Wrap,
+        });
+        panel.Children.Add(shop);
+        panel.Children.Add(metric);
+        panel.Children.Add(techs);
+        panel.Children.Add(new TextBlock { Text = model.DevicesText, TextWrapping = TextWrapping.Wrap, Opacity = 0.8 });
+        if (model.HasNotes)
+            panel.Children.Add(new TextBlock { Text = model.NotesText, TextWrapping = TextWrapping.Wrap, FontWeight = Microsoft.UI.Text.FontWeights.SemiBold });
+
+        var dialog = new ContentDialog
+        {
+            Title = "Shop setup",
+            Content = new ScrollViewer { Content = panel, VerticalScrollBarVisibility = ScrollBarVisibility.Auto },
+            PrimaryButtonText = "Save",
+            CloseButtonText = "Skip for now",
+            DefaultButton = ContentDialogButton.Primary,
+            XamlRoot = RootGrid.XamlRoot,
+        };
+        UseTouchButtons(dialog);
+        if (await dialog.ShowAsync() != ContentDialogResult.Primary)
+            return false;
+
+        model.ShopName = shop.Text;
+        model.IsMetric = metric.IsOn;
+        // A WinUI TextBox uses '\r' for its line breaks; the model splits on '\n'.
+        model.TechniciansText = techs.Text.Replace("\r\n", "\n").Replace('\r', '\n');
+        return true;
     }
 
     private async void OnMainWindowClosed(object sender, WindowEventArgs args)
