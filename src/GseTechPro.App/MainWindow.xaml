@@ -727,8 +727,9 @@
                                     <TextBlock Grid.Column="5" Text="DTC Type / Status" FontWeight="Bold" HorizontalAlignment="Right" />
                                 </Grid>
 
-                                <!-- Empty State when not connected -->
-                                <TextBlock Text="No DTCs loaded. Click 'Connect' above to read J1939, J1708, or OBD II trouble codes and enrich against dtc_library."
+                                <!-- Empty state: "not read yet" before a read, "no codes found" after one -->
+                                <TextBlock Text="{x:Bind ViewModel.NoDtcsMessage, Mode=OneWay}"
+                                           TextWrapping="Wrap"
                                            Padding="14,16"
                                            Foreground="{ThemeResource AppTextSecondaryBrush}"
                                            Visibility="{x:Bind ViewModel.NoDtcsVisibility, Mode=OneWay}" />

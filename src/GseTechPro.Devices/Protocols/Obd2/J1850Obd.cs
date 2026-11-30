@@ -103,16 +103,18 @@ public static class J1850Obd
     }
 
     /// <summary>
-    /// Decodes mode $03 replies on J1850. Each message is <c>43</c> plus up to three 2-byte DTCs with
-    /// no count byte (unlike CAN); <c>00 00</c> pads unused slots.
+    /// Decodes mode $03 (stored) or $07 (pending) replies on J1850 and K-line. Each message is <c>43</c>
+    /// (or <c>47</c>) plus up to three 2-byte DTCs with no count byte (unlike CAN); <c>00 00</c> pads
+    /// unused slots.
     /// </summary>
-    public static IReadOnlyList<DtcReadout> DecodeDtcs(IEnumerable<Obd2Response> responses)
+    public static IReadOnlyList<DtcReadout> DecodeDtcs(IEnumerable<Obd2Response> responses, byte mode = Obd2Decoder.Mode03)
     {
+        var responseService = Obd2Decoder.ResponseService(mode);
         var codes = new List<string>();
         foreach (var response in responses)
         {
             var p = response.Payload;
-            if (p.Length < 3 || p[0] != 0x43)
+            if (p.Length < 3 || p[0] != responseService)
                 continue;
             for (var i = 1; i + 1 < p.Length; i += 2)
             {
@@ -124,13 +126,14 @@ public static class J1850Obd
             }
         }
 
-        return codes.Select(static code => new DtcReadout
+        var status = Obd2Decoder.StatusForDtcMode(mode);
+        return codes.Select(code => new DtcReadout
         {
             Code = code,
             Protocol = ProtocolType.OBD2,
             Spn = null,
             Fmi = null,
-            Status = DtcStatus.Active, // mode $03 reports confirmed DTCs
+            Status = status,
             IsSimulated = false,
         }).ToArray();
     }

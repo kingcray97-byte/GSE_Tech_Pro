@@ -57,7 +57,7 @@ public static class Obd2DtcCodec
 
 /// <summary>
 /// OBD-II (SAE J1979 / ISO 15031-5) request/response decoding: mode $01 live data, mode $02 freeze
-/// frame (same PID scaling), mode $03 DTC read, mode $04 clear, and mode $09 VIN. PID byte→value
+/// frame (same PID scaling), mode $03 stored DTCs, mode $04 clear, mode $07 pending DTCs, and mode $09 VIN. PID byte→value
 /// scalings are from SAE J1979 Annex B / ISO 15031-5 (Standard PIDs).
 /// </summary>
 public static class Obd2Decoder
@@ -66,6 +66,7 @@ public static class Obd2Decoder
     public const byte Mode02 = 0x02; // freeze frame data
     public const byte Mode03 = 0x03; // emission-related DTCs
     public const byte Mode04 = 0x04; // clear/erase DTCs
+    public const byte Mode07 = 0x07; // pending DTCs (detected during the current or last drive cycle)
     public const byte Mode09 = 0x09; // vehicle information
 
     /// <summary>The response service byte for a request service (request + 0x40).</summary>
@@ -74,15 +75,30 @@ public static class Obd2Decoder
     /// <summary>Builds a mode request frame: <c>[mode, pid]</c>.</summary>
     public static byte[] BuildRequest(byte mode, byte pid) => new[] { mode, pid };
 
-    /// <summary>Builds a mode $03 (read DTCs) or mode $04 (clear) request frame.</summary>
+    /// <summary>Builds a mode $03/$07 (read DTCs) or mode $04 (clear) request frame.</summary>
     public static byte[] BuildRequest(byte mode) => new[] { mode };
 
     /// <summary>
     /// Decodes a mode $03 response (<c>0x43 [count] [DTC 2-byte pairs…]</c>) into DtcReadouts.
     /// </summary>
-    public static IReadOnlyList<DtcReadout> DecodeMode03Response(ReadOnlySpan<byte> response)
+    public static IReadOnlyList<DtcReadout> DecodeMode03Response(ReadOnlySpan<byte> response) =>
+        DecodeDtcResponse(response, Mode03);
+
+    /// <summary>
+    /// Decodes a mode $07 response (<c>0x47 [count] [DTC 2-byte pairs…]</c>) into pending DtcReadouts.
+    /// </summary>
+    public static IReadOnlyList<DtcReadout> DecodeMode07Response(ReadOnlySpan<byte> response) =>
+        DecodeDtcResponse(response, Mode07);
+
+    /// <summary>The DTC status a DTC read mode reports: $07 = pending, otherwise confirmed (active).</summary>
+    public static DtcStatus StatusForDtcMode(byte mode) => mode == Mode07 ? DtcStatus.Pending : DtcStatus.Active;
+
+    /// <summary>
+    /// Decodes a CAN (ISO 15765-4) mode $03/$07 response: <c>[0x43|0x47] [count] [DTC 2-byte pairs…]</c>.
+    /// </summary>
+    public static IReadOnlyList<DtcReadout> DecodeDtcResponse(ReadOnlySpan<byte> response, byte mode)
     {
-        if (response.Length < 2 || response[0] != ResponseService(Mode03))
+        if (response.Length < 2 || response[0] != ResponseService(mode))
             return Array.Empty<DtcReadout>();
 
         var count = response[1];
@@ -99,7 +115,7 @@ public static class Obd2Decoder
                 Protocol = ProtocolType.OBD2,
                 Spn = null,
                 Fmi = null,
-                Status = DtcStatus.Active, // mode $03 reports confirmed (active) DTCs
+                Status = StatusForDtcMode(mode),
                 IsSimulated = false,
             };
         }
