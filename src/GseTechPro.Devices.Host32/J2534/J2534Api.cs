@@ -26,8 +26,8 @@ public static class J2534TxFlags
     public const uint Iso15765AddrType = 0x00000080;
     /// <summary>29-bit CAN identifier (J1939): bit #8 in Table 11.</summary>
     public const uint Can29BitId = 0x00000100;
-    /// <summary>Allow both 11-bit and 29-bit CAN identifiers on a channel (Table 9).</summary>
-    public const uint CanIdBoth = 0x00000200;
+    /// <summary>PassThruConnect flag: allow both 11-bit and 29-bit CAN identifiers (Table 9).</summary>
+    public const uint CanIdBoth = 0x00000800;
 }
 
 /// <summary>Published SAE J2534-1 receive-status flags (PASSTHRU_MSG.RxStatus), Table 10.</summary>
@@ -35,11 +35,35 @@ public static class J2534RxStatus
 {
     /// <summary>0x00010000 set = received message; clear = transmitted.</summary>
     public const uint RxMsg = 0x00010000;
+    /// <summary>TX_MSG_TYPE: set on a loopback echo of a message this tool transmitted.</summary>
+    public const uint TxMsgType = 0x00000001;
+    /// <summary>TX_DONE / TX_INDICATION: a transmit confirmation, not bus data.</summary>
+    public const uint TxDone = 0x00000008;
     public const uint Iso15765FirstFrame = 0x02000000;
     public const uint Iso15765ConsecutiveFrame = 0x04000000;
     public const uint StartOfMessage = 0x00800000;
     /// <summary>29-bit CAN identifier (J1939): bit #8 in Table 10.</summary>
     public const uint Can29BitId = 0x00000100;
+}
+
+/// <summary>Published SAE J2534-1 PassThruIoctl ids.</summary>
+public static class J2534Ioctl
+{
+    public const uint GetConfig = 0x01;
+    public const uint SetConfig = 0x02;
+    /// <summary>Battery voltage on DLC pin 16, in millivolts (device id, not channel id).</summary>
+    public const uint ReadVbatt = 0x03;
+    public const uint ClearRxBuffer = 0x08;
+    public const uint AddToFunctMsgLookupTable = 0x0C;
+}
+
+/// <summary>Published SAE J2534-1 configuration parameter ids (SCONFIG.Parameter).</summary>
+public static class J2534ConfigParam
+{
+    public const uint DataRate = 0x01;
+    public const uint Loopback = 0x03;
+    /// <summary>The tool's own node address on J1850 PWM (it acknowledges frames sent to it).</summary>
+    public const uint NodeAddress = 0x04;
 }
 
 /// <summary>Published SAE J2534-1 message filter types.</summary>
@@ -143,13 +167,14 @@ public sealed class J2534PassThru : IDisposable
     private readonly PassThruStopMsgFilterDelegate _stopFilter;
     private readonly PassThruReadVersionDelegate _readVersion;
     private readonly PassThruGetLastErrorDelegate _getLastError;
+    private readonly PassThruIoctlDelegate _ioctl;
 
     private J2534PassThru(nint handle,
         PassThruOpenDelegate open, PassThruCloseDelegate close, PassThruConnectDelegate connect,
         PassThruDisconnectDelegate disconnect, PassThruReadMsgsDelegate readMsgs,
         PassThruWriteMsgsDelegate writeMsgs, PassThruStartMsgFilterDelegate startFilter,
         PassThruStopMsgFilterDelegate stopFilter, PassThruReadVersionDelegate readVersion,
-        PassThruGetLastErrorDelegate getLastError)
+        PassThruGetLastErrorDelegate getLastError, PassThruIoctlDelegate ioctl)
     {
         _handle = handle;
         _open = open;
@@ -162,6 +187,7 @@ public sealed class J2534PassThru : IDisposable
         _stopFilter = stopFilter;
         _readVersion = readVersion;
         _getLastError = getLastError;
+        _ioctl = ioctl;
     }
 
     /// <summary>Loads a vendor J2534 DLL and resolves the published pass-thru entry points.</summary>
@@ -183,7 +209,8 @@ public sealed class J2534PassThru : IDisposable
                 Resolve<PassThruStartMsgFilterDelegate>(handle, "PassThruStartMsgFilter"),
                 Resolve<PassThruStopMsgFilterDelegate>(handle, "PassThruStopMsgFilter"),
                 Resolve<PassThruReadVersionDelegate>(handle, "PassThruReadVersion"),
-                Resolve<PassThruGetLastErrorDelegate>(handle, "PassThruGetLastError"));
+                Resolve<PassThruGetLastErrorDelegate>(handle, "PassThruGetLastError"),
+                Resolve<PassThruIoctlDelegate>(handle, "PassThruIoctl"));
         }
         catch
         {
@@ -241,7 +268,12 @@ public sealed class J2534PassThru : IDisposable
 
         var numMsgs = maxCount;
         var status = _readMsgs(channelId, messages, ref numMsgs, timeoutMs);
+        // "Nothing arrived yet" is a normal result, not a failure: drivers report it as
+        // ERR_BUFFER_EMPTY, or ERR_TIMEOUT with fewer messages than asked for (J2534-1 §7.3.5).
+        if (status is J2534Status.ErrBufferEmpty or J2534Status.ErrTimeout)
+            status = J2534Status.StatusNoerror;
         ThrowOnError(status, "PassThruReadMsgs");
+        numMsgs = Math.Min(numMsgs, maxCount);
 
         var result = new PassThruMsg[numMsgs];
         for (var i = 0; i < numMsgs; i++)
@@ -258,12 +290,110 @@ public sealed class J2534PassThru : IDisposable
         ThrowOnError(status, "PassThruWriteMsgs");
     }
 
-    /// <summary>PassThruStartMsgFilter (no mask/pattern/flow-control: pass all). Returns a filter id.</summary>
-    public uint StartPassFilter(uint channelId)
+    /// <summary>
+    /// PassThruStartMsgFilter with a PASS_FILTER whose mask and pattern are all zero, so every CAN
+    /// frame is received. A J2534 channel receives nothing until a filter is set (J2534-1 §7.3.7),
+    /// and drivers reject null mask/pattern pointers, so both messages are always supplied.
+    /// </summary>
+    /// <param name="channelId">The connected channel.</param>
+    /// <param name="protocolId">The channel's protocol (e.g. <see cref="J2534Protocol.Can"/>).</param>
+    /// <param name="txFlags">The channel's id flags (<see cref="J2534TxFlags.Can29BitId"/> for J1939).</param>
+    /// <param name="dataSize">Mask/pattern length: 4 (the CAN id) on CAN, 1–12 header bytes on J1850.</param>
+    public uint StartPassAllFilter(uint channelId, uint protocolId, uint txFlags, uint dataSize = 4)
     {
-        var status = _startFilter(channelId, J2534FilterType.PassFilter, IntPtr.Zero, IntPtr.Zero, IntPtr.Zero, out var filterId);
-        ThrowOnError(status, "PassThruStartMsgFilter");
-        return filterId;
+        var mask = PassThruMsg.Create();
+        mask.ProtocolID = protocolId;
+        mask.TxFlags = txFlags;
+        mask.DataSize = dataSize; // all-zero bytes: compare nothing
+        var pattern = mask;
+        pattern.Data = new byte[4128];
+
+        var size = Marshal.SizeOf<PassThruMsg>();
+        var maskPtr = Marshal.AllocHGlobal(size);
+        var patternPtr = Marshal.AllocHGlobal(size);
+        try
+        {
+            Marshal.StructureToPtr(mask, maskPtr, false);
+            Marshal.StructureToPtr(pattern, patternPtr, false);
+            var status = _startFilter(channelId, J2534FilterType.PassFilter, maskPtr, patternPtr, IntPtr.Zero, out var filterId);
+            ThrowOnError(status, "PassThruStartMsgFilter");
+            return filterId;
+        }
+        finally
+        {
+            Marshal.FreeHGlobal(maskPtr);
+            Marshal.FreeHGlobal(patternPtr);
+        }
+    }
+
+    /// <summary>PassThruIoctl SET_CONFIG with one or more parameter/value pairs.</summary>
+    public void SetConfig(uint channelId, params (uint Parameter, uint Value)[] values)
+    {
+        var size = Marshal.SizeOf<SConfig>();
+        var items = Marshal.AllocHGlobal(size * values.Length);
+        var list = Marshal.AllocHGlobal(Marshal.SizeOf<SConfigList>());
+        try
+        {
+            for (var i = 0; i < values.Length; i++)
+                Marshal.StructureToPtr(new SConfig { Parameter = values[i].Parameter, Value = values[i].Value }, items + i * size, false);
+            Marshal.StructureToPtr(new SConfigList { NumOfParams = (uint)values.Length, ConfigPtr = items }, list, false);
+            ThrowOnError(_ioctl(channelId, J2534Ioctl.SetConfig, list, IntPtr.Zero), "PassThruIoctl(SET_CONFIG)");
+        }
+        finally
+        {
+            Marshal.FreeHGlobal(list);
+            Marshal.FreeHGlobal(items);
+        }
+    }
+
+    /// <summary>
+    /// PassThruIoctl ADD_TO_FUNCT_MSG_LOOKUP_TABLE: on J1850 PWM the interface only receives (and
+    /// acknowledges) frames sent to functional addresses in this table.
+    /// </summary>
+    public void AddToFunctionalLookupTable(uint channelId, params byte[] addresses)
+    {
+        var bytes = Marshal.AllocHGlobal(addresses.Length);
+        var array = Marshal.AllocHGlobal(IntPtr.Size * 2);
+        try
+        {
+            Marshal.Copy(addresses, 0, bytes, addresses.Length);
+            // SBYTE_ARRAY { unsigned long NumOfBytes; unsigned char* BytePtr; }
+            Marshal.WriteInt32(array, addresses.Length);
+            Marshal.WriteIntPtr(array, IntPtr.Size, bytes);
+            ThrowOnError(_ioctl(channelId, J2534Ioctl.AddToFunctMsgLookupTable, array, IntPtr.Zero), "PassThruIoctl(ADD_TO_FUNCT_MSG_LOOKUP_TABLE)");
+        }
+        finally
+        {
+            Marshal.FreeHGlobal(array);
+            Marshal.FreeHGlobal(bytes);
+        }
+    }
+
+    /// <summary>PassThruIoctl CLEAR_RX_BUFFER (best effort: some drivers do not support it).</summary>
+    public void TryClearReceiveBuffer(uint channelId) =>
+        _ = _ioctl(channelId, J2534Ioctl.ClearRxBuffer, IntPtr.Zero, IntPtr.Zero);
+
+    /// <summary>
+    /// PassThruIoctl READ_VBATT: the battery voltage the interface sees on DLC pin 16, in volts, or
+    /// null when the driver cannot report it.
+    /// </summary>
+    public double? TryReadBatteryVolts(uint deviceId)
+    {
+        var output = Marshal.AllocHGlobal(sizeof(uint));
+        try
+        {
+            Marshal.WriteInt32(output, 0);
+            var status = _ioctl(deviceId, J2534Ioctl.ReadVbatt, IntPtr.Zero, output);
+            return status == J2534Status.StatusNoerror ? (uint)Marshal.ReadInt32(output) / 1000.0 : null;
+        }
+        catch
+        {
+            return null;
+        }
+        finally
+        {
+            Marshal.FreeHGlobal(output);
+        }
     }
 
     /// <summary>PassThruStopMsgFilter.</summary>
@@ -301,11 +431,17 @@ public sealed class J2534PassThru : IDisposable
         return System.Text.Encoding.ASCII.GetString(buffer, 0, length).TrimEnd('\0');
     }
 
-    private static void ThrowOnError(int status, string operation)
+    private void ThrowOnError(int status, string operation)
     {
         if (status == J2534Status.StatusNoerror)
             return;
-        throw new J2534Exception(status, $"{operation} failed with J2534 status 0x{status:X2}.");
+
+        // The driver's own description (e.g. "Device not connected") is far more useful to a
+        // technician than the bare status code.
+        string detail;
+        try { detail = GetLastError(); } catch { detail = ""; }
+        var suffix = string.IsNullOrWhiteSpace(detail) ? "" : $": {detail}";
+        throw new J2534Exception(status, $"{operation} failed with J2534 status 0x{status:X2}{suffix}.");
     }
 
     private static T Resolve<T>(nint handle, string name) where T : Delegate
@@ -348,6 +484,9 @@ public sealed class J2534PassThru : IDisposable
 
     [UnmanagedFunctionPointer(CallingConvention.StdCall)]
     private delegate int PassThruGetLastErrorDelegate([Out] byte[] errorDescription);
+
+    [UnmanagedFunctionPointer(CallingConvention.StdCall)]
+    private delegate int PassThruIoctlDelegate(uint channelId, uint ioctlId, IntPtr input, IntPtr output);
 
     #endregion
 }

@@ -35,6 +35,12 @@ public sealed class J2534DiagnosticAdapter : IDiagnosticAdapter, IRawChannelSour
     private bool _connected;
     private bool _released;
 
+    /// <summary>The OBD-II physical layer the vehicle answered on (OBD2 mode only).</summary>
+    private J2534ObdLink? _obdLink;
+
+    /// <summary>One request on the bus at a time, so concurrent calls never steal each other's replies.</summary>
+    private readonly SemaphoreSlim _bus = new(1, 1);
+
     private static readonly ProtocolType[] Supported = { ProtocolType.J1939, ProtocolType.J1708, ProtocolType.OBD2, ProtocolType.UDS };
 
     private static readonly Dictionary<ProtocolType, (uint RequestId, uint ResponseId, bool Extended)> DefaultCanIds = new()
@@ -70,6 +76,9 @@ public sealed class J2534DiagnosticAdapter : IDiagnosticAdapter, IRawChannelSour
         if (_connected)
             return Task.CompletedTask;
 
+        if (_protocol == ProtocolType.OBD2)
+            return ConnectObd2Async(cancellationToken);
+
         var (protocolId, flags, baudrate) = MapProtocol(_protocol);
         _deviceId = _passThru.OpenDevice();
         try
@@ -84,16 +93,115 @@ public sealed class J2534DiagnosticAdapter : IDiagnosticAdapter, IRawChannelSour
 
         try
         {
-            _passThru.StartPassFilter(_channelId);
+            // Without a filter a J2534 channel receives nothing at all, so this is not optional.
+            _passThru.StartPassAllFilter(_channelId, protocolId, flags);
         }
-        catch (J2534Exception)
+        catch
         {
-            // Filtering is best-effort; some devices reject an empty pass filter. Continue without it.
+            try { _passThru.Disconnect(_channelId); } catch { }
+            try { _passThru.CloseDevice(_deviceId); } catch { }
+            throw;
         }
 
         _transport.Reset();
         _connected = true;
         return Task.CompletedTask;
+    }
+
+    /// <summary>
+    /// OBD-II protocol detection (SAE J1979 / ISO 15031-5): tries CAN, then J1850 PWM, then J1850 VPW,
+    /// and keeps the first one on which the vehicle answers "mode $01 PID $00". Each attempt is
+    /// read-only. The vehicle decides the protocol, so the technician never has to pick it.
+    /// </summary>
+    private async Task ConnectObd2Async(CancellationToken cancellationToken)
+    {
+        _deviceId = _passThru.OpenDevice();
+        var attempts = new List<string>();
+        var probe = Obd2Decoder.BuildRequest(Obd2Decoder.Mode01, 0x00);
+        var openers = new (string Name, Func<J2534ObdLink> Open)[]
+        {
+            ("CAN (ISO 15765)", OpenCanLink),
+            ("J1850 PWM", () => OpenJ1850Link(J1850Variant.Pwm)),
+            ("J1850 VPW", () => OpenJ1850Link(J1850Variant.Vpw)),
+        };
+
+        foreach (var (name, open) in openers)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            J2534ObdLink? link = null;
+            try
+            {
+                link = open();
+                var replies = await link.RequestAsync(probe, cancellationToken).ConfigureAwait(false);
+                if (replies.Any(static r => r.Payload.Length >= 2 && r.Payload[0] == 0x41))
+                {
+                    _obdLink = link;
+                    _channelId = link.ChannelId;
+                    _connected = true;
+                    Console.WriteLine($"[Host32] J2534 OBD-II: vehicle answered on {name}.");
+                    return;
+                }
+                attempts.Add($"{name}: no reply");
+            }
+            catch (J2534Exception ex)
+            {
+                attempts.Add($"{name}: {ex.Message}");
+            }
+
+            if (link is not null)
+                try { _passThru.Disconnect(link.ChannelId); } catch { }
+        }
+
+        var battery = _passThru.TryReadBatteryVolts(_deviceId);
+        try { _passThru.CloseDevice(_deviceId); } catch { }
+
+        var power = battery switch
+        {
+            null => "",
+            < 8.0 => $" The interface sees only {battery:0.0} V on DLC pin 16: check the cable is seated.",
+            _ => $" Battery at the DLC: {battery:0.0} V.",
+        };
+        throw new HostIpcException(HostErrorCodes.DeviceError,
+            $"No OBD-II reply on CAN, J1850 PWM or J1850 VPW. Turn the ignition ON (engine off is fine) and check the cable.{power} Tried: {string.Join("; ", attempts)}.");
+    }
+
+    private J2534ObdLink OpenCanLink()
+    {
+        var channel = _passThru.Connect(_deviceId, J2534Protocol.Can, 0, 500_000);
+        try
+        {
+            _passThru.StartPassAllFilter(channel, J2534Protocol.Can, 0);
+        }
+        catch
+        {
+            try { _passThru.Disconnect(channel); } catch { }
+            throw;
+        }
+        return new J2534CanObdLink(_passThru, channel);
+    }
+
+    private J2534ObdLink OpenJ1850Link(J1850Variant variant)
+    {
+        var protocolId = variant == J1850Variant.Pwm ? J2534Protocol.J1850Pwm : J2534Protocol.J1850Vpw;
+        var baud = variant == J1850Variant.Pwm ? 41_600u : 10_400u;
+        var channel = _passThru.Connect(_deviceId, protocolId, 0, baud);
+        try
+        {
+            if (variant == J1850Variant.Pwm)
+            {
+                // PWM frames are acknowledged in-frame: the interface must know its own node address
+                // and the functional address the ECUs answer to, or it never receives the replies.
+                _passThru.SetConfig(channel, (J2534ConfigParam.NodeAddress, J1850Obd.ToolAddress));
+                _passThru.AddToFunctionalLookupTable(channel, J1850Obd.ResponseTarget);
+            }
+            _passThru.StartPassAllFilter(channel, protocolId, 0, dataSize: J1850Obd.HeaderLength);
+        }
+        catch
+        {
+            try { _passThru.Disconnect(channel); } catch { }
+            throw;
+        }
+        return new J2534J1850ObdLink(_passThru, channel, variant);
     }
 
     public async Task DisconnectAsync()
@@ -117,7 +225,10 @@ public sealed class J2534DiagnosticAdapter : IDiagnosticAdapter, IRawChannelSour
         _passThru.Dispose(); // unloads the vendor DLL (adapter is single-use: connect → disconnect)
     }
 
-    public async Task<IReadOnlyList<DtcReadout>> ReadDTCsAsync(CancellationToken cancellationToken = default)
+    public Task<IReadOnlyList<DtcReadout>> ReadDTCsAsync(CancellationToken cancellationToken = default) =>
+        OnBusAsync(() => ReadDTCsCoreAsync(cancellationToken), cancellationToken);
+
+    private async Task<IReadOnlyList<DtcReadout>> ReadDTCsCoreAsync(CancellationToken cancellationToken)
     {
         EnsureConnected();
         return _protocol switch
@@ -132,6 +243,11 @@ public sealed class J2534DiagnosticAdapter : IDiagnosticAdapter, IRawChannelSour
     public async Task ClearDTCsAsync(ClearDTCsParams request, CancellationToken cancellationToken = default)
     {
         DtcClearGuard.RequireConfirmed(request);
+        await OnBusAsync(async () => { await ClearDTCsCoreAsync(cancellationToken).ConfigureAwait(false); return true; }, cancellationToken).ConfigureAwait(false);
+    }
+
+    private async Task ClearDTCsCoreAsync(CancellationToken cancellationToken)
+    {
         EnsureConnected();
         switch (_protocol)
         {
@@ -139,7 +255,7 @@ public sealed class J2534DiagnosticAdapter : IDiagnosticAdapter, IRawChannelSour
                 await SendJ1939Async(J1939Pgn.Dm11, J1939Dm11.Encode(), cancellationToken).ConfigureAwait(false);
                 break;
             case ProtocolType.OBD2:
-                await SendAndDrainAsync(Obd2Decoder.BuildRequest(Obd2Decoder.Mode04), cancellationToken).ConfigureAwait(false);
+                _ = await ObdLink.RequestAsync(Obd2Decoder.BuildRequest(Obd2Decoder.Mode04), cancellationToken).ConfigureAwait(false);
                 break;
             case ProtocolType.UDS:
                 await SendAndDrainAsync(UdsDecoder.EncodeClearDiagnosticInformation(), cancellationToken).ConfigureAwait(false);
@@ -149,7 +265,10 @@ public sealed class J2534DiagnosticAdapter : IDiagnosticAdapter, IRawChannelSour
         }
     }
 
-    public async Task<IReadOnlyList<PidValue>> ReadLiveDataAsync(IReadOnlyList<string> pidNames, CancellationToken cancellationToken = default)
+    public Task<IReadOnlyList<PidValue>> ReadLiveDataAsync(IReadOnlyList<string> pidNames, CancellationToken cancellationToken = default) =>
+        OnBusAsync(() => ReadLiveDataCoreAsync(cancellationToken), cancellationToken);
+
+    private async Task<IReadOnlyList<PidValue>> ReadLiveDataCoreAsync(CancellationToken cancellationToken)
     {
         EnsureConnected();
         return _protocol switch
@@ -160,7 +279,10 @@ public sealed class J2534DiagnosticAdapter : IDiagnosticAdapter, IRawChannelSour
         };
     }
 
-    public async Task<FreezeFrameData?> ReadFreezeFrameAsync(CancellationToken cancellationToken = default)
+    public Task<FreezeFrameData?> ReadFreezeFrameAsync(CancellationToken cancellationToken = default) =>
+        OnBusAsync(() => ReadFreezeFrameCoreAsync(cancellationToken), cancellationToken);
+
+    private async Task<FreezeFrameData?> ReadFreezeFrameCoreAsync(CancellationToken cancellationToken)
     {
         EnsureConnected();
         if (_protocol != ProtocolType.OBD2)
@@ -171,21 +293,61 @@ public sealed class J2534DiagnosticAdapter : IDiagnosticAdapter, IRawChannelSour
         return new FreezeFrameData { CapturedAt = Clock.UtcNow, Pids = values };
     }
 
-    public async Task<VehicleInfo> GetVehicleInfoAsync(CancellationToken cancellationToken = default)
+    public Task<VehicleInfo> GetVehicleInfoAsync(CancellationToken cancellationToken = default) =>
+        OnBusAsync(() => GetVehicleInfoCoreAsync(cancellationToken), cancellationToken);
+
+    private async Task<VehicleInfo> GetVehicleInfoCoreAsync(CancellationToken cancellationToken)
     {
         EnsureConnected();
         if (_protocol == ProtocolType.OBD2)
         {
-            var response = await SendAndReceiveAsync(Obd2Decoder.BuildRequest(Obd2Decoder.Mode09, 0x02), cancellationToken).ConfigureAwait(false);
-            return new VehicleInfo { Vin = Obd2Decoder.DecodeVin(response), Protocol = _protocol, Ecus = Array.Empty<EcuInfo>() };
+            // Mode $09 PID $02. Vehicles before about MY2005 may not support it; then the VIN stays
+            // unknown and the technician selects the vehicle manually. Never guess a VIN.
+            var replies = await ObdLink.RequestAsync(Obd2Decoder.BuildRequest(Obd2Decoder.Mode09, 0x02), cancellationToken).ConfigureAwait(false);
+            return new VehicleInfo { Vin = J1850Obd.DecodeVin(replies), Protocol = _protocol, Ecus = Array.Empty<EcuInfo>() };
         }
 
-        // J1939 VIN is obtained via the Vehicle Identification message (PGN 65260) on request; that is
-        // hardware-verified later. Return an empty identity rather than fabricating one.
+        if (_protocol == ProtocolType.J1939)
+            return new VehicleInfo { Vin = await ReadJ1939VinAsync(cancellationToken).ConfigureAwait(false), Protocol = _protocol, Ecus = Array.Empty<EcuInfo>() };
+
+        // No VIN request is defined here for the other protocols; never fabricate one.
         return new VehicleInfo { Vin = null, Protocol = _protocol, Ecus = Array.Empty<EcuInfo>() };
     }
 
     // ---- J1939 ----
+
+    /// <summary>
+    /// Requests Vehicle Identification (PGN 65260) from all ECUs and returns the first VIN reported.
+    /// The reply is normally a BAM multi-packet message; a short one may arrive as a single frame.
+    /// </summary>
+    private async Task<string?> ReadJ1939VinAsync(CancellationToken cancellationToken)
+    {
+        for (var attempt = 0; attempt < 2 && !cancellationToken.IsCancellationRequested; attempt++)
+        {
+            _transport.Reset();
+            await SendPgnRequestAsync(J1939Pgn.VehicleIdentification, cancellationToken).ConfigureAwait(false);
+
+            var deadline = DateTime.UtcNow + TimeSpan.FromMilliseconds(1500);
+            while (DateTime.UtcNow < deadline && !cancellationToken.IsCancellationRequested)
+            {
+                foreach (var message in _passThru.ReadMessages(_channelId, 16, 50))
+                {
+                    if (!TryReadCanFrame(message, out var id, out var data))
+                        continue;
+
+                    if (J1939Identifier.Parse(id).Pgn == J1939Pgn.VehicleIdentification
+                        && J1939Vin.Decode(data) is { } single)
+                        return single;
+
+                    if (_transport.Feed(id, data) is { } complete
+                        && complete.Pgn == J1939Pgn.VehicleIdentification
+                        && J1939Vin.Decode(complete.Data) is { } vin)
+                        return vin;
+                }
+            }
+        }
+        return null;
+    }
 
     private async Task<IReadOnlyList<DtcReadout>> ReadJ1939DTCsAsync(CancellationToken cancellationToken)
     {
@@ -307,7 +469,7 @@ public sealed class J2534DiagnosticAdapter : IDiagnosticAdapter, IRawChannelSour
     {
         id = 0;
         data = default;
-        if (message.DataSize < CanFraming.IdByteCount)
+        if (!J2534IsoTpTransceiver.IsBusData(message) || message.DataSize < CanFraming.IdByteCount)
             return false;
         id = CanFraming.ReadId(message.Data.AsSpan(0, CanFraming.IdByteCount));
         data = message.Data.AsSpan(CanFraming.IdByteCount, (int)message.DataSize - CanFraming.IdByteCount);
@@ -318,8 +480,10 @@ public sealed class J2534DiagnosticAdapter : IDiagnosticAdapter, IRawChannelSour
 
     private async Task<IReadOnlyList<DtcReadout>> ReadObd2DTCsAsync(CancellationToken cancellationToken)
     {
-        var response = await SendAndReceiveAsync(Obd2Decoder.BuildRequest(Obd2Decoder.Mode03), cancellationToken).ConfigureAwait(false);
-        return Obd2Decoder.DecodeMode03Response(response);
+        var replies = await ObdLink.RequestAsync(Obd2Decoder.BuildRequest(Obd2Decoder.Mode03), cancellationToken).ConfigureAwait(false);
+        if (!ObdLink.IsCan)
+            return J1850Obd.DecodeDtcs(replies);
+        return replies.SelectMany(static r => Obd2Decoder.DecodeMode03Response(r.Payload)).ToArray();
     }
 
     private async Task<IReadOnlyList<PidValue>> ReadObd2LiveDataAsync(CancellationToken cancellationToken)
@@ -335,8 +499,10 @@ public sealed class J2534DiagnosticAdapter : IDiagnosticAdapter, IRawChannelSour
         var values = new List<PidValue>();
         foreach (var pid in pids)
         {
-            var response = await SendAndReceiveAsync(Obd2Decoder.BuildRequest(mode, pid), cancellationToken).ConfigureAwait(false);
-            var reading = Obd2Decoder.DecodePidResponse(response);
+            var replies = await ObdLink.RequestAsync(Obd2Decoder.BuildRequest(mode, pid), cancellationToken).ConfigureAwait(false);
+            if (replies.Count == 0)
+                continue;
+            var reading = Obd2Decoder.DecodePidResponse(replies[0].Payload);
             if (reading.Known)
                 values.Add(new PidValue { Name = reading.Name, Value = reading.Value, Unit = reading.Unit, Timestamp = Clock.UtcNow, IsSimulated = false });
         }
@@ -351,51 +517,43 @@ public sealed class J2534DiagnosticAdapter : IDiagnosticAdapter, IRawChannelSour
         return UdsDecoder.DecodeReadDtcInformation(response);
     }
 
-    // ---- ISO 15765 (manual) over raw CAN ----
+    // ---- ISO 15765 (software) over raw CAN ----
 
+    private const uint RequestCanId = 0x7E0;  // OBD-II engine ECU physical request id (11-bit, ISO 15765-4)
+    private const uint ResponseCanId = 0x7E8; // OBD-II engine ECU response id (11-bit, ISO 15765-4)
+
+    /// <summary>ISO 14229 / J1979 negative response code "response pending": keep waiting.</summary>
+    private const byte ResponsePending = 0x78;
+
+    /// <summary>
+    /// Sends one OBD-II/UDS request to the engine ECU and returns its response, or an empty array on
+    /// timeout. Flow control for multi-frame replies (the VIN) is handled by the transceiver.
+    /// </summary>
     private async Task<byte[]> SendAndReceiveAsync(byte[] request, CancellationToken cancellationToken)
     {
-        var txFrames = IsoTpEncoder.Encode(request);
-        foreach (var frame in txFrames)
-            WriteCanFrameIsoTp(RequestCanId, frame);
-
-        var decoder = new IsoTpDecoder();
-        var deadline = DateTime.UtcNow + TimeSpan.FromMilliseconds(1500);
-        while (DateTime.UtcNow < deadline && !cancellationToken.IsCancellationRequested)
+        var transceiver = new J2534IsoTpTransceiver(_passThru, _channelId, RequestCanId, ResponseCanId, isExtended: false);
+        try
         {
-            var messages = _passThru.ReadMessages(_channelId, 8, 100);
-            foreach (var message in messages)
-            {
-                if (!TryReadCanFrame(message, out var id, out var payload))
-                    continue;
-                if (id != ResponseCanId)
-                    continue;
-                var decoded = decoder.Feed(payload);
-                if (decoded is not null)
-                    return decoded;
-            }
+            var response = await transceiver.SendAndReceiveAsync(request, 1500, cancellationToken).ConfigureAwait(false);
+
+            // 7F <service> 78: the ECU is busy and will answer later (bounded retries).
+            for (var i = 0; i < 10 && IsResponsePending(response, request[0]); i++)
+                response = await transceiver.ReceiveAsync(5000, cancellationToken).ConfigureAwait(false);
+
+            return response;
         }
-        return Array.Empty<byte>();
+        catch (TimeoutException)
+        {
+            return Array.Empty<byte>();
+        }
     }
+
+    private static bool IsResponsePending(byte[] response, byte service) =>
+        response.Length >= 3 && response[0] == 0x7F && response[1] == service && response[2] == ResponsePending;
 
     private async Task SendAndDrainAsync(byte[] request, CancellationToken cancellationToken)
     {
         _ = await SendAndReceiveAsync(request, cancellationToken).ConfigureAwait(false);
-    }
-
-    private const uint RequestCanId = 0x7E0;  // OBD-II functional/physical request id (11-bit)
-    private const uint ResponseCanId = 0x7E8; // OBD-II primary ECU response id (11-bit)
-
-    private void WriteCanFrameIsoTp(uint canId, ReadOnlySpan<byte> data)
-    {
-        var message = PassThruMsg.Create();
-        message.ProtocolID = J2534Protocol.Can;
-        message.TxFlags = 0; // 11-bit id (no CAN_29BIT_ID flag)
-        // SAE J2534-1 §6.4.2/§7.2.3.1: the CAN id is big-endian in Data[0..3], payload in Data[4..].
-        message.DataSize = (uint)(CanFraming.IdByteCount + data.Length);
-        CanFraming.WriteId(canId, message.Data.AsSpan(0, CanFraming.IdByteCount));
-        data.CopyTo(message.Data.AsSpan(CanFraming.IdByteCount));
-        _passThru.WriteMessages(_channelId, new[] { message }, 1000);
     }
 
     private static (uint ProtocolId, uint Flags, uint Baudrate) MapProtocol(ProtocolType protocol) => protocol switch
@@ -418,6 +576,9 @@ public sealed class J2534DiagnosticAdapter : IDiagnosticAdapter, IRawChannelSour
         if (addressing.Protocol is not (ProtocolType.UDS or ProtocolType.OBD2))
             throw new HostIpcException(HostErrorCodes.Unsupported, $"Raw channels are not implemented for '{addressing.Protocol}' over J2534 in this round.");
 
+        if (_obdLink is { IsCan: false })
+            throw new HostIpcException(HostErrorCodes.Unsupported, $"Raw channels need CAN; this vehicle uses {_obdLink.Name}.");
+
         var defaults = DefaultCanIds[addressing.Protocol];
         var requestId = addressing.RequestId ?? defaults.RequestId;
         var responseId = addressing.ResponseId ?? defaults.ResponseId;
@@ -433,6 +594,22 @@ public sealed class J2534DiagnosticAdapter : IDiagnosticAdapter, IRawChannelSour
     {
         if (!_connected)
             throw new InvalidOperationException("Not connected to a J2534 device.");
+    }
+
+    private J2534ObdLink ObdLink =>
+        _obdLink ?? throw new InvalidOperationException("No OBD-II link: connect in OBD-II mode first.");
+
+    private async Task<T> OnBusAsync<T>(Func<Task<T>> operation, CancellationToken cancellationToken)
+    {
+        await _bus.WaitAsync(cancellationToken).ConfigureAwait(false);
+        try
+        {
+            return await operation().ConfigureAwait(false);
+        }
+        finally
+        {
+            _bus.Release();
+        }
     }
 
     private readonly record struct RawFrame(uint Id, byte[] Data);

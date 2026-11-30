@@ -116,6 +116,9 @@ public static class J1939Pgn
     /// <summary>Electronic Engine Controller 2 (EEC2).</summary>
     public const uint ElectronicEngineController2 = 61443; // 0xF003
 
+    /// <summary>Vehicle Identification (VI): ASCII VIN terminated by '*' (J1939-71).</summary>
+    public const uint VehicleIdentification = 65260; // 0xFEEC
+
     /// <summary>Engine Temperature 1 (ET1).</summary>
     public const uint EngineTemperature1 = 65262; // 0xFEEE
 
