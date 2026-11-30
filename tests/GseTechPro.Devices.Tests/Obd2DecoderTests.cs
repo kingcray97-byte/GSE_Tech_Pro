@@ -57,6 +57,27 @@ public class Obd2DecoderTests
         Assert.All(readouts, r => Assert.Null(r.Fmi));
     }
 
+    [Fact]
+    public void Mode07_DecodesPendingDtcs()
+    {
+        // 0x47 [count=1] [P0171 = 01 71]
+        var readouts = Obd2Decoder.DecodeMode07Response(new byte[] { 0x47, 0x01, 0x01, 0x71 });
+
+        var dtc = Assert.Single(readouts);
+        Assert.Equal("P0171", dtc.Code);
+        Assert.Equal(DtcStatus.Pending, dtc.Status);
+    }
+
+    [Fact]
+    public void DtcResponse_ForOtherMode_IsIgnored()
+    {
+        // A mode $03 reply must not be read as pending codes, and vice versa.
+        Assert.Empty(Obd2Decoder.DecodeMode07Response(new byte[] { 0x43, 0x01, 0x01, 0x71 }));
+        Assert.Empty(Obd2Decoder.DecodeMode03Response(new byte[] { 0x47, 0x01, 0x01, 0x71 }));
+        // Negative response "service not supported".
+        Assert.Empty(Obd2Decoder.DecodeMode07Response(new byte[] { 0x7F, 0x07, 0x11 }));
+    }
+
     // ---- Mode $01 PID scaling (SAE J1979 Annex B) ----
 
     [Fact]

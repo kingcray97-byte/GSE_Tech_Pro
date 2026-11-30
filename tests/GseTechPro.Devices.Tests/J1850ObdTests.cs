@@ -103,4 +103,19 @@ public class J1850ObdTests
     {
         Assert.Empty(J1850Obd.DecodeDtcs(new[] { new Obd2Response(0x10, new byte[] { 0x43, 0, 0, 0, 0, 0, 0 }) }));
     }
+
+    [Fact]
+    public void DecodeDtcs_Mode07_ReturnsPendingAndIgnoresMode03Replies()
+    {
+        var replies = new[]
+        {
+            new Obd2Response(0x10, new byte[] { 0x47, 0x03, 0x00, 0x00, 0x00, 0x00, 0x00 }), // P0300 pending
+            new Obd2Response(0x10, new byte[] { 0x43, 0x01, 0x71, 0x00, 0x00, 0x00, 0x00 }), // stray mode $03 reply
+        };
+
+        var dtc = Assert.Single(J1850Obd.DecodeDtcs(replies, Obd2Decoder.Mode07));
+
+        Assert.Equal("P0300", dtc.Code);
+        Assert.Equal(GseTechPro.Core.Enums.DtcStatus.Pending, dtc.Status);
+    }
 }

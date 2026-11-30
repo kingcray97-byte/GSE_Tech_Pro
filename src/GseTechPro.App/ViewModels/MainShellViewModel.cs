@@ -42,6 +42,9 @@ public sealed partial class MainShellViewModel : ObservableObject, IAsyncDisposa
     private IDiagnosticAdapter? _activeAdapter;
     private string? _activeHostStreamId;
     private IReadOnlyList<DtcReadout> _lastDtcs = Array.Empty<DtcReadout>();
+    /// <summary>When the last successful DTC read finished; null when the list was never read (or was cleared).</summary>
+    private DateTimeOffset? _dtcsReadAt;
+    private ProtocolType _dtcsReadProtocol;
 
     // DTC library cache keyed by (Protocol, Code)
     private readonly Dictionary<(ProtocolType Protocol, string Code), DtcLibraryEntry> _dtcLibraryMap = new();
@@ -553,6 +556,7 @@ public sealed partial class MainShellViewModel : ObservableObject, IAsyncDisposa
     public Visibility NoAssetsVisibility => HasNoAssets ? Visibility.Visible : Visibility.Collapsed;
     public Visibility NoWorkOrdersVisibility => HasNoWorkOrders ? Visibility.Visible : Visibility.Collapsed;
     public Visibility NoDtcsVisibility => HasNoDtcs ? Visibility.Visible : Visibility.Collapsed;
+    public string NoDtcsMessage => DtcEmptyStateText.For(_dtcsReadAt, _dtcsReadProtocol);
     public Visibility NoLivePidsVisibility => HasNoLivePids ? Visibility.Visible : Visibility.Collapsed;
     public Visibility NoDiagnosticLogVisibility => DiagnosticLog.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
     public Visibility NoSavedRecordingsVisibility => HasNoSavedRecordings ? Visibility.Visible : Visibility.Collapsed;
@@ -990,6 +994,8 @@ public sealed partial class MainShellViewModel : ObservableObject, IAsyncDisposa
         try
         {
             _lastDtcs = await _activeAdapter.ReadDTCsAsync();
+            _dtcsReadAt = DateTimeOffset.Now;
+            _dtcsReadProtocol = SelectedProtocol;
             if (_lastDtcs.Any(d => d.IsSimulated) || _activeAdapter.IsSimulated)
             {
                 IsCurrentDataSimulated = true;
@@ -1053,6 +1059,7 @@ public sealed partial class MainShellViewModel : ObservableObject, IAsyncDisposa
         }
         OnPropertyChanged(nameof(HasNoDtcs));
         OnPropertyChanged(nameof(NoDtcsVisibility));
+        OnPropertyChanged(nameof(NoDtcsMessage));
     }
 
     private void RebuildReadinessMonitors()
@@ -1991,6 +1998,7 @@ public sealed partial class MainShellViewModel : ObservableObject, IAsyncDisposa
         }
 
         _lastDtcs = Array.Empty<DtcReadout>();
+        _dtcsReadAt = null;
         RebuildDtcRows();
 
         _pidMap.Clear();

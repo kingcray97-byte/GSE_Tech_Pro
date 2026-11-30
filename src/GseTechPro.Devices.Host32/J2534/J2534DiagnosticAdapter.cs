@@ -615,12 +615,25 @@ public sealed class J2534DiagnosticAdapter : IDiagnosticAdapter, IRawChannelSour
 
     // ---- OBD-II ----
 
+    /// <summary>
+    /// Reads stored (mode $03) then pending (mode $07) DTCs. A code can appear in both lists; it is then
+    /// reported once per status, as scan tools show it.
+    /// </summary>
     private async Task<IReadOnlyList<DtcReadout>> ReadObd2DTCsAsync(CancellationToken cancellationToken)
     {
-        var replies = await ObdLink.RequestAsync(Obd2Decoder.BuildRequest(Obd2Decoder.Mode03), cancellationToken).ConfigureAwait(false);
+        var stored = await ReadObd2DtcModeAsync(Obd2Decoder.Mode03, cancellationToken).ConfigureAwait(false);
+        var pending = await ReadObd2DtcModeAsync(Obd2Decoder.Mode07, cancellationToken).ConfigureAwait(false);
+        return stored.Concat(pending)
+            .DistinctBy(static d => (d.Code, d.Status))
+            .ToArray();
+    }
+
+    private async Task<IReadOnlyList<DtcReadout>> ReadObd2DtcModeAsync(byte mode, CancellationToken cancellationToken)
+    {
+        var replies = await ObdLink.RequestAsync(Obd2Decoder.BuildRequest(mode), cancellationToken).ConfigureAwait(false);
         if (!ObdLink.IsCan)
-            return J1850Obd.DecodeDtcs(replies);
-        return replies.SelectMany(static r => Obd2Decoder.DecodeMode03Response(r.Payload)).ToArray();
+            return J1850Obd.DecodeDtcs(replies, mode);
+        return replies.SelectMany(r => Obd2Decoder.DecodeDtcResponse(r.Payload, mode)).ToArray();
     }
 
     private async Task<IReadOnlyList<PidValue>> ReadObd2LiveDataAsync(CancellationToken cancellationToken)
