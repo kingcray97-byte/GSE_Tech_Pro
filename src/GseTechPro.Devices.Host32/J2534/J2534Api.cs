@@ -53,6 +53,10 @@ public static class J2534Ioctl
     public const uint SetConfig = 0x02;
     /// <summary>Battery voltage on DLC pin 16, in millivolts (device id, not channel id).</summary>
     public const uint ReadVbatt = 0x03;
+    /// <summary>ISO 9141 / ISO 14230 5-baud wake-up at an address; returns the two key bytes.</summary>
+    public const uint FiveBaudInit = 0x04;
+    /// <summary>ISO 14230 fast init (25 ms wake-up pattern) plus a StartCommunication exchange.</summary>
+    public const uint FastInit = 0x05;
     public const uint ClearRxBuffer = 0x08;
     public const uint AddToFunctMsgLookupTable = 0x0C;
 }
@@ -104,6 +108,39 @@ public static class J2534Status
     public const int ErrNotUnique = 0x18;
     public const int ErrInvalidBaudrate = 0x19;
     public const int ErrInvalidDeviceId = 0x1A;
+
+    /// <summary>The J2534-1 name for a status code, e.g. 0x07 → ERR_FAILED.</summary>
+    public static string Name(int status) => status switch
+    {
+        StatusNoerror => "STATUS_NOERROR",
+        ErrNotSupported => "ERR_NOT_SUPPORTED",
+        ErrInvalidChannelId => "ERR_INVALID_CHANNEL_ID",
+        ErrInvalidProtocolId => "ERR_INVALID_PROTOCOL_ID",
+        ErrNullParameter => "ERR_NULL_PARAMETER",
+        ErrInvalidIoctlValue => "ERR_INVALID_IOCTL_VALUE",
+        ErrInvalidFlags => "ERR_INVALID_FLAGS",
+        ErrFailed => "ERR_FAILED",
+        ErrDeviceNotConnected => "ERR_DEVICE_NOT_CONNECTED",
+        ErrTimeout => "ERR_TIMEOUT",
+        ErrInvalidMsg => "ERR_INVALID_MSG",
+        ErrInvalidTimeInterval => "ERR_INVALID_TIME_INTERVAL",
+        ErrExceededLimit => "ERR_EXCEEDED_LIMIT",
+        ErrInvalidMsgId => "ERR_INVALID_MSG_ID",
+        ErrDeviceInUse => "ERR_DEVICE_IN_USE",
+        ErrInvalidIoctlId => "ERR_INVALID_IOCTL_ID",
+        ErrBufferEmpty => "ERR_BUFFER_EMPTY",
+        ErrBufferFull => "ERR_BUFFER_FULL",
+        ErrBufferOverflow => "ERR_BUFFER_OVERFLOW",
+        ErrPinInvalid => "ERR_PIN_INVALID",
+        ErrChannelInUse => "ERR_CHANNEL_IN_USE",
+        ErrMsgProtocolId => "ERR_MSG_PROTOCOL_ID",
+        ErrInvalidFilterId => "ERR_INVALID_FILTER_ID",
+        ErrNoFlowControl => "ERR_NO_FLOW_CONTROL",
+        ErrNotUnique => "ERR_NOT_UNIQUE",
+        ErrInvalidBaudrate => "ERR_INVALID_BAUDRATE",
+        ErrInvalidDeviceId => "ERR_INVALID_DEVICE_ID",
+        _ => "vendor-specific status",
+    };
 }
 
 /// <summary>
@@ -369,6 +406,65 @@ public sealed class J2534PassThru : IDisposable
         }
     }
 
+    /// <summary>
+    /// PassThruIoctl FIVE_BAUD_INIT: wakes the K-line ECUs at <paramref name="address"/> (0x33 for OBD)
+    /// and returns the key bytes they answer with. The interface completes the ISO 9141-2 handshake
+    /// (inverted key byte 2, inverted address) itself. Takes about 2–3 seconds.
+    /// </summary>
+    public byte[] FiveBaudInit(uint channelId, byte address)
+    {
+        var inBytes = Marshal.AllocHGlobal(1);
+        var outBytes = Marshal.AllocHGlobal(2);
+        var input = Marshal.AllocHGlobal(IntPtr.Size * 2);
+        var output = Marshal.AllocHGlobal(IntPtr.Size * 2);
+        try
+        {
+            Marshal.WriteByte(inBytes, address);
+            Marshal.WriteInt16(outBytes, 0);
+            // SBYTE_ARRAY { unsigned long NumOfBytes; unsigned char* BytePtr; }
+            Marshal.WriteInt32(input, 1);
+            Marshal.WriteIntPtr(input, IntPtr.Size, inBytes);
+            Marshal.WriteInt32(output, 2);
+            Marshal.WriteIntPtr(output, IntPtr.Size, outBytes);
+            ThrowOnError(_ioctl(channelId, J2534Ioctl.FiveBaudInit, input, output), "PassThruIoctl(FIVE_BAUD_INIT)");
+
+            var count = Math.Clamp(Marshal.ReadInt32(output), 0, 2);
+            var keyBytes = new byte[count];
+            Marshal.Copy(outBytes, keyBytes, 0, count);
+            return keyBytes;
+        }
+        finally
+        {
+            Marshal.FreeHGlobal(output);
+            Marshal.FreeHGlobal(input);
+            Marshal.FreeHGlobal(outBytes);
+            Marshal.FreeHGlobal(inBytes);
+        }
+    }
+
+    /// <summary>
+    /// PassThruIoctl FAST_INIT: sends the ISO 14230 wake-up pattern followed by
+    /// <paramref name="request"/> (a StartCommunication message) and returns the ECU's reply.
+    /// </summary>
+    public PassThruMsg FastInit(uint channelId, PassThruMsg request)
+    {
+        var size = Marshal.SizeOf<PassThruMsg>();
+        var input = Marshal.AllocHGlobal(size);
+        var output = Marshal.AllocHGlobal(size);
+        try
+        {
+            Marshal.StructureToPtr(request, input, false);
+            Marshal.StructureToPtr(PassThruMsg.Create(), output, false);
+            ThrowOnError(_ioctl(channelId, J2534Ioctl.FastInit, input, output), "PassThruIoctl(FAST_INIT)");
+            return Marshal.PtrToStructure<PassThruMsg>(output);
+        }
+        finally
+        {
+            Marshal.FreeHGlobal(output);
+            Marshal.FreeHGlobal(input);
+        }
+    }
+
     /// <summary>PassThruIoctl CLEAR_RX_BUFFER (best effort: some drivers do not support it).</summary>
     public void TryClearReceiveBuffer(uint channelId) =>
         _ = _ioctl(channelId, J2534Ioctl.ClearRxBuffer, IntPtr.Zero, IntPtr.Zero);
@@ -436,12 +532,13 @@ public sealed class J2534PassThru : IDisposable
         if (status == J2534Status.StatusNoerror)
             return;
 
-        // The driver's own description (e.g. "Device not connected") is far more useful to a
-        // technician than the bare status code.
+        // The standard name comes first because it is always right for the code. The driver's own
+        // text is added as extra detail, labelled as the driver's: some drivers (e.g. TOPDON RLink)
+        // return stale text from an earlier call that does not match this status.
         string detail;
-        try { detail = GetLastError(); } catch { detail = ""; }
-        var suffix = string.IsNullOrWhiteSpace(detail) ? "" : $": {detail}";
-        throw new J2534Exception(status, $"{operation} failed with J2534 status 0x{status:X2}{suffix}.");
+        try { detail = GetLastError().Trim(); } catch { detail = ""; }
+        var driver = string.IsNullOrWhiteSpace(detail) ? "" : $" (driver says: {detail.TrimEnd('.')})";
+        throw new J2534Exception(status, $"{operation} failed: {J2534Status.Name(status)} (0x{status:X2}){driver}.");
     }
 
     private static T Resolve<T>(nint handle, string name) where T : Delegate

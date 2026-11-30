@@ -109,9 +109,11 @@ public sealed class J2534DiagnosticAdapter : IDiagnosticAdapter, IRawChannelSour
     }
 
     /// <summary>
-    /// OBD-II protocol detection (SAE J1979 / ISO 15031-5): tries CAN, then J1850 PWM, then J1850 VPW,
+    /// OBD-II protocol detection (SAE J1979 / ISO 15031-5): tries CAN, J1850 PWM, J1850 VPW, then the
+    /// K-line (ISO 14230-4 fast init, then a 5-baud init whose key bytes say ISO 9141-2 or KWP2000),
     /// and keeps the first one on which the vehicle answers "mode $01 PID $00". Each attempt is
     /// read-only. The vehicle decides the protocol, so the technician never has to pick it.
+    /// The K-line attempts come last because a 5-baud wake-up takes about 2–3 seconds.
     /// </summary>
     private async Task ConnectObd2Async(CancellationToken cancellationToken)
     {
@@ -123,6 +125,8 @@ public sealed class J2534DiagnosticAdapter : IDiagnosticAdapter, IRawChannelSour
             ("CAN (ISO 15765)", OpenCanLink),
             ("J1850 PWM", () => OpenJ1850Link(J1850Variant.Pwm)),
             ("J1850 VPW", () => OpenJ1850Link(J1850Variant.Vpw)),
+            ("ISO 14230-4 fast init", OpenKwpFastInitLink),
+            ("K-line 5-baud init", OpenFiveBaudLink),
         };
 
         foreach (var (name, open) in openers)
@@ -145,7 +149,7 @@ public sealed class J2534DiagnosticAdapter : IDiagnosticAdapter, IRawChannelSour
             }
             catch (J2534Exception ex)
             {
-                attempts.Add($"{name}: {ex.Message}");
+                attempts.Add($"{name}: {ex.Message.TrimEnd('.')}");
             }
 
             if (link is not null)
@@ -162,7 +166,7 @@ public sealed class J2534DiagnosticAdapter : IDiagnosticAdapter, IRawChannelSour
             _ => $" Battery at the DLC: {battery:0.0} V.",
         };
         throw new HostIpcException(HostErrorCodes.DeviceError,
-            $"No OBD-II reply on CAN, J1850 PWM or J1850 VPW. Turn the ignition ON (engine off is fine) and check the cable.{power} Tried: {string.Join("; ", attempts)}.");
+            $"No OBD-II reply on CAN, J1850 PWM, J1850 VPW, ISO 14230 (KWP2000) or ISO 9141-2. Turn the ignition ON (engine off is fine) and check the cable.{power} Tried: {string.Join("; ", attempts)}.");
     }
 
     private J2534ObdLink OpenCanLink()
@@ -183,8 +187,22 @@ public sealed class J2534DiagnosticAdapter : IDiagnosticAdapter, IRawChannelSour
     private J2534ObdLink OpenJ1850Link(J1850Variant variant)
     {
         var protocolId = variant == J1850Variant.Pwm ? J2534Protocol.J1850Pwm : J2534Protocol.J1850Vpw;
-        var baud = variant == J1850Variant.Pwm ? 41_600u : 10_400u;
-        var channel = _passThru.Connect(_deviceId, protocolId, 0, baud);
+        uint channel;
+        if (variant == J1850Variant.Pwm)
+        {
+            channel = _passThru.Connect(_deviceId, protocolId, 0, 41_600);
+        }
+        else
+        {
+            // J2534-1 names 10400 for VPW, but some interfaces (e.g. TOPDON RLink X3) only accept the
+            // exact bit rate, 10416; try the spec value first.
+            try { channel = _passThru.Connect(_deviceId, protocolId, 0, 10_400); }
+            catch (J2534Exception ex) when (ex.Status == J2534Status.ErrInvalidBaudrate)
+            {
+                channel = _passThru.Connect(_deviceId, protocolId, 0, 10_416);
+            }
+        }
+
         try
         {
             if (variant == J1850Variant.Pwm)
@@ -201,7 +219,117 @@ public sealed class J2534DiagnosticAdapter : IDiagnosticAdapter, IRawChannelSour
             try { _passThru.Disconnect(channel); } catch { }
             throw;
         }
-        return new J2534J1850ObdLink(_passThru, channel, variant);
+        return new J2534HeaderObdLink(_passThru, channel, protocolId,
+            variant == J1850Variant.Pwm ? ThreeByteHeaderCodec.J1850Pwm : ThreeByteHeaderCodec.J1850Vpw);
+    }
+
+    // ---- K-line (ISO 9141-2 / ISO 14230-4) ----
+
+    /// <summary>K-line OBD initialisation address (ISO 9141-2 / ISO 14230-4).</summary>
+    private const byte KLineObdAddress = 0x33;
+
+    /// <summary>P3min: the tester waits this long after the wake-up before its first request.</summary>
+    private static readonly TimeSpan KLineP3Min = TimeSpan.FromMilliseconds(60);
+
+    /// <summary>Opens an ISO 9141 or ISO 14230 channel at 10.4 kbit/s with a pass-all filter.</summary>
+    private uint OpenKLineChannel(uint protocolId)
+    {
+        var channel = _passThru.Connect(_deviceId, protocolId, 0, 10_400);
+        try
+        {
+            _passThru.StartPassAllFilter(channel, protocolId, 0, dataSize: 1);
+        }
+        catch
+        {
+            try { _passThru.Disconnect(channel); } catch { }
+            throw;
+        }
+        return channel;
+    }
+
+    /// <summary>ISO 14230-4 fast init: wake-up pattern plus StartCommunication (about 0.3 s).</summary>
+    private J2534ObdLink OpenKwpFastInitLink()
+    {
+        var channel = OpenKLineChannel(J2534Protocol.Iso14230);
+        void Init()
+        {
+            var request = PassThruMsg.Create();
+            request.ProtocolID = J2534Protocol.Iso14230;
+            var frame = Kwp2000Codec.BuildStartCommunication();
+            frame.CopyTo(request.Data, 0);
+            request.DataSize = (uint)frame.Length;
+            var reply = _passThru.FastInit(channel, request);
+            if (!Kwp2000Codec.IsStartCommunicationAccepted(J2534HeaderObdLink.FrameBytes(reply)))
+                throw new J2534Exception(J2534Status.ErrFailed, "no positive StartCommunication reply to the fast init");
+            Thread.Sleep(KLineP3Min);
+        }
+
+        try
+        {
+            Init();
+        }
+        catch
+        {
+            try { _passThru.Disconnect(channel); } catch { }
+            throw;
+        }
+        return new J2534HeaderObdLink(_passThru, channel, J2534Protocol.Iso14230, Kwp2000Codec.Instance, Init);
+    }
+
+    /// <summary>
+    /// 5-baud wake-up at 0x33. The key bytes tell which protocol answered: ISO 9141-2 stays on the
+    /// ISO 9141 channel; KWP2000 (key byte 2 = 0x8F) is re-opened on an ISO 14230 channel, whose
+    /// framing the interface then handles.
+    /// </summary>
+    private J2534ObdLink OpenFiveBaudLink()
+    {
+        var channel = OpenKLineChannel(J2534Protocol.Iso9141);
+        KLineProtocol kind;
+        try
+        {
+            var keyBytes = _passThru.FiveBaudInit(channel, KLineObdAddress);
+            kind = KLineKeyBytes.Classify(keyBytes);
+            if (kind == KLineProtocol.None)
+                throw new J2534Exception(J2534Status.ErrFailed, $"unexpected key bytes {BitConverter.ToString(keyBytes)}");
+        }
+        catch
+        {
+            try { _passThru.Disconnect(channel); } catch { }
+            throw;
+        }
+
+        if (kind == KLineProtocol.Iso9141)
+        {
+            Thread.Sleep(KLineP3Min);
+            void Reinit()
+            {
+                _passThru.FiveBaudInit(channel, KLineObdAddress);
+                Thread.Sleep(KLineP3Min);
+            }
+            return new J2534HeaderObdLink(_passThru, channel, J2534Protocol.Iso9141, ThreeByteHeaderCodec.Iso9141, Reinit);
+        }
+
+        // KWP2000 with a 5-baud wake-up: move to an ISO 14230 channel and wake the ECU there.
+        try { _passThru.Disconnect(channel); } catch { }
+        var kwpChannel = OpenKLineChannel(J2534Protocol.Iso14230);
+        void KwpInit()
+        {
+            var keyBytes = _passThru.FiveBaudInit(kwpChannel, KLineObdAddress);
+            if (KLineKeyBytes.Classify(keyBytes) != KLineProtocol.Kwp2000)
+                throw new J2534Exception(J2534Status.ErrFailed, $"unexpected key bytes {BitConverter.ToString(keyBytes)} on ISO 14230");
+            Thread.Sleep(KLineP3Min);
+        }
+
+        try
+        {
+            KwpInit();
+        }
+        catch
+        {
+            try { _passThru.Disconnect(kwpChannel); } catch { }
+            throw;
+        }
+        return new J2534HeaderObdLink(_passThru, kwpChannel, J2534Protocol.Iso14230, Kwp2000Codec.Instance, KwpInit);
     }
 
     public async Task DisconnectAsync()
