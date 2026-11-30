@@ -59,4 +59,30 @@
     <ProjectReference Include="..\GseTechPro.Scope\GseTechPro.Scope.csproj" />
   </ItemGroup>
 
+  <!-- Dev builds: build the x86 device host and copy it to $(OutDir)host32\, where HostProcess looks
+       for it. Without this, a build leaves host32\ as it was, so the app keeps running an old device
+       host (or none: discovery then falls back to the simulator). The installer publishes host32
+       itself (self-contained win-x86), so this is skipped when publishing.
+       The copied host is framework-dependent: running it needs the x86 .NET 8 runtime. -->
+  <Target Name="CopyDeviceHost32" AfterTargets="Build" Condition="'$(_IsPublishing)' != 'true'">
+    <MSBuild Projects="..\GseTechPro.Devices.Host32\GseTechPro.Devices.Host32.csproj"
+             Targets="Build"
+             Properties="Configuration=$(Configuration);Platform=AnyCPU">
+      <Output TaskParameter="TargetOutputs" ItemName="_DeviceHost32Exe" />
+    </MSBuild>
+    <PropertyGroup>
+      <_DeviceHost32Dir>@(_DeviceHost32Exe->'%(RootDir)%(Directory)')</_DeviceHost32Dir>
+    </PropertyGroup>
+    <ItemGroup>
+      <_DeviceHost32Files Include="$(_DeviceHost32Dir)**\*" />
+    </ItemGroup>
+    <!-- A self-contained host published here by hand leaves hostfxr.dll and runtime files behind; the
+         apphost would then treat the copied framework-dependent host as self-contained and fail to
+         start. Clear the folder first in that case. -->
+    <RemoveDir Directories="$(OutDir)host32" Condition="Exists('$(OutDir)host32\hostfxr.dll')" />
+    <Copy SourceFiles="@(_DeviceHost32Files)"
+          DestinationFiles="@(_DeviceHost32Files->'$(OutDir)host32\%(RecursiveDir)%(Filename)%(Extension)')"
+          SkipUnchangedFiles="true" />
+  </Target>
+
 </Project>
