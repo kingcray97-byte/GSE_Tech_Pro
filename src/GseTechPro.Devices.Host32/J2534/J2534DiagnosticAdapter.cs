@@ -206,15 +206,24 @@ public sealed class J2534DiagnosticAdapter : IDiagnosticAdapter, IRawChannelSour
 
     public async Task DisconnectAsync()
     {
-        if (!_connected)
-            return;
-        _connected = false;
+        // Wait for any in-flight request (e.g. the host's live-data poll) so the vendor DLL is
+        // never unloaded while another thread is still inside it.
+        await _bus.WaitAsync().ConfigureAwait(false);
+        try
+        {
+            if (!_connected)
+                return;
+            _connected = false;
 
-        try { _passThru.Disconnect(_channelId); } catch { }
-        try { _passThru.CloseDevice(_deviceId); } catch { }
-        _transport.Reset();
-        Release();
-        await Task.CompletedTask.ConfigureAwait(false);
+            try { _passThru.Disconnect(_channelId); } catch { }
+            try { _passThru.CloseDevice(_deviceId); } catch { }
+            _transport.Reset();
+            Release();
+        }
+        finally
+        {
+            _bus.Release();
+        }
     }
 
     private void Release()

@@ -36,6 +36,13 @@ public sealed class Rp1210DiagnosticAdapter : IDiagnosticAdapter, IRawChannelSou
     private bool _connected;
     private bool _released;
 
+    /// <summary>
+    /// One request on the bus at a time. The host polls live data in the background, so without this
+    /// a poll and a DTC read would interleave their RP1210_ReadMessage calls and steal each other's
+    /// replies; disconnect also waits so the vendor DLL is never unloaded mid-call.
+    /// </summary>
+    private readonly SemaphoreSlim _bus = new(1, 1);
+
     private static readonly ProtocolType[] Supported = { ProtocolType.J1939, ProtocolType.J1708, ProtocolType.OBD2 };
 
     internal Rp1210DiagnosticAdapter(Rp1210Api api, Rp1210VendorDescriptor descriptor, ProtocolType protocol)
@@ -74,13 +81,20 @@ public sealed class Rp1210DiagnosticAdapter : IDiagnosticAdapter, IRawChannelSou
 
     public async Task DisconnectAsync()
     {
-        if (!_connected)
-            return;
-        _connected = false;
-        try { _api.ClientDisconnect(_clientId); } catch { }
-        _transport.Reset();
-        Release();
-        await Task.CompletedTask.ConfigureAwait(false);
+        await _bus.WaitAsync().ConfigureAwait(false);
+        try
+        {
+            if (!_connected)
+                return;
+            _connected = false;
+            try { _api.ClientDisconnect(_clientId); } catch { }
+            _transport.Reset();
+            Release();
+        }
+        finally
+        {
+            _bus.Release();
+        }
     }
 
     private void Release()
@@ -91,7 +105,10 @@ public sealed class Rp1210DiagnosticAdapter : IDiagnosticAdapter, IRawChannelSou
         _api.Dispose(); // unloads the vendor DLL (adapter is single-use: connect → disconnect)
     }
 
-    public async Task<IReadOnlyList<DtcReadout>> ReadDTCsAsync(CancellationToken cancellationToken = default)
+    public Task<IReadOnlyList<DtcReadout>> ReadDTCsAsync(CancellationToken cancellationToken = default) =>
+        OnBusAsync(() => ReadDTCsCoreAsync(cancellationToken), cancellationToken);
+
+    private async Task<IReadOnlyList<DtcReadout>> ReadDTCsCoreAsync(CancellationToken cancellationToken)
     {
         EnsureConnected();
         return _protocol switch
@@ -105,6 +122,11 @@ public sealed class Rp1210DiagnosticAdapter : IDiagnosticAdapter, IRawChannelSou
     public async Task ClearDTCsAsync(ClearDTCsParams request, CancellationToken cancellationToken = default)
     {
         DtcClearGuard.RequireConfirmed(request);
+        await OnBusAsync(async () => { await ClearDTCsCoreAsync(cancellationToken).ConfigureAwait(false); return true; }, cancellationToken).ConfigureAwait(false);
+    }
+
+    private async Task ClearDTCsCoreAsync(CancellationToken cancellationToken)
+    {
         EnsureConnected();
         switch (_protocol)
         {
@@ -120,7 +142,10 @@ public sealed class Rp1210DiagnosticAdapter : IDiagnosticAdapter, IRawChannelSou
         }
     }
 
-    public async Task<IReadOnlyList<PidValue>> ReadLiveDataAsync(IReadOnlyList<string> pidNames, CancellationToken cancellationToken = default)
+    public Task<IReadOnlyList<PidValue>> ReadLiveDataAsync(IReadOnlyList<string> pidNames, CancellationToken cancellationToken = default) =>
+        OnBusAsync(() => ReadLiveDataCoreAsync(cancellationToken), cancellationToken);
+
+    private async Task<IReadOnlyList<PidValue>> ReadLiveDataCoreAsync(CancellationToken cancellationToken)
     {
         EnsureConnected();
         if (_protocol != ProtocolType.J1939)
@@ -269,6 +294,19 @@ public sealed class Rp1210DiagnosticAdapter : IDiagnosticAdapter, IRawChannelSou
     {
         if (!_connected)
             throw new InvalidOperationException("Not connected to an RP1210 device.");
+    }
+
+    private async Task<T> OnBusAsync<T>(Func<Task<T>> operation, CancellationToken cancellationToken)
+    {
+        await _bus.WaitAsync(cancellationToken).ConfigureAwait(false);
+        try
+        {
+            return await operation().ConfigureAwait(false);
+        }
+        finally
+        {
+            _bus.Release();
+        }
     }
 
     private readonly record struct RawFrame(uint Id, byte[] Data);
