@@ -204,21 +204,17 @@ public static class Obd2Decoder
     }
 
     /// <summary>
-    /// Decodes a mode $09 VIN response (<c>0x49 0x02 0x01 [count] [17 ASCII]</c>) into the VIN string,
-    /// or null when the response is not a VIN report.
+    /// Decodes a mode $09 PID $02 VIN response into the VIN string, or null when the response is not
+    /// a VIN report. On CAN (ISO 15765-4) the reply is <c>0x49 0x02 [NODI=0x01] [17 ASCII]</c>; some
+    /// vehicles pad the VIN field with leading 0x00 bytes, so the VIN characters are taken from
+    /// everything after the PID and the padding dropped (<see cref="VinText"/>).
     /// </summary>
     public static string? DecodeVin(ReadOnlySpan<byte> response)
     {
-        // [0x49][0x02][0x01][count][VIN bytes…]
-        if (response.Length < 4 || response[0] != ResponseService(Mode09) || response[1] != 0x02)
+        if (response.Length < 3 || response[0] != ResponseService(Mode09) || response[1] != 0x02)
             return null;
 
-        var count = response[3];
-        if (count == 0)
-            return null;
-
-        var available = response.Length - 4;
-        var length = Math.Min(count, available);
-        return System.Text.Encoding.ASCII.GetString(response.Slice(4, length));
+        // Skip the service, PID and number-of-data-items bytes; the rest is the VIN field.
+        return VinText.Extract(response[3..]);
     }
 }

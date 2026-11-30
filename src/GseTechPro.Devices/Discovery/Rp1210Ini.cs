@@ -1,70 +1,117 @@
 namespace GseTechPro.Devices.Discovery;
 
-/// <summary>A vendor/device entry parsed from RP121032.ini.</summary>
+/// <summary>
+/// One RP1210 device (an adapter plus link, e.g. "USB-Link 2,USB") offered by an installed RP1210 API
+/// implementation. <see cref="DeviceId"/> is the number passed to <c>RP1210_ClientConnect</c>.
+/// </summary>
 public readonly record struct Rp1210VendorDescriptor(
     string Id,
     string VendorName,
     string DeviceName,
     string DllPath,
-    IReadOnlyList<string> Protocols);
+    IReadOnlyList<string> Protocols,
+    short DeviceId = 1);
 
 /// <summary>
-/// Pure parser for the RP1210 INI file (RP121032.ini / RP1210.ini), per the published TMC RP1210
-/// install convention. This class is hardware- and platform-free so it is unit-testable in the AnyCPU
-/// assembly; the actual file read lives in the x86 host (<c>Rp1210Discovery</c>).
-/// Structure:
+/// Pure parser for the RP1210 install files, per the published TMC RP1210 convention. This class is
+/// hardware- and platform-free so it is unit-testable in the AnyCPU assembly; the file reads live in
+/// the x86 host (<c>Rp1210Discovery</c>).
 /// <code>
+/// ; %WINDIR%/RP121032.ini (the master list of installed implementations)
+/// [RP1210Support]
+/// APIImplementations=NULN2R32,DGDPA5MA
+///
+/// ; %WINDIR%/NULN2R32.ini (one per implementation; its API DLL is NULN2R32.dll)
 /// [VendorInformation]
-/// Vendor1="&lt;vendor name&gt;|&lt;device name&gt;|&lt;version&gt;"
-/// [Vendor1]
-/// APIImplementationDLL="&lt;path&gt;"
-/// Protocols="J1708|CAN|J1939"
+/// Name=NEXIQ Technologies USB-Link 2
+/// Devices=1,2
+/// [DeviceInformation1]
+/// DeviceID=1
+/// DeviceDescription=USB-Link 2,USB
+/// DeviceName=USBLINK
+/// [ProtocolInformation1]
+/// ProtocolString=J1939
+/// Devices=1,2
 /// </code>
 /// </summary>
 public static class Rp1210IniParser
 {
-    /// <summary>Parses RP1210 INI text into vendor/device descriptors.</summary>
-    public static IReadOnlyList<Rp1210VendorDescriptor> Parse(string iniText)
+    /// <summary>Reads the implementation names from the master <c>RP121032.ini</c> text.</summary>
+    public static IReadOnlyList<string> ParseApiImplementations(string masterIniText)
     {
-        ArgumentNullException.ThrowIfNull(iniText);
+        ArgumentNullException.ThrowIfNull(masterIniText);
 
-        var sections = ParseSections(iniText);
-        if (!sections.TryGetValue("VendorInformation", out var vendorInfo))
+        var sections = ParseSections(masterIniText);
+        if (!sections.TryGetValue("RP1210Support", out var support))
+            return Array.Empty<string>();
+
+        return FirstValue(support, "APIImplementations")
+            .Split(',')
+            .Select(static n => n.Trim())
+            .Where(static n => n.Length > 0)
+            .Distinct(StringComparer.OrdinalIgnoreCase)
+            .ToArray();
+    }
+
+    /// <summary>
+    /// Parses one implementation's own INI (e.g. <c>NULN2R32.ini</c>) into one descriptor per
+    /// <c>[DeviceInformationN]</c> section. Each device gets the protocols whose
+    /// <c>[ProtocolInformationN]</c> section lists its device id (or lists no devices).
+    /// </summary>
+    /// <param name="implementationName">The name from <c>APIImplementations</c>, e.g. <c>NULN2R32</c>.</param>
+    /// <param name="vendorIniText">The text of <c>&lt;implementationName&gt;.ini</c>.</param>
+    /// <param name="dllPath">The API DLL to load for this implementation.</param>
+    public static IReadOnlyList<Rp1210VendorDescriptor> ParseVendorIni(
+        string implementationName, string vendorIniText, string dllPath)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(implementationName);
+        ArgumentNullException.ThrowIfNull(vendorIniText);
+
+        var sections = ParseSections(vendorIniText);
+        if (!sections.TryGetValue("VendorInformation", out var vendorInfo) || string.IsNullOrWhiteSpace(dllPath))
             return Array.Empty<Rp1210VendorDescriptor>();
 
+        var vendorName = FirstValue(vendorInfo, "Name");
+        if (string.IsNullOrWhiteSpace(vendorName))
+            vendorName = implementationName;
+
+        // (protocol string, device ids it applies to; an empty list means every device).
+        var protocolSections = sections
+            .Where(static s => s.Key.StartsWith("ProtocolInformation", StringComparison.OrdinalIgnoreCase))
+            .Select(static s => (Protocol: FirstValue(s.Value, "ProtocolString"), Devices: ParseIdList(FirstValue(s.Value, "Devices"))))
+            .Where(static p => !string.IsNullOrWhiteSpace(p.Protocol))
+            .ToArray();
+
         var result = new List<Rp1210VendorDescriptor>();
-        foreach (var (key, value) in vendorInfo)
+        foreach (var (sectionName, pairs) in sections)
         {
-            if (!key.StartsWith("Vendor", StringComparison.OrdinalIgnoreCase))
+            if (!sectionName.StartsWith("DeviceInformation", StringComparison.OrdinalIgnoreCase))
+                continue;
+            if (!short.TryParse(FirstValue(pairs, "DeviceID"), out var deviceId))
+                continue;
+            if (result.Any(d => d.DeviceId == deviceId))
                 continue;
 
-            var fields = SplitFields(value);
-            if (fields.Count < 2)
-                continue;
+            var description = FirstValue(pairs, "DeviceDescription", "DeviceName");
+            if (string.IsNullOrWhiteSpace(description))
+                description = $"Device {deviceId}";
 
-            var vendorName = fields[0];
-            var deviceName = fields[1];
-
-            string dllPath = "";
-            var protocols = new List<string>();
-            if (sections.TryGetValue(key, out var vendorSection))
-            {
-                dllPath = FirstValue(vendorSection, "APIImplementationDLL", "DLL");
-                protocols.AddRange(SplitFields(FirstValue(vendorSection, "Protocols", "")).Where(p => !string.IsNullOrWhiteSpace(p)));
-            }
-
-            if (string.IsNullOrWhiteSpace(dllPath))
-                continue;
+            var protocols = protocolSections
+                .Where(p => p.Devices.Count == 0 || p.Devices.Contains(deviceId))
+                .Select(static p => p.Protocol)
+                .Distinct(StringComparer.OrdinalIgnoreCase)
+                .ToArray();
 
             result.Add(new Rp1210VendorDescriptor(
-                Id: $"rp1210:{key}",
+                Id: $"rp1210:{implementationName}:{deviceId}",
                 VendorName: vendorName,
-                DeviceName: string.IsNullOrWhiteSpace(deviceName) ? vendorName : deviceName,
+                DeviceName: description,
                 DllPath: dllPath,
-                Protocols: protocols));
+                Protocols: protocols,
+                DeviceId: deviceId));
         }
 
-        return result;
+        return result.OrderBy(static d => d.DeviceId).ToArray();
     }
 
     /// <summary>Parses an INI document into sections of ordered key/value pairs.</summary>
@@ -105,10 +152,6 @@ public static class Rp1210IniParser
         return sections;
     }
 
-    /// <summary>Splits a pipe-separated field list, honoring the surrounding quotes removed earlier.</summary>
-    public static IReadOnlyList<string> SplitFields(string value) =>
-        value.Split('|').Select(static f => f.Trim()).Where(static f => f.Length > 0).ToArray();
-
     /// <summary>
     /// Maps RP1210 protocol strings to the app's <see cref="Core.Enums.ProtocolType"/>. Unknown protocol
     /// strings are ignored; an empty list yields the default J1939/J1708/OBD2 set.
@@ -139,6 +182,17 @@ public static class Rp1210IniParser
             }
         }
         return result.Distinct().ToArray();
+    }
+
+    private static IReadOnlyList<short> ParseIdList(string value)
+    {
+        var ids = new List<short>();
+        foreach (var part in value.Split(','))
+        {
+            if (short.TryParse(part.Trim(), out var id))
+                ids.Add(id);
+        }
+        return ids;
     }
 
     private static string FirstValue(List<(string Key, string Value)> pairs, params string[] keys)

@@ -15,20 +15,47 @@ public sealed class J2534DeviceProvider : IHostDeviceProvider
 {
     private static readonly ProtocolType[] J2534Protocols = { ProtocolType.J1939, ProtocolType.J1708, ProtocolType.OBD2, ProtocolType.UDS };
 
-    private readonly IReadOnlyList<J2534DeviceDescriptor> _devices;
+    private readonly Func<IReadOnlyList<J2534DeviceDescriptor>> _discover;
+    private IReadOnlyList<J2534DeviceDescriptor> _devices;
 
     /// <summary>Creates a provider over a fixed descriptor set (used by tests).</summary>
     public J2534DeviceProvider(IEnumerable<J2534DeviceDescriptor> devices)
     {
-        _devices = devices.ToArray();
+        var fixedSet = devices.ToArray();
+        _discover = () => fixedSet;
+        _devices = fixedSet;
     }
 
-    /// <summary>Creates a provider by discovering installed devices from the registry.</summary>
-    public static J2534DeviceProvider Discover() => new(J2534Discovery.Discover());
+    /// <summary>
+    /// Creates a provider that re-reads installed devices from the registry on every <c>list-devices</c>, so a driver installed
+    /// after the host started (or a Refresh in Settings) is picked up without restarting the app.
+    /// </summary>
+    public static J2534DeviceProvider Discover() => new(SafeDiscover);
+
+    private J2534DeviceProvider(Func<IReadOnlyList<J2534DeviceDescriptor>> discover)
+    {
+        _discover = discover;
+        _devices = discover();
+    }
+
+    private static IReadOnlyList<J2534DeviceDescriptor> SafeDiscover()
+    {
+        try
+        {
+            return J2534Discovery.Discover();
+        }
+        catch (Exception ex)
+        {
+            // A broken vendor install must never stop the other providers (or the simulator) from listing.
+            Console.WriteLine($"[Host32] {nameof(J2534Discovery)} failed: {ex.Message}");
+            return Array.Empty<J2534DeviceDescriptor>();
+        }
+    }
 
     public Task<IReadOnlyList<DeviceInfo>> ListDevicesAsync(CancellationToken cancellationToken = default)
     {
         cancellationToken.ThrowIfCancellationRequested();
+        _devices = _discover();
         return Task.FromResult<IReadOnlyList<DeviceInfo>>(_devices.Select(d => new DeviceInfo
         {
             Id = d.Id,

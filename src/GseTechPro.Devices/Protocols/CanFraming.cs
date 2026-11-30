@@ -39,4 +39,24 @@ public static class CanFraming
         payload.CopyTo(frame.AsSpan(IdByteCount));
         return frame;
     }
+
+    /// <summary>Classic CAN frame length; ISO 15765-4 (OBD on CAN) frames always use this DLC.</summary>
+    public const int ClassicFrameLength = 8;
+
+    /// <summary>Filler for the unused bytes of a padded frame.</summary>
+    public const byte PaddingByte = 0x00;
+
+    /// <summary>
+    /// Returns <paramref name="frame"/> padded with <see cref="PaddingByte"/> to 8 bytes. Many ECUs
+    /// ignore ISO-TP frames shorter than 8 bytes, including single-frame requests and flow control.
+    /// </summary>
+    public static byte[] PadToClassicFrame(ReadOnlySpan<byte> frame)
+    {
+        if (frame.Length > ClassicFrameLength)
+            throw new ArgumentOutOfRangeException(nameof(frame), frame.Length, "A classic CAN frame holds at most 8 bytes.");
+        var padded = new byte[ClassicFrameLength];
+        padded.AsSpan().Fill(PaddingByte);
+        frame.CopyTo(padded);
+        return padded;
+    }
 }

@@ -238,7 +238,7 @@ internal sealed class HostSession : IAsyncDisposable
     private async Task TeardownAsync()
     {
         foreach (var sub in _subscriptions.ToList())
-            sub.Adapter.LiveDataReceived -= sub.Handler;
+            sub.Stop();
         _subscriptions.Clear();
 
         var adapter = _adapter;
@@ -324,7 +324,25 @@ internal sealed class HostSession : IAsyncDisposable
         var selected = p.Protocol ?? ProtocolType.J1939;
 
         await TeardownAsync().ConfigureAwait(false);
-        _adapter = await _devices.ConnectAsync(p.DeviceId, selected, CancellationToken.None).ConfigureAwait(false);
+        var adapter = await _devices.ConnectAsync(p.DeviceId, selected, CancellationToken.None).ConfigureAwait(false);
+
+        // Providers return an adapter object; vendor adapters (J2534, RP1210) only open the device
+        // and the vehicle link in ConnectAsync. Without this every later call failed with
+        // "not connected" on real hardware, while the simulator (already connected) worked.
+        if (!adapter.IsConnected)
+        {
+            try
+            {
+                await adapter.ConnectAsync(CancellationToken.None).ConfigureAwait(false);
+            }
+            catch
+            {
+                try { await adapter.DisconnectAsync().ConfigureAwait(false); } catch { }
+                throw;
+            }
+        }
+
+        _adapter = adapter;
         return new ConnectResult { Protocol = selected };
     }
 
@@ -364,14 +382,16 @@ internal sealed class HostSession : IAsyncDisposable
         var adapter = RequireAdapter();
         var streamId = Guid.NewGuid().ToString("D");
 
-        // The simulator streams at a fixed ~10 Hz; intervalMs is accepted but not enforced yet.
+        // The simulator pushes values itself (~10 Hz). Real J2534/RP1210 adapters answer requests
+        // but never push, so for them the host polls ReadLiveDataAsync on the requested interval.
         var wanted = p.PidNames is null || p.PidNames.Count == 0
             ? null
             : p.PidNames.ToHashSet(StringComparer.OrdinalIgnoreCase);
 
-        EventHandler<LiveDataUpdateEventArgs> handler = async (_, e) =>
+        async Task SendAsync(IReadOnlyList<PidValue> pids)
         {
-            if (wanted is not null && !wanted.Contains(e.Value.Name))
+            var selected = wanted is null ? pids : pids.Where(v => wanted.Contains(v.Name)).ToArray();
+            if (selected.Count == 0)
                 return;
             try
             {
@@ -379,7 +399,7 @@ internal sealed class HostSession : IAsyncDisposable
                 {
                     StreamId = streamId,
                     Kind = HostStreamKinds.LiveData,
-                    Payload = new LiveDataStreamPayload { Pids = new[] { e.Value } },
+                    Payload = new LiveDataStreamPayload { Pids = selected },
                 };
                 await _writer.WriteJsonAsync(JsonSerializer.Serialize(frame, HostJson.Options), CancellationToken.None).ConfigureAwait(false);
             }
@@ -388,11 +408,54 @@ internal sealed class HostSession : IAsyncDisposable
                 // A stream write failure (e.g. the client closed) must not kill the host.
                 Console.WriteLine($"[Host32] Stream write error: {ex.Message}");
             }
-        };
+        }
 
+        EventHandler<LiveDataUpdateEventArgs> handler = async (_, e) => await SendAsync(new[] { e.Value }).ConfigureAwait(false);
         adapter.LiveDataReceived += handler;
-        _subscriptions.Add(new Subscription(streamId, adapter, handler));
+
+        CancellationTokenSource? poller = null;
+        if (!adapter.IsSimulated)
+        {
+            poller = new CancellationTokenSource();
+            var interval = TimeSpan.FromMilliseconds(Math.Max(100, p.IntervalMs));
+            var names = p.PidNames ?? Array.Empty<string>();
+            _ = PollLiveDataAsync(adapter, names, interval, SendAsync, poller.Token);
+        }
+
+        _subscriptions.Add(new Subscription(streamId, adapter, handler, poller));
         return new SubscribeLiveDataResult { StreamId = streamId };
+    }
+
+    /// <summary>Reads live data from a non-pushing adapter until cancelled; errors back off and retry.</summary>
+    private static async Task PollLiveDataAsync(
+        IDiagnosticAdapter adapter, IReadOnlyList<string> names, TimeSpan interval,
+        Func<IReadOnlyList<PidValue>, Task> send, CancellationToken ct)
+    {
+        while (!ct.IsCancellationRequested)
+        {
+            var started = DateTime.UtcNow;
+            try
+            {
+                var pids = await adapter.ReadLiveDataAsync(names, ct).ConfigureAwait(false);
+                await send(pids).ConfigureAwait(false);
+            }
+            catch (OperationCanceledException) when (ct.IsCancellationRequested)
+            {
+                return;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"[Host32] Live data poll error: {ex.Message}");
+                try { await Task.Delay(TimeSpan.FromSeconds(1), ct).ConfigureAwait(false); } catch (OperationCanceledException) { return; }
+                continue;
+            }
+
+            var wait = interval - (DateTime.UtcNow - started);
+            if (wait > TimeSpan.Zero)
+            {
+                try { await Task.Delay(wait, ct).ConfigureAwait(false); } catch (OperationCanceledException) { return; }
+            }
+        }
     }
 
     private HostAck UnsubscribeLiveData(object? paramsObj)
@@ -401,7 +464,7 @@ internal sealed class HostSession : IAsyncDisposable
         var sub = _subscriptions.FirstOrDefault(s => s.StreamId == p.StreamId);
         if (sub is not null)
         {
-            sub.Adapter.LiveDataReceived -= sub.Handler;
+            sub.Stop();
             _subscriptions.Remove(sub);
         }
         return new HostAck { Acknowledged = true };
@@ -506,6 +569,18 @@ internal sealed class HostSession : IAsyncDisposable
     private static HostResponse Error(string id, string code, string message) =>
         new() { Id = id, Ok = false, Error = new HostError { Code = code, Message = message } };
 
-    private sealed record Subscription(string StreamId, IDiagnosticAdapter Adapter, EventHandler<LiveDataUpdateEventArgs> Handler);
+    private sealed record Subscription(string StreamId, IDiagnosticAdapter Adapter, EventHandler<LiveDataUpdateEventArgs> Handler, CancellationTokenSource? Poller)
+    {
+        /// <summary>Detaches the push handler and stops the poller, if any.</summary>
+        public void Stop()
+        {
+            Adapter.LiveDataReceived -= Handler;
+            if (Poller is not null)
+            {
+                Poller.Cancel();
+                Poller.Dispose();
+            }
+        }
+    }
     private sealed record OpenChannelEntry(IRawDiagnosticChannel Channel, DiagnosticChannelHandle Handle, ProtocolType RequestedProtocol);
 }

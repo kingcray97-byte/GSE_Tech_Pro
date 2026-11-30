@@ -108,6 +108,31 @@ public class Obd2DecoderTests
     }
 
     [Fact]
+    public void Mode09_DecodesCanFormat_NodiThenSeventeenChars()
+    {
+        // ISO 15765-4 reply: 49 02 01 + 17 ASCII (no count byte). The old decoder ate the first character.
+        var response = new byte[] { 0x49, 0x02, 0x01 }.Concat(Encoding.ASCII.GetBytes("1HGCM82633A004352")).ToArray();
+
+        Assert.Equal("1HGCM82633A004352", Obd2Decoder.DecodeVin(response));
+    }
+
+    [Fact]
+    public void Mode09_DropsLeadingZeroPadding()
+    {
+        var response = new byte[] { 0x49, 0x02, 0x01, 0x00, 0x00, 0x00 }.Concat(Encoding.ASCII.GetBytes("WDB1240221A123456")).ToArray();
+
+        Assert.Equal("WDB1240221A123456", Obd2Decoder.DecodeVin(response));
+    }
+
+    [Fact]
+    public void Mode09_TruncatedVin_ReturnsNull()
+    {
+        var response = new byte[] { 0x49, 0x02, 0x01 }.Concat(Encoding.ASCII.GetBytes("1HGCM8263")).ToArray();
+
+        Assert.Null(Obd2Decoder.DecodeVin(response));
+    }
+
+    [Fact]
     public void Mode09_NonVinResponse_ReturnsNull()
     {
         Assert.Null(Obd2Decoder.DecodeVin(new byte[] { 0x49, 0x04, 0x01, 0x00 }));

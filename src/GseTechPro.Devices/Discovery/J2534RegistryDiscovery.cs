@@ -57,9 +57,10 @@ public static class J2534RegistryDiscovery
                 if (device is null)
                     continue;
 
-                var dllPath = (string?)device.GetValue(null)
-                              ?? (string?)device.GetValue("FunctionLibrary");
-                var name = (string?)device.GetValue("Name");
+                // J2534-1 names the DLL in "FunctionLibrary". Some installers also write an empty
+                // default value, so blank strings must fall through rather than win.
+                var dllPath = FirstNonBlank(device.GetValue("FunctionLibrary") as string, device.GetValue(null) as string);
+                var name = device.GetValue("Name") as string;
                 if (string.IsNullOrWhiteSpace(dllPath))
                     continue;
 
@@ -71,4 +72,8 @@ public static class J2534RegistryDiscovery
             }
         }
     }
+
+    /// <summary>Returns the first value that is not null or whitespace, or "" when none is.</summary>
+    internal static string FirstNonBlank(params string?[] values) =>
+        values.FirstOrDefault(static v => !string.IsNullOrWhiteSpace(v))?.Trim() ?? "";
 }
