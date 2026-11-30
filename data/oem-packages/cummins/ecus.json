@@ -1,0 +1,13 @@
+[
+  {
+    "id": "Cummins",
+    "name": "Cummins",
+    "description": null,
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [],
+    "source": "ODX Cummins / Cummins.odx-d: DIAG-LAYER-CONTAINER Cummins; addressing TODO: needs spec from manual; ODX SDG protocol J1939 (recorded, not mapped)"
+  }
+]

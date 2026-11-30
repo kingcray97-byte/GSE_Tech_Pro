@@ -18,6 +18,14 @@ public sealed class AiServiceLaunchOptions
     /// <summary>Optional <c>--config</c> path (bundled: <c>{app}\AiService\config\config.yaml</c>).</summary>
     public string? ConfigPath { get; set; }
 
+    /// <summary>
+    /// Optional <c>--oem-index</c> path: the OEM package index the app's own package store uses
+    /// (<c>&lt;package root&gt;\oem-index.db</c>, ADR-016), so the AI's <c>lookup_oem_dtc</c> /
+    /// <c>lookup_oem_pid</c> read the same packages the app shows. Null = the service falls back to
+    /// <c>GSETECHPRO_OEM_ROOT</c>, then ProgramData. The file need not exist yet (the index is built lazily).
+    /// </summary>
+    public string? OemIndexPath { get; set; }
+
     /// <summary>Directory for <c>ai-service.log</c>. Defaults to <c>%LOCALAPPDATA%\GseTechPro\logs</c>.</summary>
     public string? LogDirectory { get; set; }
 

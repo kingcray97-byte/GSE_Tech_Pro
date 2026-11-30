@@ -1,0 +1,114 @@
+{
+  "kind": "family",
+  "family_id": "detroit-diesel",
+  "name": "Detroit Diesel (DDEC source families)",
+  "version": "0.1.0",
+  "table_schema_version": 1,
+  "source_root": "Reference/Heavy duty OEM/output/coverage",
+  "import_make": "Detroit Diesel",
+  "tier": 0,
+  "base_package": null,
+  "sources": [
+    {
+      "label": "DDEC",
+      "file": "DDEC.pdx",
+      "kind": "pdx",
+      "file_sha256": "2b447577fa9785deb264c87ccd1fffc450ce9b7932810ef8a3f4e951f7f2eee7",
+      "documents": [
+        "56fbffcd26c1c9c028ca4310454053262748db44a1a5c3d299093c0dee2caab1"
+      ],
+      "dtc_rows": 0,
+      "pid_rows": 63,
+      "unlisted_odx_d": [],
+      "unsupported_index_entries": []
+    },
+    {
+      "label": "DDEC6",
+      "file": "DDEC6.pdx",
+      "kind": "pdx",
+      "file_sha256": "7177d2aa634615284e81238ae5f4e2d108f787a709068645654c0190985e0daa",
+      "documents": [
+        "693012f787b24004b4a622190d5f9e8ddc3759d04c0ed74b941f3ce2e54a14c1"
+      ],
+      "dtc_rows": 0,
+      "pid_rows": 2,
+      "unlisted_odx_d": [],
+      "unsupported_index_entries": []
+    },
+    {
+      "label": "DDEC6_Body",
+      "file": "DDEC6_Body.pdx",
+      "kind": "pdx",
+      "file_sha256": "58d94677d63f94f7195697a5982781faa0e059ed727b48eab172b83a5514df81",
+      "documents": [
+        "b5b5e5d9ceb691f50c7a1afbcfa77c299694ce57fc36138b25b91d4c3a2436b3"
+      ],
+      "dtc_rows": 0,
+      "pid_rows": 19,
+      "unlisted_odx_d": [],
+      "unsupported_index_entries": []
+    }
+  ],
+  "documents": [
+    {
+      "sha256": "56fbffcd26c1c9c028ca4310454053262748db44a1a5c3d299093c0dee2caab1",
+      "file": "DDEC.odx-d",
+      "labels": [
+        "DDEC"
+      ],
+      "modules": [
+        "DDEC"
+      ],
+      "dtc_rows": 0,
+      "pid_rows": 63
+    },
+    {
+      "sha256": "693012f787b24004b4a622190d5f9e8ddc3759d04c0ed74b941f3ce2e54a14c1",
+      "file": "DDEC6.odx-d",
+      "labels": [
+        "DDEC6"
+      ],
+      "modules": [
+        "DDEC6"
+      ],
+      "dtc_rows": 0,
+      "pid_rows": 2
+    },
+    {
+      "sha256": "b5b5e5d9ceb691f50c7a1afbcfa77c299694ce57fc36138b25b91d4c3a2436b3",
+      "file": "DDEC6_Body.odx-d",
+      "labels": [
+        "DDEC6_Body"
+      ],
+      "modules": [
+        "DDEC6_Body"
+      ],
+      "dtc_rows": 0,
+      "pid_rows": 19
+    }
+  ],
+  "counts": {
+    "source_labels": 3,
+    "module_inputs": 3,
+    "distinct_documents": 3,
+    "deduplicated_inputs": 0,
+    "input_dtc_rows_all_labels": 0,
+    "input_pid_rows_all_labels": 84,
+    "unique_dtc_codes": 0,
+    "dtc_with_numeric_code": 0,
+    "dtc_with_description": 0,
+    "unique_pid_names": 83,
+    "pid_with_unit": 0,
+    "ecus": 3,
+    "base_ecus": 0,
+    "base_dtcs": 0,
+    "base_pids": 0,
+    "vehicles": 3,
+    "services": 0
+  },
+  "dtc_without_display_code": 0,
+  "dop_without_name": 0,
+  "conflicts_left_null": [],
+  "base_collisions": [],
+  "non_integer_trouble_codes": []
+}

@@ -1,0 +1,64 @@
+{
+  "kind": "family",
+  "family_id": "isuzu",
+  "name": "Isuzu (KWP2K source family)",
+  "version": "0.1.0",
+  "table_schema_version": 1,
+  "source_root": "Reference/Heavy duty OEM/output/coverage",
+  "import_make": "Isuzu",
+  "tier": 0,
+  "base_package": null,
+  "sources": [
+    {
+      "label": "Isuzu_KWP2K",
+      "file": "Isuzu_KWP2K.pdx",
+      "kind": "pdx",
+      "file_sha256": "eac5beedfe98968efbb5c4a729e9267a388206974bc4005a7614cc0ea8da5053",
+      "documents": [
+        "8938f55e262c4f4de9444eedc1bc2714bac932ea222707e34a5b0fedd664bbd0"
+      ],
+      "dtc_rows": 36,
+      "pid_rows": 21,
+      "unlisted_odx_d": [],
+      "unsupported_index_entries": []
+    }
+  ],
+  "documents": [
+    {
+      "sha256": "8938f55e262c4f4de9444eedc1bc2714bac932ea222707e34a5b0fedd664bbd0",
+      "file": "Isuzu_KWP.odx-d",
+      "labels": [
+        "Isuzu_KWP2K"
+      ],
+      "modules": [
+        "Isuzu_KWP"
+      ],
+      "dtc_rows": 36,
+      "pid_rows": 21
+    }
+  ],
+  "counts": {
+    "source_labels": 1,
+    "module_inputs": 1,
+    "distinct_documents": 1,
+    "deduplicated_inputs": 0,
+    "input_dtc_rows_all_labels": 36,
+    "input_pid_rows_all_labels": 21,
+    "unique_dtc_codes": 36,
+    "dtc_with_numeric_code": 36,
+    "dtc_with_description": 0,
+    "unique_pid_names": 21,
+    "pid_with_unit": 0,
+    "ecus": 1,
+    "base_ecus": 0,
+    "base_dtcs": 0,
+    "base_pids": 0,
+    "vehicles": 0,
+    "services": 0
+  },
+  "dtc_without_display_code": 0,
+  "dop_without_name": 0,
+  "conflicts_left_null": [],
+  "base_collisions": [],
+  "non_integer_trouble_codes": []
+}

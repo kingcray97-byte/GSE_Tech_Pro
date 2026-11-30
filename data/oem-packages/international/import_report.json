@@ -1,0 +1,114 @@
+{
+  "kind": "family",
+  "family_id": "international",
+  "name": "International",
+  "version": "0.1.0",
+  "table_schema_version": 1,
+  "source_root": "Reference/Heavy duty OEM/output/coverage",
+  "import_make": "International",
+  "tier": 0,
+  "base_package": null,
+  "sources": [
+    {
+      "label": "International",
+      "file": "International.pdx",
+      "kind": "pdx",
+      "file_sha256": "125f1f548b9e67b1952a989fdd723bb331130f61657e99b69367f14f483f44b5",
+      "documents": [
+        "3e42b56cd0655a205bce565984027e03515ac986448ff827e8e3c386310b01c1"
+      ],
+      "dtc_rows": 0,
+      "pid_rows": 189,
+      "unlisted_odx_d": [],
+      "unsupported_index_entries": []
+    },
+    {
+      "label": "InternationalEx",
+      "file": "InternationalEx.pdx",
+      "kind": "pdx",
+      "file_sha256": "0a8b39b61ef0a1c4ef0c9324fc0daeaad2037e84abf1424ac50cae7a28be4948",
+      "documents": [
+        "b01c497071f165a82fb86e27cc027efacc48f158ac763a2e7ac0e6c61d3eb9b3"
+      ],
+      "dtc_rows": 0,
+      "pid_rows": 16,
+      "unlisted_odx_d": [],
+      "unsupported_index_entries": []
+    },
+    {
+      "label": "InternationalExA26",
+      "file": "InternationalExA26.pdx",
+      "kind": "pdx",
+      "file_sha256": "5fe2feaba40a234de1e88ba165fce0be047c2c18ea61ccaa4b0ae3b023be4d44",
+      "documents": [
+        "a4c2f26526f3284ad92deb6cd7e997a3e5089dfdffd21e3113338b99fc22fb70"
+      ],
+      "dtc_rows": 0,
+      "pid_rows": 29,
+      "unlisted_odx_d": [],
+      "unsupported_index_entries": []
+    }
+  ],
+  "documents": [
+    {
+      "sha256": "3e42b56cd0655a205bce565984027e03515ac986448ff827e8e3c386310b01c1",
+      "file": "International.odx-d",
+      "labels": [
+        "International"
+      ],
+      "modules": [
+        "International"
+      ],
+      "dtc_rows": 0,
+      "pid_rows": 189
+    },
+    {
+      "sha256": "b01c497071f165a82fb86e27cc027efacc48f158ac763a2e7ac0e6c61d3eb9b3",
+      "file": "InternationalEx.odx-d",
+      "labels": [
+        "InternationalEx"
+      ],
+      "modules": [
+        "InternationalEx"
+      ],
+      "dtc_rows": 0,
+      "pid_rows": 16
+    },
+    {
+      "sha256": "a4c2f26526f3284ad92deb6cd7e997a3e5089dfdffd21e3113338b99fc22fb70",
+      "file": "International.odx-d",
+      "labels": [
+        "InternationalExA26"
+      ],
+      "modules": [
+        "International"
+      ],
+      "dtc_rows": 0,
+      "pid_rows": 29
+    }
+  ],
+  "counts": {
+    "source_labels": 3,
+    "module_inputs": 3,
+    "distinct_documents": 3,
+    "deduplicated_inputs": 0,
+    "input_dtc_rows_all_labels": 0,
+    "input_pid_rows_all_labels": 234,
+    "unique_dtc_codes": 0,
+    "dtc_with_numeric_code": 0,
+    "dtc_with_description": 0,
+    "unique_pid_names": 234,
+    "pid_with_unit": 0,
+    "ecus": 3,
+    "base_ecus": 0,
+    "base_dtcs": 0,
+    "base_pids": 0,
+    "vehicles": 0,
+    "services": 0
+  },
+  "dtc_without_display_code": 0,
+  "dop_without_name": 0,
+  "conflicts_left_null": [],
+  "base_collisions": [],
+  "non_integer_trouble_codes": []
+}

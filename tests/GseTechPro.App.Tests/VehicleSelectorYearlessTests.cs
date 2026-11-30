@@ -1,4 +1,4 @@
-using GseTechPro.App.ViewModels;
+﻿using GseTechPro.App.ViewModels;
 using GseTechPro.Core.Abstractions;
 using GseTechPro.Core.Contracts;
 using GseTechPro.Core.Enums;
@@ -90,7 +90,7 @@ public sealed class VehicleSelectorYearlessTests
     [Fact]
     public async Task YearNotSpecified_SaveEnabled_AndBuildProfileHasNullYear()
     {
-        var model = new VehicleSelectorModel(new YearlessCatalog(), VehicleRegion.HeavyDuty, "Trans");
+        var model = new VehicleSelectorModel(new YearlessCatalog(), VehicleRegion.HeavyDuty, "Truck");
         await model.InitializeAsync();
         model.SelectedYearIndex = model.YearItems.Count - 1;
         model.SelectedMakeIndex = 0;

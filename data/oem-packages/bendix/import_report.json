@@ -1,0 +1,289 @@
+{
+  "kind": "family",
+  "family_id": "bendix",
+  "name": "Bendix (braking and TPMS source families)",
+  "version": "0.1.0",
+  "table_schema_version": 1,
+  "source_root": "Reference/Heavy duty OEM/output/coverage",
+  "import_make": "Bendix",
+  "tier": 0,
+  "base_package": null,
+  "sources": [
+    {
+      "label": "BENDIX_EC16",
+      "file": "BENDIX_EC16.pdx",
+      "kind": "pdx",
+      "file_sha256": "b02434860deca13cb62d8498b3b2775243343344c672bbf63f680e5a3374bb70",
+      "documents": [
+        "02c7559d673cb58ba374f3203c87900b6f2421abe35233a71610f2b24ca02d5f"
+      ],
+      "dtc_rows": 0,
+      "pid_rows": 2,
+      "unlisted_odx_d": [],
+      "unsupported_index_entries": []
+    },
+    {
+      "label": "BENDIX_EC17",
+      "file": "BENDIX_EC17.pdx",
+      "kind": "pdx",
+      "file_sha256": "1006c61ade00bc9cc3ed8ddb0e3f290c0d7fa79a07d51529f022d7b97c15bfd0",
+      "documents": [
+        "be8e1a4e488b333ae7a92565ef0ec576ebe136d22508d4244676b22e08cdd4c1"
+      ],
+      "dtc_rows": 0,
+      "pid_rows": 3,
+      "unlisted_odx_d": [],
+      "unsupported_index_entries": []
+    },
+    {
+      "label": "BENDIX_EC30",
+      "file": "BENDIX_EC30.pdx",
+      "kind": "pdx",
+      "file_sha256": "a547ba38616061fc8ddc5ab05245510d4a9f48b9494bb186f9dba0930995cf8c",
+      "documents": [
+        "97e65dbef064c56062baaab853c0d3b6d139d65d15d97a25ab7b66f7b4851bb0"
+      ],
+      "dtc_rows": 0,
+      "pid_rows": 3,
+      "unlisted_odx_d": [],
+      "unsupported_index_entries": []
+    },
+    {
+      "label": "BENDIX_EC30T",
+      "file": "BENDIX_EC30T.pdx",
+      "kind": "pdx",
+      "file_sha256": "74046825a629d33e4187ab8e018ed97c76d46d670c13a2fb775c84e2bb2680ab",
+      "documents": [
+        "3435ca36330e942af0a31747ec1a76145553bed4e9d4b76d4b88aeb36c55ae29"
+      ],
+      "dtc_rows": 0,
+      "pid_rows": 2,
+      "unlisted_odx_d": [],
+      "unsupported_index_entries": []
+    },
+    {
+      "label": "BENDIX_EC60",
+      "file": "BENDIX_EC60.pdx",
+      "kind": "pdx",
+      "file_sha256": "2dd5735cd33968d89a20489b2e50185c5bd5db2c594a32eede1339550871ea86",
+      "documents": [
+        "c6b084703bea0b993fe5e8ab22fd1a422484b65165d342e217c600190b2a325a"
+      ],
+      "dtc_rows": 0,
+      "pid_rows": 3,
+      "unlisted_odx_d": [],
+      "unsupported_index_entries": []
+    },
+    {
+      "label": "BENDIX_EC60T",
+      "file": "BENDIX_EC60T.pdx",
+      "kind": "pdx",
+      "file_sha256": "7fa86d481a06b7aaf9c58c12d574f1fab962c6bf9f3d0a2a8d8b67ae31b3799e",
+      "documents": [
+        "91d27dad0d124f56f04c626be12ae9919247de22317e494f65bb74773aa04aee"
+      ],
+      "dtc_rows": 0,
+      "pid_rows": 5,
+      "unlisted_odx_d": [],
+      "unsupported_index_entries": []
+    },
+    {
+      "label": "BENDIX_EC80",
+      "file": "BENDIX_EC80.pdx",
+      "kind": "pdx",
+      "file_sha256": "dd057b158cab2af12f219ebc85316cc5a557daae15bd910d1bc261ac684810ed",
+      "documents": [
+        "378f75757788354d85671b2975167aee35a0ffbe2d6ac6cf398cd67f9ee70a37"
+      ],
+      "dtc_rows": 0,
+      "pid_rows": 14,
+      "unlisted_odx_d": [],
+      "unsupported_index_entries": []
+    },
+    {
+      "label": "BENDIX_TABS6ADV",
+      "file": "BENDIX_TABS6ADV.pdx",
+      "kind": "pdx",
+      "file_sha256": "f8476743674d97fbc2250e869fe7d685b460f068fe7aa0244a5952d94da765d1",
+      "documents": [
+        "5856b1746490861869f267058cd05e8e4b988a752fb15e3bedcd59877475787e"
+      ],
+      "dtc_rows": 0,
+      "pid_rows": 9,
+      "unlisted_odx_d": [],
+      "unsupported_index_entries": []
+    },
+    {
+      "label": "BENDIX_TPMS",
+      "file": "BENDIX_TPMS.pdx",
+      "kind": "pdx",
+      "file_sha256": "45b9ac6d760c9afe55353508b896c06d312b87f451d3bee41539fe737bc7d9eb",
+      "documents": [
+        "3daee385500f27cedd84240fe8c41679699a7838eb70ac57a2edc268a5287adb"
+      ],
+      "dtc_rows": 0,
+      "pid_rows": 197,
+      "unlisted_odx_d": [],
+      "unsupported_index_entries": []
+    },
+    {
+      "label": "BendixEx",
+      "file": "BendixEx.pdx",
+      "kind": "pdx",
+      "file_sha256": "90a475acfc1fc6a61f902207a7d8be061e522c8233e067942236a3a164cdbe67",
+      "documents": [
+        "b543954ef0211ba0166a9062653b7bda60cc6908140eecf4a9ec6fe7e15104a7"
+      ],
+      "dtc_rows": 0,
+      "pid_rows": 35,
+      "unlisted_odx_d": [],
+      "unsupported_index_entries": []
+    }
+  ],
+  "documents": [
+    {
+      "sha256": "02c7559d673cb58ba374f3203c87900b6f2421abe35233a71610f2b24ca02d5f",
+      "file": "BENDIX_EC16.odx-d",
+      "labels": [
+        "BENDIX_EC16"
+      ],
+      "modules": [
+        "BENDIX_EC16"
+      ],
+      "dtc_rows": 0,
+      "pid_rows": 2
+    },
+    {
+      "sha256": "be8e1a4e488b333ae7a92565ef0ec576ebe136d22508d4244676b22e08cdd4c1",
+      "file": "Bendix_EC17.odx-d",
+      "labels": [
+        "BENDIX_EC17"
+      ],
+      "modules": [
+        "Bendix_EC17"
+      ],
+      "dtc_rows": 0,
+      "pid_rows": 3
+    },
+    {
+      "sha256": "97e65dbef064c56062baaab853c0d3b6d139d65d15d97a25ab7b66f7b4851bb0",
+      "file": "BENDIX_EC30.odx-d",
+      "labels": [
+        "BENDIX_EC30"
+      ],
+      "modules": [
+        "BENDIX_EC30"
+      ],
+      "dtc_rows": 0,
+      "pid_rows": 3
+    },
+    {
+      "sha256": "3435ca36330e942af0a31747ec1a76145553bed4e9d4b76d4b88aeb36c55ae29",
+      "file": "BENDIX_EC30T.odx-d",
+      "labels": [
+        "BENDIX_EC30T"
+      ],
+      "modules": [
+        "BENDIX_EC30T"
+      ],
+      "dtc_rows": 0,
+      "pid_rows": 2
+    },
+    {
+      "sha256": "c6b084703bea0b993fe5e8ab22fd1a422484b65165d342e217c600190b2a325a",
+      "file": "BENDIX_EC60.odx-d",
+      "labels": [
+        "BENDIX_EC60"
+      ],
+      "modules": [
+        "BENDIX_EC60"
+      ],
+      "dtc_rows": 0,
+      "pid_rows": 3
+    },
+    {
+      "sha256": "91d27dad0d124f56f04c626be12ae9919247de22317e494f65bb74773aa04aee",
+      "file": "BENDIX_EC60T.odx-d",
+      "labels": [
+        "BENDIX_EC60T"
+      ],
+      "modules": [
+        "BENDIX_EC60T"
+      ],
+      "dtc_rows": 0,
+      "pid_rows": 5
+    },
+    {
+      "sha256": "378f75757788354d85671b2975167aee35a0ffbe2d6ac6cf398cd67f9ee70a37",
+      "file": "BENDIX_EC80.odx-d",
+      "labels": [
+        "BENDIX_EC80"
+      ],
+      "modules": [
+        "BENDIX_EC80"
+      ],
+      "dtc_rows": 0,
+      "pid_rows": 14
+    },
+    {
+      "sha256": "5856b1746490861869f267058cd05e8e4b988a752fb15e3bedcd59877475787e",
+      "file": "BENDIX_TABS6ADV.odx-d",
+      "labels": [
+        "BENDIX_TABS6ADV"
+      ],
+      "modules": [
+        "BENDIX_TABS6ADV"
+      ],
+      "dtc_rows": 0,
+      "pid_rows": 9
+    },
+    {
+      "sha256": "3daee385500f27cedd84240fe8c41679699a7838eb70ac57a2edc268a5287adb",
+      "file": "BENDIX_TPMS.odx-d",
+      "labels": [
+        "BENDIX_TPMS"
+      ],
+      "modules": [
+        "BENDIX_TPMS"
+      ],
+      "dtc_rows": 0,
+      "pid_rows": 197
+    },
+    {
+      "sha256": "b543954ef0211ba0166a9062653b7bda60cc6908140eecf4a9ec6fe7e15104a7",
+      "file": "BendixEx.odx-d",
+      "labels": [
+        "BendixEx"
+      ],
+      "modules": [
+        "BendixEx"
+      ],
+      "dtc_rows": 0,
+      "pid_rows": 35
+    }
+  ],
+  "counts": {
+    "source_labels": 10,
+    "module_inputs": 10,
+    "distinct_documents": 10,
+    "deduplicated_inputs": 0,
+    "input_dtc_rows_all_labels": 0,
+    "input_pid_rows_all_labels": 273,
+    "unique_dtc_codes": 0,
+    "dtc_with_numeric_code": 0,
+    "dtc_with_description": 0,
+    "unique_pid_names": 266,
+    "pid_with_unit": 0,
+    "ecus": 10,
+    "base_ecus": 0,
+    "base_dtcs": 0,
+    "base_pids": 0,
+    "vehicles": 10,
+    "services": 0
+  },
+  "dtc_without_display_code": 0,
+  "dop_without_name": 0,
+  "conflicts_left_null": [],
+  "base_collisions": [],
+  "non_integer_trouble_codes": []
+}

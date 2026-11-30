@@ -1,0 +1,35 @@
+[
+  {
+    "id": "EatonPaccar_Transmission",
+    "name": "EatonPaccar_Transmission",
+    "description": null,
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [],
+    "source": "ODX EatonPaccar_Transmission / EatonPaccar_Transmission.odx-d: DIAG-LAYER-CONTAINER EatonPaccar_Transmission; addressing TODO: needs spec from manual"
+  },
+  {
+    "id": "Paccar",
+    "name": "Paccar",
+    "description": null,
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [],
+    "source": "ODX paccar / Paccar.odx-d: DIAG-LAYER-CONTAINER Paccar; addressing TODO: needs spec from manual"
+  },
+  {
+    "id": "Paccar_Body",
+    "name": "Paccar_Body",
+    "description": null,
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [],
+    "source": "ODX PaccarBodyChassis / Paccar_Body.odx-d: DIAG-LAYER-CONTAINER Paccar_Body; addressing TODO: needs spec from manual"
+  }
+]

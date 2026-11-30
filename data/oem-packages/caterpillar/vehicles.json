@@ -1,0 +1,11 @@
+[
+  {
+    "year": null,
+    "make": "Caterpillar",
+    "model": "CATELECENGINE",
+    "region": "heavy_duty",
+    "engine": null,
+    "ecu_ids": [],
+    "source": "Reference/Heavy duty OEM/output/coverage/CATELECENGINE.pdx and CATELECENGINE_extracted/: source family label only; component-level engine entry, not an OEM vehicle application; engine model, year, ECU ids and fitment TODO: needs spec from manual"
+  }
+]

@@ -1,0 +1,101 @@
+[
+  {
+    "id": "GMJ1850",
+    "name": "GMJ1850",
+    "description": null,
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [],
+    "source": "ODX GM1850 / GMJ1850.odx-d: DIAG-LAYER-CONTAINER GMJ1850; addressing TODO: needs spec from manual"
+  },
+  {
+    "id": "GMLAN",
+    "name": "GMLAN",
+    "description": null,
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [],
+    "source": "ODX GMLAN / GMLAN.odx-d: DIAG-LAYER-CONTAINER GMLAN; addressing TODO: needs spec from manual; ODX SDG protocol ISO15765 (recorded, not mapped)"
+  },
+  {
+    "id": "GMLAN_ABS",
+    "name": "GMLAN_ABS",
+    "description": null,
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [],
+    "source": "ODX GMLAN_ABS / GMLAN_ABS.odx-d: DIAG-LAYER-CONTAINER GMLAN_ABS; addressing TODO: needs spec from manual; ODX SDG protocol ISO15765 (recorded, not mapped)"
+  },
+  {
+    "id": "GMLAN_AIRBAG",
+    "name": "GMLAN_AIRBAG",
+    "description": null,
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [],
+    "source": "ODX GMLAN_AIRBAG / GMLAN_AIRBAG.odx-d: DIAG-LAYER-CONTAINER GMLAN_AIRBAG; addressing TODO: needs spec from manual; ODX SDG protocol ISO15765 (recorded, not mapped)"
+  },
+  {
+    "id": "GMLAN_BODY",
+    "name": "GMLAN_BODY",
+    "description": null,
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [],
+    "source": "ODX GMLAN_BODY / GMLAN_BODY.odx-d: DIAG-LAYER-CONTAINER GMLAN_BODY; addressing TODO: needs spec from manual; ODX SDG protocol ISO15765 (recorded, not mapped)"
+  },
+  {
+    "id": "GMLAN_CHASSIS",
+    "name": "GMLAN_CHASSIS",
+    "description": null,
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [],
+    "source": "ODX GMLAN_CHASSIS / GMLAN_CHASSIS.odx-d: DIAG-LAYER-CONTAINER GMLAN_CHASSIS; addressing TODO: needs spec from manual; ODX SDG protocol ISO15765 (recorded, not mapped)"
+  },
+  {
+    "id": "GMLAN_CLUSTER",
+    "name": "GMLAN_CLUSTER",
+    "description": null,
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [],
+    "source": "ODX GMLAN_CLUSTER / GMLAN_CLUSTER.odx-d: DIAG-LAYER-CONTAINER GMLAN_CLUSTER; addressing TODO: needs spec from manual; ODX SDG protocol ISO15765 (recorded, not mapped)"
+  },
+  {
+    "id": "GMLAN_HVAC",
+    "name": "GMLAN_HVAC",
+    "description": null,
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [],
+    "source": "ODX GMLAN_HVAC / GMLAN_HVAC.odx-d: DIAG-LAYER-CONTAINER GMLAN_HVAC; addressing TODO: needs spec from manual"
+  },
+  {
+    "id": "GMLAN_TRANS",
+    "name": "GMLAN_TRANS",
+    "description": null,
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [],
+    "source": "ODX GMLAN_TRANS / GMLAN_TRANS.odx-d: DIAG-LAYER-CONTAINER GMLAN_TRANS; addressing TODO: needs spec from manual; ODX SDG protocol ISO15765 (recorded, not mapped)"
+  }
+]

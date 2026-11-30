@@ -125,6 +125,30 @@ def test_explicit_yaml_file_is_merged(tmp_path):
     assert cfg.idle_unload_minutes == 3
 
 
+def test_oem_index_path_is_read_from_yaml_and_not_validated(tmp_path):
+    # Path only: a non-existent drive/folder must still load (ADR-016 §3).
+    path = tmp_path / "config.yaml"
+    path.write_text("oem:\n  index_path: 'Z:\\missing\\oem-index.db'\n", encoding="utf-8")  # single-quoted: literal backslashes
+    cfg = load_config(path=path)
+    assert cfg.oem.index_path == "Z:\\missing\\oem-index.db"
+
+
+def test_oem_block_absent_defaults_to_empty(tmp_path):
+    # A config file without the oem block (every existing tablet install) must still load.
+    path = tmp_path / "config.yaml"
+    path.write_text("service:\n  port: 8800\n", encoding="utf-8")
+    cfg = load_config(path=path)
+    assert cfg.oem.index_path == ""
+    assert Config().oem.index_path == ""
+
+
+def test_oem_index_path_caller_override_wins_over_yaml(tmp_path):
+    path = tmp_path / "config.yaml"
+    path.write_text("oem:\n  index_path: C:\\from-file\\oem-index.db\n", encoding="utf-8")
+    cfg = load_config(path=path, overrides={"oem.index_path": "C:\\from-override\\oem-index.db"})
+    assert cfg.oem.index_path == "C:\\from-override\\oem-index.db"
+
+
 def test_explicit_missing_config_is_an_error(tmp_path):
     with pytest.raises(FileNotFoundError):
         load_config(path=tmp_path / "nope.yaml")

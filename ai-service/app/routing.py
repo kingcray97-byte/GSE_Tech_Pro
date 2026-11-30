@@ -31,9 +31,9 @@ SHOP: RouteName = "shop-server"
 CLOUD: RouteName = "cloud"
 KEYRING_SERVICE = "GSE Tech Pro AI"
 
-# Tools that read job data (asset, repair/part history, DTCs for an asset, readings). Without "share job details",
-# the cloud route gets only manual search (ADR-013 rule 3).
-CLOUD_SAFE_TOOLS = frozenset({"search_manuals"})
+# Tools that read only reference content and no job data. Without "share job details", the cloud route gets only
+# these (ADR-013 rule 3; ADR-016 adds the two OEM lookup tools).
+CLOUD_SAFE_TOOLS = frozenset({"search_manuals", "lookup_oem_dtc", "lookup_oem_pid"})
 
 
 def plan_routes(mode: str, cloud_allowed: bool, shop_configured: bool, cloud_enabled_in_service: bool) -> list[str]:

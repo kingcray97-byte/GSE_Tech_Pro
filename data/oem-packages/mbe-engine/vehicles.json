@@ -1,0 +1,11 @@
+[
+  {
+    "year": null,
+    "make": "MBE",
+    "model": "MBE engine (source label)",
+    "region": "heavy_duty",
+    "engine": null,
+    "ecu_ids": [],
+    "source": "Reference/Heavy duty OEM/output/coverage/MBE.pdx and MBE_extracted/: source label retained without manufacturer expansion; component-level entry, not an OEM vehicle application; manufacturer, engine model, year, ECU ids and fitment TODO: needs spec from manual"
+  }
+]

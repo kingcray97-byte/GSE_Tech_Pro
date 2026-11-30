@@ -121,6 +121,7 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
     p.add_argument("--token", default=None, help="override service.token (per-install X-GSE-Token)")
     p.add_argument("--db", default=None, help="SQLite database path (default: GSE_TECH_PRO_DB or %%LOCALAPPDATA%%)")
     p.add_argument("--migrations", default=None, help="folder with 00N_*.sql migrations (safety net)")
+    p.add_argument("--oem-index", default=None, help="path to oem-index.db (overrides oem.index_path)")
     p.add_argument("--log-level", default="INFO", choices=["DEBUG", "INFO", "WARNING", "ERROR"])
     return p.parse_args(argv)
 
@@ -134,7 +135,10 @@ def main(argv: Sequence[str] | None = None) -> int:
     )
     logging.getLogger("httpx").setLevel(logging.WARNING)  # per-request URL lines are noise; never log bodies
     try:
-        config = load_config(args.config, overrides={"port": args.port, "token": args.token})
+        config = load_config(
+            args.config,
+            overrides={"port": args.port, "token": args.token, "oem.index_path": args.oem_index},
+        )
     except (OSError, ValueError) as exc:
         print(f"gse-ai: configuration error: {exc}", file=sys.stderr)
         return 2

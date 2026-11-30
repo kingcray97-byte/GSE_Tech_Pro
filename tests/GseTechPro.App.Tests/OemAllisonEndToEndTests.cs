@@ -1,4 +1,4 @@
-using System.Diagnostics;
+﻿using System.Diagnostics;
 using System.IO.Compression;
 using System.Security.Cryptography;
 using System.Text;
@@ -243,7 +243,7 @@ public sealed class OemAllisonEndToEndTests : IDisposable
         using (services)
         {
             await services.Store!.InstallAsync(package);
-            var selector = new VehicleSelectorModel(services.VehicleCatalog, VehicleRegion.HeavyDuty, "Trans");
+            var selector = new VehicleSelectorModel(services.VehicleCatalog, VehicleRegion.HeavyDuty, "Truck");
             await selector.InitializeAsync();
 
             // All three Allison entries have year=null (no invented years). The normal year cascade does not

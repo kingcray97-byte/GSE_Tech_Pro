@@ -1,0 +1,172 @@
+{
+  "kind": "family",
+  "family_id": "wabco",
+  "name": "WABCO (source families)",
+  "version": "0.1.0",
+  "table_schema_version": 1,
+  "source_root": "Reference/Heavy duty OEM/output/coverage",
+  "import_make": "WABCO",
+  "tier": 0,
+  "base_package": null,
+  "sources": [
+    {
+      "label": "WABCO",
+      "file": "WABCO.pdx",
+      "kind": "pdx",
+      "file_sha256": "be476f130c05200a3272da64eb9664e8279c6c6470bd00e6a78221e5d23fae11",
+      "documents": [
+        "a6a386eba48e7a382f613193f8897f3c8802c500f34e14fb20458c01e71c7395"
+      ],
+      "dtc_rows": 0,
+      "pid_rows": 253,
+      "unlisted_odx_d": [],
+      "unsupported_index_entries": []
+    },
+    {
+      "label": "WabcoEx",
+      "file": "WabcoEx.pdx",
+      "kind": "pdx",
+      "file_sha256": "7d60327dbd8c89a1b0fb9c31fff1c5e444518d3c8df1dacfc936381947ee631e",
+      "documents": [
+        "cfdb4aa63194220609f419ea2e6224c03a2fefb068931c0cb89112bec54206a2"
+      ],
+      "dtc_rows": 0,
+      "pid_rows": 14,
+      "unlisted_odx_d": [],
+      "unsupported_index_entries": []
+    },
+    {
+      "label": "WabcoHabsE",
+      "file": "WabcoHabsE.pdx",
+      "kind": "pdx",
+      "file_sha256": "934755036e3c7c354ff03e3d1a8a0e123cb5ea8d4f58d42f385e585e2ea2e0e2",
+      "documents": [
+        "75566fd2647f79b26be5921395c7745beee22be8331b9d8deaadaa037911fee2"
+      ],
+      "dtc_rows": 0,
+      "pid_rows": 41,
+      "unlisted_odx_d": [],
+      "unsupported_index_entries": []
+    },
+    {
+      "label": "WabcoHpbD",
+      "file": "WabcoHpbD.pdx",
+      "kind": "pdx",
+      "file_sha256": "72148ddc4910374f46ca345fc9b35ef6834695e37ff0a853402bea29e9247529",
+      "documents": [
+        "acf92bc797cce1a300131cd85b4ec64a9db9eb92d270dbb5c72c18ea8c4334ef"
+      ],
+      "dtc_rows": 0,
+      "pid_rows": 14,
+      "unlisted_odx_d": [],
+      "unsupported_index_entries": []
+    },
+    {
+      "label": "WabcoHpbE",
+      "file": "WabcoHpbE.pdx",
+      "kind": "pdx",
+      "file_sha256": "2d838639616a247cacb7466c25a12583c28445df844291bcd48f642bab006611",
+      "documents": [
+        "13e35b37a5ee01234a356157760903cf9f006a5c78c3c1d75f833f5ae525d177"
+      ],
+      "dtc_rows": 0,
+      "pid_rows": 45,
+      "unlisted_odx_d": [],
+      "unsupported_index_entries": []
+    }
+  ],
+  "documents": [
+    {
+      "sha256": "a6a386eba48e7a382f613193f8897f3c8802c500f34e14fb20458c01e71c7395",
+      "file": "WABCO.odx-d",
+      "labels": [
+        "WABCO"
+      ],
+      "modules": [
+        "WABCO"
+      ],
+      "dtc_rows": 0,
+      "pid_rows": 253
+    },
+    {
+      "sha256": "cfdb4aa63194220609f419ea2e6224c03a2fefb068931c0cb89112bec54206a2",
+      "file": "WabcoEx.odx-d",
+      "labels": [
+        "WabcoEx"
+      ],
+      "modules": [
+        "WabcoEx"
+      ],
+      "dtc_rows": 0,
+      "pid_rows": 14
+    },
+    {
+      "sha256": "75566fd2647f79b26be5921395c7745beee22be8331b9d8deaadaa037911fee2",
+      "file": "WabcoHabsE.odx-d",
+      "labels": [
+        "WabcoHabsE"
+      ],
+      "modules": [
+        "WabcoHabsE"
+      ],
+      "dtc_rows": 0,
+      "pid_rows": 41
+    },
+    {
+      "sha256": "acf92bc797cce1a300131cd85b4ec64a9db9eb92d270dbb5c72c18ea8c4334ef",
+      "file": "WabcoHpbD.odx-d",
+      "labels": [
+        "WabcoHpbD"
+      ],
+      "modules": [
+        "WabcoHpbD"
+      ],
+      "dtc_rows": 0,
+      "pid_rows": 14
+    },
+    {
+      "sha256": "13e35b37a5ee01234a356157760903cf9f006a5c78c3c1d75f833f5ae525d177",
+      "file": "WabcoHpbE.odx-d",
+      "labels": [
+        "WabcoHpbE"
+      ],
+      "modules": [
+        "WabcoHpbE"
+      ],
+      "dtc_rows": 0,
+      "pid_rows": 45
+    }
+  ],
+  "counts": {
+    "source_labels": 5,
+    "module_inputs": 5,
+    "distinct_documents": 5,
+    "deduplicated_inputs": 0,
+    "input_dtc_rows_all_labels": 0,
+    "input_pid_rows_all_labels": 367,
+    "unique_dtc_codes": 0,
+    "dtc_with_numeric_code": 0,
+    "dtc_with_description": 0,
+    "unique_pid_names": 329,
+    "pid_with_unit": 0,
+    "ecus": 5,
+    "base_ecus": 0,
+    "base_dtcs": 0,
+    "base_pids": 0,
+    "vehicles": 5,
+    "services": 0
+  },
+  "dtc_without_display_code": 0,
+  "dop_without_name": 0,
+  "conflicts_left_null": [
+    "PID pid_00_make: 'PID_00_Make' differs from 'PID_00_MAKE'; retained as pid_00_make_3906862d",
+    "PID pid_00_module_instance_description: 'PID_00_Module_Instance_Description' differs from 'PID_00_MODULE_INSTANCE_DESCRIPTION'; retained as pid_00_module_instance_description_fc81474e",
+    "PID pid_00_part_number: 'PID_00_Part_Number' differs from 'PID_00_PART_NUMBER'; retained as pid_00_part_number_c373b899",
+    "PID pid_00_serial_number: 'PID_00_Serial_Number' differs from 'PID_00_SERIAL_NUMBER'; retained as pid_00_serial_number_3dfa3356",
+    "PID pid_31_abs_off_road_function_switch: 'PID_31_ABS_Off_Road_Function_Switch' differs from 'PID_31_ABS_OFF_ROAD_FUNCTION_SWITCH'; retained as pid_31_abs_off_road_function_switch_ec3d1c59",
+    "PID pid_97_rsc_brake_control: 'PID_97_RSC_Brake_Control' differs from 'PID_97_RSC_BRAKE_CONTROL'; retained as pid_97_rsc_brake_control_aff07fab",
+    "PID pid_a8_battery_voltage: 'PID_A8_Battery_Voltage' differs from 'PID_A8_BATTERY_VOLTAGE'; retained as pid_a8_battery_voltage_fb52b681"
+  ],
+  "base_collisions": [],
+  "non_integer_trouble_codes": []
+}

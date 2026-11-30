@@ -7,7 +7,8 @@
      (win-x86) to installer\build\host32, both Release and self-contained.
   2. Needs ai-service\dist\python-embedded (installer\build-python-embedded.ps1); builds it
      when missing, or always with -RebuildPython.
-  3. Runs ISCC on GSE-Tech-Pro-Setup.iss into installer\Output (or -OutputDir).
+  3. Stages the newest .gseoem of each OEM package (data\oem-packages) in installer\build\oem-packages.
+  4. Runs ISCC on GSE-Tech-Pro-Setup.iss into installer\Output (or -OutputDir).
      -NoModels passes /DNO_MODELS: a test setup without the GGUF models.
      When SIGNTOOL_CERT and SIGNTOOL_PASS are set, every binary and the setup are signed with
      signtool (DigiCert timestamp). The certificate and password are never written to disk here.
@@ -67,7 +68,31 @@ if ($RebuildPython -or -not (Test-Path $python)) {
     & (Join-Path $PSScriptRoot 'build-python-embedded.ps1')
 }
 
-# ---- 3. Compile ----------------------------------------------------------------------------
+# ---- 3. OEM data packages ------------------------------------------------------------------
+# Stage the newest .gseoem of each package id from data\oem-packages (read from each manifest.json) into
+# installer\build\oem-packages. Older versions (kept in the repo for roll back) are not shipped.
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+$oemStage = Join-Path $build 'oem-packages'
+if (Test-Path $oemStage) { Remove-Item $oemStage -Recurse -Force }
+New-Item -ItemType Directory -Force $oemStage | Out-Null
+$newest = @{}
+foreach ($file in Get-ChildItem (Join-Path $repo 'data\oem-packages') -Filter '*.gseoem' -Recurse) {
+    $zip = [IO.Compression.ZipFile]::OpenRead($file.FullName)
+    try {
+        $entry = $zip.GetEntry('manifest.json')
+        if (-not $entry) { throw "$($file.Name) has no manifest.json" }
+        $reader = New-Object IO.StreamReader($entry.Open())
+        try { $manifest = $reader.ReadToEnd() | ConvertFrom-Json } finally { $reader.Dispose() }
+    } finally { $zip.Dispose() }
+    $version = [version]($manifest.version -replace '[-+].*$', '')
+    if (-not $newest.ContainsKey($manifest.id) -or $version -gt $newest[$manifest.id].Version) {
+        $newest[$manifest.id] = [pscustomobject]@{ Version = $version; File = $file.FullName }
+    }
+}
+foreach ($id in ($newest.Keys | Sort-Object)) { Copy-Item $newest[$id].File $oemStage }
+Write-Host "Staged $($newest.Count) OEM package(s) in $oemStage."
+
+# ---- 4. Compile ----------------------------------------------------------------------------
 $argv = @("/O$OutputDir")
 if ($NoModels) { $argv += '/DNO_MODELS' }
 if ($env:SIGNTOOL_CERT -and $env:SIGNTOOL_PASS) {

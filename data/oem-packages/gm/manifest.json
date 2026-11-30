@@ -1,0 +1,29 @@
+{
+  "format_version": 1,
+  "id": "gm",
+  "name": "General Motors (Chevrolet / GMC)",
+  "version": "0.1.0",
+  "engine_api_min": "1.0.0",
+  "engine_api_max": "1.9.0",
+  "tier": 0,
+  "match": {
+    "makes": [
+      "Chevrolet",
+      "GMC"
+    ],
+    "year_min": null,
+    "year_max": null,
+    "regions": [
+      "domestic"
+    ],
+    "protocols": [],
+    "ecu_ids": []
+  },
+  "priority": 10,
+  "capabilities": [
+    "read_dtc"
+  ],
+  "files": [],
+  "source": "ODX 2.2 PDX/ODX-D modules (developer-side import from Reference/Heavy duty OEM/output/coverage; GMLAN, GMLAN_ABS, GMLAN_AIRBAG, GMLAN_BODY, GMLAN_CHASSIS, GMLAN_CLUSTER, GMLAN_HVAC, GMLAN_TRANS, GM1850); vendor pipeline output; no vendor binaries bundled; Reference/ not copied",
+  "coverage_note": "GMLAN subsystems and GM1850 are merged; the result is neither subsystem-selective nor HD-truck-only. GMALDL and HummerGen1 are excluded because they contain no DTCs or PID names, and no coverage is claimed for GM brands absent from the catalog. Tier 0 only: surviving ODX provides DTC display/numeric codes where present and PID names, with no descriptions, units, scaling, CAN addressing, request templates, or procedures; it does not establish live diagnostic capability or vehicle applicability. TODO: needs spec from manual: DTC descriptions, numeric-code conflicts, SPN/FMI where applicable, PID units/scaling, ECU addressing, request templates, procedures, safety warnings, protocol mapping, and verified model/year/application coverage."
+}

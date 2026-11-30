@@ -1,0 +1,11 @@
+[
+  {
+    "year": null,
+    "make": "PsiEngine",
+    "model": "PsiEngine (source label)",
+    "region": "heavy_duty",
+    "engine": null,
+    "ecu_ids": [],
+    "source": "Reference/Heavy duty OEM/output/coverage/PsiEngine.pdx and PsiEngine_extracted/: source label retained without company-name expansion; component-level entry, not an OEM vehicle application; manufacturer, engine model, year, ECU ids and fitment TODO: needs spec from manual"
+  }
+]

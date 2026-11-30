@@ -2,6 +2,7 @@
 
 Precedence: built-in defaults (declared on the dataclasses below) < config.yaml < overrides.
 The app passes --port/--token as `overrides` at runtime; config.yaml is the standalone default.
+Optional `oem.index_path` (ADR-016): path to oem-index.db; empty/absent = not configured, the caller falls back to env/ProgramData.
 The token is excluded from repr() so it never reaches logs. Route keys are never in config at all: a route only
 names its Windows Credential Manager entry (`key_name`), and a config file that holds a secret is refused.
 """
@@ -129,6 +130,13 @@ class ModelsConfig:
 
 
 @dataclass
+class OemConfig:
+    """OEM package index for the AI DTC/PID tools (ADR-016 §3). Path only: never validated or opened here."""
+
+    index_path: str = ""  # oem-index.db; empty = not configured, caller falls through to env/ProgramData
+
+
+@dataclass
 class DegradationConfig:
     offline_chat_message: str = (
         "AI assistant is unavailable (the local model is not running). Manual search remains available."
@@ -144,6 +152,7 @@ class Config:
     routes: RoutesConfig = field(default_factory=RoutesConfig)
     idle_unload_minutes: int = 10
     degradation: DegradationConfig = field(default_factory=DegradationConfig)
+    oem: OemConfig = field(default_factory=OemConfig)  # ADR-016 — optional oem.index_path
 
     def validate(self) -> None:
         if not isinstance(self.service.port, int) or not (1 <= self.service.port <= 65535):
@@ -195,6 +204,7 @@ _SECTIONS = {
     "models": ModelsConfig,
     "routes": RoutesConfig,
     "degradation": DegradationConfig,
+    "oem": OemConfig,
 }
 
 

@@ -1,0 +1,92 @@
+[
+  {
+    "year": null,
+    "make": "Bendix",
+    "model": "EC16",
+    "region": "heavy_duty",
+    "engine": null,
+    "ecu_ids": [],
+    "source": "BENDIX_EC16 coverage module; component-level controller-family entry, not a vehicle application; year, ECU ids and fitment TODO: needs spec from manual"
+  },
+  {
+    "year": null,
+    "make": "Bendix",
+    "model": "EC17",
+    "region": "heavy_duty",
+    "engine": null,
+    "ecu_ids": [],
+    "source": "BENDIX_EC17 coverage module; component-level controller-family entry, not a vehicle application; year, ECU ids and fitment TODO: needs spec from manual"
+  },
+  {
+    "year": null,
+    "make": "Bendix",
+    "model": "EC30",
+    "region": "heavy_duty",
+    "engine": null,
+    "ecu_ids": [],
+    "source": "BENDIX_EC30 coverage module; component-level controller-family entry, not a vehicle application; year, ECU ids and fitment TODO: needs spec from manual"
+  },
+  {
+    "year": null,
+    "make": "Bendix",
+    "model": "EC30T",
+    "region": "heavy_duty",
+    "engine": null,
+    "ecu_ids": [],
+    "source": "BENDIX_EC30T coverage module; component-level controller-family entry, not a vehicle application; year, ECU ids and fitment TODO: needs spec from manual"
+  },
+  {
+    "year": null,
+    "make": "Bendix",
+    "model": "EC60",
+    "region": "heavy_duty",
+    "engine": null,
+    "ecu_ids": [],
+    "source": "BENDIX_EC60 coverage module; component-level controller-family entry, not a vehicle application; year, ECU ids and fitment TODO: needs spec from manual"
+  },
+  {
+    "year": null,
+    "make": "Bendix",
+    "model": "EC60T",
+    "region": "heavy_duty",
+    "engine": null,
+    "ecu_ids": [],
+    "source": "BENDIX_EC60T coverage module; component-level controller-family entry, not a vehicle application; year, ECU ids and fitment TODO: needs spec from manual"
+  },
+  {
+    "year": null,
+    "make": "Bendix",
+    "model": "EC80",
+    "region": "heavy_duty",
+    "engine": null,
+    "ecu_ids": [],
+    "source": "BENDIX_EC80 coverage module; component-level controller-family entry, not a vehicle application; year, ECU ids and fitment TODO: needs spec from manual"
+  },
+  {
+    "year": null,
+    "make": "Bendix",
+    "model": "TABS6ADV",
+    "region": "heavy_duty",
+    "engine": null,
+    "ecu_ids": [],
+    "source": "BENDIX_TABS6ADV coverage module; component-level controller-family entry, not a vehicle application; year, ECU ids and fitment TODO: needs spec from manual"
+  },
+  {
+    "year": null,
+    "make": "Bendix",
+    "model": "TPMS",
+    "region": "heavy_duty",
+    "engine": null,
+    "ecu_ids": [],
+    "source": "BENDIX_TPMS coverage module; component-level controller-family entry, not a vehicle application; year, ECU ids and fitment TODO: needs spec from manual"
+  },
+  {
+    "year": null,
+    "make": "Bendix",
+    "model": "BendixEx",
+    "region": "heavy_duty",
+    "engine": null,
+    "ecu_ids": [],
+    "source": "BendixEx coverage module; source label retained without expansion; component-level entry, not a vehicle application; year, ECU ids and fitment TODO: needs spec from manual"
+  }
+]

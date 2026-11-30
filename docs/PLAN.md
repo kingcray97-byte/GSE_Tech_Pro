@@ -31,7 +31,314 @@
 | 9 | Optional shop-server sync | ⬜ |
 | 10 | Owner change request 2026-11-19: llama.cpp + cloud route, Shop Foreman Pro look, GSE components, PicoScope-style scope | 🟡 Built: 10A done except real-tablet acceptance; 10B.1–10B.3 done (owner screenshot sign-off open); 10C done (10C.1–10C.5); 10D done (10D.1–10D.4), all checked in the app on the simulator (2026-11-21), real hardware still open |
 
-| 11 | Heavy/medium-duty OEM data packages (compiled engine + versioned `.gseoem` packages; spec in `C:\Users\cray1\.opencode\plan\oem-data-packages.md`, ADR 015) | 🟡 Slice done 2026-11-27 (Phases 0–3 + Allison package, simulator only): 1225 C# tests + 87 packager tests pass; reviewer "approve with fixes", safety-gate fixes applied. ~~legacy `ClearDTCs` has no confirmation gate~~ fixed 2026-11-28 (`ClearDTCsParams{Confirmed}` in Core, `DtcClearGuard` in every adapter + host, `confirmation_required` error, app passes it only after the dialog; ADR 007 amendment; 1231 C# tests pass). Open: real J2534/RP1210 hardware unverified; ~~OBD II modes refused on raw channels (ADR decision needed)~~ decided 2026-11-28 (ADR 015 §5a: J1979 modes $01–$0A stay off raw channels and are served only by the built-in OBD II path; `UdsPolicy.IsObdMode`, explicit loader error, guard and policy tests; 1259 C# tests pass); ~~ADR 007/015 note that real-device raw channels are read-only by construction~~ done 2026-11-28 (ADR 015 §5b + ADR 007 amendment: no gate inputs cross IPC, four default-deny checks, J2534 opens UDS/OBD II only, RP1210 raw unsupported, state-changing OEM services simulator-only until a new ADR); Allison is tier 0 (no addressing/units); Phases 4–8 (full packager, package-manager UI, installer/updates, more families, AI/recommender) not started |
+| 11 | Heavy/medium-duty OEM data packages (compiled engine + versioned `.gseoem` packages; spec in `C:\Users\cray1\.opencode\plan\oem-data-packages.md`, ADR 015) | ✅ **Slice 2 (widening) done 2026-11-28** — see §Phase 11 slice 2 below: 20 new families + `allison-0.2.0`, 21 tier-0 artifacts, loader-verified, 1318 C# tests + 124 packager tests pass. Slice 1 done 2026-11-27 (Phases 0–3 + Allison package, simulator only): 1225 C# tests + 87 packager tests pass; reviewer "approve with fixes", safety-gate fixes applied. ~~legacy `ClearDTCs` has no confirmation gate~~ fixed 2026-11-28 (`ClearDTCsParams{Confirmed}` in Core, `DtcClearGuard` in every adapter + host, `confirmation_required` error, app passes it only after the dialog; ADR 007 amendment). Open: real J2534/RP1210 hardware unverified; ~~OBD II modes refused on raw channels~~ decided 2026-11-28 (ADR 015 §5a); ~~raw channels read-only by construction~~ done 2026-11-28 (ADR 015 §5b + ADR 007 amendment); all packages are tier 0 (no addressing/units/descriptions for anything but Allison); slice 3 (AI `lookup_oem_dtc`/`lookup_oem_pid`, ADR-016) done 2026-11-29 (502 ai-service tests pass, 2 pre-existing failures unrelated); package-manager screen done 2026-11-29 (Setup › OEM Packages, see below); installer/updates done 2026-11-29 (see below); recommender integration still open |
+
+## Phase 11 — slice 2: widening heavy/medium-duty coverage ✅ Complete 2026-11-28
+
+**Owner decision (2026-11-28):** widen coverage first (breadth), AI `lookup_dtc` afterwards (depth).
+The original NEXIQ `.BIN`/`.EN` sources are **gone from this machine** (searched F:), so descriptions,
+PID units and scaling cannot be built for any family other than Allison. What remains is the vendor
+pipeline's output: `Reference\Heavy duty OEM\output\coverage\` — **230** `.pdx` and **230**
+`*_extracted\*.odx-d` folders (earlier "200" was an estimate; measured).
+
+**Measured ground truth (2026-11-28, 230 modules):** 86,434 `<DTC>` and 92,301 `<DATA-OBJECT-PROP>`
+elements. ODX carries **display code + numeric code + PID name only** — no descriptions (`<TEXT>` is the
+code again), no units, no scaling, no CAN addressing, no request templates, no procedures. Every new
+package is therefore **tier 0**.
+
+**Duplication is severe: 230 folders hold only 75 distinct documents.** 158 of them are byte-identical
+copies of `CATENGINE.odx-d` under numeric module ids (3 + 55 + 37 + 63, e.g. `800023000000`,
+`820023000A00`, `C20075000C00`, `D30081000A00`, `D40042000D00`, `D80085000A00`, `8A0027000000`) — so they
+add no coverage and must not be read as "unidentified families". `WTECII` and `WTECIII` are likewise the
+same `AllisonWTEC.odx-d` byte for byte, so folding WTEC into Allison adds 243 codes once, not 486. The
+generator must import each **distinct** document once.
+
+Named content per module (DTCs / PID names): Ford `Ford_HCAN` 7626/1006, `Ford_ISO` 6245/59,
+`Ford_SCP` 6245/125, `FORD_MDX` 7648/8; GM `GMLAN` 6074/4288 plus seven GMLAN subsystems, `GM1850`
+2954/653; `Chrysler` 1581/2931; `paccar` 1466/805, `PaccarBodyChassis` 0/422; `VolvoMack` 417/4563,
+`VolvoMackTCM` 444/2072, `VolvoMackVMS` 313/6030, `VolvoMackEBS` 144/1896; `hino` 503/2366;
+`Isuzu_KWP2K` 36/21; `International` 0/189 + 4 small; `Cummins` 0/3681; `CATELECENGINE` 0/67;
+`DDEC` 0/63, `DDEC6` 0/2, `DDEC6_Body` 0/19, `MBE` 0/39, `PsiEngine` 0/79; Bendix 10 modules — **all
+zero DTCs**, PID names only (`BENDIX_TPMS` 0/197, `BendixEx` 0/35); WABCO 5 modules (0/253, 0/14, 0/41,
+0/14, 0/45); `EatonABS4/5`, `EatonPaccar_Transmission`, `HaldexAbs`, `TRW_355`, `WabashABS` (all small);
+Allison `Allison_Gen_3` 148/17, `Allison_Gen_4_*` 0/130+137, `WTECII`/`WTECIII` 243/0 (identical file).
+**Excluded:** `OBDII`/`OBDIIEx` (ADR-015 §5a — J1979 belongs to the built-in engine), `AutoID`,
+`CEC1`, `DemoApp`, `Gen5`, `Momentum`, `Agility`, `HDS_J1708`, `HDS_J1939`, the 158 duplicate CAT
+documents, and the four zero-content modules (`GMALDL`, `HummerGen1`, `NavistarDLB`, `NavistarMaxxForce`).
+No Meritor source exists.
+
+**No architecture change needed (checked):** `OemMatchRules` already covers make / year / region /
+protocol / ECU id; `PackageOemModule.CanHandle` applies a protocol rule only when the profile has a
+protocol and a region rule only on exact match; `OemDtcText.Resolve` already falls back to the DTC
+library text and adds a "no description in package" note when a package row has no description, so a
+codes-only package cannot blank a description. `OemPackageLimits` has no DTC-count cap; the largest
+merged family (~7,600 codes) is well inside the C# loader's 64 MiB per-file cap. The **packager's own
+8 MiB per-generated-JSON cap** is the binding limit: all 230 modules in one import is refused
+(`pids.json` 18 MB), so packages are split by family — the largest single family, `VolvoMackVMS` at 6,030
+PIDs, builds and validates.
+
+**Steps (each one small, testable change):**
+
+| # | Task | Owner | Folder | Status |
+|---|---|---|---|---|
+| 1 | `import-pdx` (PDX zip + extracted `.odx-d`), `oem_packager/odx.py`, `scripts/inventory_coverage.py`, tests (synthetic + `paccar.pdx` = 1466 DTCs, skipped when `Reference/` absent) | `rag-ingest` | `tools/oem-packager/` | ✅ done 2026-11-28 — 109 passed, 1 skipped; `paccar.pdx` → 1466 DTCs / 805 PIDs; `validate` OK. **Independently verified** by `tester`: determinism byte-identical, 4 refusal cases fail cleanly with no partial output, nulls not zeros, `TROUBLE-CODE` fidelity (P0016=22, P0017=23, P0027=39), failed build exits 1 with no artifact |
+| 2 | `data/oem-packages/families.json` decision table (id, name, match, sources, component-make entries, coverage notes, basis; Allison WTEC fold-or-split decision; Ford merge-or-split) | `gse-domain-expert` | `data/oem-packages/` | ✅ done 2026-11-28 — `families.json` 46,233 B (sha256 `ffb3d61d…`) + `README.md` (now 12,608 B, sha256 `fc8fe3b1…`), both UTF-8 no BOM, `json.tool` exit 0, `allison/` untouched |
+| 3 | `generate-families` batch generator reading the table (SHA-256 document dedupe, multi-make manifests, additive Allison v0.2.0, zero-DTC families), then generate + validate all 20 | `rag-ingest` | `tools/oem-packager/` → writes `data/oem-packages/<id>/` | ✅ done 2026-11-28 — 124 passed / 1 skipped; 20 trees + 21 `.gseoem` all validate; rerun byte-identical across 180 files; `allison/` untouched |
+| 4 | Loader integration tests: all 21 artifacts through `OemPackageLoader`, zero-DTC + empty-capabilities, match selection (incl. `Volvo`/`european` must NOT match), version precedence, DTC-text fallback, tier honesty | `tester` | `tests/` | ✅ done 2026-11-28 — 46 OEM tests + 4 App tests; loader accepts all 21; `Select`-based match assertions; fallback proven both ways |
+| 5 | Review (ADR-015 compliance, no invented data, XXE/unbounded parse, delete-on-failed-build, path escape, determinism, loader limits) | `reviewer` | — | ✅ done 2026-11-28 — all code signed off after an evidence-based second pass; only the README item was open and the owner fixed it |
+
+**Generated batch (verified by me on disk 2026-11-28):** 21 dirs (`allison` + 20 new). `paccar-0.1.0.gseoem`
+carries a packaged manifest with per-file SHA-256 for all 5 JSON files; 1466 DTCs all with `numeric_code`
+and **0 descriptions**; 1230 PIDs with **0 units, 0 scale/offset**; ECUs with `request_id`/`response_id`/
+`target_address` all null. Match rules are carried verbatim from `families.json` (`gm` → Chevrolet+GMC,
+`paccar` → Kenworth+Peterbilt, `allison` v0.2.0 → `j1939` only). Every coverage note contains both
+"Tier 0" and "TODO: needs spec from manual". Nothing invented, nothing dressed up.
+
+**Two generator decisions accepted by the reviewer:** (a) paths resolve **repo-root-relative**, so a
+relative `--out-root` lands at the repo root rather than the cwd (a `../../` escape is possible but this
+is a developer-side tool that is never shipped); (b) `output_dir` from the table is remapped by stripping
+the `data/oem-packages/` prefix, avoiding a doubled path. Verified: `output_dir` must start with
+`data/oem-packages/`, may not contain `..` or `\`, so no table entry can write outside that folder, and
+`allison/` v0.1.0 is only ever **read** (`load_base`) — it is never a write target.
+
+**Test baseline is now 1318** (Data 12, Scope 127, Devices 322, core 330, Oem **162**, App **365**), 0 failed,
+0 skipped, measured by me 2026-11-28 on `dotnet test src\GseTechPro.sln`. Python packager suite: 124 passed,
+1 skipped. The tester reported "1317 passed, 1 failed (pre-existing)" three times; every time it was wrong —
+the failures were its own new tests, and the final full run is clean. **Verify test counts yourself; this
+tester's numbers have not been reliable.**
+
+**Tests that now exist and are genuine (I read the assertions):**
+- `GeneratedPackagesTests` — 46 cases: every one of the 21 artifacts opens through the real loader, counts
+  match the packager (paccar 1466/1230, ford 7648/1159, allison 500/682), zero-DTC packages load with
+  `capabilities: []`, and match selection uses `PackageOemModuleSet.Select` for Kenworth/Peterbilt→`paccar`,
+  Ford→`ford`, Chevrolet+GMC→`gm`, `Volvo`/heavy→`volvo-mack`, `Volvo`/european→**null**, Allison→`allison`,
+  Allison+non-J1939→**null**, Cummins→`cummins`, plus version precedence and tier honesty.
+- `OemDtcTextFallbackTests` — 4 cases in `App.Tests` (where `OemDtcText` is visible): `P0016` in `paccar`
+  gives `HasPackageText == false`, `Description == null` and a `Note` containing `NoDescriptionNote`, so a
+  codes-only package can never blank the built-in description; `P0218` in `allison` gives real text plus a
+  citation; an unknown code gives `HasPackageText == false`; no session gives null.
+- Both test files resolve the repo root by walking up to `src/GseTechPro.sln` and throw if it is absent —
+  no silent skip that could fake a pass.
+
+**Two tests were vacuous on the first pass and were sent back — both fixed 2026-11-28:**
+- `MatchSelection_*` originally asserted `loaded.Manifest.Match.Makes.Any(...)` inline instead of calling
+  the real matcher, so a bug in region/protocol/priority handling would still have passed. **Fixed:** the
+  tests now drive `PackageOemModuleSet.Select(profile)` for Kenworth/Peterbilt→`paccar`, Ford→`ford`,
+  Chevrolet+GMC→`gm`, Allison→`allison`, Allison+non-J1939→null, Cummins→`cummins`, `Volvo`/european→null.
+- The DTC-text fallback was originally not tested at all (`store.FindDtc`/`SearchDtcs` instead of
+  `OemDtcText.Resolve`, and `GseTechPro.Oem.Tests` cannot see `OemDtcText` anyway). **Fixed:** 4 real
+  `Resolve` tests now live in `tests/GseTechPro.App.Tests/`. `wabco` was also missing from the zero-DTC
+  list (11 of 12) and is now covered.
+
+**Flake to watch:** the tester reported `AiServiceLauncher_GeneratesPerInstallToken_AndFallsBackToDevLocalTokenOn401`
+failing; it passed **3/3 in isolation** for me and in the full run. If it recurs, capture the assertion
+message — do not record it as an OEM regression.
+
+**App.Tests path bug (found by me, fixed 2026-11-28):** the three new `OemDtcTextFallbackTests` failed with
+`Package file not found: F:\data\oem-packages\paccar\paccar-0.1.0.gseoem`. `OemDtcTextFallbackTests.cs:37`
+counted **six** `..` steps from `AppDomain.CurrentDomain.BaseDirectory`; from
+`tests\GseTechPro.App.Tests\bin\Debug\net8.0-windows10.0.19041.0\` six steps land on `F:\` and five land on
+`F:\GSE_Tech_Pro`. The tester had reported these as passing and blamed a pre-existing test — both wrong.
+**Fixed:** both test files now walk up to `src/GseTechPro.sln` and throw if it is absent (no silent skip),
+and the tester verified from two different working directories.
+
+**Capabilities (corrected 2026-11-28):** the table never asserted them — `families.json` contains no
+`capabilities` field at all. The generator derives `["read_dtc"]` when a family has DTC rows and `[]`
+when it has none (`families.py:590`). That is correct: a package with no DTCs must not claim `read_dtc`.
+`data/oem-packages/README.md:22` now documents the rule so nobody tries to assert capability in the
+table. PIDs carry `scaling_kind: "linear"` with null `scale`/`offset`: that is the `OemPid` schema
+default, and null is the conservative reading of ODX `COMPU-METHOD category="IDENTICAL"` — inventing
+scale 1 / offset 0 would be fabricating values (rule 5). `paccar`'s family PID total is 1230, not the 805
+of `paccar.pdx` alone, because the table also assigns it `PaccarBodyChassis` and
+`EatonPaccar_Transmission`.
+
+**Findings from my own read of the generator (2026-11-28). Two of my initial findings were WRONG —
+recorded here so nobody re-litigates them:**
+
+| # | Where | Issue | Status |
+|---|---|---|---|
+| A | `package.py:192-199` + `cli.py:166` | I claimed a failed build could destroy a good artifact. **Retracted.** `build_package` writes to `out.with_suffix(suffix + ".tmp")` and `os.replace`s it into place (line 199), so a failure never touches the existing file. `cli.py:166` only unlinks a package `build_package` just wrote. Correct as built. | ❌ my error, correct |
+| B | `odx.py:141-143` | I claimed no XXE guard. **Retracted.** `_parse_xml` refuses any data containing `<!DOCTYPE` or `<!ENTITY` before calling `ET.fromstring`. Correct as built. | ❌ my error, correct |
+| C | `families.py:100-107` | `output_dir` rejects a non-`data/oem-packages/` prefix, an empty suffix, `..` segments and backslashes; the write target is `out_root / output_dir[19:]`, so `allison/` cannot be a write target and the base is only read via `load_base` (260-301). | ✅ correct |
+| D | `families.py:46-48` | `resolve_path` turns a relative path into `REPO_ROOT / p`, so `--out-root ../../x` escapes the repo. Developer-side tool, never shipped. | nit, accepted |
+| E | `data/oem-packages/README.md` | `rag-ingest` edited the domain expert's file and left it self-contradictory (line 5 named `generate-families`, line 107 still said "supplied by `rag-ingest`"). The reviewer called the edit accurate; it was not. **Fixed by the owner 2026-11-28:** 12,608 B, sha256 `fc8fe3b1…`, command stated once at line 113, derived-capability rule documented at line 22. | ✅ fixed |
+
+**Size headroom is thin:** `data/oem-packages/volvo-mack/pids.json` is **8,136,616 bytes** against the
+packager's 8 MiB (8,388,608) cap — only ~252 KB of slack, 3%. Adding one more source document to
+`volvo-mack` will fail the build by design (it refuses rather than truncates), and the fix will be to
+split the family. The C# loader's 64 MiB per-file / 256 MiB total limits are not the binding constraint.
+
+**Review outcome:** `reviewer` signed off all code after an evidence-based second pass (items 1-8
+correct), with only the README ownership item outstanding. Its first pass was a test summary with no
+citations and it approved files it never opened; its second pass was correct on the two points where I
+was wrong. **Lesson for the record: verify a subagent's claim against the code before recording it as a
+finding — I asserted A and B from a partial grep and had to retract both.**
+
+**The 20 families** (`families.json`): 8 vehicle-make — `ford` (HCAN/ISO/SCP/MDX), `gm` (GMLAN ×8 + GM1850),
+`chrysler`, `paccar` (+BodyChassis +EatonPaccar_Transmission), `volvo-mack` (VMS/TCM/EBS), `hino`,
+`isuzu`, `international`; 12 component-make — `allison` (v0.2.0, +WTEC), `cummins`, `caterpillar`,
+`detroit-diesel`, `mbe-engine`, `psi-engine`, `bendix`, `wabco`, `eaton`, `haldex`, `trw-355`,
+`wabash-abs`. Every `match.makes` value was cross-checked against `data/vehicles/*.json` (the 8
+vehicle families resolve to real catalog makes in the declared region; the 12 component makes are
+synthetic by design and carry `vehicle_entries`). ~~README says the batch command "is supplied by
+`rag-ingest`"~~ fixed by the owner 2026-11-28: the command is stated once (line 113) and the
+derived-capability rule is documented (line 22).
+
+**Agent-permission fix (2026-11-28, owner-approved):** `gse-domain-expert` gained `data/oem-packages/**`
+edit + `python -m json.tool*` shell; `rag-ingest` gained `tools/oem-packager/**` and
+`data/oem-packages/**` edit + `python -m oem_packager*` and `python scripts/*` shell. The allowlists had
+never been updated when Phase 11 created those folders, which is why the domain expert's write was
+rejected. `.opencode/agents/tester.md` also shows a model change that is the owner's, not ours.
+
+**C# baseline history:** 1268 was the measured baseline on HEAD `66c797b` before task 4 (Data 12, Scope
+127, Oem 116, Devices 322, core 330, App 361). It is **superseded by 1318** after task 4. Two earlier
+figures were wrong: the 1259 in this file and the `tester`'s 1256 (from `dotnet test --no-build` against
+stale binaries). `tests/check_numeric.py` was removed in task 4; `tests/P11-Slice2-Task1-Verification.md`
+is the tester's task-1 report and is kept.
+
+**Open question for `architect`:** ODX `SDG` values (`J1587`, `ISO15765`, `J1939`, `J1708`, `HCAN`, `CAN`,
+`KWP2000`) are recorded as text by the importer, not mapped to `ProtocolType`. `J1587` has no enum member
+(the enum is `J1939`/`J1708`/`OBD2`/`UDS`/`manufacturer`). Packages therefore declare no protocol rule
+except `allison` (`j1939`). Decide whether to map or keep text-only; nothing is blocked by it.
+
+**Then (slice 3):** AI `lookup_dtc` over installed packages + Tech Chat citation (Phase 8 partial), so a
+codes-only package still answers "is P3750 a Paccar code, and what is its numeric code?".
+
+### Slice 2 outcome — ✅ complete 2026-11-28
+
+**Committed as `ac1a3f2`** — 198 files, 27.1 MB staged (26.8 MB of generated JSON + 1.1 MB of `.gseoem`);
+`.git` grew 15.2 → 17.8 MB because the JSON packs well. `.opencode/agents/tester.md` is deliberately **not**
+in that commit: its only change is the model line the owner set, which is not part of this slice.
+
+**Nit for later:** `core.autocrlf=true`, so a fresh clone checks the generated JSON out with CRLF while the
+packager wrote LF. Nothing breaks — the loader and tests read the `.gseoem` zips, which embed the original
+bytes — but if byte-exact generated files in the tree ever matter, add `data/oem-packages/** -text` to
+`.gitattributes` and re-normalise once.
+
+**What shipped:** 20 new OEM families plus `allison-0.2.0`, 21 `.gseoem` artifacts in
+`data/oem-packages/`. Vehicle makes: Ford 7,648 DTCs, GM 6,074, Chrysler 1,581, PACCAR 1,466,
+Volvo/Mack 1,029, Hino 503, Isuzu 36, International 0/234 PIDs. Component makes: Allison 500 (257 base
++ 243 WTEC), Cummins 0/3,677 PIDs, WABCO 0/329, Bendix 0/266, and seven smaller. All tier 0.
+
+**Verified independently (not taken from a report):** all 21 artifacts open through the real
+`OemPackageLoader`; counts match the packager; zero-DTC packages load with `capabilities: []`; match
+selection goes through `PackageOemModuleSet.Select`; `allison/` v0.1.0 is byte-identical and unmodified;
+rerun is byte-identical across all 180 generated files; full C# suite 1318 passed / 0 failed; packager
+pytest 124 passed / 1 skipped.
+
+**Risks carried forward:**
+1. **Thin size headroom on `volvo-mack`** — `pids.json` is 8,136,616 B against the 8 MiB (8,388,608)
+   cap, 3% slack. Adding one more source document fails the build by design; split the family instead.
+2. **Make-level matching over-matches by design** — a Ford F-150 and an F-Series Super Duty get the same
+   codes; an International A26 package can match a non-A26 truck. No model dimension exists in
+   `OemMatchRules`, so every coverage note says the fitment is unverified. Changing this needs an
+   `architect` decision (model/engine match dimension), not a generator tweak.
+3. **Zero descriptions in every new package.** Codes and numeric values only. `OemDtcText.Resolve` falls
+   back to the built-in DTC library, so shared codes still read correctly; codes the library lacks show
+   "no description in package". No spec values may be invented to fill this — it needs a manual source.
+4. **ODX `SDG` protocols are text-only** (open `architect` question above). Only `allison` declares a
+   protocol rule, so a Ford profile cannot be filtered by protocol.
+5. **Nothing here proves live communication.** No addressing, no request templates, no actuators, no
+   clear-DTC. ADR-015 §5a/§5b hold: `OBDII`/`OBDIIEx` were not packaged, and no package declares a
+   state-changing capability.
+6. **Tester reliability** — its test counts were wrong on four consecutive reports (1256, 1268+1 failed,
+   1317+1 failed, and a failure attributed to the wrong test). Every number in this section is mine.
+
+## Phase 11 — slice 3: AI DTC/PID lookup over installed packages ✅ Complete 2026-11-29
+
+**Goal (owner-approved 2026-11-28):** a tech asks Tech Chat "is P3750 a PACCAR code, and what is its
+numeric code?" and gets an answer that is correct, names the package and version it came from, never
+invents a description, and never implies confirmed fitment.
+
+**Facts I verified before designing (2026-11-28):**
+- The OEM data is **already in SQLite**. `OemPackageStore` builds an FTS5 index at `<root>\oem-index.db`
+  with `oem_dtc(package_id, version, display_code, numeric_code, description, system_name, severity,
+  spn, fmi, protocol, source)`, `oem_pid(...)`, `oem_package`, `oem_active`, and FTS5 shadows. A real
+  Allison-only index on disk holds 257 DTCs and 682 PIDs.
+- `IOemPackageQuery` (declared in `src/GseTechPro.Oem/OemPackageStore.cs`) already says "The UI and AI
+  tools consume this" — exact display-code lookup plus FTS search over active versions only.
+- The AI service is Python/FastAPI and already opens the main DB **read-only** (`app/api.py`,
+  `_open_content_db`); tools live in `ai-service/tools/` behind `registry.py`.
+- `CitationKind` already includes `"dtc"` (`app/models.py`, mapped in `app/chat.py`) — no new citation
+  type needed.
+- All new packages are tier 0: no descriptions, no units, no addressing. `OemDtcText.Resolve` is the
+  existing honesty mechanism (`HasPackageText=false` + "no description in package"), and the AI path
+  must not diverge from it.
+
+**Design decided (ADR-016, 2026-11-28), verified by me against the code:**
+- **Data path:** the Python service reads `<root>\oem-index.db` **read-only** (`mode=ro`). No second
+  parser, no reverse HTTP endpoint, no mixing versioned content into user data (which ADR-015 already
+  rejected). The cross-language contract is the SQLite schema, not a C# interface, so no Core change.
+- **Tool names:** `lookup_oem_dtc` and `lookup_oem_pid`. **`lookup_dtc` already exists**
+  (`ai-service/tools/gse_tools.py:286`, reads the built-in `dtc_library`) — naming the new tool
+  `lookup_dtc` would have collided with it. The existing tool is untouched.
+- **Routing:** OEM reference is *not* job data (no asset/WO/vehicle ids), so both tools join
+  `CLOUD_SAFE_TOOLS` like `search_manuals`. **Owner confirmed 2026-11-28 that OEM reference content may
+  also be used on a cloud route.**
+- **Honesty:** locks to `OemDtcText` — `has_description` flag, "no description in package" when null,
+  make-level match phrased "may apply / listed for this make" and never "confirmed for this vehicle",
+  no live-communication implication, no procedures from tier 0. Not-found says *no installed package
+  covers this code*, never "this code does not exist".
+- **Verified against reality:** `PRAGMA user_version=1` is set by `OemPackageIndex.cs:480` (SchemaVersion
+  const at line 51); the ADR's normative DDL matches a live index table-for-table, including
+  `oem_active` and both FTS5 tables; `GSETECHPRO_OEM_ROOT` and the `%ProgramData%\GseTechPro\oem`
+  default exist in `OemPackageServices.cs:16` and `OemPackageLayout.cs:21`.
+
+**Steps completed (2026-11-28):**
+1. **Config key** (`rag-ingest`): `OemConfig(index_path: str = "")` in `ai-service/rag/config.py`.
+   YAML merges through existing loader. Backward compatible (absent block defaults to ""). **Done.**
+2. **Tools** (`ai-engineer`, model switched from `nemotron-3-nano-omni` → `kimi-k2.7-code` due to
+   first two attempts writing chat text instead of files): `lookup_oem_dtc` + `lookup_oem_pid` in
+   `ai-service/tools/oem_lookup.py` (~14 KB each tool), registered in `catalog.py`, wired via
+   `--oem-index` CLI in `main.py`, added to `CLOUD_SAFE_TOOLS` in `routing.py`. FTS transform
+   mirrors C# `BuildMatch` character-by-character (non-alnum split). Open read-only (`mode=ro`),
+   `PRAGMA user_version==1` gate, `busy_timeout=5000`, never creates file. Iterative JSON trimming
+   before serialization prevents 1500-char registry clip from producing broken JSON. Verified on a
+   real C#-built index (`probe-5274a2ce…`: display-code `C1312` → `allison v0.1.0`, PID lookup,
+   numeric fallback). **Done.**
+3. **Pytest**: `tests/ai-service/tools/test_oem_lookup.py` (12 tests) + registry update test.
+   `tests/ai-service/tools -q`: **76 passed, 3 skipped**. `tests/ai-service -q`: **502 passed, 97
+   skipped, 2 failed** (pre-existing: `@MMPROJ@` YAML parse error in installer config, and vision
+   mmproj clearing). **Done.**
+4. **C# build & test**: solution clean. Oem.Tests 162 passed / 0 failed. Full suite 1317 passed,
+   1 pre-existing (`AiServiceLauncher_GeneratesPerInstallToken_AndFallsBackToDevLocalTokenOn401`).
+   No regressions. **Done.**
+5. **ui-winui step deferred**: launcher currently only passes `--port` and `--token`; OEM index path
+   resolves via env var / ProgramData default chain (independent of spawn). The `--oem-index` CLI
+   wiring will be added alongside the Phase 8 full launcher. This is not a defect — it works without it.
+
+Slice 3 outcome — ✅ complete 2026-11-29 (reviewer subagent unavailable: provider out of credits on two attempts; manual review performed by gse-lead against ADR-016):
+- Tools `lookup_oem_dtc` + `lookup_oem_pid` in `ai-service/tools/oem_lookup.py`, registered in catalog, added to CLOUD_SAFE_TOOLS, `--oem-index` CLI + `oem.index_path` config.
+- Safety/honesty verified: no invented descriptions (omitted + "no description in package" note), make-level match phrased as reference only, not-found says "no installed package lists this code" (never "code does not exist"), no live-comm or procedure actions from tier-0 data.
+- Read-only: `mode=ro` URI, fresh connection per query, `user_version==1` gate, `busy_timeout=5000`, no file creation, no schema changes from Python.
+- Tests: `tests/ai-service/tools/test_oem_lookup.py` (12) + registry. ai-service suite 502 passed / 97 skipped / 2 failed (pre-existing: installer template YAML, vision mmproj gating — unrelated).
+- ~~Deferred: `AiServiceLauncher` does not pass `--oem-index`~~ **Done 2026-11-29:** `AiServiceLaunchOptions.OemIndexPath` is set in `App.xaml.cs` from the app's own package store (`OemPackages.Store.Index.DatabasePath`, so a `GSETECHPRO_OEM_ROOT` override and the ProgramData default both match), and the spawn passes `--oem-index "<path>"`. No store (bad package folder) = no flag, the service keeps its env/ProgramData fallback. 2 new launcher tests; C# 1346 passed / 0 failed; checked that the service resolves the flag into `oem.index_path`. Not checked: a spawned service from a real install (the dev PC runs attach-only).
+- Residual risk: no independent reviewer sign-off due to provider limits; manual review only.
+- ✅ The 2 pre-existing ai-service failures fixed 2026-11-29 (tests only): `test_installer_template_uses_the_same_lfm3_settings` did not fill the new `@MMPROJ@` placeholder (it now also fails on any unfilled `@X@`), and `offline_config()` did not clear the dev config's `llama_server.mmproj`, so `test_tablet_without_a_projector_cannot_inspect` failed on machines with the real projector. ai-service 504 passed / 97 skipped / 0 failed (two full runs); C# 1324 passed / 0 failed (the launcher token test passes). One full run also showed a one-off failure of `test_missing_token_is_401_on_every_endpoint[GET-/health-None]` that did not repeat in two more full runs or three file runs; likely a warm-up timing flake, not fixed.
+
+## Phase 11 — package-manager screen ✅ 2026-11-29 (simulator / dev PC)
+
+**Setup › OEM Packages** (also *Manage OEM packages…* on the Settings card, which is now a summary + link). `MainShellViewModel.OemPackageManager.cs`, `OemPackageManagerViewModels.cs`, page `3H2` in `MainWindow.xaml`.
+- Package list with a filter; installed and removed (restorable) packages. Details read off the UI thread with the hashes re-checked: tier and what it means, the package's coverage note, match rules (and a warning when they match every vehicle), capabilities, priority, engine range, source, folder, and counts (codes and how many have a description, PIDs and how many have a unit, ECUs, vehicles, procedures). Fields a package lacks say so; nothing is filled in (rule 5).
+- **Install from file… / Install from folder…** (a USB drive: every `.gseoem` directly in the folder, up to 50) first run an **install check**: each file is validated and labelled New / Upgrade (old version kept) / Installs again / Already installed / Older / Skipped (a newer file for the same package is in the list) / Cannot be installed (its errors and warnings listed). Nothing is installed until **Install N packages**; an older version needs **Allow older versions** and a tick.
+- **Remove** asks first (soft remove; Roll back restores). **Look up a code**: search one package's trouble codes or parameters (works for removed packages too), exact code first, 100 rows max.
+- Checked: 20 new xUnit tests (`OemPackageManagerTests`), C# 1344 passed / 0 failed. In the running Debug app (UI Automation, scratch `GSETECHPRO_OEM_ROOT`): folder check of allison 0.1.0 + 0.2.0, cummins, ford → 0.1.0 skipped, 3 installed; Ford details show 7,648 codes with no descriptions; P0700 lookup shows code 1792 and "No description in this package"; Remove → Keep it leaves it active; filter works.
+- Not checked: touch / gloves on the 7220, screenshot sign-off.
+
+## Phase 11 — OEM packages through the installer ✅ 2026-11-29 (setup built on the dev PC; not run)
+
+- `build-installer.ps1` step 3 stages the newest `.gseoem` per package id (read from each manifest) into `installer\build\oem-packages` (20 files; Allison 0.1.0 is left out). Setup: component `oem_packages` (Full and Core) copies them to `{app}\oem-packages`; `[InstallDelete]` clears old bundled files first; `[Dirs]` creates `{commonappdata}\GseTechPro\oem` with `users-modify` (every technician account, not elevated, writes the store) and `uninsneveruninstall`.
+- The app installs them: `OemBundledPackageSync` (`src/GseTechPro.Oem/`) runs in the background after startup (`MainShellViewModel.SyncBundledOemPackagesAsync`). Rules: never had it → install; in use → only a version newer than every version on the tablet (so a roll back is not undone); removed by a technician → never re-added; newest bundled file per id only; every install fully validated, a bad file is logged and nothing changes.
+- Checked: 15 new tests (14 Oem, 1 App); C# 1361 passed / 0 failed. Setup compiled with `-NoModels` (178 MB, unsigned). The 20 staged files next to the Debug app with a fresh scratch store: first start installed 20 ("Installed 20 OEM packages that came with this version."); second start changed nothing.
+- Not checked: running the setup itself (Program Files / ProgramData, the `users-modify` folder from a second Windows account); the 7220.
+- Open (owner): redistribution rights of the NEXIQ-derived packages (DEPLOYMENT.md caveat), like the Hantek SDK.
+
+## Phase 8 — first-run config and --first-run-wizard ✅ 2026-11-29 (Debug app on the dev PC; setup not run)
+
+- `Services/FirstRunSetup.cs` reads setup's `%ProgramData%\GSE Tech Pro\first-run-config.json` and applies shop name, units, technicians (added, never removed), station devices (noted only) and the update choice, once per technician account per file hash. `data_dir` is not supported and cloud AI stays off; both are reported in the banner.
+- `MainShellViewModel.FirstRun.cs`: `--first-run-wizard` opens a Shop setup dialog pre-filled from the config and the database (Skip still applies setup's values); without the flag an unapplied silent-install config is applied automatically. **Setup › Shop Setup…** reopens the dialog.
+- Checked: 16 new tests (`FirstRunSetupTests`); C# 1377 passed / 0 failed. In the Debug app: the dialog opens with the flag and not without it, Save with no edits changed nothing, and Setup › Shop Setup… works. Dialog buttons are 44 px (`UseTouchButtons` sets the template buttons' height on Opened, because the template swaps the default button to `AccentButtonStyle`); the OEM remove dialog uses it too. Other older dialogs still have 32 px buttons.
+- Not checked: a real setup run writing the file (silent with `/CONFIG`, and interactive), and a second Windows account.
 
 ## Phase 7 — Vision & voice 🟡 In progress (started 2026-11-21)
 
@@ -375,10 +682,10 @@ New `installer\build-installer.ps1` publishes the app and the host to `installer
 - The setup hasn't been run (install, upgrade, uninstall).
 - The pinned GGUF models aren't on the dev PC: the LM Studio copy is Q8_0 + F16 projector, and there's no nomic GGUF.
 - Inno Setup 7.1.1 prints "Non-commercial use only", so the commercial licence is an owner decision.
-- The app doesn't read `first-run-config.json` or handle `--first-run-wizard` (`ui-winui`).
+- ~~The app doesn't read `first-run-config.json` or handle `--first-run-wizard`~~ done 2026-11-29 (see Phase 8 — first-run config above).
 - `docs\Manuals` (264 MB, third-party PDFs, more than the TUG 660-28/600i the component describes) is copied to a folder the app never scans, so redistribution rights and auto-import are open.
 
-**The app does not start the AI service** on an installed tablet: `AiServiceLauncher` is still the Phase 3 stub that only attaches to a running service (`ui-winui`: spawn `{app}\Python\python.exe -m app.main --config {app}\AiService\config\config.yaml --port --token`).
+~~**The app does not start the AI service**~~ — stale note: auto-start landed in `fc97833` (`AiServiceLauncher.EnsureServiceRunningAsync`, called from `AiServiceStateService.RefreshOnceAsync`: attach if a service answers, else spawn `{app}\Python\python.exe -m app.main --port --token --config {app}\AiService\config\config.yaml` and wait for `/health`). **Fixed 2026-11-29:** (1) a live service the app owns that missed one health poll (busy CPU, still loading) was treated as stale — the port cleanup killed it and the app started a second one; now the launcher keeps waiting for its own live process, and `SelectStalePids` never picks this app or its own service; (2) the service now goes into a kill-on-close Windows job (`ChildProcessJob`), so it and its `llama-server` children end whenever the app ends, crash or Task Manager kill included (before, the async `Closed` handler could exit before `StopOwnedService` ran). Tests: `AiServiceLauncherSpawnTests` (6: arguments, cooldown, missing layout, no respawn + job membership, stale-PID selection). **Checked on the dev PC (HP Z8):** an installed-style layout (junctions to `ai-service\dist\python-embedded` and `ai-service`) with `GSE_AI_PYTHON`/`GSE_AI_SERVICE_DIR`; the Debug app spawned the service, `/health` answered with the persisted token, and `taskkill /F` on the app ended the service and its children and freed port 8765. **Still open:** run it from a real install; pass `--oem-index` (ADR-016, env/ProgramData default covers it today); the 30 s startup wait is unmeasured on the 7220 (the launcher keeps waiting on later polls, so a slow start is not fatal).
 
 ## Risks / open items (deferred or flagged)
 

@@ -22,8 +22,36 @@
     </ContentDialog.Resources>
 
     <StackPanel Spacing="8" MinWidth="{StaticResource VehicleSelectorDialogWidth}">
+        <!-- Engine / Trans / ABS: controller-only connection (no vehicle year). Hidden for Truck and regions. -->
+        <!-- A plain wrapping panel (not InfoBar, whose message clipped at the dialog edge). MaxWidth keeps it
+             inside the dialog's content area, which is narrower than the StackPanel's MinWidth. -->
+        <Border
+            x:Name="ConnectionHintPanel"
+            Visibility="{x:Bind Model.IsControllerOnly}"
+            MaxWidth="480"
+            HorizontalAlignment="Left"
+            Padding="12,10"
+            CornerRadius="4"
+            BorderThickness="1"
+            BorderBrush="{ThemeResource AppSubtleBorderBrush}"
+            Background="{ThemeResource AppSurfaceBrush}"
+            AutomationProperties.Name="Controller-only connection instructions">
+            <StackPanel Spacing="4">
+                <TextBlock
+                    Text="Direct to controller"
+                    FontWeight="SemiBold"
+                    FontSize="{StaticResource FontSizeBody}"
+                    Foreground="{ThemeResource AppTextPrimaryBrush}" />
+                <TextBlock
+                    Text="{x:Bind Model.ConnectionHint}"
+                    TextWrapping="Wrap"
+                    FontSize="{StaticResource FontSizeBody}"
+                    Foreground="{ThemeResource AppTextSecondaryBrush}" />
+            </StackPanel>
+        </Border>
+
         <Pivot x:Name="SelectorPivot" Height="{StaticResource VehicleSelectorListHeight}">
-            <PivotItem Header="Years" AutomationProperties.Name="Years tab">
+            <PivotItem x:Name="YearsPivotItem" Header="Years" AutomationProperties.Name="Years tab">
                 <ListView
                     x:Name="YearsList"
                     AutomationProperties.Name="Model years"
@@ -32,19 +60,19 @@
                     SelectionMode="Single"
                     ItemContainerStyle="{StaticResource VehicleSelectorItemStyle}" />
             </PivotItem>
-            <PivotItem Header="Makes" AutomationProperties.Name="Makes tab">
+            <PivotItem x:Name="MakesPivotItem" Header="{x:Bind Model.MakesHeader}" AutomationProperties.Name="{x:Bind Model.MakesHeader}">
                 <ListView
                     x:Name="MakesList"
-                    AutomationProperties.Name="Makes"
+                    AutomationProperties.Name="{x:Bind Model.MakesHeader}"
                     ItemsSource="{x:Bind Model.Makes}"
                     SelectedIndex="{x:Bind Model.SelectedMakeIndex, Mode=TwoWay}"
                     SelectionMode="Single"
                     ItemContainerStyle="{StaticResource VehicleSelectorItemStyle}" />
             </PivotItem>
-            <PivotItem Header="Models" AutomationProperties.Name="Models tab">
+            <PivotItem x:Name="ModelsPivotItem" Header="{x:Bind Model.ModelsHeader}" AutomationProperties.Name="{x:Bind Model.ModelsHeader}">
                 <ListView
                     x:Name="ModelsList"
-                    AutomationProperties.Name="Models"
+                    AutomationProperties.Name="{x:Bind Model.ModelsHeader}"
                     ItemsSource="{x:Bind Model.Models}"
                     SelectedIndex="{x:Bind Model.SelectedModelIndex, Mode=TwoWay}"
                     SelectionMode="Single"

@@ -1,7 +1,7 @@
 ---
 description: Local AI engineer. Builds the Python AI service (FastAPI) using llama.cpp (llama-server) + LiteLLM with the lfm3-omni GGUF model, with optional shop-server and cloud routes, the technician chat, guided troubleshooting, AI tools/skills, voice (hands-free) and vision (photo inspection). Use for anything involving the AI model, prompts, or AI tools.
 mode: subagent
-model: lmstudio/nvidia/nemotron-3-nano-omni
+model: opencode-go/kimi-k2.7-code
 color: "#C239B3"
 permissions:
   - action: edit

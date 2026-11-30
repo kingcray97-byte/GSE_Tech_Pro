@@ -501,7 +501,8 @@ public sealed partial class MainShellViewModel : ObservableObject, IAsyncDisposa
         !IsSettingsViewVisible &&
         !IsScopeViewVisible &&
         !IsCanMonitorViewVisible &&
-        !IsCameraViewVisible;
+        !IsCameraViewVisible &&
+        !IsOemPackageManagerVisible;
 
     // Section-filtering inside Diagnostics / Equipment Health (Screenshot 04 shows all; sub-nav focuses).
     // Live Data / Current Data show only the live data card, so they never duplicate Equipment Health.
@@ -576,6 +577,7 @@ public sealed partial class MainShellViewModel : ObservableObject, IAsyncDisposa
             await DiscoverDevicesAsync();
             await DiscoverScopeDevicesAsync();
             AiState.StartPolling(TimeSpan.FromSeconds(10));
+            _ = SyncBundledOemPackagesAsync(); // packages that ship with setup (background; never throws)
         }
         catch (Exception ex)
         {
@@ -2098,6 +2100,7 @@ public sealed partial class MainShellViewModel : ObservableObject, IAsyncDisposa
         "Camera" => "Camera",
         "AI Tech Chat" => "AiTechChat",
         "Settings" => "Settings",
+        "OEM Packages" => "Settings",
         _ => "Diagnostics",
     };
 
@@ -2276,6 +2279,10 @@ public sealed partial class MainShellViewModel : ObservableObject, IAsyncDisposa
                 ActiveSectionKey = "Settings";
                 BreadcrumbCategory = "Settings";
                 BreadcrumbLeaf = "Display, Units & Devices";
+                break;
+
+            case OemPackageManagerSectionKey:
+                OpenOemPackageManager();
                 break;
 
             case "WorkOrders":
@@ -2678,6 +2685,8 @@ public sealed partial class MainShellViewModel : ObservableObject, IAsyncDisposa
         OnPropertyChanged(nameof(ToolPlaceholderVisibility));
         OnPropertyChanged(nameof(IsSettingsViewVisible));
         OnPropertyChanged(nameof(SettingsViewVisibility));
+        OnPropertyChanged(nameof(IsOemPackageManagerVisible));
+        OnPropertyChanged(nameof(OemPackageManagerVisibility));
         OnPropertyChanged(nameof(DtcSectionVisibility));
         OnPropertyChanged(nameof(LiveDataSectionVisibility));
         OnPropertyChanged(nameof(FreezeFrameSectionVisibility));

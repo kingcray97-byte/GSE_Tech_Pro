@@ -1,0 +1,24 @@
+[
+  {
+    "id": "EatonABS4",
+    "name": "EatonABS4",
+    "description": null,
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [],
+    "source": "ODX EatonABS4 / EatonABS4.odx-d: DIAG-LAYER-CONTAINER EatonABS4; addressing TODO: needs spec from manual; ODX SDG protocol J1587 (recorded, not mapped)"
+  },
+  {
+    "id": "EatonABS5",
+    "name": "EatonABS5",
+    "description": null,
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [],
+    "source": "ODX EatonABS5 / EatonABS5.odx-d: DIAG-LAYER-CONTAINER EatonABS5; addressing TODO: needs spec from manual; ODX SDG protocol J1587 (recorded, not mapped)"
+  }
+]

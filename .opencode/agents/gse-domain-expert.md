@@ -22,9 +22,15 @@ permissions:
   - action: edit
     resource: data/vehicles/**
     effect: allow
+  - action: edit
+    resource: data/oem-packages/**
+    effect: allow
   - action: shell
     resource: "*"
     effect: deny
+  - action: shell
+    resource: "python -m json.tool*"
+    effect: allow
 ---
 
 You are a senior GSE and heavy-duty diagnostic technician. You write the diagnostic **content** for GSE Tech Pro, not code. Read `AGENTS.md` first.

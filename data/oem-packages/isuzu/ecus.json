@@ -1,0 +1,13 @@
+[
+  {
+    "id": "Isuzu_KWP",
+    "name": "Isuzu_KWP",
+    "description": null,
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [],
+    "source": "ODX Isuzu_KWP2K / Isuzu_KWP.odx-d: DIAG-LAYER-CONTAINER Isuzu_KWP; addressing TODO: needs spec from manual; ODX SDG protocol KWP2000 (recorded, not mapped)"
+  }
+]

@@ -66,6 +66,7 @@ public sealed partial class MainShellViewModel
         _oemPackages = services;
         InstalledOemPackages.CollectionChanged += (_, _) => OnPropertyChanged(nameof(NoOemPackagesVisibility));
         OemPackageErrors.CollectionChanged += (_, _) => OnPropertyChanged(nameof(OemPackageErrorsVisibility));
+        InitializeOemPackageManager();
 
         if (services?.Store is { } store)
             store.PackagesChanged += OnOemPackagesChanged;
@@ -84,15 +85,62 @@ public sealed partial class MainShellViewModel
             store.PackagesChanged -= OnOemPackagesChanged;
     }
 
+    /// <summary>
+    /// Installs the packages that came with this version of the app (new ones, and newer versions of ones in
+    /// use; never one the technician removed or rolled back). Runs in the background at startup; never throws.
+    /// </summary>
+    public async Task<OemBundledSyncResult> SyncBundledOemPackagesAsync()
+    {
+        if (_oemPackages?.Store is not { } store)
+            return OemBundledSyncResult.Empty;
+
+        OemBundledSyncResult result;
+        try
+        {
+            result = await OemBundledPackageSync.SyncAsync(store, _oemPackages.BundledPackagesPath);
+        }
+        catch (Exception ex)
+        {
+            AppendDiagnosticLog($"Bundled OEM packages were not checked: {ex.Message}");
+            return OemBundledSyncResult.Empty;
+        }
+
+        RunOnUiThreadForOem(() =>
+        {
+            foreach (var install in result.Installed)
+                AppendDiagnosticLog($"Installed bundled OEM package {install.Name} v{install.Version}.");
+            foreach (var problem in result.Problems)
+                AppendDiagnosticLog($"Bundled OEM package not installed ({Path.GetFileName(problem.SourcePath)}): {problem.Message}");
+
+            if (result.Installed.Count > 0 || result.Problems.Count > 0)
+            {
+                var installed = result.Installed.Count switch
+                {
+                    0 => "",
+                    1 => "Installed 1 OEM package that came with this version.",
+                    var n => $"Installed {n} OEM packages that came with this version.",
+                };
+                var problems = result.Problems.Count == 0
+                    ? ""
+                    : $" {result.Problems.Count} bundled package file{(result.Problems.Count == 1 ? "" : "s")} could not be installed (see the diagnostic log); the packages in use were not changed.";
+                OemPackagesStatusMessage = (installed + problems).Trim();
+                RefreshInstalledOemPackages();
+            }
+        });
+        return result;
+    }
+
     /// <summary>Re-reads the installed package list into <see cref="InstalledOemPackages"/> (cheap: manifests only).</summary>
     public void RefreshInstalledOemPackages()
     {
         InstalledOemPackages.Clear();
-        if (_oemPackages?.Store is not { } store)
-            return;
+        if (_oemPackages?.Store is { } store)
+        {
+            foreach (var row in OemPackageRowViewModel.Build(store.List()))
+                InstalledOemPackages.Add(row);
+        }
 
-        foreach (var row in OemPackageRowViewModel.Build(store.List()))
-            InstalledOemPackages.Add(row);
+        RefreshOemPackageManagerList();
     }
 
     private void OnOemPackagesChanged(object? sender, OemPackagesChangedEventArgs e) =>
@@ -263,6 +311,9 @@ public sealed partial class MainShellViewModel
     public async Task RemoveOemPackageAsync(OemPackageRowViewModel? row)
     {
         if (row is null || !row.CanRemove)
+            return;
+
+        if (ConfirmRemoveOemPackageAsync is { } confirm && !await confirm(row))
             return;
 
         await RunOemStoreActionAsync(

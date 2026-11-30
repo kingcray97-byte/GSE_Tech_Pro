@@ -1,0 +1,13 @@
+[
+  {
+    "id": "WabashABS",
+    "name": "WabashABS",
+    "description": null,
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [],
+    "source": "ODX WabashABS / WabashABS.odx-d: DIAG-LAYER-CONTAINER WabashABS; addressing TODO: needs spec from manual; ODX SDG protocol J1708 (recorded, not mapped)"
+  }
+]

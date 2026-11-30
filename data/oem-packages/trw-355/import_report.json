@@ -1,0 +1,64 @@
+{
+  "kind": "family",
+  "family_id": "trw-355",
+  "name": "TRW 355 (source family)",
+  "version": "0.1.0",
+  "table_schema_version": 1,
+  "source_root": "Reference/Heavy duty OEM/output/coverage",
+  "import_make": "TRW",
+  "tier": 0,
+  "base_package": null,
+  "sources": [
+    {
+      "label": "TRW_355",
+      "file": "TRW_355.pdx",
+      "kind": "pdx",
+      "file_sha256": "a7618a491cd8b5207821f76183a2842066b37ff00bfd7c89900867b5866cf0a5",
+      "documents": [
+        "3c8cd8e366ccef22eaeaf6e34872edfd48f7e893b04b2c48cadece6a848b335a"
+      ],
+      "dtc_rows": 0,
+      "pid_rows": 28,
+      "unlisted_odx_d": [],
+      "unsupported_index_entries": []
+    }
+  ],
+  "documents": [
+    {
+      "sha256": "3c8cd8e366ccef22eaeaf6e34872edfd48f7e893b04b2c48cadece6a848b335a",
+      "file": "TRW_355.odx-d",
+      "labels": [
+        "TRW_355"
+      ],
+      "modules": [
+        "TRW_355"
+      ],
+      "dtc_rows": 0,
+      "pid_rows": 28
+    }
+  ],
+  "counts": {
+    "source_labels": 1,
+    "module_inputs": 1,
+    "distinct_documents": 1,
+    "deduplicated_inputs": 0,
+    "input_dtc_rows_all_labels": 0,
+    "input_pid_rows_all_labels": 28,
+    "unique_dtc_codes": 0,
+    "dtc_with_numeric_code": 0,
+    "dtc_with_description": 0,
+    "unique_pid_names": 28,
+    "pid_with_unit": 0,
+    "ecus": 1,
+    "base_ecus": 0,
+    "base_dtcs": 0,
+    "base_pids": 0,
+    "vehicles": 1,
+    "services": 0
+  },
+  "dtc_without_display_code": 0,
+  "dop_without_name": 0,
+  "conflicts_left_null": [],
+  "base_collisions": [],
+  "non_integer_trouble_codes": []
+}

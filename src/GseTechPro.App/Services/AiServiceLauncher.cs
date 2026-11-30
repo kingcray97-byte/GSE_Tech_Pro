@@ -8,12 +8,14 @@ namespace GseTechPro.App.Services;
 
 /// <summary>
 /// Manages the local AI service endpoint identity (<c>--port</c> and <c>--token</c> per ADR-008)
-/// and probes whether the local FastAPI service is already running.
+/// and keeps the service running.
 /// <para>
-/// Phase 3 stub: does not spawn a bundled Python child process yet (bundled Python + service
-/// packaging lands in Phase 8 owned by <c>installer-deploy</c>). If an instance of the service is
-/// already running on <see cref="BaseUrl"/>, connects to it; otherwise leaves the app in the
-/// graceful <c>Unavailable</c> degraded state.
+/// If a service already answers on <see cref="BaseUrl"/>, the app attaches to it. Otherwise, when
+/// the bundled layout is present (<c>{app}\Python\python.exe</c> + <c>{app}\AiService</c>, or the
+/// <c>GSE_AI_PYTHON</c>/<c>GSE_AI_SERVICE_DIR</c> overrides), it starts
+/// <c>python -m app.main --port --token --config</c>, waits for <c>/health</c>, and puts the
+/// process in <see cref="ChildProcessJob"/> so it never outlives the app. Without the layout the
+/// app stays in the graceful <c>Unavailable</c> state (dev builds, tests).
 /// </para>
 /// </summary>
 public sealed class AiServiceLauncher
@@ -102,6 +104,12 @@ public sealed class AiServiceLauncher
     public bool IsServiceOwnedByApp { get; private set; }
 
     public int? OwnedServicePid { get; private set; }
+
+    /// <summary>
+    /// True when the spawned service is in the app's <see cref="ChildProcessJob"/>, so Windows ends
+    /// it (and its <c>llama-server</c> children) whenever the app ends, even after a crash.
+    /// </summary>
+    public bool IsServiceInAppJob { get; private set; }
 
     private Process? _ownedProcess;
     private DateTime? _lastSpawnFailureUtc;
@@ -299,28 +307,31 @@ public sealed class AiServiceLauncher
             return true;
         }
 
-        // A force-killed previous run may have left a python process holding port 8765 with a
-        // different token. Clean those up before trying to spawn our own (only in bundled mode).
-        if (LaunchOptions.Enabled)
-        {
-            CleanupStaleProcesses();
-        }
-
         if (!LaunchOptions.Enabled)
         {
             MarkUnreachable("AI service not running and no bundled service layout was found.");
             return false;
         }
 
-        if (_lastSpawnFailureUtc is DateTime lastFailure &&
-            DateTime.UtcNow - lastFailure < TimeSpan.FromSeconds(60))
-        {
-            MarkUnreachable("AI service spawn is in cooldown after a recent failure.");
-            return false;
-        }
+        // The service this app started is still alive but did not answer one probe (busy on a
+        // slow CPU, or still loading): keep waiting for it. Never clean it up or start a second one.
+        var ownedAlive = IsOwnedProcessAlive();
 
-        if (_ownedProcess is null || _ownedProcess.HasExited)
+        if (!ownedAlive)
         {
+            if (_lastSpawnFailureUtc is DateTime lastFailure &&
+                DateTime.UtcNow - lastFailure < TimeSpan.FromSeconds(60))
+            {
+                MarkUnreachable("AI service spawn is in cooldown after a recent failure.");
+                return false;
+            }
+
+            // A force-killed previous run may have left a python process holding the port with a
+            // different token. Clean those up before spawning our own (bundled mode only).
+            CleanupStaleProcesses();
+
+            ReleaseOwnedProcess();
+
             if (!TrySpawn(out var reason))
             {
                 _lastSpawnFailureUtc = DateTime.UtcNow;
@@ -389,6 +400,12 @@ public sealed class AiServiceLauncher
             args += $" --config \"{LaunchOptions.ConfigPath}\"";
         }
 
+        // Same index the app's package store uses (ADR-016). Windows paths cannot contain '"', so quoting is safe.
+        if (!string.IsNullOrWhiteSpace(LaunchOptions.OemIndexPath))
+        {
+            args += $" --oem-index \"{LaunchOptions.OemIndexPath.Trim()}\"";
+        }
+
         string? logDir = LaunchOptions.LogDirectory;
         if (string.IsNullOrWhiteSpace(logDir))
         {
@@ -438,6 +455,9 @@ public sealed class AiServiceLauncher
             reason = "Failed to start AI service: Process.Start returned null.";
             return false;
         }
+
+        // Before the service starts its llama-server children, so they join the job too.
+        IsServiceInAppJob = ChildProcessJob.TryAssign(proc);
 
         proc.EnableRaisingEvents = true;
         _ownedProcess = proc;
@@ -518,8 +538,16 @@ public sealed class AiServiceLauncher
         {
             IsServiceOwnedByApp = false;
             OwnedServicePid = null;
+            IsServiceInAppJob = false;
             _ownedProcess = null;
             IsServiceReachable = false;
+            try
+            {
+                proc.Dispose();
+            }
+            catch
+            {
+            }
         }
     }
 
@@ -537,23 +565,93 @@ public sealed class AiServiceLauncher
         }
 
         var killedAny = false;
-        foreach (var pid in GetListeningPids(Port))
+        var ownedPid = IsOwnedProcessAlive() ? OwnedServicePid : null;
+        foreach (var pid in SelectStalePids(GetListeningPids(Port), ownedPid, Environment.ProcessId, TryGetProcessName))
         {
-            try
-            {
-                using var proc = Process.GetProcessById(pid);
-                if (!proc.ProcessName.Contains("python", StringComparison.OrdinalIgnoreCase))
-                {
-                    continue;
-                }
-                KillProcessTree(pid);
-                killedAny = true;
-            }
-            catch
-            {
-            }
+            KillProcessTree(pid);
+            killedAny = true;
         }
         return killedAny;
+    }
+
+    /// <summary>
+    /// Picks which processes listening on the service port are stale AI services to kill: python
+    /// processes only, never this app and never the live service this app started.
+    /// </summary>
+    public static IReadOnlyList<int> SelectStalePids(
+        IEnumerable<int> listeningPids,
+        int? ownedServicePid,
+        int selfPid,
+        Func<int, string?> processNameOf)
+    {
+        ArgumentNullException.ThrowIfNull(listeningPids);
+        ArgumentNullException.ThrowIfNull(processNameOf);
+
+        var result = new List<int>();
+        foreach (var pid in listeningPids.Distinct())
+        {
+            if (pid <= 0 || pid == selfPid || pid == ownedServicePid)
+            {
+                continue;
+            }
+            var name = processNameOf(pid);
+            if (name is not null && name.Contains("python", StringComparison.OrdinalIgnoreCase))
+            {
+                result.Add(pid);
+            }
+        }
+        return result;
+    }
+
+    private static string? TryGetProcessName(int pid)
+    {
+        try
+        {
+            using var proc = Process.GetProcessById(pid);
+            return proc.ProcessName;
+        }
+        catch
+        {
+            return null;
+        }
+    }
+
+    private bool IsOwnedProcessAlive()
+    {
+        var proc = _ownedProcess;
+        if (proc is null)
+        {
+            return false;
+        }
+        try
+        {
+            return !proc.HasExited;
+        }
+        catch
+        {
+            return false;
+        }
+    }
+
+    /// <summary>Forgets an owned service process that has already exited.</summary>
+    private void ReleaseOwnedProcess()
+    {
+        var proc = _ownedProcess;
+        if (proc is null)
+        {
+            return;
+        }
+        _ownedProcess = null;
+        IsServiceOwnedByApp = false;
+        OwnedServicePid = null;
+        IsServiceInAppJob = false;
+        try
+        {
+            proc.Dispose();
+        }
+        catch
+        {
+        }
     }
 
     public bool CleanupStaleServiceProcesses() => CleanupStaleProcesses();

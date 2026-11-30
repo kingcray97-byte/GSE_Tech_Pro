@@ -48,6 +48,12 @@ public sealed class OemPackageServices : IDisposable
     /// <summary>Why packages are unavailable, or null.</summary>
     public string? StartupError { get; }
 
+    /// <summary>
+    /// Folder of packages that ship with the app (setup fills <c>{app}\oem-packages</c>); installed into the
+    /// store at startup by <see cref="OemBundledPackageSync"/>. Settable for tests.
+    /// </summary>
+    public string BundledPackagesPath { get; set; } = OemBundledPackageSync.DefaultBundledPath;
+
     /// <summary>The package module set, or null when the store could not be opened.</summary>
     public PackageOemModuleSet? Modules => _loader?.Modules;
 

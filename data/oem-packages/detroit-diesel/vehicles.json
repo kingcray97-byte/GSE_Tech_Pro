@@ -1,0 +1,29 @@
+[
+  {
+    "year": null,
+    "make": "Detroit Diesel",
+    "model": "DDEC",
+    "region": "heavy_duty",
+    "engine": null,
+    "ecu_ids": [],
+    "source": "Reference/Heavy duty OEM/output/coverage/DDEC.pdx and DDEC_extracted/: source family label only; component-level entry, not an OEM vehicle application; engine model, year, ECU ids and fitment TODO: needs spec from manual"
+  },
+  {
+    "year": null,
+    "make": "Detroit Diesel",
+    "model": "DDEC6",
+    "region": "heavy_duty",
+    "engine": null,
+    "ecu_ids": [],
+    "source": "Reference/Heavy duty OEM/output/coverage/DDEC6.pdx and DDEC6_extracted/: source family label only; component-level entry, not an OEM vehicle application; engine model, year, ECU ids and fitment TODO: needs spec from manual"
+  },
+  {
+    "year": null,
+    "make": "Detroit Diesel",
+    "model": "DDEC6_Body",
+    "region": "heavy_duty",
+    "engine": null,
+    "ecu_ids": [],
+    "source": "Reference/Heavy duty OEM/output/coverage/DDEC6_Body.pdx and DDEC6_Body_extracted/: source family label only; component-level entry, not an OEM vehicle application; controller, year, ECU ids and fitment TODO: needs spec from manual"
+  }
+]

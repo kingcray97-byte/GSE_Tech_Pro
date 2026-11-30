@@ -17,6 +17,8 @@ This guide covers installing, upgrading, and managing GSE Tech Pro across multip
 | **AI Models (GGUF)** | `C:\Program Files\GSE Tech Pro\models\` | `lfm3-omni.gguf` (LFM3-Omni-2B Q4_K_M, ~1.1 GB) + `nomic-embed-text.gguf` (v1.5), from `Reference\models\` at build time |
 | **AI service config** | `C:\Program Files\GSE Tech Pro\AiService\config\config.yaml` | Written by setup from `installer/ai-service-config.yaml` (bundled paths; cloud off; no keys) |
 | **Default manuals, first-run config** | `C:\ProgramData\GSE Tech Pro\` | `Manuals\` (default library) and `first-run-config.json` (from `/CONFIG`), machine-wide |
+| **OEM data packages (bundled)** | `C:\Program Files\GSE Tech Pro\oem-packages\` | The newest `.gseoem` of each package in `data\oem-packages` (20 heavy/medium-duty families, all tier 0: trouble codes and parameter names for reference). Component `oem_packages`, in the Full and Core types |
+| **OEM package store** | `C:\ProgramData\GseTechPro\oem\` | Created by setup with Modify for Users (every technician account writes it). The app installs the bundled packages here on its next start; installed packages, roll-back versions and the search index live here. Uninstall keeps it |
 | **Database** | `%LOCALAPPDATA%\GseTechPro\gse-tech-pro.db` | Per Windows user, created by the app on first start; setup never writes or deletes it |
 ### Runtime Dependencies
 
@@ -59,7 +61,7 @@ Create a config file from `installer/config-template.ini` with shop-specific val
 
 Useful extra switches: `/VERYSILENT /SUPPRESSMSGBOXES` (no windows at all), `/LOG="C:\path\setup.log"`, and `/COMPONENTS="app,device_host,ai_service,llama_cpp,llama_cpp\model_lfm3_omni,llama_cpp\model_nomic_embed,manuals_default"` (drop the ones you do not want; `/TYPE=core` installs only the app and device host).
 
-> **Not yet:** the app does not read `first-run-config.json` or handle `--first-run-wizard` yet, so the values are not applied on first start (see PLAN.md, installer notes).
+On each technician account's first start the app applies these values without asking (see "First-Run Setup Wizard" below).
 
 #### USB Deployment Example
 
@@ -80,14 +82,18 @@ Useful extra switches: `/VERYSILENT /SUPPRESSMSGBOXES` (no windows at all), `/LO
 
 ## First-Run Setup Wizard
 
-After installation, the first-run wizard collects:
+After an interactive install, setup starts the app with `--first-run-wizard`, which opens **Shop setup**:
 
 1. **Shop name** — appears on work orders and printouts
-2. **Technician list** — names for the technician dropdown
-3. **Connected devices** — which diagnostic adapters are available at this station
-4. **Unit system preference** — imperial or metric (can be overridden per reading)
+2. **Units** — imperial or metric (can be overridden per reading)
+3. **Technicians** — one per line, for the technician dropdown. Names are only added, never removed.
+4. **Devices** — the adapters setup listed, shown for reference. Pick the default VCI in Settings › Vehicle interfaces once it is connected (device names are not matched automatically).
 
-If a silent install config file was provided, these values are pre-populated and the wizard can be skipped.
+The dialog is pre-filled from `C:\ProgramData\GSE Tech Pro\first-run-config.json` and the app's database. **Skip for now** still applies what IT put in setup. **Setup › Shop Setup…** opens the same dialog later.
+
+After a silent install (no wizard), the app applies `first-run-config.json` on each technician account's first start and says so in the status bar. Each account applies a given file once; a new `/CONFIG` (a changed file) is applied again.
+
+Not applied by the app: `data_dir` (each technician's database stays in their own profile), and `allow_cloud` (cloud AI stays off until an administrator turns it on in Settings › AI service). Both are reported in the status bar. `install_local_model` and `shop_server_url` are used by setup itself.
 
 ## Upgrading
 
@@ -106,6 +112,24 @@ For shops without internet access:
 2. Copy to USB drive and transfer to tablets.
 3. Run the installer as above — it detects the existing installation and upgrades in place.
 
+### OEM Data Package Updates
+
+A new setup carries the newest OEM packages. On the app's next start each technician account's app runs the same
+check (`OemBundledPackageSync`) against the machine-wide store:
+
+- A package the tablet never had is installed. A package in use is upgraded only when the bundled version is newer
+  than every version on the tablet; the replaced version is kept for roll back.
+- A package a technician **removed** is never added back, and a **roll back** is not undone.
+- Every file is checked (hashes, schema, app version range) before anything changes; a bad file is listed in the
+  diagnostic log and the package in use stays as it was.
+
+Between app releases, packages can also be installed by hand from **Setup › OEM Packages › Install from folder…**
+(for example a USB drive with `.gseoem` files).
+
+> **Caveat:** the bundled packages are derived from vendor diagnostic data (NEXIQ ODX/PDX output). Their
+> redistribution rights are unverified, like the Hantek SDK. To ship without them, untick the component or remove the
+> `oem_packages` `[Files]` line from `installer/GSE-Tech-Pro-Setup.iss`.
+
 ## Uninstalling
 
 To uninstall GSE Tech Pro:
@@ -113,7 +137,7 @@ To uninstall GSE Tech Pro:
 - **Via Settings:** Windows Settings → Apps → Installed apps → GSE Tech Pro → Uninstall
 - **Via Control Panel:** Programs and Features → GSE Tech Pro → Uninstall
 
-Uninstall never deletes a technician's database (`%LOCALAPPDATA%\GseTechPro`). It asks whether to remove the default manuals and setup files in `C:\ProgramData\GSE Tech Pro` (default: No). A silent uninstall keeps them.
+Uninstall never deletes a technician's database (`%LOCALAPPDATA%\GseTechPro`) or the installed OEM packages (`C:\ProgramData\GseTechPro\oem`). It asks whether to remove the default manuals and setup files in `C:\ProgramData\GSE Tech Pro` (default: No). A silent uninstall keeps them.
 
 ## Pre-Staging Manuals
 

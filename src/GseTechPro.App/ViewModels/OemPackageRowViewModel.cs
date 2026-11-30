@@ -9,6 +9,7 @@ public sealed class OemPackageRowViewModel
     public OemPackageRowViewModel(OemPackageInfo info)
     {
         ArgumentNullException.ThrowIfNull(info);
+        Info = info;
         Id = info.Id;
         Name = string.IsNullOrWhiteSpace(info.Name) ? info.Id : info.Name;
         VersionText = $"v{info.Version}";
@@ -33,6 +34,9 @@ public sealed class OemPackageRowViewModel
         }
     }
 
+    /// <summary>The store's entry this row shows (the active version, or the removed one that can be restored).</summary>
+    public OemPackageInfo Info { get; }
+
     public string Id { get; }
     public string Name { get; }
     public string VersionText { get; }
@@ -49,6 +53,9 @@ public sealed class OemPackageRowViewModel
 
     /// <summary>"Name v1.2.0" for messages.</summary>
     public string Title => $"{Name} {VersionText}";
+
+    /// <summary>What a screen reader says for the list row (ListView items use ToString for their name).</summary>
+    public override string ToString() => $"{Title}, {TierBadge}, {StatusText}";
 
     /// <summary>
     /// Rows to show for the store's list: every active package (its kept previous version is shown on that

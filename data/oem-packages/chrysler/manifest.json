@@ -1,0 +1,30 @@
+{
+  "format_version": 1,
+  "id": "chrysler",
+  "name": "Chrysler-family (Dodge / Jeep / Ram; applicability unverified)",
+  "version": "0.1.0",
+  "engine_api_min": "1.0.0",
+  "engine_api_max": "1.9.0",
+  "tier": 0,
+  "match": {
+    "makes": [
+      "Dodge",
+      "Jeep",
+      "Ram"
+    ],
+    "year_min": null,
+    "year_max": null,
+    "regions": [
+      "domestic"
+    ],
+    "protocols": [],
+    "ecu_ids": []
+  },
+  "priority": 10,
+  "capabilities": [
+    "read_dtc"
+  ],
+  "files": [],
+  "source": "ODX 2.2 PDX/ODX-D modules (developer-side import from Reference/Heavy duty OEM/output/coverage; Chrysler); vendor pipeline output; no vendor binaries bundled; Reference/ not copied",
+  "coverage_note": "Dodge/Jeep/Ram routing is explicitly unverified and is not a claim of source coverage for every model. Passenger vehicles and Ram chassis cabs receive the same make-level reference package, and no separate Chrysler catalog make is invented. Tier 0 only: surviving ODX provides DTC display/numeric codes where present and PID names, with no descriptions, units, scaling, CAN addressing, request templates, or procedures; it does not establish live diagnostic capability or vehicle applicability. TODO: needs spec from manual: DTC descriptions, numeric-code conflicts, SPN/FMI where applicable, PID units/scaling, ECU addressing, request templates, procedures, safety warnings, protocol mapping, and verified model/year/application coverage."
+}

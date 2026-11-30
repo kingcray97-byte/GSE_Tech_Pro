@@ -1,0 +1,11 @@
+[
+  {
+    "year": null,
+    "make": "Haldex",
+    "model": "HaldexAbs",
+    "region": "heavy_duty",
+    "engine": null,
+    "ecu_ids": [],
+    "source": "HaldexAbs coverage module; component-level controller-family entry, not a vehicle application; year, ECU ids and fitment TODO: needs spec from manual"
+  }
+]

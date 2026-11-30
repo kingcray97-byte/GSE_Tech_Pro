@@ -1,0 +1,46 @@
+[
+  {
+    "id": "FORD_MDX",
+    "name": "FORD_MDX",
+    "description": null,
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [],
+    "source": "ODX FORD_MDX / FORD_MDX.odx-d: DIAG-LAYER-CONTAINER FORD_MDX; addressing TODO: needs spec from manual; ODX SDG protocol HCAN (recorded, not mapped)"
+  },
+  {
+    "id": "Ford_HCAN",
+    "name": "Ford_HCAN",
+    "description": null,
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [],
+    "source": "ODX Ford_HCAN / Ford_HCAN.odx-d: DIAG-LAYER-CONTAINER Ford_HCAN; addressing TODO: needs spec from manual; ODX SDG protocol CAN (recorded, not mapped)"
+  },
+  {
+    "id": "Ford_ISO",
+    "name": "Ford_ISO",
+    "description": null,
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [],
+    "source": "ODX Ford_ISO / Ford_ISO.odx-d: DIAG-LAYER-CONTAINER Ford_ISO; addressing TODO: needs spec from manual"
+  },
+  {
+    "id": "Ford_SCP",
+    "name": "Ford_SCP",
+    "description": null,
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [],
+    "source": "ODX Ford_SCP / Ford_SCP.odx-d: DIAG-LAYER-CONTAINER Ford_SCP; addressing TODO: needs spec from manual"
+  }
+]
