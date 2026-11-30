@@ -93,62 +93,102 @@ public class J2534Rp1210DiscoveryTests
         }
     }
 
+    [Fact]
+    public void J2534_FirstNonBlank_SkipsEmptyDefaultValue()
+    {
+        // Installers often leave an empty default value beside FunctionLibrary; it must not win.
+        Assert.Equal(@"C:\x\PassThru432.dll", J2534RegistryDiscovery.FirstNonBlank(@"C:\x\PassThru432.dll", ""));
+        Assert.Equal(@"C:\x\a.dll", J2534RegistryDiscovery.FirstNonBlank("  ", null, @"C:\x\a.dll"));
+        Assert.Equal("", J2534RegistryDiscovery.FirstNonBlank(null, ""));
+    }
+
     // ---- RP1210 INI parsing (TMC RP1210 install convention) ----
 
     [Fact]
-    public void Rp1210_Parse_ExtractsVendor()
+    public void Rp1210_ParseApiImplementations_ReadsMasterList()
     {
-        const string ini = """
+        const string master = """
             [RP1210Support]
-            RP1210=1
-
-            [VendorInformation]
-            Vendor1="Nexiq Technologies|USB-Link 2|1.0.0"
-
-            [Vendor1]
-            Name="USB-Link 2"
-            APIImplementationDLL="nexusdll32.dll"
-            Protocols="J1708|CAN|J1939"
+            APIImplementations=NULN3R32, NULN2R32,,nuln2r32
             """;
 
-        var vendors = Rp1210IniParser.Parse(ini);
-
-        var vendor = Assert.Single(vendors);
-        Assert.Equal("rp1210:Vendor1", vendor.Id);
-        Assert.Equal("Nexiq Technologies", vendor.VendorName);
-        Assert.Equal("USB-Link 2", vendor.DeviceName);
-        Assert.Equal("nexusdll32.dll", vendor.DllPath);
-        Assert.Equal(new[] { "J1708", "CAN", "J1939" }, vendor.Protocols);
+        Assert.Equal(new[] { "NULN3R32", "NULN2R32" }, Rp1210IniParser.ParseApiImplementations(master));
     }
 
     [Fact]
-    public void Rp1210_Parse_MultipleVendors()
+    public void Rp1210_ParseApiImplementations_MissingSection_ReturnsEmpty()
     {
-        const string ini = """
-            [VendorInformation]
-            Vendor1="Nexiq Technologies|USB-Link 2|1.0.0"
-            Vendor2="Noregon|DLA+ 2.0|2.0.0"
+        Assert.Empty(Rp1210IniParser.ParseApiImplementations(""));
+        Assert.Empty(Rp1210IniParser.ParseApiImplementations("[Other]\nAPIImplementations=X"));
+    }
 
-            [Vendor1]
-            APIImplementationDLL="nexusdll32.dll"
-            Protocols="J1708|J1939"
+    private const string NexiqVendorIni = """
+        [VendorInformation]
+        Name=NEXIQ Technologies USB-Link 2
+        ; comment line
+        Devices=1,2,3
+        Protocols=1,2,3
 
-            [Vendor2]
-            APIImplementationDLL="dlaplus.dll"
-            Protocols="J1708"
-            """;
+        [DeviceInformation1]
+        DeviceID=1
+        DeviceDescription=USB-Link 2,USB
+        DeviceName=USBLINK
 
-        var vendors = Rp1210IniParser.Parse(ini);
+        [DeviceInformation2]
+        DeviceID=2
+        DeviceDescription=USB-Link 2,Bluetooth
+        DeviceName=BTUSBLINK
 
-        Assert.Equal(2, vendors.Count);
-        Assert.Contains(vendors, v => v.Id == "rp1210:Vendor2" && v.DeviceName == "DLA+ 2.0");
+        [DeviceInformation3]
+        DeviceID=3
+        DeviceName=WIFILINK
+
+        [ProtocolInformation1]
+        ProtocolString=J1939
+        Devices=1,2,3
+
+        [ProtocolInformation2]
+        ProtocolString=J1708
+        Devices=1,2
+
+        [ProtocolInformation3]
+        ProtocolString=ISO15765
+        """;
+
+    [Fact]
+    public void Rp1210_ParseVendorIni_OneDescriptorPerDevice()
+    {
+        var devices = Rp1210IniParser.ParseVendorIni("NULN2R32", NexiqVendorIni, @"C:\Windows\SysWOW64\NULN2R32.dll");
+
+        Assert.Equal(3, devices.Count);
+        var usb = devices[0];
+        Assert.Equal("rp1210:NULN2R32:1", usb.Id);
+        Assert.Equal((short)1, usb.DeviceId);
+        Assert.Equal("NEXIQ Technologies USB-Link 2", usb.VendorName);
+        Assert.Equal("USB-Link 2,USB", usb.DeviceName);
+        Assert.Equal(@"C:\Windows\SysWOW64\NULN2R32.dll", usb.DllPath);
+        Assert.Equal(new[] { "J1939", "J1708", "ISO15765" }, usb.Protocols);
+
+        Assert.Equal((short)2, devices[1].DeviceId);
+        Assert.Equal("USB-Link 2,Bluetooth", devices[1].DeviceName);
     }
 
     [Fact]
-    public void Rp1210_Parse_EmptyInput_ReturnsEmpty()
+    public void Rp1210_ParseVendorIni_ProtocolsFollowTheirDeviceLists()
     {
-        Assert.Empty(Rp1210IniParser.Parse(""));
-        Assert.Empty(Rp1210IniParser.Parse("[NoVendorInfo]\nFoo=bar"));
+        var wifi = Rp1210IniParser.ParseVendorIni("NULN2R32", NexiqVendorIni, "NULN2R32.dll")
+            .Single(d => d.DeviceId == 3);
+
+        Assert.Equal("WIFILINK", wifi.DeviceName); // falls back to DeviceName without a description
+        Assert.Equal(new[] { "J1939", "ISO15765" }, wifi.Protocols); // J1708 lists only devices 1,2
+    }
+
+    [Fact]
+    public void Rp1210_ParseVendorIni_NoVendorSectionOrDll_ReturnsEmpty()
+    {
+        Assert.Empty(Rp1210IniParser.ParseVendorIni("X", "", "X.dll"));
+        Assert.Empty(Rp1210IniParser.ParseVendorIni("X", "[DeviceInformation1]\nDeviceID=1", "X.dll"));
+        Assert.Empty(Rp1210IniParser.ParseVendorIni("X", NexiqVendorIni, ""));
     }
 
     // ---- RP1210 protocol-string mapping ----

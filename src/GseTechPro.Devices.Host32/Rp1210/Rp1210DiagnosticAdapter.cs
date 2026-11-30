@@ -65,9 +65,8 @@ public sealed class Rp1210DiagnosticAdapter : IDiagnosticAdapter, IRawChannelSou
         if (_connected)
             return Task.CompletedTask;
 
-        // The numeric device id comes from the vendor's own INI (e.g. Nexiq.ini); device 1 is the
-        // conventional first device and is confirmed at hardware time.
-        _clientId = _api.ClientConnect(deviceId: 1, protocol: Rp1210ProtocolString(_protocol), connectStatus: 0, bufferSize: 4096);
+        // The numeric device id comes from the implementation's own INI ([DeviceInformationN] DeviceID).
+        _clientId = _api.ClientConnect(deviceId: _descriptor.DeviceId, protocol: Rp1210ProtocolString(_protocol), connectStatus: 0, bufferSize: 4096);
         _transport.Reset();
         _connected = true;
         return Task.CompletedTask;
