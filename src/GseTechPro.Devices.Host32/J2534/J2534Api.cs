@@ -5,8 +5,9 @@ namespace GseTechPro.Devices.Host32.J2534;
 /// <summary>Published SAE J2534-1 pass-thru protocol identifiers.</summary>
 public static class J2534Protocol
 {
-    public const uint J1850Pwm = 0x01;
-    public const uint J1850Vpw = 0x02;
+    // SAE J2534-1 protocol IDs: J1850VPW = 1, J1850PWM = 2.
+    public const uint J1850Vpw = 0x01;
+    public const uint J1850Pwm = 0x02;
     public const uint Iso9141 = 0x03;
     public const uint Iso14230 = 0x04;
     public const uint Can = 0x05;

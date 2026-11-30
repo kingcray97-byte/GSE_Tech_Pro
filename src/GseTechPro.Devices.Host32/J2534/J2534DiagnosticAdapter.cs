@@ -194,8 +194,8 @@ public sealed class J2534DiagnosticAdapter : IDiagnosticAdapter, IRawChannelSour
         }
         else
         {
-            // J2534-1 names 10400 for VPW, but some interfaces (e.g. TOPDON RLink X3) only accept the
-            // exact bit rate, 10416; try the spec value first.
+            // J2534-1 names 10400 for VPW; fall back to the exact bit rate, 10416, for interfaces
+            // that only accept that.
             try { channel = _passThru.Connect(_deviceId, protocolId, 0, 10_400); }
             catch (J2534Exception ex) when (ex.Status == J2534Status.ErrInvalidBaudrate)
             {
