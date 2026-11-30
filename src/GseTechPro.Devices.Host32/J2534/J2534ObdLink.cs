@@ -66,39 +66,53 @@ internal sealed class J2534CanObdLink : J2534ObdLink
 }
 
 /// <summary>
-/// OBD-II on SAE J1850 PWM or VPW. Requests go to the functional OBD address; every ECU that
-/// answers is collected until the bus has been quiet for a short while (J1979 allows up to 100 ms
-/// between replies).
+/// OBD-II on a header-framed, non-CAN protocol: SAE J1850 PWM/VPW, ISO 9141-2 or ISO 14230-4
+/// (KWP2000). Requests go to the functional OBD address; every ECU that answers is collected until
+/// the bus has been quiet for a short while (J1979 allows up to 100 ms between replies).
+/// K-line ECUs end the session after P3max (5 s) without a request, so a K-line link is given a
+/// re-initialise action that runs before a request when the link has been idle too long.
 /// </summary>
-internal sealed class J2534J1850ObdLink : J2534ObdLink
+internal sealed class J2534HeaderObdLink : J2534ObdLink
 {
     private static readonly TimeSpan FirstReplyTimeout = TimeSpan.FromMilliseconds(500);
     private static readonly TimeSpan QuietAfterReply = TimeSpan.FromMilliseconds(200);
     private static readonly TimeSpan PendingTimeout = TimeSpan.FromSeconds(5);
 
-    private readonly J1850Variant _variant;
+    /// <summary>Re-wake a K-line session idle this long: safely under the ECU's 5 s P3max.</summary>
+    public static readonly TimeSpan KLineIdleLimit = TimeSpan.FromSeconds(4);
 
-    public J2534J1850ObdLink(J2534PassThru passThru, uint channelId, J1850Variant variant) : base(passThru, channelId)
+    private readonly IObdFrameCodec _codec;
+    private readonly uint _protocolId;
+    private readonly Action? _reinitialize;
+    private DateTime _lastActivity = DateTime.UtcNow;
+
+    /// <param name="reinitialize">K-line only: wakes the ECUs again (5-baud or fast init).</param>
+    public J2534HeaderObdLink(J2534PassThru passThru, uint channelId, uint protocolId, IObdFrameCodec codec, Action? reinitialize = null)
+        : base(passThru, channelId)
     {
-        _variant = variant;
+        _protocolId = protocolId;
+        _codec = codec;
+        _reinitialize = reinitialize;
     }
 
-    public override string Name => _variant == J1850Variant.Pwm ? "J1850 PWM" : "J1850 VPW";
+    public override string Name => _codec.Name;
 
     public override bool IsCan => false;
 
-    public uint ProtocolId => _variant == J1850Variant.Pwm ? J2534Protocol.J1850Pwm : J2534Protocol.J1850Vpw;
-
     public override Task<IReadOnlyList<Obd2Response>> RequestAsync(byte[] request, CancellationToken cancellationToken)
     {
+        if (_reinitialize is not null && DateTime.UtcNow - _lastActivity > KLineIdleLimit)
+            _reinitialize();
+
         PassThru.TryClearReceiveBuffer(ChannelId);
 
         var message = PassThruMsg.Create();
-        message.ProtocolID = ProtocolId;
-        var frame = J1850Obd.BuildRequest(_variant, request);
+        message.ProtocolID = _protocolId;
+        var frame = _codec.BuildRequest(request);
         frame.CopyTo(message.Data, 0);
         message.DataSize = (uint)frame.Length;
         PassThru.WriteMessages(ChannelId, new[] { message }, 500);
+        _lastActivity = DateTime.UtcNow;
 
         var replies = new List<Obd2Response>();
         var deadline = DateTime.UtcNow + FirstReplyTimeout;
@@ -106,7 +120,7 @@ internal sealed class J2534J1850ObdLink : J2534ObdLink
         {
             foreach (var rx in PassThru.ReadMessages(ChannelId, 4, 20))
             {
-                if (!J2534IsoTpTransceiver.IsBusData(rx) || !J1850Obd.TryParseResponse(FrameBytes(rx), out var reply))
+                if (!J2534IsoTpTransceiver.IsBusData(rx) || !_codec.TryParseResponse(FrameBytes(rx), out var reply))
                     continue;
                 if (!J1850Obd.Answers(request, reply.Payload))
                     continue;
@@ -122,14 +136,15 @@ internal sealed class J2534J1850ObdLink : J2534ObdLink
             }
         }
 
+        _lastActivity = DateTime.UtcNow;
         return Task.FromResult<IReadOnlyList<Obd2Response>>(replies);
     }
 
-    /// <summary>Header + data of a received J1850 message, without the CRC/IFR extra data.</summary>
-    private static ReadOnlySpan<byte> FrameBytes(in PassThruMsg rx)
+    /// <summary>Header + data of a received message, without the checksum/CRC/IFR extra data.</summary>
+    internal static ReadOnlySpan<byte> FrameBytes(in PassThruMsg rx)
     {
         var size = (int)Math.Min(rx.DataSize, (uint)rx.Data.Length);
-        // ExtraDataIndex marks where the CRC/IFR begin (J2534-1 §7.3.5); 0 means none reported.
+        // ExtraDataIndex marks where the checksum/CRC/IFR begin (J2534-1 §7.3.5); 0 means none reported.
         if (rx.ExtraDataIndex > 0 && rx.ExtraDataIndex < size)
             size = (int)rx.ExtraDataIndex;
         return rx.Data.AsSpan(0, size);
