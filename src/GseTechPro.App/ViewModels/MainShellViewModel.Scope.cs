@@ -3,6 +3,7 @@ using System.Diagnostics;
 using System.Globalization;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using GseTechPro.App.Services;
 using GseTechPro.Core.Abstractions;
 using GseTechPro.Core.Contracts;
 using GseTechPro.Core.Enums;
@@ -17,6 +18,8 @@ namespace GseTechPro.App.ViewModels;
 public sealed partial class MainShellViewModel
 {
     private IScopeDevice? _activeScopeDevice;
+    /// <summary>The rate the last capture actually used; null once the timebase, rate or device changes.</summary>
+    private double? _lastCaptureSampleRateHz;
     private CancellationTokenSource? _scopeCaptureCts;
     private long _scopeRenderGeneration;
     private bool _suppressScopeOptionSync;
@@ -161,7 +164,17 @@ public sealed partial class MainShellViewModel
         $"Screen Window (10 div): {WaveformRenderEngine.FormatTimeValue(ScopeTimebaseSecondsPerDivision * 10.0)}";
 
     public string ScopeSampleRateDisplay =>
-        SavedWaveformRowViewModel.FormatSampleRate(ScopeSampleRateHz);
+        ScopeSampleRateLabel.For(
+            ScopeSampleRateHz,
+            _lastCaptureSampleRateHz,
+            deviceSetsRate: _activeScopeDevice is { IsConnected: true, Kind: ScopeDeviceKind.Hantek });
+
+    /// <summary>Drops the remembered capture rate when it may no longer apply.</summary>
+    private void ForgetCaptureSampleRate()
+    {
+        _lastCaptureSampleRateHz = null;
+        OnPropertyChanged(nameof(ScopeSampleRateDisplay));
+    }
 
     partial void OnSelectedScopeTimebaseOptionChanged(SelectableTimebaseOption? value)
     {
@@ -182,6 +195,7 @@ public sealed partial class MainShellViewModel
     partial void OnScopeTimebaseSecondsPerDivisionChanged(double value)
     {
         RebuildScopeAxisLabels();
+        ForgetCaptureSampleRate();
         if (_suppressScopeOptionSync)
             return;
 
@@ -216,6 +230,7 @@ public sealed partial class MainShellViewModel
 
     partial void OnScopeSampleRateHzChanged(int value)
     {
+        ForgetCaptureSampleRate();
         if (_suppressScopeOptionSync)
             return;
 
@@ -660,6 +675,7 @@ public sealed partial class MainShellViewModel
         var device = await _scopeDeviceFactory.OpenAsync(targetInfo);
         await device.ConnectAsync();
         _activeScopeDevice = device;
+        ForgetCaptureSampleRate();
 
         IsScopeConnected = device.IsConnected;
         IsScopeSimulated = device.IsSimulated;
@@ -715,6 +731,7 @@ public sealed partial class MainShellViewModel
             }
             _activeScopeDevice = null;
         }
+        ForgetCaptureSampleRate();
 
         IsScopeConnected = false;
         IsScopeCapturing = false;
@@ -1138,6 +1155,8 @@ public sealed partial class MainShellViewModel
 
             IsScopeSimulated = capture.IsSimulated || device.IsSimulated;
             LastScopeCapture = capture;
+            _lastCaptureSampleRateHz = capture.SampleRateHz;
+            OnPropertyChanged(nameof(ScopeSampleRateDisplay));
             PushScopeBuffer(capture, comparisonResult, IsScopeSimulated);
 
             ApplyScopeComparisonResult(comparisonResult, ActiveReferenceExpectations);
