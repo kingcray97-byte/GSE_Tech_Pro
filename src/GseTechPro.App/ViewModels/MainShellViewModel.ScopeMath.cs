@@ -81,7 +81,34 @@ public sealed partial class MainShellViewModel
         ScopeMathSourceB,
         ScopeMathParameter);
 
-    partial void OnIsScopeMathEnabledChanged(bool value) => _ = RefreshScopeMathAsync();
+    partial void OnIsScopeMathEnabledChanged(bool value)
+    {
+        NotifyScopeChannelTraceDisplay();
+        _ = RefreshScopeMathAsync();
+    }
+
+    /// <summary>
+    /// Display only: draw M without the channel traces. The channels keep capturing (M needs its source), and
+    /// measurements, rulers and masks are unchanged. Has no effect while the math channel is off.
+    /// </summary>
+    [ObservableProperty]
+    private bool _isScopeMathOnly;
+
+    /// <summary>True when the channel traces are hidden because only M is shown.</summary>
+    public bool AreScopeChannelTracesHidden => IsScopeMathEnabled && IsScopeMathOnly;
+
+    partial void OnIsScopeMathOnlyChanged(bool value) => NotifyScopeChannelTraceDisplay();
+
+    private void NotifyScopeChannelTraceDisplay()
+    {
+        OnPropertyChanged(nameof(AreScopeChannelTracesHidden));
+        OnPropertyChanged(nameof(ScopeChannel1TraceVisibility));
+        OnPropertyChanged(nameof(ScopeChannel2TraceVisibility));
+        OnPropertyChanged(nameof(ScopeChannel3TraceVisibility));
+        OnPropertyChanged(nameof(ScopeChannel4TraceVisibility));
+        if (IsScopeStacked)
+            OnScopeLanesChanged();
+    }
     partial void OnSelectedScopeMathOperationChanged(MathOperationOption? value)
     {
         OnPropertyChanged(nameof(ScopeMathSourceBVisibility));

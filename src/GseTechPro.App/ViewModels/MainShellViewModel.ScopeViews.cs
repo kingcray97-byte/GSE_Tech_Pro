@@ -39,7 +39,7 @@ public sealed partial class MainShellViewModel
     /// <summary>Lanes top to bottom (channel 1–4, 0 = math); empty in overlay.</summary>
     public IReadOnlyList<int> ScopeViewLaneKeys => ScopeViewLanes.Build(
         SelectedScopeViewLayout?.Layout ?? ScopeViewLayout.Overlay,
-        ScopeChannels.Where(c => c.IsEnabled).Select(c => c.Channel),
+        ScopeChannels.Where(c => c.IsEnabled && !AreScopeChannelTracesHidden).Select(c => c.Channel),
         includeMath: IsScopeMathEnabled && ScopeMathRawPoints.Count > 0);
 
     public Visibility ScopeLaneOverlayVisibility =>

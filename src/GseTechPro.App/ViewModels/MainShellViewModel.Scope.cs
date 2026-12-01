@@ -99,17 +99,16 @@ public sealed partial class MainShellViewModel
     public ScopeChannelSetupViewModel ScopeChannel3 => ScopeChannels[2];
     public ScopeChannelSetupViewModel ScopeChannel4 => ScopeChannels[3];
 
-    public Visibility ScopeChannel1TraceVisibility =>
-        ScopeChannels.Count > 0 && ScopeChannels[0].IsEnabled ? Visibility.Visible : Visibility.Collapsed;
+    public Visibility ScopeChannel1TraceVisibility => ChannelTraceVisibility(0);
+    public Visibility ScopeChannel2TraceVisibility => ChannelTraceVisibility(1);
+    public Visibility ScopeChannel3TraceVisibility => ChannelTraceVisibility(2);
+    public Visibility ScopeChannel4TraceVisibility => ChannelTraceVisibility(3);
 
-    public Visibility ScopeChannel2TraceVisibility =>
-        ScopeChannels.Count > 1 && ScopeChannels[1].IsEnabled ? Visibility.Visible : Visibility.Collapsed;
-
-    public Visibility ScopeChannel3TraceVisibility =>
-        ScopeChannels.Count > 2 && ScopeChannels[2].IsEnabled ? Visibility.Visible : Visibility.Collapsed;
-
-    public Visibility ScopeChannel4TraceVisibility =>
-        ScopeChannels.Count > 3 && ScopeChannels[3].IsEnabled ? Visibility.Visible : Visibility.Collapsed;
+    /// <summary>A channel's trace is drawn when the channel is on, unless "Show M only" hides the channel traces.</summary>
+    private Visibility ChannelTraceVisibility(int index) =>
+        ScopeChannels.Count > index && ScopeChannels[index].IsEnabled && !AreScopeChannelTracesHidden
+            ? Visibility.Visible
+            : Visibility.Collapsed;
 
     // =========================================================================
     // 3. Timebase, Sample Rate, Trigger & Simulator Signal Preset
