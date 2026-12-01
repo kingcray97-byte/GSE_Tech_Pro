@@ -142,8 +142,10 @@ public sealed class Hantek6074BeDevice : IScopeDevice
     public int ChannelCount => MaxChannelCount;
 
     /// <summary>
-    /// Discovers attached Hantek 6074BE oscilloscopes via <c>dsoHTSearchDevice</c>.
-    /// Returns an empty list if <c>HTHardDll.dll</c> is not installed or no hardware is plugged in.
+    /// Discovers attached Hantek 6074BE oscilloscopes. <c>dsoHTSearchDevice</c> gives the count (0 = none);
+    /// each of the 32 slots is then checked with <c>dsoHTDeviceConnect</c>, as the SDK demos do
+    /// (<c>Code Demo/VCDSO/Hard.cpp</c>, <c>Code Demo/QTDSO/Hard.cpp</c>). Returns an empty list if
+    /// <c>HTHardDll.dll</c> is not installed or no hardware is plugged in.
     /// </summary>
     public static IReadOnlyList<ScopeDeviceInfo> DiscoverDevices()
     {
@@ -152,37 +154,44 @@ public sealed class Hantek6074BeDevice : IScopeDevice
 
         try
         {
+            // The x64 DLL writes one entry per slot: 1 = device present, 0 = empty (measured 2026-11-30 with
+            // one 6074BE attached). It is only used for the count; slot presence comes from dsoHTDeviceConnect.
             short[] devInfo = new short[MaxSupportedDevices];
-            for (int i = 0; i < devInfo.Length; i++)
-                devInfo[i] = -1;
-
             ushort count = NativeMethods.dsoHTSearchDevice(devInfo);
-            if (count == 0)
-                return Array.Empty<ScopeDeviceInfo>();
-
-            var found = new List<ScopeDeviceInfo>();
-            for (ushort idx = 0; idx < MaxSupportedDevices; idx++)
-            {
-                if (devInfo[idx] >= 0 || NativeMethods.dsoHTDeviceConnect(idx) != 0)
+            return PresentSlots(count, static idx => NativeMethods.dsoHTDeviceConnect(idx) != 0)
+                .Select(static idx => new ScopeDeviceInfo
                 {
-                    found.Add(new ScopeDeviceInfo
-                    {
-                        Id = $"hantek-{idx}",
-                        Name = $"Hantek 6074BE (#{idx})",
-                        Kind = ScopeDeviceKind.Hantek,
-                        ChannelCount = MaxChannelCount,
-                        Serial = $"HT6074BE-{idx:D2}",
-                        IsSimulated = false,
-                    });
-                }
-            }
-            return found;
+                    Id = $"hantek-{idx}",
+                    Name = $"Hantek 6074BE (#{idx})",
+                    Kind = ScopeDeviceKind.Hantek,
+                    ChannelCount = MaxChannelCount,
+                    Serial = $"HT6074BE-{idx:D2}",
+                    IsSimulated = false,
+                })
+                .ToList();
         }
         catch (Exception ex) when (
             ex is DllNotFoundException or BadImageFormatException or EntryPointNotFoundException or SEHException)
         {
             return Array.Empty<ScopeDeviceInfo>();
         }
+    }
+
+    /// <summary>
+    /// The SDK slots (0..31) that answer <paramref name="isConnected"/>, stopping once <paramref name="searchCount"/>
+    /// devices are found. A search count of 0 means no device, so no slot is checked.
+    /// </summary>
+    internal static IReadOnlyList<ushort> PresentSlots(int searchCount, Func<ushort, bool> isConnected)
+    {
+        var slots = new List<ushort>();
+        if (searchCount <= 0)
+            return slots;
+        for (ushort idx = 0; idx < MaxSupportedDevices && slots.Count < searchCount; idx++)
+        {
+            if (isConnected(idx))
+                slots.Add(idx);
+        }
+        return slots;
     }
 
     /// <summary>Checks whether <c>HTHardDll.dll</c> can be resolved on this system.</summary>
