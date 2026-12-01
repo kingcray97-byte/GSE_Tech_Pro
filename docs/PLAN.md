@@ -405,8 +405,13 @@ and touch (rule 8). Steps, in order (each one change that builds and passes test
      20/20 clips transcribed, median **3.1 s** per clip (max 5.3 s), about **1.1× the clip length**; photo inspection of
      one 1024 px image **58 s** (dev Xeon: 15.9 s). **Found:** with Q4_K_M, "2300 psi" came back as words both times ("two
      thousand three hundred psi", once "…sites"), unlike the Q8_0 engine check; 12.4 V, 180 °F, 35 A and 7.5 L/min came back as
-     digits. The 7.5b parser needs digits, so such a reading is refused (safe) but the technician has to type it: deterministic
-     number-word parsing in `VoiceCommands` (still read back and confirmed) is the fix to decide (`architect` / `ui-winui`).
+     digits. The 7.5b parser needed digits, so such a reading was refused (safe) but had to be typed. **Fixed (2026-11-30, owner
+     approved):** `Core/Speech/SpokenNumbers` turns number words into digits before the reading is parsed ("two thousand
+     three hundred psi" → 2300 psi, "twenty-three hundred", "twelve point four", "one hundred and fifty", "minus three",
+     "23 hundred"); a run that could mean more than one number ("twelve four", "two three hundred", "thirty forty") is left as
+     heard and is no reading; plain digits are never touched; the value is still read back and confirmed. "…sites" (misheard
+     unit) stays refused. Core change for `architect` to review (additive). `SpokenNumbersTests` (34 cases, incl. the CF-33
+     transcripts); C# suite 1,455 passing.
      Results: `tools/tablet-check/results/2026-11-30-tts-baseline/summary.md`. **Still to do on the CF-33:** real voices in
      quiet, shop noise, gloves and at arm's length (Record mode); the CF-33 button mapped to the push-to-talk key; read-back
      heard through the speaker in noise; the −45 dBFS silence level against shop noise.
