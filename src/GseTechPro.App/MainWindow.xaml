@@ -4461,6 +4461,9 @@
                                                 <StackPanel Width="320" Spacing="8">
                                                     <ToggleSwitch Header="Math channel (M)" MinHeight="{StaticResource MinTouchSize}"
                                                                   IsOn="{x:Bind ViewModel.IsScopeMathEnabled, Mode=TwoWay}" />
+                                                    <ToggleSwitch Header="Show M only (hide channel traces)" MinHeight="{StaticResource MinTouchSize}"
+                                                                  IsOn="{x:Bind ViewModel.IsScopeMathOnly, Mode=TwoWay}"
+                                                                  IsEnabled="{x:Bind ViewModel.IsScopeMathEnabled, Mode=OneWay}" />
                                                     <ComboBox HorizontalAlignment="Stretch" MinHeight="{StaticResource MinTouchSize}"
                                                               Header="Operation"
                                                               ItemsSource="{x:Bind ViewModel.ScopeMathOperations}"
