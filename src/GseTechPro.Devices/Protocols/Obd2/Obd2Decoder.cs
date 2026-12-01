@@ -75,6 +75,13 @@ public static class Obd2Decoder
     /// <summary>Builds a mode request frame: <c>[mode, pid]</c>.</summary>
     public static byte[] BuildRequest(byte mode, byte pid) => new[] { mode, pid };
 
+    /// <summary>
+    /// Builds a mode $02 (freeze frame) request: <c>[0x02, pid, frame]</c>. Unlike mode $01, the request
+    /// carries the freeze frame number (SAE J1979 / ISO 15031-5 service $02); frame 0 is the one stored
+    /// with the emission-related DTC.
+    /// </summary>
+    public static byte[] BuildFreezeFrameRequest(byte pid, byte frame = 0) => new[] { Mode02, pid, frame };
+
     /// <summary>Builds a mode $03/$07 (read DTCs) or mode $04 (clear) request frame.</summary>
     public static byte[] BuildRequest(byte mode) => new[] { mode };
 
@@ -123,7 +130,8 @@ public static class Obd2Decoder
     }
 
     /// <summary>
-    /// Decodes a mode $01/$02 PID response body (<c>[0x41|0x42, pid, A..D]</c>) to a scaled value.
+    /// Decodes a mode $01 PID response body (<c>[0x41, pid, A..D]</c>) to a scaled value. Mode $02 replies
+    /// carry a frame number before the data; use <see cref="DecodeFreezeFrameResponse"/> for those.
     /// </summary>
     public static Obd2PidValue DecodePidResponse(ReadOnlySpan<byte> response)
     {
@@ -131,6 +139,18 @@ public static class Obd2Decoder
             return Obd2PidValue.Raw(0, 0);
         var pid = response[1];
         return DecodePid(pid, response.Slice(2));
+    }
+
+    /// <summary>
+    /// Decodes a mode $02 reply (<c>[0x42, pid, frame, A..D]</c>) to a scaled value, using the same PID
+    /// scaling as mode $01. Returns <c>null</c> for anything that is not a positive mode $02 reply with data
+    /// (including a negative response <c>7F 02 nn</c>).
+    /// </summary>
+    public static Obd2PidValue? DecodeFreezeFrameResponse(ReadOnlySpan<byte> response)
+    {
+        if (response.Length < 4 || response[0] != ResponseService(Mode02))
+            return null;
+        return DecodePid(response[1], response.Slice(3));
     }
 
     /// <summary>Scales a PID's data bytes (A..D) per SAE J1979 Annex B. Unknown PID → raw.</summary>

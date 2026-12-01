@@ -425,9 +425,24 @@ public sealed class J2534DiagnosticAdapter : IDiagnosticAdapter, IRawChannelSour
         if (_protocol != ProtocolType.OBD2)
             return null;
 
-        // Mode $02 returns the freeze frame with the same PID scaling as mode $01 (ISO 15031-5).
-        var values = await ReadObd2PidsAsync(Obd2Decoder.Mode02, DefaultObd2Pids, cancellationToken).ConfigureAwait(false);
-        return new FreezeFrameData { CapturedAt = Clock.UtcNow, Pids = values };
+        // Mode $02 frame 0: same PID scaling as mode $01, but the request and reply carry the frame
+        // number (SAE J1979 / ISO 15031-5 service $02).
+        var values = new List<PidValue>();
+        foreach (var pid in DefaultObd2Pids)
+        {
+            var replies = await ObdLink.RequestAsync(Obd2Decoder.BuildFreezeFrameRequest(pid), cancellationToken).ConfigureAwait(false);
+            foreach (var reply in replies)
+            {
+                if (Obd2Decoder.DecodeFreezeFrameResponse(reply.Payload) is { Known: true } reading && reading.Pid == pid)
+                {
+                    values.Add(new PidValue { Name = reading.Name, Value = reading.Value, Unit = reading.Unit, Timestamp = Clock.UtcNow, IsSimulated = false });
+                    break;
+                }
+            }
+        }
+
+        // No stored freeze frame (or no supported PID in it) is "not captured", not an empty snapshot.
+        return values.Count == 0 ? null : new FreezeFrameData { CapturedAt = Clock.UtcNow, Pids = values };
     }
 
     public Task<VehicleInfo> GetVehicleInfoAsync(CancellationToken cancellationToken = default) =>
