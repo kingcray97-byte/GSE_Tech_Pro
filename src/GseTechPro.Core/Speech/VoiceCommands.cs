@@ -28,7 +28,8 @@ public sealed record VoiceCommand(VoiceCommandKind Kind, string Heard, double? V
 
 /// <summary>
 /// Deterministic parser for spoken guided-step commands (Phase 7.5b). The transcript comes from the AI service's speech to
-/// text, which writes numbers as digits ("Reading is 2300 psi."). Nothing here guesses: a reading needs a number <i>and</i> a
+/// text, which usually writes numbers as digits ("Reading is 2300 psi.") but sometimes as words ("two thousand three hundred
+/// psi"): those are turned into digits by <see cref="SpokenNumbers"/>, which leaves any ambiguous run alone. Nothing here guesses: a reading needs a number <i>and</i> a
 /// unit this app knows, a phrase that is not clearly a command is <see cref="VoiceCommandKind.Unknown"/>, and every reading
 /// and note is read back and confirmed by the technician before anything is saved (ARCHITECTURE §4 rule: voice readings
 /// are read back first).
@@ -111,8 +112,10 @@ public static class VoiceCommands
         if (heard.EndsWith('?') || AskRegex.IsMatch(bare))
             return new VoiceCommand(VoiceCommandKind.Ask, heard, Text: heard);
 
-        var reading = ReadingRegex.Match(bare);
-        if (reading.Success && reading.Index == 0 && reading.Length == bare.Length - TrailingWords(bare, reading))
+        // Number words become digits first ("two thousand three hundred psi"); an ambiguous run stays words and is no reading.
+        string spoken = SpokenNumbers.ToDigits(bare);
+        var reading = ReadingRegex.Match(spoken);
+        if (reading.Success && reading.Index == 0 && reading.Length == spoken.Length - TrailingWords(spoken, reading))
         {
             string num = reading.Groups["num"].Value.Replace(",", "").Replace('−', '-');
             if (double.TryParse(num, NumberStyles.Float, CultureInfo.InvariantCulture, out double value) && double.IsFinite(value))

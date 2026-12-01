@@ -1,0 +1,4 @@
+# Recorded voices stay on the tablet; only the summaries are kept.
+clips/
+results/**/*.wav
+results/**/*.log

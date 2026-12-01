@@ -30,7 +30,7 @@ public sealed class VoiceCommandsTests
     }
 
     [Theory]
-    [InlineData("Reading is twenty three hundred")] // no digits
+    [InlineData("Reading is twenty three hundred")] // no unit (the words become 2300, see SpokenNumbersTests)
     [InlineData("Reading is 2300")] // no unit: never guessed
     [InlineData("2300")]
     [InlineData("Reading is 2300 psi and the hose is leaking badly at the lower fitting near the frame rail")] // long tail
