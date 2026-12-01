@@ -78,6 +78,34 @@ public class Obd2DecoderTests
         Assert.Empty(Obd2Decoder.DecodeMode07Response(new byte[] { 0x7F, 0x07, 0x11 }));
     }
 
+    // ---- Mode $02 freeze frame (SAE J1979 / ISO 15031-5 service $02) ----
+
+    [Fact]
+    public void FreezeFrameRequest_CarriesFrameNumber()
+    {
+        Assert.Equal(new byte[] { 0x02, 0x0C, 0x00 }, Obd2Decoder.BuildFreezeFrameRequest(0x0C));
+    }
+
+    [Fact]
+    public void FreezeFrameResponse_SkipsFrameNumberBeforeData()
+    {
+        // 42 [PID 0C] [frame 00] [A B]: 1500 rpm → 6000 → A=0x17, B=0x70.
+        var value = Obd2Decoder.DecodeFreezeFrameResponse(new byte[] { 0x42, 0x0C, 0x00, 0x17, 0x70 });
+
+        Assert.NotNull(value);
+        Assert.Equal("Engine RPM", value.Value.Name);
+        Assert.Equal(1500.0, value.Value.Value, 3);
+    }
+
+    [Theory]
+    [InlineData(new byte[] { 0x7F, 0x02, 0x12 })]       // negative response
+    [InlineData(new byte[] { 0x41, 0x0C, 0x17, 0x70 })] // mode $01 reply
+    [InlineData(new byte[] { 0x42, 0x0C, 0x00 })]       // no data bytes
+    public void FreezeFrameResponse_RejectsNonFreezeFrameReplies(byte[] reply)
+    {
+        Assert.Null(Obd2Decoder.DecodeFreezeFrameResponse(reply));
+    }
+
     // ---- Mode $01 PID scaling (SAE J1979 Annex B) ----
 
     [Fact]

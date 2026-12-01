@@ -1018,6 +1018,8 @@ public sealed partial class MainShellViewModel : ObservableObject, IAsyncDisposa
 
             var ff = await _activeAdapter.ReadFreezeFrameAsync();
             FreezeFramePids.Clear();
+            // A read that returns no freeze frame replaces any earlier one: never show a stale snapshot time.
+            FreezeFrameTimestamp = "Not captured";
             if (ff is not null)
             {
                 FreezeFrameTimestamp = ff.CapturedAt;
