@@ -1947,9 +1947,39 @@ public sealed partial class MainShellViewModel : ObservableObject, IAsyncDisposa
         RecordClearDtcsAuditNote();
 
         // Confirmed is set only here, after the technician pressed "Yes, Clear" above.
-        await _activeAdapter.ClearDTCsAsync(new ClearDTCsParams { Confirmed = true, Technician = SelectedTechnician });
+        string? refusal = null;
+        try
+        {
+            await _activeAdapter.ClearDTCsAsync(new ClearDTCsParams { Confirmed = true, Technician = SelectedTechnician });
+        }
+        catch (Exception ex) when (_activeAdapter.IsConnected)
+        {
+            // The vehicle refused or did not confirm the clear; the link itself is still up.
+            refusal = ex.Message;
+            AppendDiagnosticLog($"Clear DTCs not done: {ex.Message}");
+        }
+
+        // Re-read either way so the screen shows what the vehicle reports now, not what we hoped.
         await RefreshDiagnosticsAsync();
-        StatusBannerMessage = $"Active and Pending {(IsCurrentDataSimulated ? "SIMULATED " : "")}DTCs cleared (stored history retained).";
+        StatusBannerMessage = ClearOutcomeText(refusal, _lastDtcs, IsCurrentDataSimulated);
+        if (refusal is not null)
+            await ShowErrorDialogAsync("Trouble codes not cleared", refusal);
+    }
+
+    /// <summary>Banner text after a clear: refused, accepted but codes back, or cleared.</summary>
+    public static string ClearOutcomeText(string? refusal, IReadOnlyList<DtcReadout> afterClear, bool simulated)
+    {
+        if (refusal is not null)
+            return $"DTCs NOT cleared: {refusal}";
+
+        var stillReported = afterClear.Where(d => d.Status is DtcStatus.Active or DtcStatus.Pending).ToList();
+        if (stillReported.Count > 0)
+        {
+            var codes = string.Join(", ", stillReported.Select(d => d.Code).Distinct());
+            return $"The ECU accepted the clear, but it still reports {codes}. The fault may still be present: diagnose it before clearing again.";
+        }
+
+        return $"Active and Pending {(simulated ? "SIMULATED " : "")}DTCs cleared (stored history retained).";
     }
 
     private async Task<bool> ConfirmClearDtcsAsync()
@@ -1986,7 +2016,7 @@ public sealed partial class MainShellViewModel : ObservableObject, IAsyncDisposa
             preClearCodes = "(no codes present)";
 
         AppendDiagnosticLog(
-            $"Cleared DTCs — Technician: {SelectedTechnician} | Adapter: {AdapterDeviceName} | Pre-clear codes: {preClearCodes}");
+            $"Clear DTCs requested — Technician: {SelectedTechnician} | Adapter: {AdapterDeviceName} | Pre-clear codes: {preClearCodes}");
     }
 
     private void AppendDiagnosticLog(string message)
