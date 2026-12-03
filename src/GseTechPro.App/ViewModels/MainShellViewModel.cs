@@ -526,7 +526,7 @@ public sealed partial class MainShellViewModel : ObservableObject, IAsyncDisposa
         ActiveSectionKey is "Diagnostics" or "FreezeFrames" ? Visibility.Visible : Visibility.Collapsed;
 
     public Visibility ReadinessSectionVisibility =>
-        ActiveSectionKey is "Diagnostics" or "Readiness" or "Monitors" ? Visibility.Visible : Visibility.Collapsed;
+        ActiveSectionKey is "Diagnostics" or "Readiness" ? Visibility.Visible : Visibility.Collapsed;
 
     // Live Data Sub-View Visibilities (screens 13–16)
     public Visibility LiveListModeVisibility => SelectedLiveDataMode == LiveDataDisplayMode.List ? Visibility.Visible : Visibility.Collapsed;
@@ -2079,6 +2079,8 @@ public sealed partial class MainShellViewModel : ObservableObject, IAsyncDisposa
 
         _lastReadiness = null;
         ReadinessMonitors.Clear();
+        MonitorTests.Clear();
+        MonitorTestsStatusText = NotReadMonitorTestsText;
     }
 
     [RelayCommand]
@@ -2605,7 +2607,9 @@ public sealed partial class MainShellViewModel : ObservableObject, IAsyncDisposa
 
             case "Monitors":
                 ActiveSectionKey = "Monitors";
-                BreadcrumbLeaf = "On-Board Monitors";
+                BreadcrumbLeaf = "OBD Monitors (Mode $06 Test Results)";
+                if (IsConnected && MonitorTestsStatusText == NotReadMonitorTestsText)
+                    await ReadMonitorTestsAsync();
                 break;
 
             case OnboardTestSectionKey:
@@ -2772,6 +2776,7 @@ public sealed partial class MainShellViewModel : ObservableObject, IAsyncDisposa
         OnPropertyChanged(nameof(FreezeFrameSectionVisibility));
         OnPropertyChanged(nameof(ReadinessSectionVisibility));
         OnPropertyChanged(nameof(OnboardTestSectionVisibility));
+        OnPropertyChanged(nameof(MonitorTestsSectionVisibility));
         OnPropertyChanged(nameof(IsLiveDataOnlyPage));
         OnPropertyChanged(nameof(DiagnosticLogSectionVisibility));
         NotifyLiveDataModeVisibilityChanged();

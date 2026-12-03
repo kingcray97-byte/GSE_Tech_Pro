@@ -289,6 +289,8 @@ internal sealed class HostSession : IAsyncDisposable
                     return Ok(id, new ReadFreezeFrameResult { FreezeFrame = await RequireAdapter().ReadFreezeFrameAsync().ConfigureAwait(false) });
                 case HostCommands.ReadReadiness:
                     return Ok(id, new ReadReadinessResult { Readiness = await RequireAdapter().ReadReadinessAsync().ConfigureAwait(false) });
+                case HostCommands.ReadMonitorTests:
+                    return Ok(id, new ReadMonitorTestsResult { Report = await RequireAdapter().ReadMonitorTestsAsync().ConfigureAwait(false) });
                 case HostCommands.ReadOnBoardTestSupport:
                     return Ok(id, new ReadOnBoardTestSupportResult { Support = await RequireAdapter().ReadOnBoardTestSupportAsync().ConfigureAwait(false) });
                 case HostCommands.RunOnBoardTest:

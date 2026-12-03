@@ -471,6 +471,26 @@ public sealed class J2534DiagnosticAdapter : IDiagnosticAdapter, IRawChannelSour
             isSimulated: false);
     }
 
+    public Task<MonitorTestReport?> ReadMonitorTestsAsync(CancellationToken cancellationToken = default) =>
+        OnBusAsync(() => ReadMonitorTestsCoreAsync(cancellationToken), cancellationToken);
+
+    private async Task<MonitorTestReport?> ReadMonitorTestsCoreAsync(CancellationToken cancellationToken)
+    {
+        EnsureConnected();
+        if (_protocol != ProtocolType.OBD2)
+            return null;
+
+        // Service $06 (SAE J1979). Physical on CAN (ECM, 0x7E0): replies with several test records
+        // are multi-frame, which the functional single-frame path cannot carry.
+        var link = ObdLink;
+        return await Obd2MonitorTests.ReadAsync(
+            async (request, ct) => (await link.RequestAsync(request, ct).ConfigureAwait(false))
+                .Select(r => (EcuLabel(link, r), r.Payload)).ToList(),
+            link.IsCan,
+            isSimulated: false,
+            cancellationToken).ConfigureAwait(false);
+    }
+
     public Task<OnBoardTestSupportReport?> ReadOnBoardTestSupportAsync(CancellationToken cancellationToken = default) =>
         OnBusAsync(() => ReadOnBoardTestSupportCoreAsync(cancellationToken), cancellationToken);
 

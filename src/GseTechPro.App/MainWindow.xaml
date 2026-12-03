@@ -1332,6 +1332,87 @@
                         </Border>
 
                         <!-- ======================================================= -->
+                        <!-- SECTION 4a: OBD MONITORS — MODE $06 TEST RESULTS (08)    -->
+                        <!-- ======================================================= -->
+                        <Border Background="{ThemeResource AppSurfaceBrush}"
+                                BorderBrush="{ThemeResource AppSubtleBorderBrush}"
+                                BorderThickness="1"
+                                CornerRadius="{StaticResource CardCornerRadius}"
+                                Visibility="{x:Bind ViewModel.MonitorTestsSectionVisibility, Mode=OneWay}">
+                            <StackPanel>
+                                <Grid Padding="14,10" ColumnSpacing="10">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="{x:Bind ViewModel.MonitorTestsStatusText, Mode=OneWay}" TextWrapping="Wrap" VerticalAlignment="Center" />
+                                    <ProgressRing Grid.Column="1" IsActive="{x:Bind ViewModel.IsReadingMonitorTests, Mode=OneWay}" Width="24" Height="24" VerticalAlignment="Center" />
+                                    <Button Grid.Column="2" Style="{StaticResource ActionTouchButtonStyle}"
+                                            Command="{x:Bind ViewModel.ReadMonitorTestsCommand}"
+                                            IsEnabled="{x:Bind ViewModel.MonitorTestsIdle, Mode=OneWay}">
+                                        <StackPanel Orientation="Horizontal" Spacing="6">
+                                            <FontIcon FontFamily="{StaticResource IconFontFamily}" Glyph="&#xE72C;" FontSize="16" />
+                                            <TextBlock Text="Read Monitor Tests" />
+                                        </StackPanel>
+                                    </Button>
+                                </Grid>
+
+                                <Grid Background="{ThemeResource AppToolbarBrush}" Padding="12,10" BorderBrush="{ThemeResource AppSubtleBorderBrush}" BorderThickness="0,1,0,1">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="90" />
+                                        <ColumnDefinition Width="220" />
+                                        <ColumnDefinition Width="110" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="90" />
+                                        <ColumnDefinition Width="90" />
+                                        <ColumnDefinition Width="90" />
+                                        <ColumnDefinition Width="80" />
+                                        <ColumnDefinition Width="90" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="ECU" FontWeight="Bold" />
+                                    <TextBlock Grid.Column="1" Text="OBD Monitor" FontWeight="Bold" />
+                                    <TextBlock Grid.Column="2" Text="TID" FontWeight="Bold" />
+                                    <TextBlock Grid.Column="3" Text="OBD Test" FontWeight="Bold" />
+                                    <TextBlock Grid.Column="4" Text="Min" FontWeight="Bold" HorizontalAlignment="Right" />
+                                    <TextBlock Grid.Column="5" Text="Max" FontWeight="Bold" HorizontalAlignment="Right" />
+                                    <TextBlock Grid.Column="6" Text="Actual" FontWeight="Bold" HorizontalAlignment="Right" />
+                                    <TextBlock Grid.Column="7" Text="Units" FontWeight="Bold" Margin="10,0,0,0" />
+                                    <TextBlock Grid.Column="8" Text="Result" FontWeight="Bold" HorizontalAlignment="Right" />
+                                </Grid>
+
+                                <ItemsControl ItemsSource="{x:Bind ViewModel.MonitorTests, Mode=OneWay}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:MonitorTestRowViewModel">
+                                            <Grid Padding="12,8" MinHeight="44" BorderBrush="{ThemeResource AppSubtleBorderBrush}" BorderThickness="0,0,0,1">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="90" />
+                                                    <ColumnDefinition Width="220" />
+                                                    <ColumnDefinition Width="110" />
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="90" />
+                                                    <ColumnDefinition Width="90" />
+                                                    <ColumnDefinition Width="90" />
+                                                    <ColumnDefinition Width="80" />
+                                                    <ColumnDefinition Width="90" />
+                                                </Grid.ColumnDefinitions>
+                                                <TextBlock Grid.Column="0" Text="{x:Bind Ecu}" FontWeight="Bold" VerticalAlignment="Center" />
+                                                <TextBlock Grid.Column="1" Text="{x:Bind Monitor}" TextWrapping="Wrap" VerticalAlignment="Center" />
+                                                <TextBlock Grid.Column="2" Text="{x:Bind TestId}" VerticalAlignment="Center" />
+                                                <TextBlock Grid.Column="3" Text="{x:Bind TestName}" TextWrapping="Wrap" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                                <TextBlock Grid.Column="4" Text="{x:Bind Min}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                                                <TextBlock Grid.Column="5" Text="{x:Bind Max}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                                                <TextBlock Grid.Column="6" Text="{x:Bind Actual}" FontWeight="Bold" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                                                <TextBlock Grid.Column="7" Text="{x:Bind Unit}" Margin="10,0,0,0" Foreground="{ThemeResource AppTextSecondaryBrush}" VerticalAlignment="Center" />
+                                                <TextBlock Grid.Column="8" Text="{x:Bind ResultText}" Foreground="{x:Bind ResultBrush}" FontWeight="Bold" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                                            </Grid>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- ======================================================= -->
                         <!-- SECTION 4b: ONBOARD TEST (OBD II service $08, EVAP)      -->
                         <!-- ======================================================= -->
                         <Border Background="{ThemeResource AppSurfaceBrush}"

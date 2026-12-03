@@ -153,6 +153,28 @@ public sealed class SidebarModeTests
     }
 
     [Fact]
+    public async Task Monitors_IsItsOwnPage_AndReadsMode06Results()
+    {
+        await using var vm = await CreateAsync();
+        vm.ActiveTool = "OBD II";
+        vm.SelectedProtocol = ProtocolType.OBD2;
+        await SimulateConnectedAsync(vm);
+
+        await vm.SelectSidebarItemAsync(vm.CurrentModuleNavItems.Single(i => i.Key == "Monitors"));
+
+        Assert.Equal(Microsoft.UI.Xaml.Visibility.Visible, vm.MonitorTestsSectionVisibility);
+        Assert.Equal(Microsoft.UI.Xaml.Visibility.Collapsed, vm.ReadinessSectionVisibility);
+        Assert.Equal(3, vm.MonitorTests.Count);
+        Assert.Contains(vm.MonitorTests, r => !r.Passed && r.ResultText == "FAIL (SIM)");
+        Assert.StartsWith("SIMULATED", vm.MonitorTestsStatusText);
+
+        await vm.SelectSidebarItemAsync(vm.CurrentModuleNavItems.Single(i => i.Key == "Readiness"));
+
+        Assert.Equal(Microsoft.UI.Xaml.Visibility.Visible, vm.ReadinessSectionVisibility);
+        Assert.Equal(Microsoft.UI.Xaml.Visibility.Collapsed, vm.MonitorTestsSectionVisibility);
+    }
+
+    [Fact]
     public async Task ModeEntries_AreStableInstances_ForListSelection()
     {
         await using var vm = await CreateAsync();
