@@ -223,6 +223,14 @@ public sealed class HostDiagnosticAdapter : IDiagnosticAdapter, IRawDiagnosticCh
     }
 
     /// <inheritdoc />
+    public async Task<ReadinessReport?> ReadReadinessAsync(CancellationToken cancellationToken = default)
+    {
+        EnsureConnected();
+        var result = await _connection.SendTypedAsync<ReadReadinessResult>(HostCommands.ReadReadiness, null, cancellationToken).ConfigureAwait(false);
+        return result.Readiness;
+    }
+
+    /// <inheritdoc />
     public async Task<VehicleInfo> GetVehicleInfoAsync(CancellationToken cancellationToken = default)
     {
         EnsureConnected();

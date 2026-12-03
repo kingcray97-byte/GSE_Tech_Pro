@@ -392,8 +392,17 @@ public sealed class J2534DiagnosticAdapter : IDiagnosticAdapter, IRawChannelSour
                 await SendJ1939Async(J1939Pgn.Dm11, J1939Dm11.Encode(), cancellationToken).ConfigureAwait(false);
                 break;
             case ProtocolType.OBD2:
-                _ = await ObdLink.RequestAsync(Obd2Decoder.BuildRequest(Obd2Decoder.Mode04), cancellationToken).ConfigureAwait(false);
+            {
+                // Functional request (CAN 0x7DF), as SAE J1979 has scan tools send $04: a 2009 Audi A4
+                // ECM refused a physical clear to 0x7E0 with 7F 04 22 but cleared on 0x7DF.
+                // Only a 44 reply means an ECU cleared. A refusal (e.g. 7F 04 22 with the engine
+                // running) or silence must never be reported to the technician as "cleared".
+                var link = ObdLink;
+                var replies = await link.RequestFunctionalAsync(Obd2Decoder.BuildRequest(Obd2Decoder.Mode04), cancellationToken).ConfigureAwait(false);
+                if (Obd2ClearResult.Evaluate(replies.Select(r => (EcuLabel(link, r), r.Payload)).ToList()) is { } problem)
+                    throw new HostIpcException(HostErrorCodes.DeviceError, problem);
                 break;
+            }
             case ProtocolType.UDS:
                 await SendAndDrainAsync(UdsDecoder.EncodeClearDiagnosticInformation(), cancellationToken).ConfigureAwait(false);
                 break;
@@ -444,6 +453,27 @@ public sealed class J2534DiagnosticAdapter : IDiagnosticAdapter, IRawChannelSour
         // No stored freeze frame (or no supported PID in it) is "not captured", not an empty snapshot.
         return values.Count == 0 ? null : new FreezeFrameData { CapturedAt = Clock.UtcNow, Pids = values };
     }
+
+    public Task<ReadinessReport?> ReadReadinessAsync(CancellationToken cancellationToken = default) =>
+        OnBusAsync(() => ReadReadinessCoreAsync(cancellationToken), cancellationToken);
+
+    private async Task<ReadinessReport?> ReadReadinessCoreAsync(CancellationToken cancellationToken)
+    {
+        EnsureConnected();
+        if (_protocol != ProtocolType.OBD2)
+            return null;
+
+        // Service $01 PID $01 (SAE J1979): MIL, DTC count and which monitors are supported/complete.
+        var link = ObdLink;
+        var replies = await link.RequestAsync(Obd2Decoder.BuildRequest(Obd2Decoder.Mode01, Obd2Readiness.Pid), cancellationToken).ConfigureAwait(false);
+        return Obd2Readiness.BuildReport(
+            replies.Select(r => (EcuLabel(link, r), r.Payload)),
+            isSimulated: false);
+    }
+
+    /// <summary>"ECU 7E8" on CAN (response id), "ECU $10" on header-framed links (source address).</summary>
+    private static string EcuLabel(J2534ObdLink link, Obd2Response reply) =>
+        link.IsCan ? $"ECU 7{reply.EcuAddress:X2}" : $"ECU ${reply.EcuAddress:X2}";
 
     public Task<VehicleInfo> GetVehicleInfoAsync(CancellationToken cancellationToken = default) =>
         OnBusAsync(() => GetVehicleInfoCoreAsync(cancellationToken), cancellationToken);

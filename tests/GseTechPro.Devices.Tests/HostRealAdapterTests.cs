@@ -102,6 +102,24 @@ public class HostRealAdapterTests : IAsyncLifetime
         Assert.Equal(pollsAfterStop, _adapter.LiveReads);
     }
 
+    [Fact]
+    public async Task Readiness_CrossesTheHostPipe()
+    {
+        await using var connection = await HostConnection.ConnectAsync(_pipeName, _token);
+        await using var adapter = new HostDiagnosticAdapter(connection, Device, ProtocolType.OBD2);
+        await adapter.ConnectAsync();
+
+        var report = await adapter.ReadReadinessAsync();
+
+        Assert.NotNull(report);
+        Assert.True(report!.MilOn);
+        Assert.Equal(1, report.DtcCount);
+        Assert.False(report.IsSimulated);
+        var misfire = Assert.Single(report.Monitors, m => m.Name == "Misfire Monitor");
+        Assert.True(misfire.IsComplete);
+        Assert.Equal("ECU 7E8", misfire.Ecu);
+    }
+
     private sealed class FakeProvider(FakeRealAdapter adapter) : IHostDeviceProvider
     {
         public Task<IReadOnlyList<DeviceInfo>> ListDevicesAsync(CancellationToken cancellationToken = default) =>
@@ -170,6 +188,13 @@ public class HostRealAdapterTests : IAsyncLifetime
 
         public Task<IReadOnlyList<DtcReadout>> ReadDTCsAsync(CancellationToken cancellationToken = default) =>
             Task.FromResult<IReadOnlyList<DtcReadout>>(Array.Empty<DtcReadout>());
+
+        public Task<ReadinessReport?> ReadReadinessAsync(CancellationToken cancellationToken = default)
+        {
+            RequireConnected();
+            return Task.FromResult(GseTechPro.Devices.Protocols.Obd2.Obd2Readiness.BuildReport(
+                new[] { ("ECU 7E8", new byte[] { 0x41, 0x01, 0x81, 0x07, 0xE5, 0x00 }) }, isSimulated: false));
+        }
 
         public Task ClearDTCsAsync(ClearDTCsParams request, CancellationToken cancellationToken = default) => Task.CompletedTask;
 

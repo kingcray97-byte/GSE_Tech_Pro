@@ -42,6 +42,8 @@ public sealed partial class MainShellViewModel : ObservableObject, IAsyncDisposa
     private IDiagnosticAdapter? _activeAdapter;
     private string? _activeHostStreamId;
     private IReadOnlyList<DtcReadout> _lastDtcs = Array.Empty<DtcReadout>();
+    /// <summary>Last OBD-II readiness read from the vehicle (service $01 PID $01); null = not read.</summary>
+    private ReadinessReport? _lastReadiness;
     /// <summary>When the last successful DTC read finished; null when the list was never read (or was cleared).</summary>
     private DateTimeOffset? _dtcsReadAt;
     private ProtocolType _dtcsReadProtocol;
@@ -1035,6 +1037,9 @@ public sealed partial class MainShellViewModel : ObservableObject, IAsyncDisposa
                 }
             }
 
+            _lastReadiness = SelectedProtocol == ProtocolType.OBD2
+                ? await _activeAdapter.ReadReadinessAsync()
+                : null;
             RebuildReadinessMonitors();
         }
         catch (Exception ex)
@@ -1074,13 +1079,9 @@ public sealed partial class MainShellViewModel : ObservableObject, IAsyncDisposa
 
         if (SelectedProtocol == ProtocolType.OBD2)
         {
-            // Continuous & Non-Continuous I/M Readiness Monitors (Screenshots 08, 09)
-            ReadinessMonitors.Add(new ReadinessMonitorRowViewModel(primaryEcu, "Continuous Monitor", "Misfire Monitor", hasActiveFault ? "Fault Active" : "Ready / Complete", !hasActiveFault, isSim, IsDarkTheme, IsSunlightMode));
-            ReadinessMonitors.Add(new ReadinessMonitorRowViewModel(primaryEcu, "Continuous Monitor", "Fuel System Monitor", hasActiveFault ? "Fault Active" : "Ready / Complete", !hasActiveFault, isSim, IsDarkTheme, IsSunlightMode));
-            ReadinessMonitors.Add(new ReadinessMonitorRowViewModel(primaryEcu, "Continuous Monitor", "Comprehensive Component Monitor", "Ready / Complete", true, isSim, IsDarkTheme, IsSunlightMode));
-            ReadinessMonitors.Add(new ReadinessMonitorRowViewModel(primaryEcu, "Noncontinuous Monitor", "Catalyst Monitor", "Ready / Complete", true, isSim, IsDarkTheme, IsSunlightMode));
-            ReadinessMonitors.Add(new ReadinessMonitorRowViewModel(primaryEcu, "Noncontinuous Monitor", "Evaporative System Monitor", hasPendingFault ? "Not Ready (Pending)" : "Ready / Complete", !hasPendingFault, isSim, IsDarkTheme, IsSunlightMode));
-            ReadinessMonitors.Add(new ReadinessMonitorRowViewModel(primaryEcu, "Noncontinuous Monitor", "Oxygen Sensor & Heater Monitor", "Ready / Complete", true, isSim, IsDarkTheme, IsSunlightMode));
+            // Only what the vehicle reported in service $01 PID $01 (SAE J1979). Never derive a
+            // monitor's status from the DTC list: a code does not mean a monitor is incomplete.
+            AddObd2ReadinessRows(_lastReadiness);
         }
         else
         {
@@ -1089,6 +1090,39 @@ public sealed partial class MainShellViewModel : ObservableObject, IAsyncDisposa
             ReadinessMonitors.Add(new ReadinessMonitorRowViewModel(primaryEcu, "Continuous Monitor", "Fuel Delivery & Injection System", hasActiveFault ? "Active Fault Present" : "Ready / Normal", !hasActiveFault, isSim, IsDarkTheme, IsSunlightMode));
             ReadinessMonitors.Add(new ReadinessMonitorRowViewModel(primaryEcu, "Continuous Monitor", "Engine Cooling & Lubrication", hasPendingFault ? "Pending Warning" : "Ready / Normal", !hasPendingFault, isSim, IsDarkTheme, IsSunlightMode));
             ReadinessMonitors.Add(new ReadinessMonitorRowViewModel(primaryEcu, "Network Monitor", $"{SelectedProtocol} Data Link & ECU Heartbeat", "Online / Active", true, isSim, IsDarkTheme, IsSunlightMode));
+        }
+    }
+
+    private void AddObd2ReadinessRows(ReadinessReport? report)
+    {
+        if (report is null)
+        {
+            if (_activeAdapter is { IsConnected: true })
+            {
+                ReadinessMonitors.Add(new ReadinessMonitorRowViewModel(
+                    "—", "Readiness", "No readiness reply (service $01 PID $01) from the vehicle", "Not read",
+                    false, _activeAdapter.IsSimulated, IsDarkTheme, IsSunlightMode));
+            }
+            return;
+        }
+
+        var isSim = report.IsSimulated || (_activeAdapter?.IsSimulated ?? false);
+        var milEcu = report.Monitors.FirstOrDefault()?.Ecu ?? "—";
+        ReadinessMonitors.Add(new ReadinessMonitorRowViewModel(
+            milEcu, "MIL / DTC count", "Malfunction Indicator Lamp",
+            $"{(report.MilOn ? "ON" : "OFF")} · {report.DtcCount} DTC{(report.DtcCount == 1 ? "" : "s")}",
+            !report.MilOn, isSim, IsDarkTheme, IsSunlightMode));
+
+        foreach (var monitor in report.Monitors
+                     .OrderBy(m => m.Ecu, StringComparer.Ordinal)
+                     .ThenByDescending(m => m.IsContinuous))
+        {
+            ReadinessMonitors.Add(new ReadinessMonitorRowViewModel(
+                monitor.Ecu,
+                monitor.IsContinuous ? "Continuous Monitor" : "Noncontinuous Monitor",
+                monitor.Name,
+                monitor.IsComplete ? "Complete" : "Not complete",
+                monitor.IsComplete, isSim, IsDarkTheme, IsSunlightMode));
         }
     }
 
@@ -1913,9 +1947,39 @@ public sealed partial class MainShellViewModel : ObservableObject, IAsyncDisposa
         RecordClearDtcsAuditNote();
 
         // Confirmed is set only here, after the technician pressed "Yes, Clear" above.
-        await _activeAdapter.ClearDTCsAsync(new ClearDTCsParams { Confirmed = true, Technician = SelectedTechnician });
+        string? refusal = null;
+        try
+        {
+            await _activeAdapter.ClearDTCsAsync(new ClearDTCsParams { Confirmed = true, Technician = SelectedTechnician });
+        }
+        catch (Exception ex) when (_activeAdapter.IsConnected)
+        {
+            // The vehicle refused or did not confirm the clear; the link itself is still up.
+            refusal = ex.Message;
+            AppendDiagnosticLog($"Clear DTCs not done: {ex.Message}");
+        }
+
+        // Re-read either way so the screen shows what the vehicle reports now, not what we hoped.
         await RefreshDiagnosticsAsync();
-        StatusBannerMessage = $"Active and Pending {(IsCurrentDataSimulated ? "SIMULATED " : "")}DTCs cleared (stored history retained).";
+        StatusBannerMessage = ClearOutcomeText(refusal, _lastDtcs, IsCurrentDataSimulated);
+        if (refusal is not null)
+            await ShowErrorDialogAsync("Trouble codes not cleared", refusal);
+    }
+
+    /// <summary>Banner text after a clear: refused, accepted but codes back, or cleared.</summary>
+    public static string ClearOutcomeText(string? refusal, IReadOnlyList<DtcReadout> afterClear, bool simulated)
+    {
+        if (refusal is not null)
+            return $"DTCs NOT cleared: {refusal}";
+
+        var stillReported = afterClear.Where(d => d.Status is DtcStatus.Active or DtcStatus.Pending).ToList();
+        if (stillReported.Count > 0)
+        {
+            var codes = string.Join(", ", stillReported.Select(d => d.Code).Distinct());
+            return $"The ECU accepted the clear, but it still reports {codes}. The fault may still be present: diagnose it before clearing again.";
+        }
+
+        return $"Active and Pending {(simulated ? "SIMULATED " : "")}DTCs cleared (stored history retained).";
     }
 
     private async Task<bool> ConfirmClearDtcsAsync()
@@ -1952,7 +2016,7 @@ public sealed partial class MainShellViewModel : ObservableObject, IAsyncDisposa
             preClearCodes = "(no codes present)";
 
         AppendDiagnosticLog(
-            $"Cleared DTCs — Technician: {SelectedTechnician} | Adapter: {AdapterDeviceName} | Pre-clear codes: {preClearCodes}");
+            $"Clear DTCs requested — Technician: {SelectedTechnician} | Adapter: {AdapterDeviceName} | Pre-clear codes: {preClearCodes}");
     }
 
     private void AppendDiagnosticLog(string message)
@@ -2013,6 +2077,7 @@ public sealed partial class MainShellViewModel : ObservableObject, IAsyncDisposa
         FreezeFramePids.Clear();
         FreezeFrameTimestamp = "Not captured";
 
+        _lastReadiness = null;
         ReadinessMonitors.Clear();
     }
 

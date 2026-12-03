@@ -63,6 +63,7 @@ public static class HostCommands
     public const string SubscribeLiveData = "subscribe-live-data";
     public const string UnsubscribeLiveData = "unsubscribe-live-data";
     public const string ReadFreezeFrame = "read-freeze-frame";
+    public const string ReadReadiness = "read-readiness";
     public const string GetVehicleInfo = "get-vehicle-info";
     public const string Ping = "ping";
     public const string OpenChannel = "open-channel";
@@ -278,6 +279,11 @@ public sealed record UnsubscribeLiveDataParams
 public sealed record ReadFreezeFrameResult
 {
     public FreezeFrameData? FreezeFrame { get; init; }
+}
+
+public sealed record ReadReadinessResult
+{
+    public ReadinessReport? Readiness { get; init; }
 }
 
 public sealed record GetVehicleInfoResult

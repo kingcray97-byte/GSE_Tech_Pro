@@ -287,6 +287,8 @@ internal sealed class HostSession : IAsyncDisposable
                     return Ok(id, UnsubscribeLiveData(request.Params));
                 case HostCommands.ReadFreezeFrame:
                     return Ok(id, new ReadFreezeFrameResult { FreezeFrame = await RequireAdapter().ReadFreezeFrameAsync().ConfigureAwait(false) });
+                case HostCommands.ReadReadiness:
+                    return Ok(id, new ReadReadinessResult { Readiness = await RequireAdapter().ReadReadinessAsync().ConfigureAwait(false) });
                 case HostCommands.GetVehicleInfo:
                     return Ok(id, new GetVehicleInfoResult { VehicleInfo = await RequireAdapter().GetVehicleInfoAsync().ConfigureAwait(false) });
                 case HostCommands.Ping:
