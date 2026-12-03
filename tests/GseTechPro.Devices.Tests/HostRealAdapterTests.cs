@@ -121,6 +121,23 @@ public class HostRealAdapterTests : IAsyncLifetime
     }
 
     [Fact]
+    public async Task MonitorTests_CrossTheHostPipe()
+    {
+        await using var connection = await HostConnection.ConnectAsync(_pipeName, _token);
+        await using var adapter = new HostDiagnosticAdapter(connection, Device, ProtocolType.OBD2);
+        await adapter.ConnectAsync();
+
+        var report = await adapter.ReadMonitorTestsAsync();
+
+        var result = Assert.Single(report!.Results);
+        Assert.Equal("mV", result.Unit);
+        Assert.Equal((byte)0x01, result.MonitorId);
+        Assert.True(result.Passed);
+        Assert.True(report.IsCan);
+        Assert.False(report.IsSimulated);
+    }
+
+    [Fact]
     public async Task OnBoardTest_SupportAndRun_CrossTheHostPipe()
     {
         await using var connection = await HostConnection.ConnectAsync(_pipeName, _token);
@@ -234,6 +251,17 @@ public class HostRealAdapterTests : IAsyncLifetime
         public Task ClearDTCsAsync(ClearDTCsParams request, CancellationToken cancellationToken = default) => Task.CompletedTask;
 
         public int OnBoardTestRuns;
+
+        public Task<MonitorTestReport?> ReadMonitorTestsAsync(CancellationToken cancellationToken = default)
+        {
+            RequireConnected();
+            return Task.FromResult<MonitorTestReport?>(new MonitorTestReport
+            {
+                IsCan = true,
+                Results = GseTechPro.Devices.Protocols.Obd2.Obd2MonitorTests.DecodeCan(
+                    "ECU 7E8", new byte[] { 0x46, 0x01, 0x01, 0x0A, 0x0E, 0x6A, 0x0C, 0xD0, 0x10, 0x04 }),
+            });
+        }
 
         public Task<OnBoardTestSupportReport?> ReadOnBoardTestSupportAsync(CancellationToken cancellationToken = default)
         {

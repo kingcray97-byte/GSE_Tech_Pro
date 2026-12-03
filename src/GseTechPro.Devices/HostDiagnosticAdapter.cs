@@ -231,6 +231,14 @@ public sealed class HostDiagnosticAdapter : IDiagnosticAdapter, IRawDiagnosticCh
     }
 
     /// <inheritdoc />
+    public async Task<MonitorTestReport?> ReadMonitorTestsAsync(CancellationToken cancellationToken = default)
+    {
+        EnsureConnected();
+        var result = await _connection.SendTypedAsync<ReadMonitorTestsResult>(HostCommands.ReadMonitorTests, null, cancellationToken).ConfigureAwait(false);
+        return result.Report;
+    }
+
+    /// <inheritdoc />
     public async Task<OnBoardTestSupportReport?> ReadOnBoardTestSupportAsync(CancellationToken cancellationToken = default)
     {
         EnsureConnected();

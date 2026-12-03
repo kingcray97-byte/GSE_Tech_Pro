@@ -70,6 +70,13 @@ public interface IDiagnosticAdapter
         Task.FromResult<ReadinessReport?>(null);
 
     /// <summary>
+    /// Read the OBD-II on-board monitor test results (service $06), or null when the protocol or
+    /// adapter has no service $06. Default member returning null.
+    /// </summary>
+    Task<MonitorTestReport?> ReadMonitorTestsAsync(CancellationToken cancellationToken = default) =>
+        Task.FromResult<MonitorTestReport?>(null);
+
+    /// <summary>
     /// Read which OBD-II service $08 on-board tests the vehicle supports (TID $00), or null when
     /// the protocol or adapter has no service $08. Default member returning null.
     /// </summary>

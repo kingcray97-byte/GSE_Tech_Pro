@@ -269,6 +269,42 @@ public sealed class SimulatedDiagnosticAdapter : IDiagnosticAdapter, IRawDiagnos
     }
 
     /// <inheritdoc />
+    /// <remarks>
+    /// OBD II only. The simulated ECM answers in CAN format for MID $01 (O2 sensor B1S1, two tests,
+    /// one outside its limits so the screen has a failed row) and MID $21 (catalyst bank 1). The
+    /// numbers are demo data, badged SIMULATED, and decoded by the same <see cref="Obd2MonitorTests"/>
+    /// as real replies.
+    /// </remarks>
+    public Task<MonitorTestReport?> ReadMonitorTestsAsync(CancellationToken cancellationToken = default)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        if (_protocol != ProtocolType.OBD2)
+            return Task.FromResult<MonitorTestReport?>(null);
+
+        var replies = new Dictionary<byte, byte[]>
+        {
+            [0x00] = new byte[] { 0x46, 0x00, 0x80, 0x00, 0x00, 0x01 },
+            [0x20] = new byte[] { 0x46, 0x20, 0x80, 0x00, 0x00, 0x00 },
+            [0x01] = new byte[]
+            {
+                0x46,
+                0x01, 0x01, 0x0A, 0x0E, 0x6A, 0x0C, 0xD0, 0x10, 0x04, // 450.2 mV, limits 400.2–500.2 mV
+                0x01, 0x05, 0x10, 0x00, 0x78, 0x00, 0x00, 0x00, 0x64, // 120 ms, max 100 ms: fails
+            },
+            [0x21] = new byte[] { 0x46, 0x21, 0x80, 0x24, 0x00, 0x0C, 0x00, 0x00, 0x00, 0x32 },
+        };
+
+        Task<IReadOnlyList<(string Ecu, byte[] Payload)>> Request(byte[] request, CancellationToken ct) =>
+            Task.FromResult<IReadOnlyList<(string, byte[])>>(
+                replies.TryGetValue(request[1], out var reply) ? new[] { ("ECU 7E8", reply) } : Array.Empty<(string, byte[])>());
+
+        return ReadAsync();
+
+        async Task<MonitorTestReport?> ReadAsync() =>
+            await Obd2MonitorTests.ReadAsync(Request, isCan: true, isSimulated: true, cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <inheritdoc />
     /// <remarks>OBD II only. The simulated ECM supports TID $01 (EVAP leak test) and nothing else.</remarks>
     public Task<OnBoardTestSupportReport?> ReadOnBoardTestSupportAsync(CancellationToken cancellationToken = default)
     {

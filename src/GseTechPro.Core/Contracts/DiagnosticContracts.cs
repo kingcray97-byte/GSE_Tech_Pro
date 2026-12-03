@@ -76,6 +76,58 @@ public sealed record ReadinessReport
 }
 
 /// <summary>
+/// One OBD-II on-board monitor test result (SAE J1979 / ISO 15031-5, service $06), as the ECU
+/// reported it. Pass/fail comes only from the limits the ECU sent, never from limits we set.
+/// </summary>
+public sealed record MonitorTestResult
+{
+    /// <summary>Who answered (e.g. "ECU 7E8").</summary>
+    public string Ecu { get; init; } = "";
+
+    /// <summary>CAN: the OBD monitor ID (OBDMID). Legacy (non-CAN): null.</summary>
+    public byte? MonitorId { get; init; }
+
+    /// <summary>Monitor name for the OBDMID, or "Manufacturer specific" when not a standard ID.</summary>
+    public string MonitorName { get; init; } = "";
+
+    /// <summary>Test ID (CAN: standardized $01–$7F or manufacturer $80–$FE; legacy: the requested TID).</summary>
+    public byte TestId { get; init; }
+
+    /// <summary>Legacy (non-CAN) component ID, without its min/max flag bit. Null on CAN.</summary>
+    public byte? ComponentId { get; init; }
+
+    public string TestName { get; init; } = "";
+
+    /// <summary>The test value: scaled when <see cref="IsScaled"/>, else the raw number.</summary>
+    public double Value { get; init; }
+    public double? Min { get; init; }
+    public double? Max { get; init; }
+
+    /// <summary>Unit text; empty for a raw, unscaled value.</summary>
+    public string Unit { get; init; } = "";
+
+    /// <summary>True when the value was converted with a J1979 unit and scaling ID. False = raw counts.</summary>
+    public bool IsScaled { get; init; }
+
+    /// <summary>CAN unit and scaling ID, when present.</summary>
+    public byte? UnitAndScalingId { get; init; }
+
+    /// <summary>True when the value is within the ECU's limits, false when outside.</summary>
+    public bool Passed { get; init; }
+}
+
+/// <summary>The service $06 results read from the vehicle. Empty <see cref="Results"/> = nothing reported.</summary>
+public sealed record MonitorTestReport
+{
+    /// <summary>ISO-8601 UTC.</summary>
+    public string ReadAt { get; init; } = Clock.UtcNow;
+    public IReadOnlyList<MonitorTestResult> Results { get; init; } = Array.Empty<MonitorTestResult>();
+    /// <summary>True when the vehicle answered on CAN (OBDMID format), false for the legacy TID/CID format.</summary>
+    public bool IsCan { get; init; }
+    public bool IsSimulated { get; init; }
+}
+
+/// <summary>
 /// OBD-II service $08 test IDs (SAE J1979 / ISO 15031-5, "request control of on-board system,
 /// test or component"). Only the IDs the app can run are named here.
 /// </summary>
