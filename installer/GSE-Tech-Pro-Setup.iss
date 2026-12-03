@@ -57,7 +57,7 @@ SignedUninstaller=yes
 #endif
 
 [Types]
-Name: "full"; Description: "Full installation (app, AI service, llama.cpp, models, manuals)"
+Name: "full"; Description: "Full installation (app, AI service, llama.cpp, models)"
 Name: "core"; Description: "Core app only (no AI/model — for shops using remote AI)"
 Name: "custom"; Description: "Custom installation"; Flags: iscustom
 
@@ -77,7 +77,6 @@ Name: "llama_cpp\model_mmproj"; Description: "LFM3-Omni image/audio projector, G
 #endif
 
 ; Content
-Name: "manuals_default"; Description: "Default manual library (TUG 660-28, 600i seed)"; Types: full core
 Name: "oem_packages"; Description: "OEM data packages (trouble code / parameter reference for heavy- and medium-duty makes)"; Types: full core
 
 [Files]
@@ -93,9 +92,7 @@ Source: "..\brand\cta.ico"; DestDir: "{app}"; Flags: ignoreversion; Components: 
 ; Hantek 6074BE oscilloscope SDK (x64). Shipped app-local next to the app exe because
 ; Hantek6074BeDevice.IsSdkPresent() looks in AppContext.BaseDirectory first. Without these
 ; the scope shows "SDK not installed" even when the USB driver is present.
-; LICENSE CAVEAT: redistribution rights for the Hantek SDK are still UNVERIFIED (Phase 6/8
-; open item). Bundled at the owner's explicit request. If the license forbids redistribution,
-; remove these four entries and fall back to "shop installs the vendor SDK".
+; Redistribution approved by the owner (2026-12-02).
 ; The USB driver (Hantek6000B*.sys/inf/cat) is NOT bundled: the shop must install it from
 ; the maker, as reported by ReportMissingDrivers().
 Source: "..\Reference\HT6074BE_SDK\Dll\x64\HTHardDll.dll"; DestDir: "{app}"; Flags: ignoreversion; Components: app
@@ -203,11 +200,8 @@ Source: "..\Reference\models\nomic-embed-text.gguf"; DestDir: "{app}\models"; Fl
 Source: "..\Reference\models\mmproj-LFM3-Omni-2B-Q8_0.gguf"; DestDir: "{app}\models"; Flags: ignoreversion skipifsourcedoesntexist; Components: llama_cpp\model_mmproj; Check: WantLocalModel; BeforeInstall: ShowStatus('Installing the LFM3-Omni image/audio projector...')
 #endif
 
-; ============================================================================
-; DEFAULT MANUAL LIBRARY — machine-wide, so it is there for whichever technician signs in.
-; ============================================================================
-
-Source: "..\docs\Manuals\*"; DestDir: "{commonappdata}\GSE Tech Pro\Manuals"; Flags: ignoreversion recursesubdirs createallsubdirs skipifsourcedoesntexist; Components: manuals_default
+; No manuals are bundled: third-party PDFs are never shipped (owner decision 2026-12-02).
+; Each shop imports its own manuals in the app.
 
 ; ============================================================================
 ; OEM DATA PACKAGES (ADR-015, Phase 11) — build-installer.ps1 stages the newest .gseoem of each package in
@@ -599,8 +593,8 @@ end;
 
 // ============================================================================
 // UNINSTALL — Never delete the technician's database (%LOCALAPPDATA%\GseTechPro).
-// Only the files setup itself put in {commonappdata}\GSE Tech Pro (default manuals,
-// first-run config) are offered for removal, and only when someone answers Yes.
+// Only the files setup itself put in {commonappdata}\GSE Tech Pro (first-run
+// config) are offered for removal, and only when someone answers Yes.
 // ============================================================================
 
 procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
@@ -612,7 +606,7 @@ begin
   begin
     SetupData := ExpandConstant('{commonappdata}\GSE Tech Pro');
     if DirExists(SetupData) and not UninstallSilent() then
-      if MsgBox('Remove the default manuals and setup files in' + #13#10 + SetupData + '?' + #13#10 + #13#10 +
+      if MsgBox('Remove the setup files in' + #13#10 + SetupData + '?' + #13#10 + #13#10 +
                 'Work orders, readings and imported manuals in each technician''s database are kept either way.',
                 mbConfirmation, MB_YESNO or MB_DEFBUTTON2) = IDYES then
         DelTree(SetupData, True, True, True);
