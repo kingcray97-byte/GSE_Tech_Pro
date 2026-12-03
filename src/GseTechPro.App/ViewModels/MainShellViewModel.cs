@@ -484,7 +484,7 @@ public sealed partial class MainShellViewModel : ObservableObject, IAsyncDisposa
     public bool HasNoSavedRecordings => SavedRecordings.Count == 0;
 
     public bool IsDiagnosticsViewVisible =>
-        ActiveSectionKey is "Diagnostics" or "LiveData" or "DTCs" or "FreezeFrames" or "CurrentData" or "Readiness" or "Monitors";
+        ActiveSectionKey is "Diagnostics" or "LiveData" or "DTCs" or "FreezeFrames" or "CurrentData" or "Readiness" or "Monitors" or OnboardTestSectionKey;
 
     public bool IsWorkOrdersViewVisible => ActiveSectionKey == "WorkOrders";
     public bool IsAssetsViewVisible => ActiveSectionKey == "Assets";
@@ -2608,6 +2608,11 @@ public sealed partial class MainShellViewModel : ObservableObject, IAsyncDisposa
                 BreadcrumbLeaf = "On-Board Monitors";
                 break;
 
+            case OnboardTestSectionKey:
+                ActiveSectionKey = OnboardTestSectionKey;
+                BreadcrumbLeaf = "Onboard Test (Mode $08 — EVAP Leak Test)";
+                break;
+
             case "DataFormat":
                 if (ActiveTool == "Scope")
                 {
@@ -2766,6 +2771,7 @@ public sealed partial class MainShellViewModel : ObservableObject, IAsyncDisposa
         OnPropertyChanged(nameof(LiveDataSectionVisibility));
         OnPropertyChanged(nameof(FreezeFrameSectionVisibility));
         OnPropertyChanged(nameof(ReadinessSectionVisibility));
+        OnPropertyChanged(nameof(OnboardTestSectionVisibility));
         OnPropertyChanged(nameof(IsLiveDataOnlyPage));
         OnPropertyChanged(nameof(DiagnosticLogSectionVisibility));
         NotifyLiveDataModeVisibilityChanged();

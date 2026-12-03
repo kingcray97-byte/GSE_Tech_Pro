@@ -69,6 +69,22 @@ public interface IDiagnosticAdapter
     Task<ReadinessReport?> ReadReadinessAsync(CancellationToken cancellationToken = default) =>
         Task.FromResult<ReadinessReport?>(null);
 
+    /// <summary>
+    /// Read which OBD-II service $08 on-board tests the vehicle supports (TID $00), or null when
+    /// the protocol or adapter has no service $08. Default member returning null.
+    /// </summary>
+    Task<OnBoardTestSupportReport?> ReadOnBoardTestSupportAsync(CancellationToken cancellationToken = default) =>
+        Task.FromResult<OnBoardTestSupportReport?>(null);
+
+    /// <summary>
+    /// Run an OBD-II service $08 on-board test (e.g. TID $01, EVAP leak test) and return each ECU's
+    /// answer. Implementations must refuse (throw, without touching the bus) unless
+    /// <paramref name="request"/>.<see cref="OnBoardTestParams.Confirmed"/> is true. The default
+    /// member throws <see cref="NotSupportedException"/>: adapters without service $08 never send it.
+    /// </summary>
+    Task<OnBoardTestResult> RunOnBoardTestAsync(OnBoardTestParams request, CancellationToken cancellationToken = default) =>
+        throw new NotSupportedException("This adapter cannot run OBD-II on-board tests (service $08).");
+
     /// <summary>Vehicle identification (VIN, protocol, ECU info).</summary>
     Task<VehicleInfo> GetVehicleInfoAsync(CancellationToken cancellationToken = default);
 

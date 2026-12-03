@@ -289,6 +289,10 @@ internal sealed class HostSession : IAsyncDisposable
                     return Ok(id, new ReadFreezeFrameResult { FreezeFrame = await RequireAdapter().ReadFreezeFrameAsync().ConfigureAwait(false) });
                 case HostCommands.ReadReadiness:
                     return Ok(id, new ReadReadinessResult { Readiness = await RequireAdapter().ReadReadinessAsync().ConfigureAwait(false) });
+                case HostCommands.ReadOnBoardTestSupport:
+                    return Ok(id, new ReadOnBoardTestSupportResult { Support = await RequireAdapter().ReadOnBoardTestSupportAsync().ConfigureAwait(false) });
+                case HostCommands.RunOnBoardTest:
+                    return Ok(id, await RunOnBoardTestAsync(request.Params).ConfigureAwait(false));
                 case HostCommands.GetVehicleInfo:
                     return Ok(id, new GetVehicleInfoResult { VehicleInfo = await RequireAdapter().GetVehicleInfoAsync().ConfigureAwait(false) });
                 case HostCommands.Ping:
@@ -369,6 +373,18 @@ internal sealed class HostSession : IAsyncDisposable
         var by = string.IsNullOrWhiteSpace(p.Technician) ? "unknown technician" : p.Technician;
         Console.WriteLine($"[Host32] Clear DTCs confirmed by {by} ({cleared} active/pending code(s) cleared).");
         return new ClearDTCsResult { Cleared = cleared };
+    }
+
+    private async Task<RunOnBoardTestResult> RunOnBoardTestAsync(object? paramsObj)
+    {
+        // Confirmation gate: missing params deserialize to Confirmed=false and are refused here.
+        var p = DeserializeParams<OnBoardTestParams>(paramsObj);
+        OnBoardTestGuard.RequireConfirmed(p);
+
+        var result = await RequireAdapter().RunOnBoardTestAsync(p).ConfigureAwait(false);
+        var by = string.IsNullOrWhiteSpace(p.Technician) ? "unknown technician" : p.Technician;
+        Console.WriteLine($"[Host32] On-board test ${p.TestId:X2} confirmed by {by} (accepted: {result.Accepted}).");
+        return new RunOnBoardTestResult { Result = result };
     }
 
     private async Task<ReadLiveDataResult> ReadLiveDataAsync(object? paramsObj)

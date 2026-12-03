@@ -269,6 +269,35 @@ public sealed class SimulatedDiagnosticAdapter : IDiagnosticAdapter, IRawDiagnos
     }
 
     /// <inheritdoc />
+    /// <remarks>OBD II only. The simulated ECM supports TID $01 (EVAP leak test) and nothing else.</remarks>
+    public Task<OnBoardTestSupportReport?> ReadOnBoardTestSupportAsync(CancellationToken cancellationToken = default)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        if (_protocol != ProtocolType.OBD2)
+            return Task.FromResult<OnBoardTestSupportReport?>(null);
+
+        var reply = new byte[] { Obd2OnBoardTest.PositiveResponse, ObdOnBoardTestIds.SupportedTests, 0x80, 0x00, 0x00, 0x00 };
+        return Task.FromResult<OnBoardTestSupportReport?>(Obd2OnBoardTest.DecodeSupport(new[] { ("ECU 7E8", reply) }, isSimulated: true));
+    }
+
+    /// <inheritdoc />
+    /// <remarks>
+    /// OBD II only. The simulated ECM accepts TID $01 with <c>48 01 00 00 00 00 00</c>; decoded by the
+    /// same <see cref="Obd2OnBoardTest"/> as real replies.
+    /// </remarks>
+    public Task<OnBoardTestResult> RunOnBoardTestAsync(OnBoardTestParams request, CancellationToken cancellationToken = default)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        OnBoardTestGuard.RequireConfirmed(request);
+        if (_protocol != ProtocolType.OBD2)
+            throw new NotSupportedException("On-board tests (service $08) are OBD II only.");
+
+        var reply = new byte[] { Obd2OnBoardTest.PositiveResponse, request.TestId, 0x00, 0x00, 0x00, 0x00, 0x00 };
+        Debug.WriteLine($"[{Name}] On-board test ${request.TestId:X2} requested (SIMULATED).");
+        return Task.FromResult(Obd2OnBoardTest.Evaluate(request.TestId, new[] { ("ECU 7E8", reply) }, isSimulated: true));
+    }
+
+    /// <inheritdoc />
     public Task<VehicleInfo> GetVehicleInfoAsync(CancellationToken cancellationToken = default)
     {
         cancellationToken.ThrowIfCancellationRequested();

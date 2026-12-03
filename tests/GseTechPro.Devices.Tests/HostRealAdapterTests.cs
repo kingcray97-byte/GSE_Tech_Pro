@@ -120,6 +120,41 @@ public class HostRealAdapterTests : IAsyncLifetime
         Assert.Equal("ECU 7E8", misfire.Ecu);
     }
 
+    [Fact]
+    public async Task OnBoardTest_SupportAndRun_CrossTheHostPipe()
+    {
+        await using var connection = await HostConnection.ConnectAsync(_pipeName, _token);
+        await using var adapter = new HostDiagnosticAdapter(connection, Device, ProtocolType.OBD2);
+        await adapter.ConnectAsync();
+
+        var support = await adapter.ReadOnBoardTestSupportAsync();
+        var result = await adapter.RunOnBoardTestAsync(new OnBoardTestParams { TestId = ObdOnBoardTestIds.EvapLeakTest, Confirmed = true, Technician = "T1" });
+
+        var ecu = Assert.Single(support!.Ecus);
+        Assert.Equal(new byte[] { 0x01 }, ecu.TestIds);
+        Assert.True(result.Accepted);
+        Assert.Equal("ECU 7E8", Assert.Single(result.Replies).Ecu);
+        Assert.False(result.IsSimulated);
+        Assert.Equal(1, _adapter.OnBoardTestRuns);
+    }
+
+    [Fact]
+    public async Task OnBoardTest_UnconfirmedRawRequest_IsRefusedByHost_AndNeverReachesTheAdapter()
+    {
+        await using var connection = await HostConnection.ConnectAsync(_pipeName, _token);
+        await using var adapter = new HostDiagnosticAdapter(connection, Device, ProtocolType.OBD2);
+        await adapter.ConnectAsync();
+
+        var noParams = await connection.SendAsync(HostCommands.RunOnBoardTest, null);
+        var notConfirmed = await connection.SendAsync(HostCommands.RunOnBoardTest, new OnBoardTestParams { TestId = ObdOnBoardTestIds.EvapLeakTest });
+        var otherTest = await connection.SendAsync(HostCommands.RunOnBoardTest, new OnBoardTestParams { TestId = 0x05, Confirmed = true });
+
+        Assert.Equal(HostErrorCodes.ConfirmationRequired, noParams.Error!.Code);
+        Assert.Equal(HostErrorCodes.ConfirmationRequired, notConfirmed.Error!.Code);
+        Assert.Equal(HostErrorCodes.Unsupported, otherTest.Error!.Code);
+        Assert.Equal(0, _adapter.OnBoardTestRuns);
+    }
+
     private sealed class FakeProvider(FakeRealAdapter adapter) : IHostDeviceProvider
     {
         public Task<IReadOnlyList<DeviceInfo>> ListDevicesAsync(CancellationToken cancellationToken = default) =>
@@ -197,6 +232,23 @@ public class HostRealAdapterTests : IAsyncLifetime
         }
 
         public Task ClearDTCsAsync(ClearDTCsParams request, CancellationToken cancellationToken = default) => Task.CompletedTask;
+
+        public int OnBoardTestRuns;
+
+        public Task<OnBoardTestSupportReport?> ReadOnBoardTestSupportAsync(CancellationToken cancellationToken = default)
+        {
+            RequireConnected();
+            return Task.FromResult<OnBoardTestSupportReport?>(GseTechPro.Devices.Protocols.Obd2.Obd2OnBoardTest.DecodeSupport(
+                new[] { ("ECU 7E8", new byte[] { 0x48, 0x00, 0x80, 0x00, 0x00, 0x00 }) }, isSimulated: false));
+        }
+
+        public Task<OnBoardTestResult> RunOnBoardTestAsync(OnBoardTestParams request, CancellationToken cancellationToken = default)
+        {
+            RequireConnected();
+            Interlocked.Increment(ref OnBoardTestRuns);
+            return Task.FromResult(GseTechPro.Devices.Protocols.Obd2.Obd2OnBoardTest.Evaluate(
+                request.TestId, new[] { ("ECU 7E8", new byte[] { 0x48, request.TestId, 0, 0, 0, 0, 0 }) }, isSimulated: false));
+        }
 
         public Task<FreezeFrameData?> ReadFreezeFrameAsync(CancellationToken cancellationToken = default) =>
             Task.FromResult<FreezeFrameData?>(null);

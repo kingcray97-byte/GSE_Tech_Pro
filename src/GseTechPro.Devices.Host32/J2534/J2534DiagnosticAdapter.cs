@@ -471,6 +471,40 @@ public sealed class J2534DiagnosticAdapter : IDiagnosticAdapter, IRawChannelSour
             isSimulated: false);
     }
 
+    public Task<OnBoardTestSupportReport?> ReadOnBoardTestSupportAsync(CancellationToken cancellationToken = default) =>
+        OnBusAsync(() => ReadOnBoardTestSupportCoreAsync(cancellationToken), cancellationToken);
+
+    private async Task<OnBoardTestSupportReport?> ReadOnBoardTestSupportCoreAsync(CancellationToken cancellationToken)
+    {
+        EnsureConnected();
+        if (_protocol != ProtocolType.OBD2)
+            return null;
+
+        // Service $08 TID $00 (SAE J1979), sent functionally like the clear so every OBD ECU answers.
+        var link = ObdLink;
+        var replies = await link.RequestFunctionalAsync(Obd2OnBoardTest.BuildRequest(ObdOnBoardTestIds.SupportedTests), cancellationToken).ConfigureAwait(false);
+        return Obd2OnBoardTest.DecodeSupport(replies.Select(r => (EcuLabel(link, r), r.Payload)), isSimulated: false);
+    }
+
+    public async Task<OnBoardTestResult> RunOnBoardTestAsync(OnBoardTestParams request, CancellationToken cancellationToken = default)
+    {
+        OnBoardTestGuard.RequireConfirmed(request);
+        return await OnBusAsync(() => RunOnBoardTestCoreAsync(request.TestId, cancellationToken), cancellationToken).ConfigureAwait(false);
+    }
+
+    private async Task<OnBoardTestResult> RunOnBoardTestCoreAsync(byte testId, CancellationToken cancellationToken)
+    {
+        EnsureConnected();
+        if (_protocol != ProtocolType.OBD2)
+            throw new HostIpcException(HostErrorCodes.Unsupported, "On-board tests (service $08) are OBD II only.");
+
+        // Functional request (CAN 0x7DF), as SAE J1979 has scan tools send service $08. Only a 48 reply
+        // means an ECU accepted; a refusal or silence is returned as such, never as "started".
+        var link = ObdLink;
+        var replies = await link.RequestFunctionalAsync(Obd2OnBoardTest.BuildRequest(testId), cancellationToken).ConfigureAwait(false);
+        return Obd2OnBoardTest.Evaluate(testId, replies.Select(r => (EcuLabel(link, r), r.Payload)), isSimulated: false);
+    }
+
     /// <summary>"ECU 7E8" on CAN (response id), "ECU $10" on header-framed links (source address).</summary>
     private static string EcuLabel(J2534ObdLink link, Obd2Response reply) =>
         link.IsCan ? $"ECU 7{reply.EcuAddress:X2}" : $"ECU ${reply.EcuAddress:X2}";
