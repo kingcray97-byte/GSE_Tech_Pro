@@ -7,7 +7,7 @@ using Xunit;
 
 namespace GseTechPro.App.Tests;
 
-/// <summary>Safety warnings are shown in full first; acknowledging shrinks them to a summary that stays on screen.</summary>
+/// <summary>Safety warnings are shown in full first; acknowledging closes the banner and logs the read.</summary>
 public sealed class ScopeSafetyAcknowledgeTests
 {
     [Fact]
@@ -37,15 +37,17 @@ public sealed class ScopeSafetyAcknowledgeTests
         vm.AcknowledgeScopeSafetyWarnings();
         Assert.True(vm.AreScopeSafetyWarningsAcknowledged);
         Assert.Equal(Visibility.Collapsed, vm.ScopeSafetyWarningsFullVisibility);
-        // The summary stays on screen: the warnings are never simply hidden.
-        Assert.Equal(Visibility.Visible, vm.ScopeSafetyWarningsSummaryVisibility);
-        Assert.Equal(Visibility.Visible, vm.ScopeSafetyWarningsVisibility);
+        // Once read, the banner closes out completely; the read is kept in the diagnostic log.
+        Assert.Equal(Visibility.Collapsed, vm.ScopeSafetyWarningsSummaryVisibility);
+        Assert.Equal(Visibility.Collapsed, vm.ScopeSafetyWarningsVisibility);
         Assert.StartsWith($"{count} safety warnings for 'Crank Sensor (CKP) Signal' read by ", vm.ScopeSafetyAcknowledgedText);
+        Assert.Contains(vm.DiagnosticLog, e => e.Message == vm.ScopeSafetyAcknowledgedText);
         // Acknowledging changes nothing in the warnings themselves.
         Assert.Equal(count, vm.ScopeSafetyWarnings.Count);
 
         vm.ShowScopeSafetyWarnings();
         Assert.Equal(Visibility.Visible, vm.ScopeSafetyWarningsFullVisibility);
+        Assert.Equal(Visibility.Visible, vm.ScopeSafetyWarningsVisibility);
 
         // A different test always shows its warnings in full again.
         vm.AcknowledgeScopeSafetyWarnings();
@@ -53,6 +55,7 @@ public sealed class ScopeSafetyAcknowledgeTests
         Assert.False(vm.AreScopeSafetyWarningsAcknowledged);
         Assert.Equal("", vm.ScopeSafetyAcknowledgedText);
         Assert.Equal(Visibility.Visible, vm.ScopeSafetyWarningsFullVisibility);
+        Assert.Equal(Visibility.Visible, vm.ScopeSafetyWarningsVisibility);
     }
 
     [Fact]

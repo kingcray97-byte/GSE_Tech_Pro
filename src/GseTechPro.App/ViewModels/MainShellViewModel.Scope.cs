@@ -415,12 +415,13 @@ public sealed partial class MainShellViewModel
     private bool _hasScopeSafetyWarnings;
 
     /// <summary>
-    /// The warnings banner shows only on the test screen they belong to: the Guided panel for a
-    /// guided test, the One-tap panel for a one-tap test. Elsewhere in the scope window it is hidden,
-    /// but an unread warning still blocks capture (see <see cref="IsScopeCaptureBlockedBySafety"/>).
+    /// The warnings banner shows only on the test screen they belong to (the Guided panel for a
+    /// guided test, the One-tap panel for a one-tap test) and only until the technician has read
+    /// them. An unread warning blocks capture (see <see cref="IsScopeCaptureBlockedBySafety"/>).
     /// </summary>
     public Visibility ScopeSafetyWarningsVisibility =>
-        HasScopeSafetyWarnings && ScopeBottomPanel == ScopeSafetyWarningsPanel ? Visibility.Visible : Visibility.Collapsed;
+        HasScopeSafetyWarnings && !AreScopeSafetyWarningsAcknowledged && ScopeBottomPanel == ScopeSafetyWarningsPanel
+            ? Visibility.Visible : Visibility.Collapsed;
 
     /// <summary>The bottom panel the current warnings belong to.</summary>
     private string ScopeSafetyWarningsPanel => SelectedGuidedTest is not null ? ScopePanelGuided : ScopePanelOneTap;

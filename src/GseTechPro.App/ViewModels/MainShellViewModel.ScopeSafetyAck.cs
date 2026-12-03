@@ -7,9 +7,9 @@ namespace GseTechPro.App.ViewModels;
 
 /// <summary>
 /// Safety warning acknowledgement on the scope screen (Phase 10D.2 follow-up, rule 6). A guided
-/// test's warnings are always shown in full first. Only after the technician taps "I have read
-/// these warnings" does the banner shrink to a one-line summary, which stays on screen (never
-/// hidden) and can be opened again. Choosing a test resets it, so new warnings are shown in full.
+/// test's warnings are always shown in full first, and capture is blocked until the technician taps
+/// "I have read these warnings". The banner then closes and the acknowledgement (who, when) is
+/// written to the diagnostic log. Choosing a test resets it, so new warnings are shown in full.
 /// Acknowledging never skips or changes a warning or a procedure.
 /// </summary>
 public sealed partial class MainShellViewModel
@@ -17,6 +17,7 @@ public sealed partial class MainShellViewModel
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(ScopeSafetyWarningsFullVisibility))]
     [NotifyPropertyChangedFor(nameof(ScopeSafetyWarningsSummaryVisibility))]
+    [NotifyPropertyChangedFor(nameof(ScopeSafetyWarningsVisibility))]
     private bool _areScopeSafetyWarningsAcknowledged;
 
     [ObservableProperty]
@@ -26,11 +27,10 @@ public sealed partial class MainShellViewModel
     public Visibility ScopeSafetyWarningsFullVisibility =>
         HasScopeSafetyWarnings && !AreScopeSafetyWarningsAcknowledged ? Visibility.Visible : Visibility.Collapsed;
 
-    /// <summary>One-line summary with "Show warnings": after acknowledging.</summary>
-    public Visibility ScopeSafetyWarningsSummaryVisibility =>
-        HasScopeSafetyWarnings && AreScopeSafetyWarningsAcknowledged ? Visibility.Visible : Visibility.Collapsed;
+    /// <summary>No summary is kept: once read, the banner closes (kept for older bindings, always collapsed).</summary>
+    public Visibility ScopeSafetyWarningsSummaryVisibility => Visibility.Collapsed;
 
-    /// <summary>The technician confirms they have read the warnings; the banner shrinks to a summary.</summary>
+    /// <summary>The technician confirms they have read the warnings; the banner closes and the read is logged.</summary>
     [RelayCommand]
     public void AcknowledgeScopeSafetyWarnings()
     {
@@ -44,6 +44,7 @@ public sealed partial class MainShellViewModel
         ScopeSafetyAcknowledgedText =
             $"{n} safety warning{(n == 1 ? "" : "s")} for '{test}' read by {who} at {at}. Keep following them while you work.";
         AreScopeSafetyWarningsAcknowledged = true;
+        AppendDiagnosticLog(ScopeSafetyAcknowledgedText);
 
         // The one-tap panel still asked to read the warnings (found in the app check); move it on to the next step.
         if (SelectedGuidedTest is null && _scopeOneTapSafetyTestName is { } oneTap
