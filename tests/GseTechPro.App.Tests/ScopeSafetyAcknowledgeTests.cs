@@ -104,4 +104,36 @@ public sealed class ScopeSafetyAcknowledgeTests
         vm.ShowScopeSafetyWarnings();
         Assert.True(vm.IsScopeCaptureBlockedBySafety());
     }
+
+    [Fact]
+    public async Task Warnings_ShowOnlyOnTheGuidedTestScreen_AndABlockedCaptureReturnsThere()
+    {
+        var dir = Path.Combine(Path.GetTempPath(), $"gse-scope-safety-panel-{Guid.NewGuid():N}");
+        Directory.CreateDirectory(dir);
+        var data = new DataServices(new DatabaseOptions { DatabasePath = Path.Combine(dir, "gse.db") });
+        await data.InitializeAsync();
+        await using var vm = new MainShellViewModel(data, new DiagnosticAdapterFactory(), dispatcherQueue: null,
+            scopeDeviceFactory: new ScopeDeviceFactory());
+        await vm.ReloadDatabaseRecordsAsync();
+        vm.SelectToolbarAction("Scope");
+        await vm.WaitForScopePageLoadAsync();
+
+        // Choosing a guided test opens the guided test screen with its warnings.
+        await vm.SelectGuidedScopeTestAsync("gt-solenoid-current");
+        Assert.Equal(MainShellViewModel.ScopePanelGuided, vm.ScopeBottomPanel);
+        Assert.Equal(Visibility.Visible, vm.ScopeSafetyWarningsVisibility);
+
+        // Any other scope screen hides the banner.
+        foreach (var panel in new[] { MainShellViewModel.ScopePanelLibrary, MainShellViewModel.ScopePanelOneTap, MainShellViewModel.ScopePanelNone })
+        {
+            vm.ToggleScopePanel(panel);
+            Assert.Equal(Visibility.Collapsed, vm.ScopeSafetyWarningsVisibility);
+        }
+
+        // Unread warnings still block capture, and the guided test screen comes back to show them.
+        await vm.RunScopeAsync();
+        Assert.Equal(MainShellViewModel.ScopeSafetyBlockedMessage, vm.ScopeStatusMessage);
+        Assert.Equal(MainShellViewModel.ScopePanelGuided, vm.ScopeBottomPanel);
+        Assert.Equal(Visibility.Visible, vm.ScopeSafetyWarningsVisibility);
+    }
 }

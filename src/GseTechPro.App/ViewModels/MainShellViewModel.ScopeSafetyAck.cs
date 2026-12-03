@@ -76,6 +76,8 @@ public sealed partial class MainShellViewModel
         if (!HasScopeSafetyWarnings || AreScopeSafetyWarningsAcknowledged)
             return false;
 
+        // The banner is only on the test's own screen: open it so the warnings are in view.
+        ScopeBottomPanel = ScopeSafetyWarningsPanel;
         ScopeStatusMessage = ScopeSafetyBlockedMessage;
         StatusBannerMessage = ScopeSafetyBlockedMessage;
         return true;
