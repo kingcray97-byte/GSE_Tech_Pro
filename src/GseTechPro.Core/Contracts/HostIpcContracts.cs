@@ -64,6 +64,8 @@ public static class HostCommands
     public const string UnsubscribeLiveData = "unsubscribe-live-data";
     public const string ReadFreezeFrame = "read-freeze-frame";
     public const string ReadReadiness = "read-readiness";
+    public const string ReadOnBoardTestSupport = "read-onboard-test-support";
+    public const string RunOnBoardTest = "run-onboard-test";
     public const string GetVehicleInfo = "get-vehicle-info";
     public const string Ping = "ping";
     public const string OpenChannel = "open-channel";
@@ -284,6 +286,16 @@ public sealed record ReadFreezeFrameResult
 public sealed record ReadReadinessResult
 {
     public ReadinessReport? Readiness { get; init; }
+}
+
+public sealed record ReadOnBoardTestSupportResult
+{
+    public OnBoardTestSupportReport? Support { get; init; }
+}
+
+public sealed record RunOnBoardTestResult
+{
+    public OnBoardTestResult Result { get; init; } = new();
 }
 
 public sealed record GetVehicleInfoResult

@@ -125,6 +125,12 @@ Consequences: an OEM package that needs an OBD II reading the engine does not su
 example mode `$06` monitor results or mode `$07` pending codes) gets it by adding that mode to the
 built-in OBD II path, not through the package.
 
+Amended 2026-12-03: the built-in OBD II path now runs one mode `$08` test, TID `$01` (EVAP system
+leak test), from the OBD II tool's Onboard Test page (`IDiagnosticAdapter.RunOnBoardTestAsync`).
+It needs the technician's confirmation after a fuel-vapour safety notice (`OnBoardTestParams.Confirmed`,
+checked by `OnBoardTestGuard` in the app-side adapter, the host and every adapter); every other TID is
+refused. Raw channels still refuse mode `$08`.
+
 ### 5b. Real-device raw channels are read-only by construction (noted 2026-11-28)
 
 The four-gate check in §5 runs only on the simulator. On real hardware no state-changing or unknown

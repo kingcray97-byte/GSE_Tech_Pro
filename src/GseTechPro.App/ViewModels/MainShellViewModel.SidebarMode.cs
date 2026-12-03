@@ -5,7 +5,8 @@ namespace GseTechPro.App.ViewModels;
 
 /// <summary>
 /// Vehicle/VCI selection plan, Step 8: mode-specific sidebar entries.
-/// Heavy Duty mode adds Engine / Trans / ABS / Truck; OEM mode adds Auto / Domestic / Asian / European.
+/// Heavy Duty mode adds Engine / Trans / ABS / Truck; OEM mode adds Auto / Domestic / Asian / European;
+/// OBD II adds the Onboard Test page (service $08, see MainShellViewModel.OnboardTest.cs).
 /// The entries are actions: they run a command instead of navigating. Region and HD system actions open the
 /// Step 9 vehicle selector (<see cref="OpenVehicleSelectorAsync"/>); the choice is held in
 /// <see cref="PendingVehicleRegion"/> / <see cref="PendingHdSystem"/> while it is open and cleared afterwards.
@@ -47,6 +48,7 @@ public sealed partial class MainShellViewModel
     {
         ActiveToolHeavyDuty => HdModeSidebarItems,
         ActiveToolOem => OemModeSidebarItems,
+        ActiveToolObd2 => Obd2ModeSidebarItems,
         _ => Array.Empty<SidebarItem>(),
     };
 

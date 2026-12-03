@@ -231,6 +231,24 @@ public sealed class HostDiagnosticAdapter : IDiagnosticAdapter, IRawDiagnosticCh
     }
 
     /// <inheritdoc />
+    public async Task<OnBoardTestSupportReport?> ReadOnBoardTestSupportAsync(CancellationToken cancellationToken = default)
+    {
+        EnsureConnected();
+        var result = await _connection.SendTypedAsync<ReadOnBoardTestSupportResult>(HostCommands.ReadOnBoardTestSupport, null, cancellationToken).ConfigureAwait(false);
+        return result.Support;
+    }
+
+    /// <inheritdoc />
+    public async Task<OnBoardTestResult> RunOnBoardTestAsync(OnBoardTestParams request, CancellationToken cancellationToken = default)
+    {
+        // Checked here too so an unconfirmed test never reaches the pipe; the host checks again.
+        OnBoardTestGuard.RequireConfirmed(request);
+        EnsureConnected();
+        var result = await _connection.SendTypedAsync<RunOnBoardTestResult>(HostCommands.RunOnBoardTest, request, cancellationToken).ConfigureAwait(false);
+        return result.Result;
+    }
+
+    /// <inheritdoc />
     public async Task<VehicleInfo> GetVehicleInfoAsync(CancellationToken cancellationToken = default)
     {
         EnsureConnected();

@@ -75,6 +75,84 @@ public sealed record ReadinessReport
     public bool IsSimulated { get; init; }
 }
 
+/// <summary>
+/// OBD-II service $08 test IDs (SAE J1979 / ISO 15031-5, "request control of on-board system,
+/// test or component"). Only the IDs the app can run are named here.
+/// </summary>
+public static class ObdOnBoardTestIds
+{
+    /// <summary>TID $00: which TIDs $01–$20 the ECU supports (bit-encoded reply).</summary>
+    public const byte SupportedTests = 0x00;
+
+    /// <summary>TID $01: evaporative system leak test (the ECU seals the EVAP system for an off-board leak test).</summary>
+    public const byte EvapLeakTest = 0x01;
+
+    /// <summary>Display name for a TID; unnamed TIDs are shown by number only.</summary>
+    public static string Name(byte testId) => testId switch
+    {
+        EvapLeakTest => "EVAP system leak test",
+        _ => $"Test ID ${testId:X2}",
+    };
+}
+
+/// <summary>The service $08 test IDs one ECU reported as supported (TID $00 reply).</summary>
+public sealed record OnBoardTestSupport
+{
+    /// <summary>Who answered (e.g. "ECU 7E8").</summary>
+    public string Ecu { get; init; } = "";
+    public IReadOnlyList<byte> TestIds { get; init; } = Array.Empty<byte>();
+}
+
+/// <summary>
+/// The service $08 support read from the vehicle (TID $00), per ECU that answered. An empty
+/// <see cref="Ecus"/> means no ECU answered: the vehicle does not offer on-board tests.
+/// </summary>
+public sealed record OnBoardTestSupportReport
+{
+    /// <summary>ISO-8601 UTC.</summary>
+    public string ReadAt { get; init; } = Clock.UtcNow;
+    public IReadOnlyList<OnBoardTestSupport> Ecus { get; init; } = Array.Empty<OnBoardTestSupport>();
+    public bool IsSimulated { get; init; }
+}
+
+/// <summary>A request to run a service $08 on-board test. Refused unless <see cref="Confirmed"/>.</summary>
+public sealed record OnBoardTestParams
+{
+    public byte TestId { get; init; }
+
+    /// <summary>True only when the technician confirmed the test (and read its safety notice) in the UI.</summary>
+    public bool Confirmed { get; init; }
+
+    /// <summary>Who confirmed the test (for the host log); optional.</summary>
+    public string? Technician { get; init; }
+}
+
+/// <summary>One ECU's answer to a service $08 test request.</summary>
+public sealed record OnBoardTestEcuReply
+{
+    public string Ecu { get; init; } = "";
+    /// <summary>True for a positive response (<c>48 TID ...</c>): the ECU accepted the request.</summary>
+    public bool Accepted { get; init; }
+    /// <summary>The negative response code when the ECU refused (<c>7F 08 NRC</c>), else null.</summary>
+    public byte? NegativeResponseCode { get; init; }
+    /// <summary>Plain-language description of the answer for the technician.</summary>
+    public string Detail { get; init; } = "";
+}
+
+/// <summary>The vehicle's answer to a service $08 test request.</summary>
+public sealed record OnBoardTestResult
+{
+    public byte TestId { get; init; }
+    /// <summary>ISO-8601 UTC.</summary>
+    public string RequestedAt { get; init; } = Clock.UtcNow;
+    /// <summary>Every ECU that answered; empty when none did.</summary>
+    public IReadOnlyList<OnBoardTestEcuReply> Replies { get; init; } = Array.Empty<OnBoardTestEcuReply>();
+    public bool IsSimulated { get; init; }
+
+    /// <summary>True when at least one ECU accepted the test.</summary>
+    public bool Accepted => Replies.Any(r => r.Accepted);
+}
+
 /// <summary>A freeze-frame snapshot: capture time + the PIDs captured at that moment.</summary>
 public sealed record FreezeFrameData
 {

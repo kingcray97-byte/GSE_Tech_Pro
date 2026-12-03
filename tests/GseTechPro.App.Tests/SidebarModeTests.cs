@@ -94,7 +94,6 @@ public sealed class SidebarModeTests
 
     [Theory]
     [InlineData("Diagnostics")]
-    [InlineData("OBD II")]
     [InlineData("Scope")]
     [InlineData("Camera")]
     [InlineData("AI Tech Chat")]
@@ -106,6 +105,51 @@ public sealed class SidebarModeTests
 
         Assert.Empty(vm.GetModeSidebarItems());
         Assert.DoesNotContain(vm.CurrentModuleNavItems, i => i.IsAction);
+    }
+
+    [Fact]
+    public async Task Obd2_SidebarAppendsOnboardTestPage()
+    {
+        await using var vm = await CreateAsync();
+        vm.ActiveTool = "OBD II";
+
+        var item = vm.CurrentModuleNavItems.Last();
+
+        Assert.Equal("Onboard Test", item.Label);
+        Assert.False(item.IsAction);
+        Assert.Equal(6 + 1, vm.CurrentModuleNavItems.Count);
+        Assert.Same(item, vm.GetModeSidebarItems().Single());
+    }
+
+    [Fact]
+    public async Task Obd2_OnboardTestPage_Opens_AndReadsSupportFromTheSimulator()
+    {
+        await using var vm = await CreateAsync();
+        vm.ActiveTool = "OBD II";
+        await SimulateConnectedAsync(vm);
+
+        await vm.SelectSidebarItemAsync(vm.CurrentModuleNavItems.Last());
+        await vm.ReadOnBoardTestSupportAsync();
+
+        Assert.Equal(MainShellViewModel.OnboardTestSectionKey, vm.ActiveSectionKey);
+        Assert.True(vm.IsDiagnosticsViewVisible);
+        Assert.Equal(Microsoft.UI.Xaml.Visibility.Visible, vm.OnboardTestSectionVisibility);
+        Assert.Contains("$01 EVAP system leak test", vm.OnBoardTestSupportText);
+    }
+
+    [Fact]
+    public async Task EvapLeakTest_WithoutConfirmationDialog_IsNotSent()
+    {
+        await using var vm = await CreateAsync();
+        vm.ActiveTool = "OBD II";
+        vm.SelectedProtocol = ProtocolType.OBD2; // as the OBD II toolbar button sets it
+        await SimulateConnectedAsync(vm);
+
+        // No XamlRoot in tests, so the confirmation dialog cannot be shown: nothing may be sent.
+        await vm.RunEvapLeakTestAsync();
+
+        Assert.Contains("not started", vm.OnBoardTestResultText);
+        Assert.DoesNotContain(vm.DiagnosticLog, e => e.Message.Contains("EVAP leak test (service $08 TID $01) requested"));
     }
 
     [Fact]
