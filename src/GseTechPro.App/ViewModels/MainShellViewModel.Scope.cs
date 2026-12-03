@@ -414,8 +414,17 @@ public sealed partial class MainShellViewModel
     [NotifyPropertyChangedFor(nameof(ScopeSafetyWarningsVisibility))]
     private bool _hasScopeSafetyWarnings;
 
+    /// <summary>
+    /// The warnings banner shows only on the test screen they belong to (the Guided panel for a
+    /// guided test, the One-tap panel for a one-tap test) and only until the technician has read
+    /// them. An unread warning blocks capture (see <see cref="IsScopeCaptureBlockedBySafety"/>).
+    /// </summary>
     public Visibility ScopeSafetyWarningsVisibility =>
-        HasScopeSafetyWarnings ? Visibility.Visible : Visibility.Collapsed;
+        HasScopeSafetyWarnings && !AreScopeSafetyWarningsAcknowledged && ScopeBottomPanel == ScopeSafetyWarningsPanel
+            ? Visibility.Visible : Visibility.Collapsed;
+
+    /// <summary>The bottom panel the current warnings belong to.</summary>
+    private string ScopeSafetyWarningsPanel => SelectedGuidedTest is not null ? ScopePanelGuided : ScopePanelOneTap;
 
     public bool HasSelectedGuidedTest => SelectedGuidedTest is not null;
 
@@ -898,6 +907,9 @@ public sealed partial class MainShellViewModel
 
         ResetScopeSafetyAcknowledgement();
         HasScopeSafetyWarnings = ScopeSafetyWarnings.Count > 0;
+        // A guided test is run from the guided test screen, where its warnings are shown.
+        ScopeBottomPanel = ScopePanelGuided;
+        OnPropertyChanged(nameof(ScopeSafetyWarningsVisibility));
 
         // 2. Resolve linked ReferenceWaveform & expectations
         ReferenceWaveform? reference = preloadedReference;

@@ -291,6 +291,7 @@ public sealed partial class MainShellViewModel
     [NotifyPropertyChangedFor(nameof(ScopeBottomPanelMaxHeight))]
     [NotifyPropertyChangedFor(nameof(ScopeBottomPanelTitle))]
     [NotifyPropertyChangedFor(nameof(ScopeRulerLinesVisibility))]
+    [NotifyPropertyChangedFor(nameof(ScopeSafetyWarningsVisibility))]
     private string _scopeBottomPanel = ScopePanelNone;
 
     public Visibility ScopeBottomPanelVisibility =>

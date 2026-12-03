@@ -7,7 +7,7 @@ using Xunit;
 
 namespace GseTechPro.App.Tests;
 
-/// <summary>Safety warnings are shown in full first; acknowledging shrinks them to a summary that stays on screen.</summary>
+/// <summary>Safety warnings are shown in full first; acknowledging closes the banner and logs the read.</summary>
 public sealed class ScopeSafetyAcknowledgeTests
 {
     [Fact]
@@ -37,15 +37,17 @@ public sealed class ScopeSafetyAcknowledgeTests
         vm.AcknowledgeScopeSafetyWarnings();
         Assert.True(vm.AreScopeSafetyWarningsAcknowledged);
         Assert.Equal(Visibility.Collapsed, vm.ScopeSafetyWarningsFullVisibility);
-        // The summary stays on screen: the warnings are never simply hidden.
-        Assert.Equal(Visibility.Visible, vm.ScopeSafetyWarningsSummaryVisibility);
-        Assert.Equal(Visibility.Visible, vm.ScopeSafetyWarningsVisibility);
+        // Once read, the banner closes out completely; the read is kept in the diagnostic log.
+        Assert.Equal(Visibility.Collapsed, vm.ScopeSafetyWarningsSummaryVisibility);
+        Assert.Equal(Visibility.Collapsed, vm.ScopeSafetyWarningsVisibility);
         Assert.StartsWith($"{count} safety warnings for 'Crank Sensor (CKP) Signal' read by ", vm.ScopeSafetyAcknowledgedText);
+        Assert.Contains(vm.DiagnosticLog, e => e.Message == vm.ScopeSafetyAcknowledgedText);
         // Acknowledging changes nothing in the warnings themselves.
         Assert.Equal(count, vm.ScopeSafetyWarnings.Count);
 
         vm.ShowScopeSafetyWarnings();
         Assert.Equal(Visibility.Visible, vm.ScopeSafetyWarningsFullVisibility);
+        Assert.Equal(Visibility.Visible, vm.ScopeSafetyWarningsVisibility);
 
         // A different test always shows its warnings in full again.
         vm.AcknowledgeScopeSafetyWarnings();
@@ -53,6 +55,7 @@ public sealed class ScopeSafetyAcknowledgeTests
         Assert.False(vm.AreScopeSafetyWarningsAcknowledged);
         Assert.Equal("", vm.ScopeSafetyAcknowledgedText);
         Assert.Equal(Visibility.Visible, vm.ScopeSafetyWarningsFullVisibility);
+        Assert.Equal(Visibility.Visible, vm.ScopeSafetyWarningsVisibility);
     }
 
     [Fact]
@@ -103,5 +106,37 @@ public sealed class ScopeSafetyAcknowledgeTests
         // Opening the warnings again blocks again until they are confirmed again.
         vm.ShowScopeSafetyWarnings();
         Assert.True(vm.IsScopeCaptureBlockedBySafety());
+    }
+
+    [Fact]
+    public async Task Warnings_ShowOnlyOnTheGuidedTestScreen_AndABlockedCaptureReturnsThere()
+    {
+        var dir = Path.Combine(Path.GetTempPath(), $"gse-scope-safety-panel-{Guid.NewGuid():N}");
+        Directory.CreateDirectory(dir);
+        var data = new DataServices(new DatabaseOptions { DatabasePath = Path.Combine(dir, "gse.db") });
+        await data.InitializeAsync();
+        await using var vm = new MainShellViewModel(data, new DiagnosticAdapterFactory(), dispatcherQueue: null,
+            scopeDeviceFactory: new ScopeDeviceFactory());
+        await vm.ReloadDatabaseRecordsAsync();
+        vm.SelectToolbarAction("Scope");
+        await vm.WaitForScopePageLoadAsync();
+
+        // Choosing a guided test opens the guided test screen with its warnings.
+        await vm.SelectGuidedScopeTestAsync("gt-solenoid-current");
+        Assert.Equal(MainShellViewModel.ScopePanelGuided, vm.ScopeBottomPanel);
+        Assert.Equal(Visibility.Visible, vm.ScopeSafetyWarningsVisibility);
+
+        // Any other scope screen hides the banner.
+        foreach (var panel in new[] { MainShellViewModel.ScopePanelLibrary, MainShellViewModel.ScopePanelOneTap, MainShellViewModel.ScopePanelNone })
+        {
+            vm.ToggleScopePanel(panel);
+            Assert.Equal(Visibility.Collapsed, vm.ScopeSafetyWarningsVisibility);
+        }
+
+        // Unread warnings still block capture, and the guided test screen comes back to show them.
+        await vm.RunScopeAsync();
+        Assert.Equal(MainShellViewModel.ScopeSafetyBlockedMessage, vm.ScopeStatusMessage);
+        Assert.Equal(MainShellViewModel.ScopePanelGuided, vm.ScopeBottomPanel);
+        Assert.Equal(Visibility.Visible, vm.ScopeSafetyWarningsVisibility);
     }
 }
