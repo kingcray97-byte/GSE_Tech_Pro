@@ -60,6 +60,15 @@ public interface IDiagnosticAdapter
     /// <summary>Read the most recent freeze frame, or null when none is available.</summary>
     Task<FreezeFrameData?> ReadFreezeFrameAsync(CancellationToken cancellationToken = default);
 
+    /// <summary>
+    /// Read OBD-II readiness monitors (service $01 PID $01), or null when the protocol or adapter
+    /// has no such read or no ECU answered. Default member returning null so adapters without a
+    /// readiness read (and test fakes) need no change; consumers must show "not read" for null,
+    /// never a made-up status.
+    /// </summary>
+    Task<ReadinessReport?> ReadReadinessAsync(CancellationToken cancellationToken = default) =>
+        Task.FromResult<ReadinessReport?>(null);
+
     /// <summary>Vehicle identification (VIN, protocol, ECU info).</summary>
     Task<VehicleInfo> GetVehicleInfoAsync(CancellationToken cancellationToken = default);
 

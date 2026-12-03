@@ -445,6 +445,23 @@ public sealed class J2534DiagnosticAdapter : IDiagnosticAdapter, IRawChannelSour
         return values.Count == 0 ? null : new FreezeFrameData { CapturedAt = Clock.UtcNow, Pids = values };
     }
 
+    public Task<ReadinessReport?> ReadReadinessAsync(CancellationToken cancellationToken = default) =>
+        OnBusAsync(() => ReadReadinessCoreAsync(cancellationToken), cancellationToken);
+
+    private async Task<ReadinessReport?> ReadReadinessCoreAsync(CancellationToken cancellationToken)
+    {
+        EnsureConnected();
+        if (_protocol != ProtocolType.OBD2)
+            return null;
+
+        // Service $01 PID $01 (SAE J1979): MIL, DTC count and which monitors are supported/complete.
+        var link = ObdLink;
+        var replies = await link.RequestAsync(Obd2Decoder.BuildRequest(Obd2Decoder.Mode01, Obd2Readiness.Pid), cancellationToken).ConfigureAwait(false);
+        return Obd2Readiness.BuildReport(
+            replies.Select(r => (link.IsCan ? $"ECU 7{r.EcuAddress:X2}" : $"ECU ${r.EcuAddress:X2}", r.Payload)),
+            isSimulated: false);
+    }
+
     public Task<VehicleInfo> GetVehicleInfoAsync(CancellationToken cancellationToken = default) =>
         OnBusAsync(() => GetVehicleInfoCoreAsync(cancellationToken), cancellationToken);
 

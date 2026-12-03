@@ -6,6 +6,7 @@ using GseTechPro.Core.Models;
 using GseTechPro.Core.Units;
 using GseTechPro.Devices.Ipc;
 using GseTechPro.Devices.Protocols;
+using GseTechPro.Devices.Protocols.Obd2;
 using GseTechPro.Devices.Protocols.Uds;
 using GseTechPro.Devices.Simulator;
 
@@ -241,6 +242,30 @@ public sealed class SimulatedDiagnosticAdapter : IDiagnosticAdapter, IRawDiagnos
             pids.Add(BuildReadPidValue(pid, i));
         }
         return Task.FromResult<FreezeFrameData?>(new FreezeFrameData { CapturedAt = Clock.UtcNow, Pids = pids });
+    }
+
+    /// <inheritdoc />
+    /// <remarks>
+    /// OBD II only. The simulated ECM is a spark-ignition engine supporting the three continuous
+    /// monitors plus catalyst, evap, O2 sensor and O2 heater. Evap is shown not complete so the
+    /// screen has a "Not complete" row to show; after a clear every non-continuous monitor is not
+    /// complete, as on a real vehicle. Decoded by the same <see cref="Obd2Readiness"/> as real replies.
+    /// </remarks>
+    public Task<ReadinessReport?> ReadReadinessAsync(CancellationToken cancellationToken = default)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        if (_protocol != ProtocolType.OBD2)
+            return Task.FromResult<ReadinessReport?>(null);
+
+        var dtcs = BuildDtcList();
+        if (_cleared)
+            dtcs = dtcs.Where(d => d.Status == DtcStatus.Stored).ToList();
+        var activeCount = Math.Min(dtcs.Count(d => d.Status == DtcStatus.Active), 0x7F);
+        const byte supported = 0x65; // catalyst, evap, O2 sensor, O2 heater
+        byte a = (byte)((activeCount > 0 ? 0x80 : 0x00) | activeCount);
+        byte d = _cleared ? supported : (byte)0x04;
+        var reply = new byte[] { 0x41, Obd2Readiness.Pid, a, 0x07, supported, d };
+        return Task.FromResult(Obd2Readiness.BuildReport(new[] { ("ECU 7E8", reply) }, isSimulated: true));
     }
 
     /// <inheritdoc />

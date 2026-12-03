@@ -44,6 +44,37 @@ public sealed record PidValue
     public bool IsSimulated { get; init; }
 }
 
+/// <summary>
+/// One OBD-II readiness monitor as the ECU reported it (SAE J1979 / ISO 15031-5, service $01 PID $01).
+/// Only monitors the ECU says it supports are reported; nothing is assumed for the others.
+/// </summary>
+public sealed record ReadinessMonitorStatus
+{
+    /// <summary>Who answered (e.g. "ECM (7E8)").</summary>
+    public string Ecu { get; init; } = "";
+    public string Name { get; init; } = "";
+    /// <summary>True for the continuous monitors (misfire, fuel system, comprehensive component).</summary>
+    public bool IsContinuous { get; init; }
+    /// <summary>True when the ECU reports the monitor's test as complete since codes were last cleared.</summary>
+    public bool IsComplete { get; init; }
+}
+
+/// <summary>
+/// The OBD-II readiness status read from the vehicle (service $01 PID $01), per ECU that answered.
+/// </summary>
+public sealed record ReadinessReport
+{
+    /// <summary>ISO-8601 UTC.</summary>
+    public string ReadAt { get; init; } = Clock.UtcNow;
+    public IReadOnlyList<ReadinessMonitorStatus> Monitors { get; init; } = Array.Empty<ReadinessMonitorStatus>();
+    /// <summary>True when any answering ECU reports the MIL commanded on.</summary>
+    public bool MilOn { get; init; }
+    /// <summary>Sum of the emission-related DTC counts the ECUs report in PID $01.</summary>
+    public int DtcCount { get; init; }
+    /// <summary>True when this report came from the simulator rather than real hardware.</summary>
+    public bool IsSimulated { get; init; }
+}
+
 /// <summary>A freeze-frame snapshot: capture time + the PIDs captured at that moment.</summary>
 public sealed record FreezeFrameData
 {
