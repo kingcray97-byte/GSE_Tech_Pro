@@ -16,7 +16,7 @@ This guide covers installing, upgrading, and managing GSE Tech Pro across multip
 | **llama.cpp runtime** | `C:\Program Files\GSE Tech Pro\llama.cpp\` | `llama-server.exe` (pinned CPU/AVX2 build, MIT). Started and stopped by the AI service on 127.0.0.1; no Windows service (ADR-012) |
 | **AI Models (GGUF)** | `C:\Program Files\GSE Tech Pro\models\` | `lfm3-omni.gguf` (LFM3-Omni-2B Q4_K_M, ~1.1 GB) + `nomic-embed-text.gguf` (v1.5), from `Reference\models\` at build time |
 | **AI service config** | `C:\Program Files\GSE Tech Pro\AiService\config\config.yaml` | Written by setup from `installer/ai-service-config.yaml` (bundled paths; cloud off; no keys) |
-| **Default manuals, first-run config** | `C:\ProgramData\GSE Tech Pro\` | `Manuals\` (default library) and `first-run-config.json` (from `/CONFIG`), machine-wide |
+| **First-run config** | `C:\ProgramData\GSE Tech Pro\` | `first-run-config.json` (from `/CONFIG`), machine-wide. No manuals are installed: third-party PDFs are never shipped, so each shop imports its own manuals in the app |
 | **OEM data packages (bundled)** | `C:\Program Files\GSE Tech Pro\oem-packages\` | The newest `.gseoem` of each package in `data\oem-packages` (20 heavy/medium-duty families, all tier 0: trouble codes and parameter names for reference). Component `oem_packages`, in the Full and Core types |
 | **OEM package store** | `C:\ProgramData\GseTechPro\oem\` | Created by setup with Modify for Users (every technician account writes it). The app installs the bundled packages here on its next start; installed packages, roll-back versions and the search index live here. Uninstall keeps it |
 | **Database** | `%LOCALAPPDATA%\GseTechPro\gse-tech-pro.db` | Per Windows user, created by the app on first start; setup never writes or deletes it |
@@ -29,7 +29,7 @@ The installer bundles or installs these runtimes:
 - **Windows App SDK** — for WinUI 3 controls and Mica/notifications
 - **Microsoft Visual C++ 2015–2022 runtime (x64)** — needed by `llama-server.exe` (llama.cpp's `ggml.dll` loads `MSVCP140.dll` / `VCRUNTIME140.dll`). Setup runs Microsoft's `vc_redist.x64.exe /install /quiet /norestart` whenever the llama.cpp component is installed. A newer runtime already on the tablet is left alone; if the redistributable asks for a restart, setup asks for one at the end. The current runtime DLLs (14.51.36247: `MSVCP140.dll`, `VCRUNTIME140.dll`, `VCRUNTIME140_1.dll`, Microsoft-signed) also ship **app-local** in `llama.cpp\` next to `llama-server.exe`, so the model starts even when the tablet's machine-wide runtime is old (2026-11-24: a 2016 `MSVCP140.dll` crashed every llama.cpp tool with `0xC0000005`, and a silent redist run without administrator rights did not replace it).
 
-> **Note:** Vendor diagnostic *drivers* (TOPDON RLink X3, Nexiq USB-Link, Noregon DLA+, PicoScope, Hantek USB driver) must be installed separately by the shop — they are not bundled due to proprietary licensing. The exception is the Hantek 6074BE *SDK DLLs* (`HTHardDll.dll`, `HTSoftDll.dll`, `HTDisplayDll.dll`, `MeasDll.dll`), which are bundled app-local (see "What Gets Installed"). The Hantek USB driver itself (`Hantek6000B*.sys/inf/cat`) is still required and is NOT bundled; `ReportMissingDrivers()` reminds the user. **Caveat:** redistribution rights for the Hantek SDK are still unverified (Phase 6/8 open item). Bundling is at the owner's explicit request; if the license turns out to forbid redistribution, fall back to "shop installs the vendor SDK" and remove the four `[Files]` entries from `installer/GSE-Tech-Pro-Setup.iss`.
+> **Note:** Vendor diagnostic *drivers* (TOPDON RLink X3, Nexiq USB-Link, Noregon DLA+, PicoScope, Hantek USB driver) must be installed separately by the shop — they are not bundled due to proprietary licensing. The exception is the Hantek 6074BE *SDK DLLs* (`HTHardDll.dll`, `HTSoftDll.dll`, `HTDisplayDll.dll`, `MeasDll.dll`), which are bundled app-local (see "What Gets Installed"); the owner approved redistributing them, and the ECOM driver files, on 2026-12-02. The Hantek USB driver itself (`Hantek6000B*.sys/inf/cat`) is still required and is NOT bundled; `ReportMissingDrivers()` reminds the user.
 
 ## System Requirements
 | Requirement | Minimum | Recommended |
@@ -59,7 +59,7 @@ GSE-Tech-Pro-Setup.exe /SILENT /CONFIG="C:\path\to\config.ini"
 
 Create a config file from `installer/config-template.ini` with shop-specific values (shop name, technicians, devices). Setup writes them to `C:\ProgramData\GSE Tech Pro\first-run-config.json`. If the `/CONFIG` file does not exist, setup stops instead of installing with defaults. `install_local_model = false` skips the llama.cpp runtime and models.
 
-Useful extra switches: `/VERYSILENT /SUPPRESSMSGBOXES` (no windows at all), `/LOG="C:\path\setup.log"`, and `/COMPONENTS="app,device_host,ai_service,llama_cpp,llama_cpp\model_lfm3_omni,llama_cpp\model_nomic_embed,manuals_default"` (drop the ones you do not want; `/TYPE=core` installs only the app and device host).
+Useful extra switches: `/VERYSILENT /SUPPRESSMSGBOXES` (no windows at all), `/LOG="C:\path\setup.log"`, and `/COMPONENTS="app,device_host,ai_service,llama_cpp,llama_cpp\model_lfm3_omni,llama_cpp\model_nomic_embed"` (drop the ones you do not want; `/TYPE=core` installs only the app and device host).
 
 On each technician account's first start the app applies these values without asking (see "First-Run Setup Wizard" below).
 
@@ -127,7 +127,7 @@ Between app releases, packages can also be installed by hand from **Setup › OE
 (for example a USB drive with `.gseoem` files).
 
 > **Caveat:** the bundled packages are derived from vendor diagnostic data (NEXIQ ODX/PDX output). Their
-> redistribution rights are unverified, like the Hantek SDK. To ship without them, untick the component or remove the
+> redistribution rights are unverified. To ship without them, untick the component or remove the
 > `oem_packages` `[Files]` line from `installer/GSE-Tech-Pro-Setup.iss`.
 
 ## Uninstalling
@@ -137,7 +137,7 @@ To uninstall GSE Tech Pro:
 - **Via Settings:** Windows Settings → Apps → Installed apps → GSE Tech Pro → Uninstall
 - **Via Control Panel:** Programs and Features → GSE Tech Pro → Uninstall
 
-Uninstall never deletes a technician's database (`%LOCALAPPDATA%\GseTechPro`) or the installed OEM packages (`C:\ProgramData\GseTechPro\oem`). It asks whether to remove the default manuals and setup files in `C:\ProgramData\GSE Tech Pro` (default: No). A silent uninstall keeps them.
+Uninstall never deletes a technician's database (`%LOCALAPPDATA%\GseTechPro`) or the installed OEM packages (`C:\ProgramData\GseTechPro\oem`). It asks whether to remove the setup files in `C:\ProgramData\GSE Tech Pro` (default: No). A silent uninstall keeps them.
 
 ## Pre-Staging Manuals
 
@@ -205,7 +205,7 @@ powershell -ExecutionPolicy Bypass -File installer\build-installer.ps1
 
 It publishes the app (win-x64) to `installer\build\app` and the device host (win-x86) to `installer\build\host32`, builds the embedded Python if it is missing, and writes `installer\Output\GSE-Tech-Pro-Setup-<version>.exe`. `-NoModels` builds a test setup without the GGUF files (a release build stops if they are missing). With `SIGNTOOL_CERT`/`SIGNTOOL_PASS` set it signs with signtool; otherwise it warns and builds unsigned.
 
-> **Licence:** Inno Setup 7.1.1 on the dev PC prints "Non-commercial use only" on every compile. Before shipping GSE Tech Pro commercially, check Inno Setup's licence terms (a commercial licence, or WiX instead): owner decision.
+> **Licence:** Inno Setup 7.1.1 prints "Non-commercial use only" on every compile. The owner decided on 2026-12-02 that no commercial Inno Setup licence is needed.
 
 ### Embedded Python for the AI Service
 `{app}\Python` is Python's official Windows embeddable package plus every package in `ai-service/pyproject.toml` (the OCR packages `pypdfium2` and `winrt-*` included). Setup never runs pip. Build it before compiling the installer:
