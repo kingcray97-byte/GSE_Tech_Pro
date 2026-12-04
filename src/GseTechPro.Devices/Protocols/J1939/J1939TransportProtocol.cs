@@ -49,6 +49,17 @@ public sealed class J1939TransportProtocol
         }
     }
 
+    /// <summary>
+    /// Like <see cref="Feed"/>, but a message that fits one frame (any non-transport PGN) is returned too.
+    /// </summary>
+    public J1939Reassembled? Receive(uint rawIdentifier, ReadOnlySpan<byte> data)
+    {
+        var id = J1939Identifier.Parse(rawIdentifier);
+        return id.Pgn is J1939Pgn.TransportConnectionManagement or J1939Pgn.TransportDataTransfer
+            ? Feed(rawIdentifier, data)
+            : new J1939Reassembled(id.Pgn, (byte)id.Sa, (byte)id.Ps, data.ToArray());
+    }
+
     /// <summary>Drops all in-flight transfers (e.g. on disconnect).</summary>
     public void Reset() => _transfers.Clear();
 

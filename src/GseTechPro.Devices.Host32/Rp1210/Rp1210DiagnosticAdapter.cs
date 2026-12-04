@@ -66,17 +66,64 @@ public sealed class Rp1210DiagnosticAdapter : IDiagnosticAdapter, IRawChannelSou
     public event EventHandler<LiveDataUpdateEventArgs>? LiveDataReceived;
 #pragma warning restore CS0067
 
-    public Task ConnectAsync(CancellationToken cancellationToken = default)
+    public async Task ConnectAsync(CancellationToken cancellationToken = default)
     {
         cancellationToken.ThrowIfCancellationRequested();
         if (_connected)
-            return Task.CompletedTask;
+            return;
+
+        if (_protocol == ProtocolType.J1939)
+        {
+            await ConnectJ1939Async(cancellationToken).ConfigureAwait(false);
+            return;
+        }
 
         // The numeric device id comes from the implementation's own INI ([DeviceInformationN] DeviceID).
         _clientId = _api.ClientConnect(deviceId: _descriptor.DeviceId, protocol: Rp1210ProtocolString(_protocol), connectStatus: 0, bufferSize: 4096);
         _transport.Reset();
+        _api.PassAllMessages(_clientId);
         _connected = true;
-        return Task.CompletedTask;
+    }
+
+    /// <summary>
+    /// Listens (without transmitting) at each J1939 bit rate and keeps the first one with traffic, so a
+    /// silent bus is reported instead of showing as connected.
+    /// </summary>
+    private async Task ConnectJ1939Async(CancellationToken cancellationToken)
+    {
+        foreach (var bitrate in J1939Reads.Bitrates)
+        {
+            _clientId = _api.ClientConnect(_descriptor.DeviceId, $"{Rp1210ProtocolString(_protocol)}:Baud={bitrate / 1000}", connectStatus: 0, bufferSize: 4096);
+            var heard = false;
+            try
+            {
+                _api.PassAllMessages(_clientId);
+                heard = await J1939Reads.HearsTrafficAsync(ReadJ1939Batch, J1939Reads.Window, cancellationToken).ConfigureAwait(false);
+            }
+            finally
+            {
+                if (!heard)
+                    try { _api.ClientDisconnect(_clientId); } catch { }
+            }
+
+            if (!heard)
+                continue;
+            _transport.Reset();
+            _connected = true;
+            Console.WriteLine($"[Host32] RP1210 J1939: traffic heard at {bitrate} bit/s.");
+            return;
+        }
+
+        throw new HostIpcException(HostErrorCodes.DeviceError,
+            "No J1939 traffic at 250 or 500 kbit/s. Turn the key ON and check the cable.");
+    }
+
+    private IReadOnlyList<J1939CanFrame> ReadJ1939Batch()
+    {
+        var message = _api.ReadMessage(_clientId, 1024, blockOnRead: false);
+        return Rp1210Framing.TryParseCan(Rp1210Framing.StripTimestamp(message), out var id, out var data)
+            ? new[] { new J1939CanFrame(id, data.ToArray()) }
+            : Array.Empty<J1939CanFrame>();
     }
 
     public async Task DisconnectAsync()
@@ -151,20 +198,8 @@ public sealed class Rp1210DiagnosticAdapter : IDiagnosticAdapter, IRawChannelSou
         if (_protocol != ProtocolType.J1939)
             return Array.Empty<PidValue>();
 
-        var pgns = new[] { J1939Pgn.ElectronicEngineController1, J1939Pgn.EngineTemperature1, J1939Pgn.EngineFluidLevelPressure1 };
-        var values = new List<PidValue>();
-        foreach (var pgn in pgns)
-        {
-            await SendPgnRequestAsync(pgn, cancellationToken).ConfigureAwait(false);
-            foreach (var frame in await ReadJ1939FramesAsync(TimeSpan.FromMilliseconds(400), cancellationToken).ConfigureAwait(false))
-            {
-                if (J1939Identifier.Parse(frame.Id).Pgn != pgn)
-                    continue;
-                foreach (var reading in J1939LiveData.Extract(pgn, frame.Data))
-                    values.Add(new PidValue { Name = reading.Name, Value = reading.Value, Unit = reading.Unit, Timestamp = Clock.UtcNow, IsSimulated = false });
-            }
-        }
-        return values;
+        var readings = await J1939Reads.ReadLiveDataAsync(RequestPgn, ReadJ1939Batch, J1939Reads.Window, cancellationToken).ConfigureAwait(false);
+        return readings.Select(r => new PidValue { Name = r.Name, Value = r.Value, Unit = r.Unit, Timestamp = Clock.UtcNow, IsSimulated = false }).ToArray();
     }
 
     public Task<FreezeFrameData?> ReadFreezeFrameAsync(CancellationToken cancellationToken = default)
@@ -202,22 +237,10 @@ public sealed class Rp1210DiagnosticAdapter : IDiagnosticAdapter, IRawChannelSou
     private static byte[] J1708Request(byte command) =>
         new byte[] { J1708RequestPriority, J1708EngineMid, J1587Decoder.PidDiagnosticData, command };
 
-    private async Task<IReadOnlyList<DtcReadout>> ReadJ1939DTCsAsync(CancellationToken cancellationToken)
-    {
-        var results = new List<DtcReadout>();
-        foreach (var pgn in new[] { J1939Pgn.Dm1, J1939Pgn.Dm2 })
-        {
-            await SendPgnRequestAsync(pgn, cancellationToken).ConfigureAwait(false);
-            foreach (var reassembled in await ReadJ1939ForAsync(TimeSpan.FromMilliseconds(750), cancellationToken).ConfigureAwait(false))
-            {
-                if (reassembled.Pgn != pgn)
-                    continue;
-                results.AddRange(J1939DtcCodec.ToReadouts(
-                    J1939DtcCodec.DecodeDmMessage(reassembled.Data, isDm2: pgn == J1939Pgn.Dm2)));
-            }
-        }
-        return results;
-    }
+    private Task<IReadOnlyList<DtcReadout>> ReadJ1939DTCsAsync(CancellationToken cancellationToken) =>
+        J1939Reads.ReadDtcsAsync(_transport, RequestPgn, ReadJ1939Batch, J1939Reads.Window, cancellationToken);
+
+    private void RequestPgn(uint pgn) => _ = SendPgnRequestAsync(pgn, CancellationToken.None);
 
     private Task SendPgnRequestAsync(uint pgn, CancellationToken cancellationToken)
     {
@@ -238,36 +261,6 @@ public sealed class Rp1210DiagnosticAdapter : IDiagnosticAdapter, IRawChannelSou
     {
         // RP1210 CAN framing (TMC RP1210C §10.3): [frame-type = 29-bit][id BE(4)][data].
         _api.SendMessage(_clientId, Rp1210Framing.BuildCan(id, data));
-    }
-
-    private async Task<IReadOnlyList<J1939Reassembled>> ReadJ1939ForAsync(TimeSpan window, CancellationToken cancellationToken)
-    {
-        var completed = new List<J1939Reassembled>();
-        var deadline = DateTime.UtcNow + window;
-        while (DateTime.UtcNow < deadline && !cancellationToken.IsCancellationRequested)
-        {
-            var message = _api.ReadMessage(_clientId, 1024, blockOnRead: false);
-            if (!Rp1210Framing.TryParseCan(Rp1210Framing.StripTimestamp(message), out var id, out var data))
-                continue;
-            var reassembled = _transport.Feed(id, data);
-            if (reassembled is { } complete)
-                completed.Add(complete);
-        }
-        return completed;
-    }
-
-    private async Task<IReadOnlyList<RawFrame>> ReadJ1939FramesAsync(TimeSpan window, CancellationToken cancellationToken)
-    {
-        var frames = new List<RawFrame>();
-        var deadline = DateTime.UtcNow + window;
-        while (DateTime.UtcNow < deadline && !cancellationToken.IsCancellationRequested)
-        {
-            var message = _api.ReadMessage(_clientId, 1024, blockOnRead: false);
-            if (!Rp1210Framing.TryParseCan(Rp1210Framing.StripTimestamp(message), out var id, out var data))
-                continue;
-            frames.Add(new RawFrame(id, data.ToArray()));
-        }
-        return frames;
     }
 
     private static string Rp1210ProtocolString(ProtocolType protocol) => protocol switch

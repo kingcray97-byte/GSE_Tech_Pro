@@ -31,9 +31,11 @@ public sealed class Rp1210Api : IDisposable
     private readonly SendMessageDelegate _sendMessage;
     private readonly ReadMessageDelegate _readMessage;
     private readonly ReadVersionDelegate _readVersion;
+    private readonly SendCommandDelegate _sendCommand;
 
     private Rp1210Api(nint handle, ClientConnectDelegate connect, ClientDisconnectDelegate disconnect,
-        SendMessageDelegate send, ReadMessageDelegate read, ReadVersionDelegate version)
+        SendMessageDelegate send, ReadMessageDelegate read, ReadVersionDelegate version,
+        SendCommandDelegate command)
     {
         _handle = handle;
         _clientConnect = connect;
@@ -41,6 +43,7 @@ public sealed class Rp1210Api : IDisposable
         _sendMessage = send;
         _readMessage = read;
         _readVersion = version;
+        _sendCommand = command;
     }
 
     /// <summary>Loads a vendor RP1210 DLL and resolves the published client entry points.</summary>
@@ -56,7 +59,8 @@ public sealed class Rp1210Api : IDisposable
                 Resolve<ClientDisconnectDelegate>(handle, "RP1210_ClientDisconnect"),
                 Resolve<SendMessageDelegate>(handle, "RP1210_SendMessage"),
                 Resolve<ReadMessageDelegate>(handle, "RP1210_ReadMessage"),
-                Resolve<ReadVersionDelegate>(handle, "RP1210_ReadVersion"));
+                Resolve<ReadVersionDelegate>(handle, "RP1210_ReadVersion"),
+                Resolve<SendCommandDelegate>(handle, "RP1210_SendCommand"));
         }
         catch
         {
@@ -74,6 +78,17 @@ public sealed class Rp1210Api : IDisposable
         if (clientId < 0 || clientId > 127)
             throw new Rp1210Exception(clientId, $"RP1210_ClientConnect failed (device {deviceId}, protocol '{protocol}').");
         return clientId;
+    }
+
+    /// <summary>
+    /// RP1210_SendCommand 3, "Set All Filter States to Pass": a new client receives nothing until its
+    /// filters are opened.
+    /// </summary>
+    public void PassAllMessages(short clientId)
+    {
+        var status = _sendCommand(3, clientId, Array.Empty<byte>(), 0);
+        if (status != Rp1210Status.NoErrors)
+            throw new Rp1210Exception(status, "RP1210_SendCommand (pass all filters) failed.");
     }
 
     /// <summary>RP1210_ClientDisconnect.</summary>
@@ -152,6 +167,9 @@ public sealed class Rp1210Api : IDisposable
 
     [UnmanagedFunctionPointer(CallingConvention.StdCall)]
     private delegate short ReadVersionDelegate([Out] byte[] dllMajor, [Out] byte[] dllMinor, [Out] byte[] apiMajor, [Out] byte[] apiMinor);
+
+    [UnmanagedFunctionPointer(CallingConvention.StdCall)]
+    private delegate short SendCommandDelegate(short commandNumber, short clientId, [In] byte[] command, short commandSize);
 
     #endregion
 }
