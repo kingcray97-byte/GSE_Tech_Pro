@@ -174,7 +174,7 @@ public sealed record DeviceInfo
 {
     public string Id { get; init; } = "";
     public string Name { get; init; } = "";
-    /// <summary>Device class, one of <see cref="DeviceKinds"/> ("j2534" | "rp1210" | "simulator").</summary>
+    /// <summary>Device class, one of <see cref="DeviceKinds"/> ("j2534" | "rp1210" | "simulator" | "ecom").</summary>
     public string Kind { get; init; } = "";
     public IReadOnlyList<ProtocolType> Protocols { get; init; } = Array.Empty<ProtocolType>();
     public bool IsSimulated { get; init; }
@@ -197,6 +197,9 @@ public static class DeviceKinds
 
     /// <summary>The built-in simulator (always present; simulator-first rule).</summary>
     public const string Simulator = "simulator";
+
+    /// <summary>ECOM CAN-to-USB adapter, opened in the 64-bit app itself (J1939 only).</summary>
+    public const string Ecom = "ecom";
 }
 
 // ---- Command parameter/result records (typed shapes for Params/Result) ----
