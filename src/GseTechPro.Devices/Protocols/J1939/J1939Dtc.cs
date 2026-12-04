@@ -5,20 +5,13 @@ namespace GseTechPro.Devices.Protocols.J1939;
 
 /// <summary>
 /// A single J1939 diagnostic trouble code decoded from a DM1/DM2 message.
-/// The 32-bit (4-byte) on-wire layout is defined in <b>SAE J1939-73</b> §5.7.1.7.1 (DTC):
+/// The 4-byte layout is the one defined in <b>SAE J1939-73</b> (SPN conversion method 4):
 ///
 /// <code>
-///  MSB                                                          LSB
-///  bit 31 ... bit 13 | bit 12 ... 8 | bit 7 ... 1 | bit 0
-///        SPN (19)    |   FMI (5)   |   OC (7)   | CM (1)
-/// </code>
-///
-/// Transmitted little-endian (D[0] is first on the wire):
-/// <code>
-///   SPN = ((D[1] >> 5) &amp; 0x07) | (D[2] &lt;&lt; 3) | (D[3] &lt;&lt; 11)
-///   FMI = D[1] &amp; 0x1F
-///   OC  = (D[0] >> 1) &amp; 0x7F
-///   CM  = D[0] &amp; 0x01
+///   D[0] = SPN bits 0-7
+///   D[1] = SPN bits 8-15
+///   D[2] = SPN bits 16-18 (top 3 bits) | FMI (low 5 bits)
+///   D[3] = CM (top bit) | OC (low 7 bits)
 /// </code>
 /// </summary>
 public readonly record struct J1939Dtc(int Spn, int Fmi, int OccurrenceCount, bool ConversionMethod);
@@ -54,20 +47,20 @@ public readonly record struct J1939DmMessage(
 /// <summary>Codec for the J1939 DTC 4-byte representation and DM1/DM2 message payloads.</summary>
 public static class J1939DtcCodec
 {
-    /// <summary>Decodes a 4-byte DTC (little-endian) per J1939-73 §5.7.1.7.1.</summary>
+    /// <summary>Decodes a 4-byte DTC per J1939-73.</summary>
     public static J1939Dtc Decode(ReadOnlySpan<byte> dtc)
     {
         if (dtc.Length < 4)
             throw new ArgumentException("A J1939 DTC is exactly 4 bytes.", nameof(dtc));
 
-        var spn = ((dtc[1] >> 5) & 0x07) | (dtc[2] << 3) | (dtc[3] << 11);
-        var fmi = dtc[1] & 0x1F;
-        var oc = (dtc[0] >> 1) & 0x7F;
-        var cm = (dtc[0] & 0x01) != 0;
+        var spn = dtc[0] | (dtc[1] << 8) | ((dtc[2] >> 5) << 16);
+        var fmi = dtc[2] & 0x1F;
+        var oc = dtc[3] & 0x7F;
+        var cm = (dtc[3] & 0x80) != 0;
         return new J1939Dtc(spn, fmi, oc, cm);
     }
 
-    /// <summary>Encodes an SPN/FMI pair to the 4-byte DTC representation (little-endian).</summary>
+    /// <summary>Encodes an SPN/FMI pair to the 4-byte DTC representation.</summary>
     public static byte[] Encode(int spn, int fmi, int occurrenceCount = 1, bool conversionMethod = false)
     {
         if (spn is < 0 or > 0x7FFFF)
@@ -75,16 +68,12 @@ public static class J1939DtcCodec
         if (fmi is < 0 or > 0x1F)
             throw new ArgumentOutOfRangeException(nameof(fmi), fmi, "FMI is a 5-bit value (0–31).");
 
-        var value = ((uint)spn << 13) |
-                    ((uint)(fmi & 0x1F) << 8) |
-                    ((uint)(occurrenceCount & 0x7F) << 1) |
-                    (conversionMethod ? 1u : 0u);
         return new[]
         {
-            (byte)(value & 0xFF),
-            (byte)((value >> 8) & 0xFF),
-            (byte)((value >> 16) & 0xFF),
-            (byte)((value >> 24) & 0xFF),
+            (byte)spn,
+            (byte)(spn >> 8),
+            (byte)(((spn >> 16) << 5) | fmi),
+            (byte)((occurrenceCount & 0x7F) | (conversionMethod ? 0x80 : 0)),
         };
     }
 
@@ -100,9 +89,14 @@ public static class J1939DtcCodec
 
         var lamps = J1939LampStatus.Decode(payload[0]);
         var count = (payload.Length - 2) / 4;
-        var dtcs = new J1939Dtc[count];
+        var dtcs = new List<J1939Dtc>(count);
         for (var i = 0; i < count; i++)
-            dtcs[i] = Decode(payload.Slice(2 + i * 4, 4));
+        {
+            var dtc = Decode(payload.Slice(2 + i * 4, 4));
+            // SPN 0 / FMI 0 is the "no codes" filler (J1939-73); all ones is "not available".
+            if (dtc is not ({ Spn: 0, Fmi: 0 } or { Spn: 0x7FFFF, Fmi: 0x1F }))
+                dtcs.Add(dtc);
+        }
 
         return new J1939DmMessage(isDm2, lamps, dtcs);
     }

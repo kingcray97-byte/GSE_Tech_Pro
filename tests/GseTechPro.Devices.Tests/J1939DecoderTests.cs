@@ -59,18 +59,18 @@ public class J1939DecoderTests
     public void Dtc_Encode_MatchesDerivedBytes()
     {
         // SPN 110, FMI 0, OC 1, CM 0.
-        // value = (110 << 13) | (0 << 8) | (1 << 1) | 0 = 0xDC002 → little-endian [02 C0 0D 00].
+        // SPN low byte, middle byte, high bits + FMI, CM + OC: [6E 00 00 01].
         var bytes = J1939DtcCodec.Encode(110, 0, occurrenceCount: 1, conversionMethod: false);
 
-        Assert.Equal(new byte[] { 0x02, 0xC0, 0x0D, 0x00 }, bytes);
+        Assert.Equal(new byte[] { 0x6E, 0x00, 0x00, 0x01 }, bytes);
     }
 
     [Fact]
     public void Dtc_Decode_MatchesDerivedBytes()
     {
         // SPN 639, FMI 9, OC 1, CM 0.
-        // value = (639 << 13) | (9 << 8) | (1 << 1) | 0 = 0x4FE902 → little-endian [02 E9 4F 00].
-        var dtc = J1939DtcCodec.Decode(new byte[] { 0x02, 0xE9, 0x4F, 0x00 });
+        // 639 = 0x027F: [7F 02 09 01].
+        var dtc = J1939DtcCodec.Decode(new byte[] { 0x7F, 0x02, 0x09, 0x01 });
 
         Assert.Equal(639, dtc.Spn);
         Assert.Equal(9, dtc.Fmi);
@@ -100,8 +100,8 @@ public class J1939DecoderTests
         var payload = new byte[]
         {
             0x40, 0x00,                         // lamp status (byte 2 = 0x00, no flash lamps)
-            0x02, 0xC0, 0x0D, 0x00,             // SPN 110 FMI 0
-            0x02, 0xE9, 0x4F, 0x00,             // SPN 639 FMI 9
+            0x6E, 0x00, 0x00, 0x01,             // SPN 110 FMI 0
+            0x7F, 0x02, 0x09, 0x01,             // SPN 639 FMI 9
         };
 
         var message = J1939DtcCodec.DecodeDmMessage(payload, isDm2: false);
@@ -117,7 +117,7 @@ public class J1939DecoderTests
     [Fact]
     public void Dm2_Decode_ProducesStoredStatus()
     {
-        var payload = new byte[] { 0x00, 0x00, 0x02, 0xC0, 0x0D, 0x00 };
+        var payload = new byte[] { 0x00, 0x00, 0x6E, 0x00, 0x00, 0x01 };
 
         var readouts = J1939DtcCodec.ToReadouts(J1939DtcCodec.DecodeDmMessage(payload, isDm2: true));
 
@@ -134,7 +134,7 @@ public class J1939DecoderTests
     public void Dm1_Decode_ProducesActiveStatusAndCanonicalCode()
     {
         var readouts = J1939DtcCodec.ToReadouts(
-            J1939DtcCodec.DecodeDmMessage(new byte[] { 0x00, 0x00, 0x02, 0xE9, 0x4F, 0x00 }, isDm2: false));
+            J1939DtcCodec.DecodeDmMessage(new byte[] { 0x00, 0x00, 0x7F, 0x02, 0x09, 0x01 }, isDm2: false));
 
         var readout = Assert.Single(readouts);
         Assert.Equal(DtcStatus.Active, readout.Status);
@@ -155,11 +155,11 @@ public class J1939DecoderTests
     {
         var payload = J1939Dm11.Encode(new[] { (Spn: 110, Fmi: 0) });
 
-        // [lamp0, lamp1, dtc0(4)] where dtc0[0] = 0xFF (OC=0x7F, CM=1).
+        // [lamp0, lamp1, dtc0(4)] where dtc0[3] = 0xFF (OC=0x7F, CM=1).
         Assert.Equal(6, payload.Length);
         Assert.Equal(0x00, payload[0]);
         Assert.Equal(0x00, payload[1]);
-        Assert.Equal(0xFF, payload[2]); // OC=all-ones, CM=1
+        Assert.Equal(0xFF, payload[5]); // OC=all-ones, CM=1
     }
 
     // ---- NAME / address claim (SAE J1939-81 §4.2.1) ----
@@ -198,7 +198,7 @@ public class J1939DecoderTests
         var transport = new J1939TransportProtocol();
 
         // DM1 payload (10 bytes): 2 lamp + 2 DTCs.
-        var dm1 = new byte[] { 0x40, 0x00, 0x02, 0xC0, 0x0D, 0x00, 0x02, 0xE9, 0x4F, 0x00 };
+        var dm1 = new byte[] { 0x40, 0x00, 0x6E, 0x00, 0x00, 0x01, 0x7F, 0x02, 0x09, 0x01 };
 
         // BAM announcement: control 0x20, size 10, 2 packets, PGN 65226 (0xFECA).
         var bamId = J1939Identifier.Build(6, 0, 0, 0xEC, 0xFF, 0x00);
@@ -206,8 +206,8 @@ public class J1939DecoderTests
 
         // Two data packets (destination = broadcast 0xFF).
         var dtId = J1939Identifier.Build(6, 0, 0, 0xEB, 0xFF, 0x00);
-        Assert.Null(transport.Feed(dtId, new byte[] { 0x01, 0x40, 0x00, 0x02, 0xC0, 0x0D, 0x00, 0x02 }));
-        var completed = transport.Feed(dtId, new byte[] { 0x02, 0xE9, 0x4F, 0x00, 0xFF, 0xFF, 0xFF, 0xFF });
+        Assert.Null(transport.Feed(dtId, new byte[] { 0x01, 0x40, 0x00, 0x6E, 0x00, 0x00, 0x01, 0x7F }));
+        var completed = transport.Feed(dtId, new byte[] { 0x02, 0x02, 0x09, 0x01, 0xFF, 0xFF, 0xFF, 0xFF });
 
         Assert.NotNull(completed);
         Assert.Equal(J1939Pgn.Dm1, completed!.Value.Pgn);

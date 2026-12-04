@@ -78,6 +78,8 @@ public sealed class J2534DiagnosticAdapter : IDiagnosticAdapter, IRawChannelSour
 
         if (_protocol == ProtocolType.OBD2)
             return ConnectObd2Async(cancellationToken);
+        if (_protocol == ProtocolType.J1939)
+            return ConnectJ1939Async(cancellationToken);
 
         var (protocolId, flags, baudrate) = MapProtocol(_protocol);
         _deviceId = _passThru.OpenDevice();
@@ -106,6 +108,60 @@ public sealed class J2534DiagnosticAdapter : IDiagnosticAdapter, IRawChannelSour
         _transport.Reset();
         _connected = true;
         return Task.CompletedTask;
+    }
+
+    /// <summary>
+    /// Listens (without transmitting) at each J1939 bit rate and keeps the first one with traffic, so a
+    /// silent bus is reported instead of showing as connected.
+    /// </summary>
+    private async Task ConnectJ1939Async(CancellationToken cancellationToken)
+    {
+        _deviceId = _passThru.OpenDevice();
+        try
+        {
+            var (protocolId, flags, _) = MapProtocol(ProtocolType.J1939);
+            foreach (var bitrate in J1939Reads.Bitrates)
+            {
+                _channelId = _passThru.Connect(_deviceId, protocolId, flags, (uint)bitrate);
+                var heard = false;
+                try
+                {
+                    _passThru.StartPassAllFilter(_channelId, protocolId, flags);
+                    heard = await J1939Reads.HearsTrafficAsync(ReadJ1939Batch, J1939Reads.Window, cancellationToken).ConfigureAwait(false);
+                }
+                finally
+                {
+                    if (!heard)
+                        try { _passThru.Disconnect(_channelId); } catch { }
+                }
+
+                if (!heard)
+                    continue;
+                _transport.Reset();
+                _connected = true;
+                Console.WriteLine($"[Host32] J2534 J1939: traffic heard at {bitrate} bit/s.");
+                return;
+            }
+
+            throw new HostIpcException(HostErrorCodes.DeviceError,
+                "No J1939 traffic at 250 or 500 kbit/s. Turn the key ON and check the cable.");
+        }
+        catch
+        {
+            try { _passThru.CloseDevice(_deviceId); } catch { }
+            throw;
+        }
+    }
+
+    private IReadOnlyList<J1939CanFrame> ReadJ1939Batch()
+    {
+        var frames = new List<J1939CanFrame>();
+        foreach (var message in _passThru.ReadMessages(_channelId, 16, 50))
+        {
+            if (TryReadCanFrame(message, out var id, out var data))
+                frames.Add(new J1939CanFrame(id, data.ToArray()));
+        }
+        return frames;
     }
 
     /// <summary>
@@ -585,51 +641,16 @@ public sealed class J2534DiagnosticAdapter : IDiagnosticAdapter, IRawChannelSour
         return null;
     }
 
-    private async Task<IReadOnlyList<DtcReadout>> ReadJ1939DTCsAsync(CancellationToken cancellationToken)
-    {
-        var results = new List<DtcReadout>();
-
-        foreach (var pgn in new[] { J1939Pgn.Dm1, J1939Pgn.Dm2 })
-        {
-            await SendPgnRequestAsync(pgn, cancellationToken).ConfigureAwait(false);
-            foreach (var reassembled in await ReadJ1939ForAsync(TimeSpan.FromMilliseconds(750), cancellationToken).ConfigureAwait(false))
-            {
-                if (reassembled.Pgn != pgn)
-                    continue;
-                results.AddRange(J1939DtcCodec.ToReadouts(
-                    J1939DtcCodec.DecodeDmMessage(reassembled.Data, isDm2: pgn == J1939Pgn.Dm2)));
-            }
-        }
-
-        return results;
-    }
+    private Task<IReadOnlyList<DtcReadout>> ReadJ1939DTCsAsync(CancellationToken cancellationToken) =>
+        J1939Reads.ReadDtcsAsync(_transport, RequestPgn, ReadJ1939Batch, J1939Reads.Window, cancellationToken);
 
     private async Task<IReadOnlyList<PidValue>> ReadJ1939LiveDataAsync(CancellationToken cancellationToken)
     {
-        var pgns = new[]
-        {
-            J1939Pgn.ElectronicEngineController1,
-            J1939Pgn.ElectronicEngineController2,
-            J1939Pgn.EngineTemperature1,
-            J1939Pgn.EngineFluidLevelPressure1,
-            J1939Pgn.CruiseControlVehicleSpeed,
-        };
-
-        var values = new List<PidValue>();
-        foreach (var pgn in pgns)
-        {
-            await SendPgnRequestAsync(pgn, cancellationToken).ConfigureAwait(false);
-            foreach (var frame in await ReadJ1939FramesAsync(TimeSpan.FromMilliseconds(400), cancellationToken).ConfigureAwait(false))
-            {
-                if (J1939Identifier.Parse(frame.Id).Pgn != pgn)
-                    continue;
-                foreach (var reading in J1939LiveData.Extract(pgn, frame.Data))
-                    values.Add(new PidValue { Name = reading.Name, Value = reading.Value, Unit = reading.Unit, Timestamp = Clock.UtcNow, IsSimulated = false });
-            }
-        }
-
-        return values;
+        var readings = await J1939Reads.ReadLiveDataAsync(RequestPgn, ReadJ1939Batch, J1939Reads.Window, cancellationToken).ConfigureAwait(false);
+        return readings.Select(r => new PidValue { Name = r.Name, Value = r.Value, Unit = r.Unit, Timestamp = Clock.UtcNow, IsSimulated = false }).ToArray();
     }
+
+    private void RequestPgn(uint pgn) => _ = SendPgnRequestAsync(pgn, CancellationToken.None);
 
     private Task SendPgnRequestAsync(uint pgn, CancellationToken cancellationToken)
     {
@@ -658,46 +679,6 @@ public sealed class J2534DiagnosticAdapter : IDiagnosticAdapter, IRawChannelSour
         CanFraming.WriteId(id, message.Data.AsSpan(0, CanFraming.IdByteCount));
         data.CopyTo(message.Data.AsSpan(CanFraming.IdByteCount));
         _passThru.WriteMessages(_channelId, new[] { message }, 1000);
-    }
-
-    private async Task<IReadOnlyList<J1939Reassembled>> ReadJ1939ForAsync(TimeSpan window, CancellationToken cancellationToken)
-    {
-        var completed = new List<J1939Reassembled>();
-        var deadline = DateTime.UtcNow + window;
-        while (DateTime.UtcNow < deadline && !cancellationToken.IsCancellationRequested)
-        {
-            var messages = _passThru.ReadMessages(_channelId, 16, 100);
-            if (messages.Count == 0)
-                continue;
-            foreach (var message in messages)
-            {
-                if (!TryReadCanFrame(message, out var id, out var data))
-                    continue;
-                var reassembled = _transport.Feed(id, data);
-                if (reassembled is { } complete)
-                    completed.Add(complete);
-            }
-        }
-        return completed;
-    }
-
-    private async Task<IReadOnlyList<RawFrame>> ReadJ1939FramesAsync(TimeSpan window, CancellationToken cancellationToken)
-    {
-        var frames = new List<RawFrame>();
-        var deadline = DateTime.UtcNow + window;
-        while (DateTime.UtcNow < deadline && !cancellationToken.IsCancellationRequested)
-        {
-            var messages = _passThru.ReadMessages(_channelId, 16, 100);
-            if (messages.Count == 0)
-                continue;
-            foreach (var message in messages)
-            {
-                if (!TryReadCanFrame(message, out var id, out var data))
-                    continue;
-                frames.Add(new RawFrame(id, data.ToArray()));
-            }
-        }
-        return frames;
     }
 
     /// <summary>Extracts the big-endian CAN id and payload from a received <see cref="PassThruMsg"/>.</summary>
