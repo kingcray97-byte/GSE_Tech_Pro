@@ -1,0 +1,2 @@
+session_id,capture_file,date,vehicle_ref,scan_tool,scan_tool_version,vci,bitrate,id_format,key_state,engine_state,menu_path,notes
+S01,captures/S01.csv,2026-12-04,V01,EXAMPLE scan tool,1.0,EXAMPLE J2534 VCI (listen only),500000,11,on,running,Live Data > Engine > Engine RPM; then Read Codes; then Clear Codes,Idle at 12 s; held 2000 rpm at 30 s; read codes at 40 s; cleared codes at 50 s with engine off

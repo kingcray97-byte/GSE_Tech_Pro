@@ -20,6 +20,9 @@ python scripts/make_allison.py          # regenerates data/oem-packages/allison 
 python -m pytest                        # the real-data tests skip when Reference/ is absent
 ```
 
+To fill gaps from bus captures (scan tool + SavvyCAN), start from `templates/savvycan/` (input layout for a future
+`import-savvycan` command; see its README).
+
 `import-nexiq` loads `parser.py` / `en_parser.py` **by path** from `Reference/Heavy duty OEM/bin_parser`
 (override with `--reference-dir` or `--parser-dir`). It does not copy them.
 

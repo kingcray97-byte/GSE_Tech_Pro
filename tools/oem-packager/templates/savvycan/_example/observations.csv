@@ -1,0 +1,3 @@
+session_id,time_s,pid_id,raw_hex,displayed_value,displayed_unit,screen_ref
+S01,12.012,example_engine_rpm,0BB8,750,rpm,S01_12.0.jpg
+S01,30.012,example_engine_rpm,1F40,2000,rpm,S01_30.0.jpg

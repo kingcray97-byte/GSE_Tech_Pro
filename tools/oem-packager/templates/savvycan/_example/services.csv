@@ -1,0 +1,2 @@
+service_id,ecu_id,name,request_hex,is_state_changing,safety_warning_refs,evidence,screen_ref
+uds.0x14,ecm,Clear diagnostic information (all groups),14 FF FF FF,true,engine_off_key_on,S01@50.000-50.020,S01_50.0.jpg
