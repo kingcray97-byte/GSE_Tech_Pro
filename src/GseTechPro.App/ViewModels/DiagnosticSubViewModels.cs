@@ -132,7 +132,7 @@ public sealed class SelectableDeviceItem
         : "Auto";
 
     public string DisplayLabel =>
-        $"{Name} [{KindLabel}{(IsInProcessSimulator ? " · In-Proc" : " · Host32")}] — {(IsSimulated ? "SIMULATED" : "REAL")}";
+        $"{Name} [{KindLabel}{(IsInProcessSimulator || Device.Kind == DeviceKinds.Ecom ? " · In-Proc" : " · Host32")}] — {(IsSimulated ? "SIMULATED" : "REAL")}";
 
     public override string ToString() => DisplayLabel;
 }

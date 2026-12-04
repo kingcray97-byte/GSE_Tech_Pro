@@ -765,6 +765,18 @@ public sealed partial class MainShellViewModel : ObservableObject, IAsyncDisposa
 
         AvailableDevices.Add(inProcSim);
         AvailableDevices.Add(allisonSim);
+
+        // ECOM adapters open in this (64-bit) process, so they are listed even without the 32-bit host.
+        try
+        {
+            foreach (var ecom in GseTechPro.Devices.Can.Ecom.EcomDiagnosticAdapter.Discover())
+                AvailableDevices.Add(new SelectableDeviceItem(ecom, isInProcessSimulator: false));
+        }
+        catch (Exception ex)
+        {
+            Debug.WriteLine($"[GSE Tech Pro] ECOM discovery skipped: {ex.Message}");
+        }
+
         SelectedDevice = inProcSim;
     }
 
@@ -817,7 +829,14 @@ public sealed partial class MainShellViewModel : ObservableObject, IAsyncDisposa
         var chosen = SelectedDevice ?? AvailableDevices.FirstOrDefault();
         try
         {
-            if (chosen is not null && !chosen.IsInProcessSimulator)
+            if (chosen is not null && GseTechPro.Devices.Can.Ecom.EcomDiagnosticAdapter.SerialFromDeviceId(chosen.Id) is uint ecomSerial)
+            {
+                // ECOM path: in-process, J1939 only; reads are requested, nothing is streamed.
+                _activeAdapter = new GseTechPro.Devices.Can.Ecom.EcomDiagnosticAdapter(ecomSerial, SelectedProtocol);
+                await _activeAdapter.ConnectAsync();
+                AdapterKindBadge = chosen.KindLabel;
+            }
+            else if (chosen is not null && !chosen.IsInProcessSimulator)
             {
                 // Host32 adapter path via ConnectHostAsync + SubscribeLiveDataAsync
                 _activeAdapter = await _adapterFactory.ConnectHostAsync(chosen.Device, SelectedProtocol);

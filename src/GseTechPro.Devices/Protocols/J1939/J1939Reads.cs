@@ -60,6 +60,22 @@ public static class J1939Reads
         return results.DistinctBy(static d => (d.Code, d.Status)).ToArray();
     }
 
+    /// <summary>Requests Vehicle Identification (PGN 65260) and returns the first VIN heard, or null.</summary>
+    public static async Task<string?> ReadVinAsync(
+        J1939TransportProtocol transport, Action<uint> request, Func<IReadOnlyList<J1939CanFrame>> read,
+        TimeSpan window, CancellationToken cancellationToken)
+    {
+        string? vin = null;
+        request(J1939Pgn.VehicleIdentification);
+        await ListenAsync(read, window, frame =>
+        {
+            if (vin is null
+                && transport.Receive(frame.Id, frame.Data) is { Pgn: J1939Pgn.VehicleIdentification } message)
+                vin = J1939Vin.Decode(message.Data);
+        }, cancellationToken).ConfigureAwait(false);
+        return vin;
+    }
+
     /// <summary>The newest value of each parameter heard in one window.</summary>
     public static async Task<IReadOnlyList<J1939LiveDataValue>> ReadLiveDataAsync(
         Action<uint> request, Func<IReadOnlyList<J1939CanFrame>> read, TimeSpan window,

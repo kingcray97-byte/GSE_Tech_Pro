@@ -7,7 +7,7 @@ namespace GseTechPro.Devices.Can.Ecom;
 /// P/Invoke surface of the ECOM CAN-to-USB adapter library (<c>ecommlib.dll</c>, installed by the vendor driver).
 /// Written from the vendor's published API examples (C, C# and Java samples shipped with the driver; read-only in
 /// <c>Reference/GSE diagnostic apps/ECOM/</c>). Only the receive/enumerate calls we need are declared, plus the
-/// constants they use. No transmit call is declared on purpose: the monitor is listen-only.
+/// constants they use. Only <see cref="EcomCanPort"/> calls the transmit function; the bus monitor never does.
 /// <para>
 /// The 64-bit driver library is named <c>ecommlib64.dll</c> (the vendor driver's x64 folder and System32); the
 /// 32-bit one is <c>ecommlib.dll</c>. <see cref="LibraryNames"/> tries the 64-bit name first and, when it does not
@@ -47,6 +47,13 @@ internal static class EcomNative
     public const byte CanBaud1M = 0x02;
     public const byte CanBaud125K = 0x03;
     public const byte CanListenOnly = 0x80;
+
+    // CANSetupDevice: transmit mode. The vendor sample recommends asynchronous transmits.
+    public const byte CanCmdTransmit = 0x00;
+    public const byte CanPropertyAsync = 0x00;
+
+    /// <summary>Transmit error: no other node acknowledged the frame (vendor sample).</summary>
+    public const byte ErrCanTxNoAck = 0xD9;
 
     // StartDeviceSearch flags.
     public const byte FindAll = 0x87;
@@ -130,6 +137,12 @@ internal static class EcomNative
     public static nint CANOpen(uint serial, byte baud, ref byte error) =>
         GetFunction<CANOpenDelegate>("CANOpen")(serial, baud, ref error);
 
+    public static byte CANTransmitMessageEx(nint deviceHandle, ref EffMessage message) =>
+        GetFunction<CANTransmitMessageExDelegate>("CANTransmitMessageEx")(deviceHandle, ref message);
+
+    public static byte CANSetupDevice(nint deviceHandle, byte setupCommand, byte setupProperty) =>
+        GetFunction<CANSetupDeviceDelegate>("CANSetupDevice")(deviceHandle, setupCommand, setupProperty);
+
     public static byte CANReceiveMessageEx(nint deviceHandle, ref EffMessage message) =>
         GetFunction<CANReceiveMessageExDelegate>("CANReceiveMessageEx")(deviceHandle, ref message);
 
@@ -159,6 +172,8 @@ internal static class EcomNative
 
     // Export delegates for GetFunction.
     private delegate nint CANOpenDelegate(uint serial, byte baud, ref byte error);
+    private delegate byte CANTransmitMessageExDelegate(nint deviceHandle, ref EffMessage message);
+    private delegate byte CANSetupDeviceDelegate(nint deviceHandle, byte setupCommand, byte setupProperty);
     private delegate byte CANReceiveMessageExDelegate(nint deviceHandle, ref EffMessage message);
     private delegate byte CANReceiveMessageDelegate(nint deviceHandle, ref SffMessage message);
     private delegate byte GetErrorMessageDelegate(nint deviceHandle, ref ErrorMessage message);
