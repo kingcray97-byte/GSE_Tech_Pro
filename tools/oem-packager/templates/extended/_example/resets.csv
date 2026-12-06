@@ -1,0 +1,3 @@
+reset_id,ecu_id,name,description,purpose,method,reset_type,routine_id,did,data_hex,procedure_id,preconditions,session,requires_security_access,platforms,required_capability,safety_warning_refs,confidence,source
+example-ecm-hard-reset,example-ecm,EXAMPLE engine module reset,EXAMPLE ONLY,ecu_reset,ecu_reset,0x01,,,,,Key on engine off,,,,reset_services,key-on-engine-off,unverified,EXAMPLE ONLY - not real vehicle data
+example-service-reminder,,EXAMPLE service reminder reset,EXAMPLE ONLY - procedure not written yet,service_interval,procedure,,,,,,,,,EXAMPLE-PLATFORM,reset_services,key-on-engine-off,unverified,EXAMPLE ONLY - not real vehicle data

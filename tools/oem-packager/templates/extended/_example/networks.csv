@@ -1,0 +1,3 @@
+network_id,name,kind,transport,bitrate,is_extended,functional_request_id,gateway_ecu_id,platforms,confidence,source
+example-diag-can,EXAMPLE diagnostic CAN,can,EXAMPLE_TP,500000,false,0x7DF,example-gw,EXAMPLE-PLATFORM,unverified,EXAMPLE ONLY - not real vehicle data
+example-body-can,EXAMPLE body CAN behind the gateway,can,EXAMPLE_TP,125000,false,,example-gw,EXAMPLE-PLATFORM,unverified,EXAMPLE ONLY - not real vehicle data

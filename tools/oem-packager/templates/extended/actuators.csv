@@ -1,0 +1,1 @@
+actuator_id,ecu_id,name,description,method,did,routine_id,control_options,max_duration_seconds,preconditions,session,requires_security_access,required_capability,safety_warning_refs,confidence,source

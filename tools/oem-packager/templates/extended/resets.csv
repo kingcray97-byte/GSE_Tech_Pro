@@ -1,0 +1,1 @@
+reset_id,ecu_id,name,description,purpose,method,reset_type,routine_id,did,data_hex,procedure_id,preconditions,session,requires_security_access,platforms,required_capability,safety_warning_refs,confidence,source

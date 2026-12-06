@@ -15,10 +15,43 @@ python scripts/inventory_coverage.py [--coverage-dir <dir>] [--out <file.csv>]  
 python -m oem_packager merge --src <dir> [--src <dir> ...] --id <id> --name <name> --version <semver> --out <dir>
 python -m oem_packager build --src <dir> --out <file.gseoem>
 python -m oem_packager validate <file.gseoem | dir> [--json]
+python -m oem_packager normalize --src <tree> --out <dir> [--region <r> ...] [--protocol-map TOKEN=PROTOCOL ...] [--id <id>] [--version <semver>] [--no-transport-topology]
+python -m oem_packager import-extended --staging <dir> --into <tree> [--add-missing-ecus]
+python -m oem_packager import-topology --format ford-ids-ecus|vw-can-topology --csv <file> --into <tree> [--platform <p> ...] [--confidence <c>] [--add-missing-ecus]
 python -m oem_packager generate-families [--families data/oem-packages/families.json] [--coverage-root <dir>] [--only <id>[,<id>...]] [--out-root data/oem-packages] [--json]
 python scripts/make_allison.py          # regenerates data/oem-packages/allison (0.1.0, frozen) end to end. Do not run for 0.2.0
 python -m pytest                        # the real-data tests skip when Reference/ is absent
 ```
+
+## Automotive data and format 2 (ADR-015 section 11)
+
+Format 2 adds four optional sections: `topology.json` (networks and per-bus ECU addressing), `coding.json`
+(ECU coding / adaptation), `actuators.json` (bi-directional controls: `0x2F` I/O control or `0x31` routines) and
+`resets.json` (service resets, relearns, ECU resets). Commands that add a section set `format_version: 2` and request
+the matching capability (`ecu_coding`, `actuator_test`, `reset_services`). Trees without them stay format 1,
+byte-identical to before. Every record has a `confidence` (`source`, `derived`, `observed`, `unverified`). A write
+record needs a safety warning ref. An entry whose bus identifier is unknown is kept as documentation only (warning).
+
+- `normalize` makes a tree written by another tool loader-valid: OEM transport tokens (`GMLAN_11`, `GM_UDS_29`,
+  `FORD_UDS_CAN`, `ODIS_UDS_CAN`, `VCP_UDS_CAN`, `KWP2000`, `CLASS2`, `FIAT`) map to `uds` / `manufacturer`, and
+  the raw token becomes a `topology.json` network (`kind` null: the token does not say which bus). Region `global`
+  becomes `domestic`, `asian`, `european`, never `heavy_duty`. Ids the loader refuses get `fix_id` (kept as-is when
+  valid, otherwise cleaned + SHA-1 suffix) with the raw id in `source`, and every reference is rewritten. Unknown
+  tokens or regions stop the command before anything is written; map them with `--protocol-map` / `--region`.
+  The input is read in place; `--out` is replaced.
+- `import-extended` reads the CSV staging layout in `templates/extended/` (see `_example/`, fake data). List cells
+  use `|`; numbers are decimal or `0x` hex; empty cells stay null. Rows upsert by id. `--add-missing-ecus` adds an
+  ECU with null addressing for each referenced id that `ecus.json` lacks.
+- `import-topology` reads extraction CSVs: `ford-ids-ecus` (Ford IDS `docs/ecus.csv`: one network per platform and
+  baud, confidence `source`) and `vw-can-topology` (`Topology,ModuleAddressHex,PhysReq,PhysResp`: one network per
+  vehicle topology, ECU ids `addr_XX`, confidence `unverified` by default; pass `--confidence derived` when the CAN
+  ids come from the `0x700 + address` rule, as in the VCP6 export).
+- `tests/test_automotive.py` rebuilds `tests/GseTechPro.Oem.Tests/TestData/example-format2.gseoem` and checks it
+  byte for byte; the C# test opens the same file. Run with `GSE_REGEN_PARITY=1` after a deliberate change.
+
+Measured 2026-12-06 on the CarOEM extraction trees (internal reference only, never committed): none of the 18 trees
+validated before; after `normalize` (plus `import-topology` for Ford IDS and VCP6) all 18 build and open in
+`OemPackageLoader`.
 
 To fill gaps from bus captures (scan tool + SavvyCAN), start from `templates/savvycan/` (input layout for a future
 `import-savvycan` command; see its README).

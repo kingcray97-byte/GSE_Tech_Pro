@@ -32,6 +32,7 @@ def load_tree(src: Path) -> dict:
         "pids": _read_json(src / "pids.json", []),
         "services": _read_json(src / "services.json", []),
         "vehicles": _read_json(src / "vehicles.json", []),
+        **{name: _read_json(src / name, None) for name in model.EXTENDED_JSON},
         "report": _read_json(src / "import_report.json", {}),
     }
 
@@ -92,8 +93,29 @@ def build_manifest(*, package_id: str, name: str, version: str, tier: int, make:
     }
 
 
+def apply_extended_manifest(manifest: dict, extended: dict[str, list]) -> None:
+    """Set format_version 2 and request each section's capability when a format-2 section is present.
+
+    The section's default capability and each record's own ``required_capability`` are requested. Without any
+    section the manifest is left alone, so format-1 packages stay byte-identical.
+    """
+    present = {name: recs for name, recs in extended.items() if recs}
+    if not present:
+        return
+    manifest["format_version"] = model.EXTENDED_FORMAT_VERSION
+    caps = list(manifest.get("capabilities", []))
+    for name, recs in present.items():
+        wanted = [model.SECTION_CAPABILITY[name]] if name in model.SECTION_CAPABILITY else []
+        wanted += [r["required_capability"] for r in recs if r.get("required_capability")]
+        for cap in wanted:
+            if cap not in caps:
+                caps.append(cap)
+    manifest["capabilities"] = caps
+
+
 def write_tree(out_dir: Path, *, manifest: dict, ecus: list, dtcs: list, pids: list, services: list,
-               vehicles: list, extras: dict[str, bytes] | None = None) -> None:
+               vehicles: list, extras: dict[str, bytes] | None = None,
+               extended: dict[str, list] | None = None) -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / model.MANIFEST_NAME).write_bytes(json_bytes(manifest))
     (out_dir / "ecus.json").write_bytes(json_bytes(ecus))
@@ -101,6 +123,13 @@ def write_tree(out_dir: Path, *, manifest: dict, ecus: list, dtcs: list, pids: l
     (out_dir / "pids.json").write_bytes(json_bytes(pids))
     (out_dir / "services.json").write_bytes(json_bytes(services))
     (out_dir / "vehicles.json").write_bytes(json_bytes(vehicles))
+    for name in model.EXTENDED_JSON:
+        recs = (extended or {}).get(name)
+        target = out_dir / name
+        if recs:
+            target.write_bytes(json_bytes(recs))
+        elif target.exists():
+            target.unlink()  # a stale section from an earlier run must not leak into the package
     for name, data in (extras or {}).items():
         (out_dir / name).write_bytes(data)
 
@@ -224,9 +253,15 @@ def merge_trees(src_dirs: list[Path], out_dir: Path, *, package_id: str, name: s
     ecu_by_id: dict[str, dict] = {}
     family_reports = []
     conflicts: list[str] = []
+    extended: dict[str, dict[str, dict]] = {name: {} for name in model.EXTENDED_JSON}
 
     for src in src_dirs:
         tree = load_tree(src)
+        for name in model.EXTENDED_JSON:
+            for rec in tree.get(name) or []:
+                kept = extended[name].setdefault(rec.get("id"), rec)
+                if kept is not rec and kept != rec:
+                    conflicts.append(f"{name}: id '{rec.get('id')}' differs between source trees; the first is kept")
         report = tree["report"] or {}
         family_reports.append({"id": tree["manifest"].get("id"), "sources": report.get("sources", []),
                                "dtcs": len(tree["dtcs"]), "pids": len(tree["pids"])})
@@ -295,6 +330,8 @@ def merge_trees(src_dirs: list[Path], out_dir: Path, *, package_id: str, name: s
         package_id=package_id, name=name, version=version, tier=tier, make=make, region=region,
         priority=priority, protocols=protocols, source=source_text, coverage_note=coverage_note(stats, tier),
     )
+    extended_lists = {name: [recs[k] for k in sorted(recs, key=str)] for name, recs in extended.items() if recs}
+    apply_extended_manifest(manifest, extended_lists)
     report = {
         "kind": "merge",
         "package_id": package_id,
@@ -304,6 +341,7 @@ def merge_trees(src_dirs: list[Path], out_dir: Path, *, package_id: str, name: s
         "tier": tier,
     }
     write_tree(out_dir, manifest=manifest, ecus=ecus, dtcs=dtcs, pids=pids, services=[], vehicles=vehicles,
+               extended=extended_lists,
                extras={
                    "import_report.json": json_bytes(report),
                    "COVERAGE.md": render_coverage(manifest, stats, family_reports, conflicts).encode("utf-8"),

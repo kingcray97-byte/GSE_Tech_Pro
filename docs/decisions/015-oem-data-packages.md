@@ -206,6 +206,40 @@ degrade (the raw path is only needed when an OEM package declares tier-2+ addres
   (`UdsPolicy` pure engine + `UdsPolicyRequest`/`UdsPolicyDecision`), and the raw-channel response /
   negative-response (NRC) model.
 
+### 11. Format 2: automotive sections (added 2026-12-06)
+
+Light-duty (automotive) OEM data brings content that heavy-duty packages did not have. Format 2 adds
+four **optional** list-shaped files next to `ecus.json`. A package that carries any of them must
+declare `format_version: 2`; a package without them stays `format_version: 1` and is byte-identical
+to before. The loader accepts format 1 and 2. An older app refuses a format-2 package with a clear
+message instead of misreading it.
+
+| File | Contract | Holds | Bus use |
+|---|---|---|---|
+| `topology.json` | `OemNetwork[]` | networks/buses (kind, OEM transport name, bit rate, 11/29-bit, functional id, gateway ECU, platforms) and each ECU's request/response id and OEM module address on that bus | read-only |
+| `coding.json` | `OemCodingDefinition[]` | ECU coding / adaptation blocks: DID or channel, length, session, security access, bit fields with named values | `0x2E`, capability `ecu_coding` |
+| `actuators.json` | `OemActuatorTest[]` | bi-directional controls: `io_control` (`0x2F`, DID + control options) or `routine` (`0x31`), parameters, max duration, preconditions | capability `actuator_test` |
+| `resets.json` | `OemResetService[]` | resets/relearns: purpose (service interval, adaptation reset, relearn, …) and method (`0x11` reset type, `0x31` routine, `0x2E` DID write, or a procedure) | capability `reset_services` |
+
+Rules (enforced by `OemPackageLoader` and mirrored by `tools/oem-packager`):
+
+- Every record carries `confidence`: `source` (read from an OEM data source), `derived` (computed by
+  a rule in the extraction, for example request id = `0x700` + module address), `observed` (bus
+  capture) or `unverified` (default). Unknown values stay null (§7).
+- Every coding, actuator and reset record names a `required_capability` the manifest declares and
+  at least one `safety_warning_refs` entry, as state-changing service templates do (§5). The four
+  gate conditions of §5 still apply at run time; these files only describe data.
+- An entry whose bus identifier is still unknown (no DID, routine id, reset type, …) is accepted as
+  **documentation only** and reported as a warning. The engine must not offer it for execution.
+- ECU references must exist in `ecus.json`; procedure references in `procedures/`.
+- OEM transport names (`GMLAN_11`, `FORD_UDS_CAN`, …) never go in a `ProtocolType` field. The packager
+  maps them to `uds`/`manufacturer` and keeps the raw name as a `topology.json` network `transport`.
+  An automotive `global` region becomes `domestic`, `asian` and `european`, never `heavy_duty`.
+
+Not decided here: how the app presents and runs these sections (topology view, coding editor,
+actuator and reset screens). Those are later features; until then the data is loaded and validated
+but not executed.
+
 ## Alternatives considered
 
 - **Compile OEM data into the app**: rejected — every OEM update is a recompile + reinstall and the

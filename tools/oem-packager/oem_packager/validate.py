@@ -11,7 +11,11 @@ from __future__ import annotations
 
 from . import model
 
-SAFE_TOP_LEVEL = frozenset((model.MANIFEST_NAME, *model.TOP_LEVEL_JSON))
+import re
+
+SAFE_TOP_LEVEL = frozenset((model.MANIFEST_NAME, *model.TOP_LEVEL_JSON, *model.EXTENDED_JSON))
+_HEX_BYTES = re.compile(r"^[0-9A-Fa-f]{2}( ?[0-9A-Fa-f]{2})*$")
+_PARAMETER_TYPES = frozenset(model.PARAMETER_TYPES)
 
 
 def _is_int(value) -> bool:
@@ -65,8 +69,12 @@ def validate_manifest(manifest) -> tuple[list[str], list[str]]:
         if key not in known:
             warnings.append(f"manifest: unknown key '{key}' (ignored by the loader)")
 
-    if manifest.get("format_version") != model.SCHEMA_FORMAT_VERSION:
-        errors.append(f"manifest: format_version must be {model.SCHEMA_FORMAT_VERSION}")
+    if manifest.get("format_version") not in model.FORMAT_VERSIONS:
+        errors.append(f"manifest: format_version must be one of {list(model.FORMAT_VERSIONS)}")
+    elif manifest.get("format_version") < model.EXTENDED_FORMAT_VERSION:
+        for entry in manifest.get("files", []) if isinstance(manifest.get("files"), list) else []:
+            if isinstance(entry, dict) and entry.get("path") in model.EXTENDED_JSON:
+                errors.append(f"manifest.json: '{entry['path']}' needs format_version {model.EXTENDED_FORMAT_VERSION}")
 
     problem = id_problem(manifest.get("id"), manifest=True)
     if problem:
@@ -333,6 +341,17 @@ def validate_content(manifest: dict, content: dict) -> tuple[list[str], list[str
         elif not proc.get("safety_warning_refs"):
             warnings.append(f"{path}: procedure has no safety_warning_refs")
 
+    # Format-2 sections (ADR-015 section 11) --------------------------------
+    present = [name for name in model.EXTENDED_JSON if content.get(name) is not None]
+    if present and manifest.get("format_version") in model.FORMAT_VERSIONS \
+            and manifest.get("format_version") < model.EXTENDED_FORMAT_VERSION:
+        for name in present:
+            errors.append(f"manifest.json: '{name}' needs format_version {model.EXTENDED_FORMAT_VERSION}")
+    procedure_ids = {k[len(model.PROCEDURE_DIR):-len(".json")] for k in procedures}
+    e_errors, e_warnings = validate_extended(manifest, content, ecu_ids, procedure_ids)
+    errors += e_errors
+    warnings += e_warnings
+
     # Tier claims must match the content (ADR-015 section 4) -----------------
     tier = manifest.get("tier")
     if _is_int(tier):
@@ -344,4 +363,214 @@ def validate_content(manifest: dict, content: dict) -> tuple[list[str], list[str
             errors.append("manifest: tier 3 claims procedures/service templates but none are present")
         if tier == 0 and units_present:
             warnings.append(f"manifest: tier 0 but {units_present} PID(s) have units (tier 1 would be justified)")
+    return errors, warnings
+
+
+# ---------------------------------------------------------------------------------------------------------
+# Format-2 sections. Mirrors src/GseTechPro.Oem/Internal/OemExtendedContentRules.cs. Keep the messages in step.
+
+MAX_CAN_ID = 0x1FFFFFFF
+
+
+def _opt_int(value, lo, hi) -> bool:
+    return value is None or (_is_int(value) and lo <= value <= hi)
+
+
+def _check_id(file, kind, value, seen, errors) -> str:
+    problem = id_problem(value)
+    if problem:
+        errors.append(f"{file}: {kind} id '{value}' {problem}")
+    elif value in seen:
+        errors.append(f"{file}: duplicate {kind} id '{value}'")
+    if isinstance(value, str):
+        seen.add(value)
+    return value if isinstance(value, str) else ""
+
+
+def _check_common(file, what, rec, errors, *, name_required=True):
+    if name_required and (not isinstance(rec.get("name"), str) or not rec.get("name", "").strip()):
+        errors.append(f"{file}: {what} has no name")
+    if rec.get("confidence", "unverified") not in model.CONFIDENCE_VALUES:
+        errors.append(f"{file}: {what} has unknown confidence '{rec.get('confidence')}' "
+                      "(expected source, derived, observed or unverified)")
+    for key in ("platforms", "preconditions"):
+        values = rec.get(key, []) or []
+        if not _is_str_list(values) or any(not v.strip() for v in values):
+            errors.append(f"{file}: {what} {key} must not contain empty values")
+    if not _opt_int(rec.get("session"), 0, 0xFF):
+        errors.append(f"{file}: {what} session must be 0x00..0xFF")
+    rsa = rec.get("requires_security_access")
+    if rsa is not None and not isinstance(rsa, bool):
+        errors.append(f"{file}: {what} requires_security_access must be a boolean or null")
+
+
+def _check_ecu(file, what, ecu_id, ecu_ids, required, errors):
+    if ecu_id is None:
+        if required:
+            errors.append(f"{file}: {what} needs an ecu_id")
+    elif ecu_id not in ecu_ids:
+        errors.append(f"{file}: {what} references unknown ECU id '{ecu_id}'")
+
+
+def _check_write_gate(file, what, rec, capabilities, errors):
+    cap = rec.get("required_capability", model.SECTION_CAPABILITY[file])
+    refs = rec.get("safety_warning_refs", []) or []
+    if not cap:
+        errors.append(f"{file}: {what} writes to the vehicle and must name a required_capability")
+    elif cap not in capabilities:
+        errors.append(f"{file}: {what} requires capability '{cap}', which the manifest does not declare")
+    if not refs or not _is_str_list(refs) or any(not r.strip() for r in refs):
+        errors.append(f"{file}: {what} writes to the vehicle and must carry at least one safety_warning_refs entry")
+
+
+def _check_ident(file, what, field_name, value, errors):
+    if not _opt_int(value, 0, 0xFFFF):
+        errors.append(f"{file}: {what} {field_name} must be 0x0000..0xFFFF")
+
+
+def validate_extended(manifest: dict, content: dict, ecu_ids: set, procedure_ids: set) -> tuple[list[str], list[str]]:
+    """Rules for topology.json, coding.json, actuators.json and resets.json. Absent files are fine."""
+    errors: list[str] = []
+    warnings: list[str] = []
+    capabilities = set(manifest.get("capabilities", []) or [])
+    for name in model.EXTENDED_JSON:
+        if content.get(name) is not None and not isinstance(content.get(name), list):
+            errors.append(f"{name} must be a JSON array")
+    if errors:
+        return errors, warnings
+
+    file = "topology.json"
+    seen: set[str] = set()
+    for net in content.get(file) or []:
+        nid = _check_id(file, "network", net.get("id"), seen, errors)
+        what = f"network '{nid}'"
+        _check_common(file, what, net, errors, name_required=False)
+        if net.get("kind") is not None and net.get("kind") not in model.NETWORK_KINDS:
+            errors.append(f"{file}: {what} has unknown kind '{net.get('kind')}'")
+        if net.get("bitrate") is not None and (not _is_int(net["bitrate"]) or net["bitrate"] <= 0):
+            errors.append(f"{file}: {what} bitrate must be positive")
+        if not _opt_int(net.get("functional_request_id"), 0, MAX_CAN_ID):
+            errors.append(f"{file}: {what} functional_request_id is out of range")
+        if net.get("gateway_ecu_id") is not None and net["gateway_ecu_id"] not in ecu_ids:
+            errors.append(f"{file}: {what} gateway_ecu_id '{net['gateway_ecu_id']}' is not in ecus.json")
+        nodes: set[str] = set()
+        for node in net.get("nodes", []) or []:
+            eid = node.get("ecu_id")
+            if eid not in ecu_ids:
+                errors.append(f"{file}: {what} node references unknown ECU id '{eid}'")
+            elif eid in nodes:
+                errors.append(f"{file}: {what} lists ECU '{eid}' twice")
+            nodes.add(eid)
+            if not _opt_int(node.get("request_id"), 0, MAX_CAN_ID) or not _opt_int(node.get("response_id"), 0, MAX_CAN_ID):
+                errors.append(f"{file}: {what} node '{eid}' CAN ids must be 0..0x1FFFFFFF")
+            if not _opt_int(node.get("diag_address"), 0, 0xFFFF):
+                errors.append(f"{file}: {what} node '{eid}' diag_address must be 0..0xFFFF")
+            if node.get("confidence") is not None and node["confidence"] not in model.CONFIDENCE_VALUES:
+                errors.append(f"{file}: {what} node '{eid}' has unknown confidence '{node['confidence']}'")
+
+    file = "coding.json"
+    seen = set()
+    doc_only = 0
+    for rec in content.get(file) or []:
+        cid = _check_id(file, "coding", rec.get("id"), seen, errors)
+        what = f"coding '{cid}'"
+        _check_ecu(file, what, rec.get("ecu_id"), ecu_ids, True, errors)
+        _check_common(file, what, rec, errors)
+        if rec.get("kind", "long_coding") not in model.CODING_KINDS:
+            errors.append(f"{file}: {what} has unknown kind '{rec.get('kind')}'")
+        _check_ident(file, what, "did", rec.get("did"), errors)
+        if not _opt_int(rec.get("adaptation_channel"), 0, 0xFFFF):
+            errors.append(f"{file}: {what} adaptation_channel must be 0..0xFFFF")
+        length = rec.get("length_bytes")
+        if not _opt_int(length, 1, 4096):
+            errors.append(f"{file}: {what} length_bytes must be 1..4096")
+            length = None
+        _check_write_gate(file, what, rec, capabilities, errors)
+        fields = rec.get("fields", []) or []
+        for fld in fields:
+            fname = fld.get("name")
+            if not isinstance(fname, str) or not fname.strip():
+                errors.append(f"{file}: {what} has a field without a name")
+                continue
+            bi, bo, bl = fld.get("byte_index", 0), fld.get("bit_offset", 0), fld.get("bit_length", 1)
+            if not (_is_int(bi) and bi >= 0 and _is_int(bo) and 0 <= bo <= 7 and _is_int(bl) and 1 <= bl <= 32):
+                errors.append(f"{file}: {what} field '{fname}' needs byte_index >= 0, bit_offset 0-7 and bit_length 1-32")
+            elif length is not None and bi * 8 + bo + bl > length * 8:
+                errors.append(f"{file}: {what} field '{fname}' lies outside the {length}-byte value")
+        if rec.get("did") is None or not fields:
+            doc_only += 1
+    if doc_only:
+        warnings.append(f"{file}: {doc_only} coding definition(s) have no DID or no fields yet and are documentation only")
+
+    file = "actuators.json"
+    seen = set()
+    doc_only = 0
+    for rec in content.get(file) or []:
+        aid = _check_id(file, "actuator test", rec.get("id"), seen, errors)
+        what = f"actuator test '{aid}'"
+        _check_ecu(file, what, rec.get("ecu_id"), ecu_ids, True, errors)
+        _check_common(file, what, rec, errors)
+        _check_ident(file, what, "did", rec.get("did"), errors)
+        _check_ident(file, what, "routine_id", rec.get("routine_id"), errors)
+        method = rec.get("method", "io_control")
+        if method == "io_control":
+            if rec.get("routine_id") is not None:
+                errors.append(f"{file}: {what} uses io_control and must not set routine_id")
+            doc_only += rec.get("did") is None
+        elif method == "routine":
+            if rec.get("did") is not None:
+                errors.append(f"{file}: {what} uses routine and must not set did")
+            doc_only += rec.get("routine_id") is None
+        else:
+            errors.append(f"{file}: {what} has unknown method '{method}' (expected io_control or routine)")
+        for option in rec.get("control_options", []) or []:
+            if option not in model.ACTUATOR_CONTROL_OPTIONS:
+                errors.append(f"{file}: {what} has unknown control option '{option}'")
+        for param in rec.get("parameters", []) or []:
+            if param.get("type") not in _PARAMETER_TYPES:
+                errors.append(f"{file}: {what} parameter '{param.get('name')}' has unknown type '{param.get('type')}'")
+            elif param.get("type") == "enum" and not param.get("choices"):
+                errors.append(f"{file}: {what} enum parameter '{param.get('name')}' has no choices")
+        mds = rec.get("max_duration_seconds")
+        if mds is not None and (not _is_int(mds) or mds <= 0):
+            errors.append(f"{file}: {what} max_duration_seconds must be positive")
+        _check_write_gate(file, what, rec, capabilities, errors)
+    if doc_only:
+        warnings.append(f"{file}: {doc_only} actuator test(s) have no DID/routine id yet and are documentation only")
+
+    file = "resets.json"
+    seen = set()
+    doc_only = 0
+    for rec in content.get(file) or []:
+        rid = _check_id(file, "reset", rec.get("id"), seen, errors)
+        what = f"reset '{rid}'"
+        method = rec.get("method", "procedure")
+        _check_ecu(file, what, rec.get("ecu_id"), ecu_ids, method in ("ecu_reset", "routine", "did_write"), errors)
+        _check_common(file, what, rec, errors)
+        if rec.get("purpose", "other") not in model.RESET_PURPOSES:
+            errors.append(f"{file}: {what} has unknown purpose '{rec.get('purpose')}'")
+        _check_ident(file, what, "routine_id", rec.get("routine_id"), errors)
+        _check_ident(file, what, "did", rec.get("did"), errors)
+        if not _opt_int(rec.get("reset_type"), 0, 0x7F):
+            errors.append(f"{file}: {what} reset_type must be 0x00..0x7F")
+        data_hex = rec.get("data_hex")
+        if data_hex is not None and (not isinstance(data_hex, str) or not _HEX_BYTES.match(data_hex)):
+            errors.append(f'{file}: {what} data_hex must be hex byte pairs, e.g. "01 A0"')
+        proc = rec.get("procedure_id")
+        if proc is not None and proc not in procedure_ids:
+            errors.append(f"{file}: {what} procedure_id '{proc}' has no procedures/{proc}.json")
+        known = {
+            "ecu_reset": rec.get("reset_type") is not None,
+            "routine": rec.get("routine_id") is not None,
+            "did_write": rec.get("did") is not None and data_hex is not None,
+            "procedure": proc is not None,
+        }
+        if method not in model.RESET_METHODS:
+            errors.append(f"{file}: {what} has unknown method '{method}'")
+        elif not known[method]:
+            doc_only += 1
+        _check_write_gate(file, what, rec, capabilities, errors)
+    if doc_only:
+        warnings.append(f"{file}: {doc_only} reset(s) do not have the identifier their method needs yet "
+                        "and are documentation only")
     return errors, warnings

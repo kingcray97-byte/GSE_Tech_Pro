@@ -9,6 +9,10 @@ from __future__ import annotations
 import re
 
 SCHEMA_FORMAT_VERSION = 1
+# Format 2 (ADR-015 section 11) adds the optional automotive sections in EXTENDED_JSON. A package that carries
+# any of them must declare format_version 2; a package without them stays format 1 (byte-identical output).
+EXTENDED_FORMAT_VERSION = 2
+FORMAT_VERSIONS = (1, 2)
 
 # Engine-API range the generated packages are authored against (ADR-015 section 2). Widen when the
 # compiled engine's API version moves; packages must not claim a range the engine does not implement.
@@ -33,6 +37,8 @@ KNOWN_CAPABILITIES = (
     "write_data",
     "actuator_test",
     "procedures",
+    "ecu_coding",
+    "reset_services",
 )
 
 # UDS service ids the engine classifies (UdsPolicy, ADR-015 section 5).
@@ -65,6 +71,39 @@ MANIFEST_NAME = "manifest.json"
 TOP_LEVEL_JSON = ("ecus.json", "dtcs.json", "pids.json", "services.json", "vehicles.json")
 PROCEDURE_DIR = "procedures/"
 STRINGS_DIR = "strings/"
+# Optional format-2 sections (ADR-015 section 11). Mirrors OemPackageLayout.ExtendedFiles.
+EXTENDED_JSON = ("topology.json", "coding.json", "actuators.json", "resets.json")
+
+# Allowed values in the format-2 sections. Mirrors OemExtendedContracts.cs (OemConfidence, OemNetworkKinds,
+# OemCodingKinds, OemActuatorKinds, OemResetKinds). Keep in sync.
+CONFIDENCE_VALUES = ("source", "derived", "observed", "unverified")
+NETWORK_KINDS = ("can", "can_fd", "lin", "k_line", "j1850", "j1708", "flexray", "most", "ethernet", "other")
+CODING_KINDS = ("long_coding", "short_coding", "adaptation", "did_write")
+ACTUATOR_METHODS = ("io_control", "routine")
+ACTUATOR_CONTROL_OPTIONS = (
+    "return_control_to_ecu", "reset_to_default", "freeze_current_state", "short_term_adjustment",
+    "start_routine", "stop_routine", "request_results",
+)
+RESET_PURPOSES = ("ecu_reset", "service_interval", "adaptation_reset", "relearn", "battery_registration",
+                  "regeneration", "calibration", "other")
+RESET_METHODS = ("ecu_reset", "routine", "did_write", "procedure")
+# Default capability each write-capable section asks for.
+SECTION_CAPABILITY = {"coding.json": "ecu_coding", "actuators.json": "actuator_test", "resets.json": "reset_services"}
+
+# OEM transport/protocol tokens seen in automotive extractions -> ProtocolType wire name. The raw token is
+# kept in topology.json (network ``transport``) and in the record's ``source``; it is never put in a
+# ProtocolType field, which the loader would refuse. Tokens are matched case-insensitively.
+PROTOCOL_ALIASES = {
+    "j1939": "j1939", "j1708": "j1708", "obd2": "obd2", "obdii": "obd2", "uds": "uds", "manufacturer": "manufacturer",
+    "iso14229": "uds", "iso15765": "uds", "uds_can": "uds",
+    "gm_uds_29": "uds", "ford_uds_can": "uds", "odis_uds_can": "uds", "vcp_uds_can": "uds",
+    "gmlan": "manufacturer", "gmlan_11": "manufacturer", "class2": "manufacturer", "kwp2000": "manufacturer",
+    "fiat": "manufacturer",
+}
+# Region aliases. "global" in an automotive extraction means every light-duty region; it never includes
+# heavy_duty, so automotive packages stay out of the HD selector.
+REGION_ALIASES = {"global": ("domestic", "asian", "european")}
+
 # Developer-side files that may sit next to a source tree but never go into a package.
 NON_PACKAGE_FILES = ("COVERAGE.md", "README.md", "import_report.json")
 

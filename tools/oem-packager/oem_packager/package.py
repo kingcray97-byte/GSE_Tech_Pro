@@ -59,7 +59,7 @@ def sha256_hex(data: bytes) -> str:
 
 def is_allowed_name(name: str) -> bool:
     """True for names the loader accepts in a package (the layout in ADR-015 section 1)."""
-    if name == model.MANIFEST_NAME or name in model.TOP_LEVEL_JSON:
+    if name == model.MANIFEST_NAME or name in model.TOP_LEVEL_JSON or name in model.EXTENDED_JSON:
         return True
     parts = name.split("/")
     if len(parts) == 2 and parts[0] == "procedures" and parts[1].endswith(".json"):
@@ -260,6 +260,8 @@ def read_dir_entries(path: Path) -> tuple[dict[str, bytes], list[str]]:
         rel = item.relative_to(path).as_posix()
         if rel in model.NON_PACKAGE_FILES:
             continue
+        if "/" not in rel and rel.endswith(".gseoem"):
+            continue  # the built package that sits next to its source tree (build skips it too)
         problem = name_problem(rel)
         if problem:
             problems.append(problem)
@@ -330,6 +332,10 @@ def validate_path(path: Path) -> ValidationReport:
         "services": len(content.get("services.json", []) or []),
         "vehicles": len(content.get("vehicles.json", []) or []),
         "procedures": len([k for k in content if k.startswith(model.PROCEDURE_DIR)]),
+        "networks": len(content.get("topology.json", []) or []),
+        "codings": len(content.get("coding.json", []) or []),
+        "actuators": len(content.get("actuators.json", []) or []),
+        "resets": len(content.get("resets.json", []) or []),
         "files": len(package_files),
     }
     return report
