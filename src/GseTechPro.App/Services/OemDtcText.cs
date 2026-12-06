@@ -31,9 +31,16 @@ public static class OemDtcText
     /// <summary>Shown (quietly) next to a DTC when the active package has no description for it.</summary>
     public const string NoDescriptionNote = "no description in package";
 
+    /// <summary>Added to the citation when another matching package words the code differently (module-dependent).</summary>
+    public const string DifferentWordingNote = "worded differently in";
+
     /// <summary>"Allison … v1.2.0 (DTC only)".</summary>
     public static string PackageTag(OemPackageSession session) =>
         $"{session.PackageName} v{session.Version} ({session.TierBadge})";
+
+    /// <summary>The tag, plus "+ N more" when companion packages also match the vehicle.</summary>
+    public static string SessionLabel(OemPackageSession session) =>
+        session.Companions.Count == 0 ? PackageTag(session) : $"{PackageTag(session)} + {session.Companions.Count} more";
 
     /// <summary>Returns null when there is no active package session.</summary>
     public static OemDtcTextResult? Resolve(OemPackageSession? session, string? code)
@@ -42,8 +49,9 @@ public static class OemDtcText
             return null;
 
         var tag = PackageTag(session);
-        var dtc = string.IsNullOrWhiteSpace(code) ? null : session.LookupDtc(code);
-        if (dtc is null || string.IsNullOrWhiteSpace(dtc.Description))
+        var match = string.IsNullOrWhiteSpace(code) ? null : session.FindDtc(code);
+        var dtc = match?.Dtc;
+        if (match is null || dtc is null || string.IsNullOrWhiteSpace(dtc.Description))
         {
             return new OemDtcTextResult
             {
@@ -53,13 +61,18 @@ public static class OemDtcText
             };
         }
 
+        var sourceTag = PackageTag(match.Source);
+        var citation = string.IsNullOrWhiteSpace(dtc.Source) ? sourceTag : $"{sourceTag} — {dtc.Source!.Trim()}";
+        if (match.DifferingPackages.Count > 0)
+            citation += $" · {DifferentWordingNote}: {string.Join(", ", match.DifferingPackages)}";
+
         return new OemDtcTextResult
         {
             HasPackageText = true,
             Description = dtc.Description!.Trim(),
             System = string.IsNullOrWhiteSpace(dtc.System) ? null : dtc.System!.Trim(),
             Severity = string.IsNullOrWhiteSpace(dtc.Severity) ? null : dtc.Severity!.Trim(),
-            Citation = string.IsNullOrWhiteSpace(dtc.Source) ? tag : $"{tag} — {dtc.Source!.Trim()}",
+            Citation = citation,
         };
     }
 }

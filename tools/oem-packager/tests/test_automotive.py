@@ -317,3 +317,70 @@ def test_parity_fixture_is_current(tmp_path):
         shutil.copyfile(fresh, PARITY_FIXTURE)
     assert PARITY_FIXTURE.is_file(), "run with GSE_REGEN_PARITY=1 to create the fixture"
     assert PARITY_FIXTURE.read_bytes() == fresh.read_bytes(), "fixture is stale: rerun with GSE_REGEN_PARITY=1"
+
+
+# ------------------------------------------------------------------------------------- make, combine
+
+
+def test_normalize_make_and_priority(tmp_path):
+    src = _extraction_tree(tmp_path / "src")
+    report = automotive.normalize_tree(src, tmp_path / "out", makes=["FakeBrandA", " FakeBrandB "], priority=20)
+    assert report["errors"] == []
+    man = json.loads((tmp_path / "out" / "manifest.json").read_text(encoding="utf-8"))
+    assert man["match"]["makes"] == ["FakeBrandA", "FakeBrandB"]
+    assert man["priority"] == 20
+    with pytest.raises(PackageError, match="--make"):
+        automotive.normalize_tree(src, tmp_path / "o2", makes=["  "])
+
+
+def _valid(root: Path, pkg_id: str, dtcs: list[dict], pids: list[dict] | None = None, ecus: list[dict] | None = None):
+    tree = valid_tree(root, id=pkg_id)
+    write_json(tree / "dtcs.json", dtcs)
+    if pids is not None:
+        write_json(tree / "pids.json", pids)
+    if ecus is not None:
+        write_json(tree / "ecus.json", ecus)
+    return tree
+
+
+def test_combine_merges_and_leaves_disagreement_null(tmp_path):
+    from .helpers import dtc
+    a = _valid(tmp_path / "a", "fake.a", [dtc("P0001", "Fake text A", numeric_code="1"), dtc("P0002", None)],
+               pids=[pid("p1", name="Fake speed")])
+    b = _valid(tmp_path / "b", "fake.b", [dtc("p0001", "Fake text B", numeric_code="1"), dtc("P0002", "Fake filled"),
+                                          dtc("B0003", "Fake body")],
+               pids=[pid("p1", name="Fake other name")], ecus=[ecu(id="BCM", name="Fake BCM")])
+    report = automotive.combine_trees([a, b], tmp_path / "out", package_id="fake.combined", name="Fake combined",
+                                      version="0.1.0", makes=["FakeMake"])
+    assert report["errors"] == [], report["errors"]
+    out = tmp_path / "out"
+    dtcs = {d["display_code"].upper(): d for d in json.loads((out / "dtcs.json").read_text(encoding="utf-8"))}
+    assert set(dtcs) == {"P0001", "P0002", "B0003"}
+    assert dtcs["P0001"]["description"] is None and dtcs["P0001"]["numeric_code"] == "1"
+    assert dtcs["P0002"]["description"] == "Fake filled"
+    assert any("P0001" in c and "left null" in c for c in report["conflicts"])
+    pids = json.loads((out / "pids.json").read_text(encoding="utf-8"))
+    assert len(pids) == 2 and {p["name"] for p in pids} == {"Fake speed", "Fake other name"}
+    ecus = {e["id"] for e in json.loads((out / "ecus.json").read_text(encoding="utf-8"))}
+    assert ecus == {"TCM", "BCM"}
+    man = json.loads((out / "manifest.json").read_text(encoding="utf-8"))
+    assert man["match"]["makes"] == ["FakeMake"] and man["format_version"] == 1
+    build_package(out, tmp_path / "x.gseoem")
+    assert validate_path(tmp_path / "x.gseoem").ok
+
+
+def test_combine_carries_sections_and_refuses_invalid_input(tmp_path):
+    from .helpers import dtc
+    a = _valid(tmp_path / "a", "fake.a", [dtc("P0001")])
+    automotive.import_extended(EXAMPLE_STAGING, a, add_missing_ecus=True)
+    b = _valid(tmp_path / "b", "fake.b", [dtc("P0002")])
+    report = automotive.combine_trees([a, b], tmp_path / "out", package_id="fake.c", name="C", version="0.1.0")
+    assert report["errors"] == []
+    man = json.loads((tmp_path / "out" / "manifest.json").read_text(encoding="utf-8"))
+    assert man["format_version"] == 2 and "ecu_coding" in man["capabilities"]
+
+    bad = _extraction_tree(tmp_path / "bad")
+    with pytest.raises(PackageError, match="run normalize first"):
+        automotive.combine_trees([a, bad], tmp_path / "o2", package_id="x", name="x", version="0.1.0")
+    with pytest.raises(PackageError, match="at least two"):
+        automotive.combine_trees([a], tmp_path / "o3", package_id="x", name="x", version="0.1.0")

@@ -201,11 +201,14 @@ def _map_protocol(token, protocol_map: dict[str, str]):
 
 def normalize_tree(src: Path, out: Path, *, regions: list[str] | None = None,
                    protocol_map: dict[str, str] | None = None, package_id: str | None = None,
-                   version: str | None = None, transport_topology: bool = True) -> dict:
+                   version: str | None = None, transport_topology: bool = True,
+                   makes: list[str] | None = None, priority: int | None = None) -> dict:
     """Write a loader-valid copy of the source tree ``src`` to ``out`` and return a report.
 
     ``regions`` replaces the manifest regions (and every vehicle entry's region when exactly one is given).
     ``protocol_map`` adds ``TOKEN -> protocol`` mappings on top of :data:`model.PROTOCOL_ALIASES`.
+    ``makes`` replaces ``match.makes`` (the app compares the vehicle's make exactly, so a group name such as
+    ``GM`` or a tool name never matches a vehicle). ``priority`` replaces the manifest priority.
     Raises :class:`PackageError` when a token or region cannot be mapped; nothing is written then.
     """
     if src.resolve() == out.resolve():
@@ -255,6 +258,14 @@ def normalize_tree(src: Path, out: Path, *, regions: list[str] | None = None,
             veh["region"] = regions[0]
         elif veh.get("region") not in model.REGIONS:
             unmapped[f"vehicles[{index}].region '{veh.get('region')}'"] = "pass exactly one --region"
+
+    if makes is not None:
+        cleaned = [m.strip() for m in makes if m and m.strip()]
+        if not cleaned:
+            raise PackageError("--make needs a non-empty make name")
+        if match.get("makes") != cleaned:
+            changes.append(f"match.makes {match.get('makes')} -> {cleaned} (--make)")
+        match["makes"] = cleaned
 
     # Protocols ------------------------------------------------------------------------------------
     transports: dict[str, list[str]] = {}  # raw token -> ECU ids that carried it
@@ -372,6 +383,8 @@ def normalize_tree(src: Path, out: Path, *, regions: list[str] | None = None,
     manifest.setdefault("engine_api_min", model.ENGINE_API_MIN)
     manifest.setdefault("engine_api_max", model.ENGINE_API_MAX)
     manifest.setdefault("priority", 10)
+    if priority is not None:
+        manifest["priority"] = priority
     if package_id:
         manifest["id"] = package_id
     if version:
@@ -758,3 +771,193 @@ def import_topology(fmt: str, path: Path, into: Path, *, add_missing_ecus: bool 
     return {"kind": "import-topology", "format": fmt, "input": str(path), "into": str(into),
             "networks": len(networks), "nodes": sum(len(n["nodes"]) for n in networks),
             "summary": summary, "errors": errors, "warnings": warnings}
+
+
+# ------------------------------------------------------------------------------------------------ combine
+
+
+def _join_source(a, b):
+    if not b or (a and b in a):
+        return a
+    return f"{a} || {b}" if a else b
+
+
+def combine_trees(srcs: list[Path], out: Path, *, package_id: str, name: str, version: str,
+                  makes: list[str] | None = None, priority: int | None = None) -> dict:
+    """Merge loader-valid source trees of one make into one tree (for example Ford ODX + Ford IDS).
+
+    DTCs are keyed by display code (case-insensitive). The first non-empty description is kept; two different
+    descriptions, or two different numeric codes, are left null and listed in ``import_report.json`` (the
+    packager never picks one wording over another). ECUs, services and format-2 records are keyed by id: the
+    first is kept and a differing duplicate is reported. A PID id reused with a different name gets a
+    source-scoped id. Nothing is written when an input is missing or not valid.
+    """
+    if len(srcs) < 2:
+        raise PackageError("combine needs at least two --src trees")
+    if any(src.resolve() == out.resolve() for src in srcs):
+        raise PackageError("--out must differ from every --src (inputs are read in place)")
+    trees = []
+    for src in srcs:
+        _manifest, _content, errors, _warnings = check_source(src)
+        if errors:
+            raise PackageError(f"'{src}' is not a valid source tree (run normalize first):\n  " + "\n  ".join(errors[:10]))
+        tree = source.load_tree(src)
+        tree["path"] = src
+        trees.append(tree)
+
+    conflicts: list[str] = []
+    dtc_by: dict[str, dict] = {}
+    text_conflict: set[str] = set()
+    numeric_conflict: set[str] = set()
+    ecu_by: dict[str, dict] = {}
+    pid_by: dict[str, dict] = {}
+    svc_by: dict[str, dict] = {}
+    vehicles: list[dict] = []
+    sections: dict[str, dict] = {n: {} for n in model.EXTENDED_JSON}
+    procedures: dict[str, bytes] = {}
+    m_makes: list[str] = []
+    m_regions: list[str] = []
+    m_protocols: list[str] = []
+    caps: list[str] = []
+    sources: list[str] = []
+    year_min = year_max = None
+    year_set = False
+
+    def add_unique(target, values):
+        for v in values or []:
+            if v not in target:
+                target.append(v)
+
+    for tree in trees:
+        man = tree["manifest"]
+        label = man.get("id")
+        match = man.get("match") or {}
+        add_unique(m_makes, match.get("makes"))
+        add_unique(m_regions, match.get("regions"))
+        add_unique(m_protocols, match.get("protocols"))
+        add_unique(caps, man.get("capabilities"))
+        if man.get("source"):
+            sources.append(f"{label}: {man['source']}")
+        # Year bounds: the union of ranges; an open bound on any input keeps it open.
+        lo, hi = match.get("year_min"), match.get("year_max")
+        if not year_set:
+            year_min, year_max, year_set = lo, hi, True
+        else:
+            year_min = None if lo is None or year_min is None else min(year_min, lo)
+            year_max = None if hi is None or year_max is None else max(year_max, hi)
+
+        for dtc in tree["dtcs"]:
+            key = dtc["display_code"].upper()
+            kept = dtc_by.get(key)
+            if kept is None:
+                dtc_by[key] = dict(dtc)
+                continue
+            new_text, old_text = dtc.get("description"), kept.get("description")
+            if new_text and old_text and new_text.strip() != old_text.strip():
+                text_conflict.add(key)
+                conflicts.append(f"dtcs.json {kept['display_code']}: '{old_text}' vs '{new_text}' ({label}); left null")
+            elif new_text and not old_text and key not in text_conflict:
+                kept["description"] = new_text
+            new_num, old_num = dtc.get("numeric_code"), kept.get("numeric_code")
+            if new_num is not None and old_num is not None and new_num != old_num:
+                numeric_conflict.add(key)
+            elif new_num is not None and old_num is None and key not in numeric_conflict:
+                kept["numeric_code"] = new_num
+            for field in ("system", "severity", "spn", "fmi", "protocol"):
+                if kept.get(field) is None and dtc.get(field) is not None:
+                    kept[field] = dtc[field]
+            kept["source"] = _join_source(kept.get("source"), dtc.get("source"))
+
+        for ecu in tree["ecus"]:
+            kept = ecu_by.setdefault(ecu["id"], ecu)
+            if kept is not ecu and kept != ecu:
+                conflicts.append(f"ecus.json '{ecu['id']}' differs in {label}; the first is kept")
+        for pid in tree["pids"]:
+            kept = pid_by.get(pid["id"])
+            if kept is None:
+                pid_by[pid["id"]] = dict(pid)
+            elif kept.get("name") == pid.get("name"):
+                kept["source"] = _join_source(kept.get("source"), pid.get("source"))
+            else:
+                new_id = fix_id(f"{pid['id'][:40]}_{label}")
+                if new_id in pid_by:
+                    new_id = fix_id(f"{pid['id']} {label} {pid.get('name')}")
+                pid_by[new_id] = dict(pid, id=new_id, source=_join_source(pid.get("source"), f"raw id '{pid['id']}' in {label}"))
+                conflicts.append(f"pids.json '{pid['id']}' has another name in {label}; kept as '{new_id}'")
+        for svc in tree["services"]:
+            kept = svc_by.setdefault(svc["id"], svc)
+            if kept is not svc and kept != svc:
+                conflicts.append(f"services.json '{svc['id']}' differs in {label}; the first is kept")
+        for veh in tree["vehicles"]:
+            if veh not in vehicles:
+                vehicles.append(veh)
+        for name in model.EXTENDED_JSON:
+            for rec in tree.get(name) or []:
+                kept = sections[name].setdefault(rec["id"], rec)
+                if kept is not rec and kept != rec:
+                    conflicts.append(f"{name} '{rec['id']}' differs in {label}; the first is kept")
+        proc_dir = tree["path"] / "procedures"
+        if proc_dir.is_dir():
+            for f in sorted(proc_dir.glob("*.json")):
+                data = f.read_bytes()
+                if f.name in procedures and procedures[f.name] != data:
+                    conflicts.append(f"procedures/{f.name} differs in {label}; the first is kept")
+                procedures.setdefault(f.name, data)
+
+    for key in text_conflict:
+        dtc_by[key]["description"] = None
+    for key in numeric_conflict:
+        dtc_by[key]["numeric_code"] = None
+        conflicts.append(f"dtcs.json {dtc_by[key]['display_code']}: numeric codes disagree; left null")
+
+    dtcs = [dtc_by[k] for k in sorted(dtc_by)]
+    ecus = [ecu_by[k] for k in sorted(ecu_by)]
+    pids = [pid_by[k] for k in sorted(pid_by)]
+    services = [svc_by[k] for k in sorted(svc_by)]
+    section_lists = {n: [recs[k] for k in sorted(recs)] for n, recs in sections.items() if recs}
+
+    tier = source.compute_tier(pids, ecus)
+    if tier == 2 and (services or procedures):
+        tier = 3
+    tier = min([tier] + [t["manifest"].get("tier", 0) for t in trees])
+    manifest = {
+        "format_version": model.SCHEMA_FORMAT_VERSION,
+        "id": package_id,
+        "name": name,
+        "version": version,
+        "engine_api_min": model.ENGINE_API_MIN,
+        "engine_api_max": model.ENGINE_API_MAX,
+        "tier": tier,
+        "match": {"makes": [m.strip() for m in makes] if makes else m_makes, "year_min": year_min,
+                  "year_max": year_max, "regions": m_regions, "protocols": m_protocols, "ecu_ids": []},
+        "priority": priority if priority is not None else max(t["manifest"].get("priority", 0) for t in trees),
+        "capabilities": caps,
+        "files": [],
+        "source": "Combined by oem-packager from: " + " | ".join(sources),
+        "coverage_note": (f"Tier {tier}. Combined from {len(trees)} source trees "
+                          f"({', '.join(str(t['manifest'].get('id')) for t in trees)}); "
+                          f"{len(text_conflict)} DTC descriptions left null where the sources disagree."),
+    }
+    source.apply_extended_manifest(manifest, section_lists)
+
+    if out.exists():
+        shutil.rmtree(out)
+    source.write_tree(out, manifest=manifest, ecus=ecus, dtcs=dtcs, pids=pids, services=services,
+                      vehicles=vehicles, extended=section_lists)
+    if procedures:
+        (out / "procedures").mkdir()
+        for fname, data in procedures.items():
+            (out / "procedures" / fname).write_bytes(data)
+    errors, warnings = _check(out)
+    report = {
+        "kind": "combine",
+        "package_id": package_id,
+        "inputs": [str(t["path"]) for t in trees],
+        "counts": {"dtcs": len(dtcs), "dtc_text_conflicts": len(text_conflict), "ecus": len(ecus),
+                   "pids": len(pids), "services": len(services)},
+        "conflicts": conflicts,
+        "errors": errors,
+        "warnings": warnings,
+    }
+    (out / "import_report.json").write_bytes(json_bytes(report))
+    return report

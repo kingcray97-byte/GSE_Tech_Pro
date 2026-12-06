@@ -15,7 +15,8 @@ python scripts/inventory_coverage.py [--coverage-dir <dir>] [--out <file.csv>]  
 python -m oem_packager merge --src <dir> [--src <dir> ...] --id <id> --name <name> --version <semver> --out <dir>
 python -m oem_packager build --src <dir> --out <file.gseoem>
 python -m oem_packager validate <file.gseoem | dir> [--json]
-python -m oem_packager normalize --src <tree> --out <dir> [--region <r> ...] [--protocol-map TOKEN=PROTOCOL ...] [--id <id>] [--version <semver>] [--no-transport-topology]
+python -m oem_packager normalize --src <tree> --out <dir> [--region <r> ...] [--make <make> ...] [--priority <n>] [--protocol-map TOKEN=PROTOCOL ...] [--id <id>] [--version <semver>] [--no-transport-topology]
+python -m oem_packager combine --src <tree> --src <tree> [...] --out <dir> --id <id> --name <name> --version <semver> [--make <make> ...] [--priority <n>]
 python -m oem_packager import-extended --staging <dir> --into <tree> [--add-missing-ecus]
 python -m oem_packager import-topology --format ford-ids-ecus|vw-can-topology --csv <file> --into <tree> [--platform <p> ...] [--confidence <c>] [--add-missing-ecus]
 python -m oem_packager generate-families [--families data/oem-packages/families.json] [--coverage-root <dir>] [--only <id>[,<id>...]] [--out-root data/oem-packages] [--json]
@@ -39,6 +40,17 @@ record needs a safety warning ref. An entry whose bus identifier is unknown is k
   valid, otherwise cleaned + SHA-1 suffix) with the raw id in `source`, and every reference is rewritten. Unknown
   tokens or regions stop the command before anything is written; map them with `--protocol-map` / `--region`.
   The input is read in place; `--out` is replaced.
+- **Makes must be real vehicle makes.** The app compares the vehicle's make exactly (case-insensitive), so a group
+  name (`GM`) or a tool name (`AutoEnginuity`) matches no vehicle. Use `normalize --make` (repeatable) to set the
+  brand names the VIN decoder produces (for example `Chevrolet`, `GMC`, `Buick`, `Cadillac`).
+- **Several packages per make are fine.** The app uses every installed package that matches a vehicle: the first in
+  resolution order (priority, version, id) leads and supplies ECUs, PIDs and services; the others fill DTC text the
+  lead lacks. Where packages word a code differently, the DTC row cites the package used and names the others, so
+  module-dependent text is never hidden. Set `--priority` to choose the lead.
+- `combine` merges loader-valid trees into one (DTCs by display code; two different descriptions or numeric codes
+  are left null and listed in `import_report.json`; differing ECUs/services/sections keep the first and are
+  reported; a PID id reused with another name gets a source-scoped id). Use it only when one package must replace
+  several. Do not reuse an id the app already ships (`data/oem-packages/`): installing it would replace that package.
 - `import-extended` reads the CSV staging layout in `templates/extended/` (see `_example/`, fake data). List cells
   use `|`; numbers are decimal or `0x` hex; empty cells stay null. Rows upsert by id. `--add-missing-ecus` adds an
   ECU with null addressing for each referenced id that `ecus.json` lacks.
@@ -51,7 +63,9 @@ record needs a safety warning ref. An entry whose bus identifier is unknown is k
 
 Measured 2026-12-06 on the CarOEM extraction trees (internal reference only, never committed): none of the 18 trees
 validated before; after `normalize` (plus `import-topology` for Ford IDS and VCP6) all 18 build and open in
-`OemPackageLoader`.
+`OemPackageLoader`. With real makes set, a Chevrolet profile uses 12 packages (a GDS 2 package leads
+at `--priority 30`, legacy GDS 2 sets at 20, `gm` at 10 as the last fallback; about 0.25 s and 37 MB to load), a Ford uses `ford-ids` + `ford`, a Volkswagen `odis-vw` +
+`vcp6`. `CarOEM/build_gse_packages.py` reruns the whole conversion.
 
 To fill gaps from bus captures (scan tool + SavvyCAN), start from `templates/savvycan/` (input layout for a future
 `import-savvycan` command; see its README).

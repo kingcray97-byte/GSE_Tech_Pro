@@ -99,6 +99,19 @@ def build_parser() -> argparse.ArgumentParser:
     nrm.add_argument("--version", default=None, type=_semver, help="new package SemVer (default: keep)")
     nrm.add_argument("--no-transport-topology", action="store_true",
                      help="do not record source transport tokens as topology.json networks")
+    nrm.add_argument("--make", action="append", default=None,
+                     help="vehicle make(s) to match, replacing the input's (repeatable; the app compares makes exactly)")
+    nrm.add_argument("--priority", type=int, default=None, help="new manifest priority (default: keep)")
+
+    cmb = sub.add_parser("combine", help="combine loader-valid source trees of one make into one tree")
+    cmb.add_argument("--src", type=Path, action="append", required=True, help="source tree (repeatable, 2 or more)")
+    cmb.add_argument("--out", type=Path, required=True, help="output source-tree folder (replaced)")
+    cmb.add_argument("--id", required=True, help="package id")
+    cmb.add_argument("--name", required=True, help="display name")
+    cmb.add_argument("--version", required=True, type=_semver, help="package SemVer")
+    cmb.add_argument("--make", action="append", default=None,
+                     help="make(s) to match (repeatable; default: the union of the inputs' makes)")
+    cmb.add_argument("--priority", type=int, default=None, help="priority (default: the highest input priority)")
 
     ext = sub.add_parser("import-extended",
                          help="add topology / coding / bi-directional control / reset rows from CSV staging files")
@@ -239,12 +252,24 @@ def main(argv: list[str] | None = None) -> int:
                 pmap[token.strip()] = proto.strip()
             report = automotive.normalize_tree(
                 args.src, args.out, regions=args.region, protocol_map=pmap, package_id=args.id,
-                version=args.version, transport_topology=not args.no_transport_topology)
+                version=args.version, transport_topology=not args.no_transport_topology,
+                makes=args.make, priority=args.priority)
             print(f"normalized {args.src} -> {args.out} (format {report['format_version']})")
             for change in report["changes"][:40]:
                 print(f"  {change}")
             if len(report["changes"]) > 40:
                 print(f"  ... {len(report['changes']) - 40} more in import_report.json")
+            return _print_section_result(report)
+
+        if args.command == "combine":
+            report = automotive.combine_trees(
+                args.src, args.out, package_id=args.id, name=args.name, version=args.version, makes=args.make,
+                priority=args.priority)
+            c = report["counts"]
+            print(f"combined {len(args.src)} trees -> {args.out}")
+            print(f"  DTCs {c['dtcs']} ({c['dtc_text_conflicts']} descriptions left null where sources disagree); "
+                  f"ECUs {c['ecus']}; PIDs {c['pids']}; services {c['services']}; "
+                  f"conflicts listed in import_report.json: {len(report['conflicts'])}")
             return _print_section_result(report)
 
         if args.command == "import-extended":

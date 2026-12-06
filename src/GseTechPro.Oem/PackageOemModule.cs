@@ -45,10 +45,55 @@ public sealed record OemPackageSession
     /// </summary>
     public bool? EcuRulesSatisfied { get; init; }
 
-    /// <summary>Package DTC text for <paramref name="displayCode"/>, or null (never invented).</summary>
+    /// <summary>
+    /// Other installed packages that also match the vehicle, in resolution order (priority, version, id).
+    /// They only fill DTC text this package lacks (<see cref="FindDtc"/>); ECUs, PIDs and services come from
+    /// this package alone. Empty when no other package matches.
+    /// </summary>
+    public IReadOnlyList<OemPackageSession> Companions { get; init; } = Array.Empty<OemPackageSession>();
+
+    /// <summary>This package's DTC text for <paramref name="displayCode"/>, or null (never invented).</summary>
     public OemDtc? LookupDtc(string displayCode) =>
         Dtcs.TryGetValue(displayCode?.Trim() ?? "", out var dtc) ? dtc : null;
+
+    /// <summary>
+    /// DTC text across this package and its <see cref="Companions"/>: the first package, in resolution order,
+    /// whose record for the code has a description wins; when none has one, the first record without text is
+    /// returned. Packages whose description differs from the winner are listed, so a module-dependent wording
+    /// is shown as such instead of hidden. Null when no package knows the code.
+    /// </summary>
+    public OemDtcMatch? FindDtc(string displayCode)
+    {
+        OemDtcMatch? bare = null;
+        OemDtcMatch? described = null;
+        var differing = new List<string>();
+        foreach (var session in Companions.Prepend(this))
+        {
+            if (session.LookupDtc(displayCode) is not { } dtc)
+                continue;
+            var text = string.IsNullOrWhiteSpace(dtc.Description) ? null : dtc.Description.Trim();
+            if (text is null)
+            {
+                bare ??= new OemDtcMatch(dtc, session, Array.Empty<string>());
+                continue;
+            }
+
+            if (described is null)
+                described = new OemDtcMatch(dtc, session, Array.Empty<string>());
+            else if (!string.Equals(text, described.Dtc.Description!.Trim(), StringComparison.Ordinal) &&
+                     !differing.Contains(session.PackageName, StringComparer.Ordinal))
+                differing.Add(session.PackageName);
+        }
+
+        return described is null ? bare : described with { DifferingPackages = differing };
+    }
 }
+
+/// <summary>
+/// A DTC found by <see cref="OemPackageSession.FindDtc"/>: the record, the package session it came from, and
+/// the names of other matching packages that word the same code differently (module-dependent text).
+/// </summary>
+public sealed record OemDtcMatch(OemDtc Dtc, OemPackageSession Source, IReadOnlyList<string> DifferingPackages);
 
 /// <summary>
 /// An <see cref="IOemModule"/> built from an installed package's manifest (ADR-015). Matching is driven
@@ -137,8 +182,6 @@ public sealed class PackageOemModule : IOemModule
         ArgumentNullException.ThrowIfNull(profile);
         cancellationToken.ThrowIfCancellationRequested();
 
-        var loaded = await Task.Run(() => _loader.Open(InstallPath), cancellationToken).ConfigureAwait(false);
-
         IReadOnlyList<string>? reported = null;
         if (adapter is { IsConnected: true })
         {
@@ -153,6 +196,17 @@ public sealed class PackageOemModule : IOemModule
             }
         }
 
+        _session = await BuildSessionAsync(profile, adapter, reported, cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Opens the package and builds its session from an ECU report already read from the adapter (null = could
+    /// not ask), so companion packages do not query the vehicle again. Does not change <see cref="Session"/>.
+    /// </summary>
+    internal async Task<OemPackageSession> BuildSessionAsync(
+        VehicleProfile profile, IDiagnosticAdapter? adapter, IReadOnlyList<string>? reported, CancellationToken cancellationToken)
+    {
+        var loaded = await Task.Run(() => _loader.Open(InstallPath), cancellationToken).ConfigureAwait(false);
         var packageEcuIds = loaded.Ecus.Select(e => e.Id).ToArray();
         var matched = reported is null
             ? Array.Empty<string>()
@@ -167,7 +221,7 @@ public sealed class PackageOemModule : IOemModule
         foreach (var dtc in loaded.Dtcs)
             dtcs[dtc.DisplayCode] = dtc;
 
-        _session = new OemPackageSession
+        return new OemPackageSession
         {
             PackageId = Manifest.Id,
             PackageName = Manifest.Name,
@@ -184,5 +238,12 @@ public sealed class PackageOemModule : IOemModule
             MatchedEcuIds = matched,
             EcuRulesSatisfied = ecuRules,
         };
+    }
+
+    /// <summary>Adds companion sessions to the current session (used by <see cref="PackageOemModuleSet"/>).</summary>
+    internal void AttachCompanions(IReadOnlyList<OemPackageSession> companions)
+    {
+        if (_session is { } session && companions.Count > 0)
+            _session = session with { Companions = companions };
     }
 }

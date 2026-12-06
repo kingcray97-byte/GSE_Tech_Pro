@@ -236,6 +236,14 @@ Rules (enforced by `OemPackageLoader` and mirrored by `tools/oem-packager`):
   maps them to `uds`/`manufacturer` and keeps the raw name as a `topology.json` network `transport`.
   An automotive `global` region becomes `domestic`, `asian` and `european`, never `heavy_duty`.
 
+Several packages per vehicle (added 2026-12-06): `PackageOemModuleSet` still picks one lead package
+(priority, version, id) for ECUs, PIDs, services and procedures, and also loads every other package that
+matches the vehicle as a companion (`OemPackageSession.Companions`). `FindDtc` takes the first package in
+that order with a description; when another matching package words the code differently, the DTC row
+cites the package used and names the others. This lets one make span packages (GM GDS 2 is split by
+code range because one `dtcs.json` would exceed the 8 MB file limit) without the packager choosing
+between module-dependent texts. A companion that fails to open is skipped.
+
 Not decided here: how the app presents and runs these sections (topology view, coding editor,
 actuator and reset screens). Those are later features; until then the data is loaded and validated
 but not executed.
