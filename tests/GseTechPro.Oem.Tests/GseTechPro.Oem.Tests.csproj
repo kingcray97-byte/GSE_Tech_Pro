@@ -19,6 +19,11 @@
   </ItemGroup>
 
   <ItemGroup>
+    <!-- Built by tools/oem-packager (tests/test_automotive.py) from fake example data; checks Python/C# parity. -->
+    <None Include="TestData\**" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\..\src\GseTechPro.Core\GseTechPro.Core.csproj" />
     <ProjectReference Include="..\..\src\GseTechPro.Oem\GseTechPro.Oem.csproj" />
   </ItemGroup>

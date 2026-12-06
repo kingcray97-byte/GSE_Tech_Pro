@@ -241,6 +241,10 @@ public sealed class OemPackageLoader : IOemPackageLoader
         var pids = content.ReadList<OemPid>(OemPackageLayout.PidsFile);
         var services = content.ReadList<OemServiceTemplate>(OemPackageLayout.ServicesFile);
         var vehicles = content.ReadList<OemVehicleEntry>(OemPackageLayout.VehiclesFile);
+        var networks = content.ReadList<OemNetwork>(OemPackageLayout.TopologyFile);
+        var codings = content.ReadList<OemCodingDefinition>(OemPackageLayout.CodingFile);
+        var actuators = content.ReadList<OemActuatorTest>(OemPackageLayout.ActuatorsFile);
+        var resets = content.ReadList<OemResetService>(OemPackageLayout.ResetsFile);
         var procedures = new List<OemProcedure>();
         foreach (var path in verified.Where(IsProcedurePath).OrderBy(p => p, StringComparer.Ordinal))
         {
@@ -264,6 +268,10 @@ public sealed class OemPackageLoader : IOemPackageLoader
             Services = services,
             Procedures = procedures,
             Vehicles = vehicles,
+            Networks = networks,
+            Codings = codings,
+            Actuators = actuators,
+            Resets = resets,
         };
         CheckContent(loaded, a);
         a.Loaded = loaded;
@@ -321,8 +329,16 @@ public sealed class OemPackageLoader : IOemPackageLoader
     {
         var errors = a.Errors;
 
-        if (m.FormatVersion != OemPackageLayout.SupportedFormatVersion)
-            errors.Add($"manifest.json: format_version {m.FormatVersion} is not supported (expected {OemPackageLayout.SupportedFormatVersion}).");
+        if (m.FormatVersion < OemPackageLayout.SupportedFormatVersion || m.FormatVersion > OemPackageLayout.MaxSupportedFormatVersion)
+            errors.Add($"manifest.json: format_version {m.FormatVersion} is not supported (expected {OemPackageLayout.SupportedFormatVersion}-{OemPackageLayout.MaxSupportedFormatVersion}).");
+        else if (m.FormatVersion < OemPackageLayout.ExtendedFormatVersion)
+        {
+            foreach (var file in m.Files ?? Array.Empty<OemFileEntry>())
+            {
+                if (file?.Path is { } path && OemPackageLayout.ExtendedFiles.Contains(path, StringComparer.Ordinal))
+                    errors.Add($"manifest.json: '{path}' needs format_version {OemPackageLayout.ExtendedFormatVersion}.");
+            }
+        }
 
         if (!PackagePathRules.IsSafeId(m.Id ?? "", lowerCaseOnly: true) || m.Id!.EndsWith('.'))
             errors.Add($"manifest.json: id '{m.Id}' must be 1-64 lowercase letters, digits, '.', '_' or '-' and start with a letter or digit.");
@@ -458,6 +474,8 @@ public sealed class OemPackageLoader : IOemPackageLoader
             }
         }
 
+        OemExtendedContentRules.Check(p, ecuIds, procedureIds, a.Errors, a.Warnings);
+
         // Tier honesty: warnings only; the engine never guesses beyond what the package declares.
         var tier = manifest.Tier;
         if (p.Dtcs.Count == 0)
@@ -539,6 +557,10 @@ public sealed class OemPackageLoader : IOemPackageLoader
             case OemPackageLayout.PidsFile:
             case OemPackageLayout.ServicesFile:
             case OemPackageLayout.VehiclesFile:
+            case OemPackageLayout.TopologyFile:
+            case OemPackageLayout.CodingFile:
+            case OemPackageLayout.ActuatorsFile:
+            case OemPackageLayout.ResetsFile:
                 return true;
         }
 

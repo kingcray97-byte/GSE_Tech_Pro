@@ -22,7 +22,7 @@ def test_manifest_required_rules():
     assert any("engine_api_min" in e for e in errors)
     errors, _ = validate_manifest(manifest(capabilities=["launch_missiles"]))
     assert any("unknown capability" in e for e in errors)
-    errors, _ = validate_manifest(manifest(format_version=2))
+    errors, _ = validate_manifest(manifest(format_version=3))
     assert any("format_version" in e for e in errors)
 
 

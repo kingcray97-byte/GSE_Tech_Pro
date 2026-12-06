@@ -8,7 +8,7 @@ import re
 import sys
 from pathlib import Path
 
-from . import families, model, pdx_import, reference, source
+from . import automotive, families, model, pdx_import, reference, source
 from .package import PackageError, build_package, validate_path
 
 SEMVER_TEXT = re.compile(r"^[0-9]+\.[0-9]+\.[0-9]+$")
@@ -87,6 +87,50 @@ def build_parser() -> argparse.ArgumentParser:
                      help="folder that receives each family's output_dir name (default: data/oem-packages)")
     gen.add_argument("--json", action="store_true", help="print the per-family results as JSON")
 
+    nrm = sub.add_parser("normalize",
+                         help="make a source tree from another tool (e.g. an automotive extraction) loader-valid")
+    nrm.add_argument("--src", type=Path, required=True, help="input source tree (read only)")
+    nrm.add_argument("--out", type=Path, required=True, help="output source-tree folder (replaced)")
+    nrm.add_argument("--region", action="append", default=None, choices=model.REGIONS,
+                     help="match region(s), replacing the input's (repeatable; one value also sets every vehicle entry)")
+    nrm.add_argument("--protocol-map", action="append", default=[], metavar="TOKEN=PROTOCOL",
+                     help="map an OEM transport token to a ProtocolType (repeatable), on top of the built-in aliases")
+    nrm.add_argument("--id", default=None, help="new package id (default: keep)")
+    nrm.add_argument("--version", default=None, type=_semver, help="new package SemVer (default: keep)")
+    nrm.add_argument("--no-transport-topology", action="store_true",
+                     help="do not record source transport tokens as topology.json networks")
+    nrm.add_argument("--make", action="append", default=None,
+                     help="vehicle make(s) to match, replacing the input's (repeatable; the app compares makes exactly)")
+    nrm.add_argument("--priority", type=int, default=None, help="new manifest priority (default: keep)")
+
+    cmb = sub.add_parser("combine", help="combine loader-valid source trees of one make into one tree")
+    cmb.add_argument("--src", type=Path, action="append", required=True, help="source tree (repeatable, 2 or more)")
+    cmb.add_argument("--out", type=Path, required=True, help="output source-tree folder (replaced)")
+    cmb.add_argument("--id", required=True, help="package id")
+    cmb.add_argument("--name", required=True, help="display name")
+    cmb.add_argument("--version", required=True, type=_semver, help="package SemVer")
+    cmb.add_argument("--make", action="append", default=None,
+                     help="make(s) to match (repeatable; default: the union of the inputs' makes)")
+    cmb.add_argument("--priority", type=int, default=None, help="priority (default: the highest input priority)")
+
+    ext = sub.add_parser("import-extended",
+                         help="add topology / coding / bi-directional control / reset rows from CSV staging files")
+    ext.add_argument("--staging", type=Path, required=True, help="folder laid out like templates/extended/")
+    ext.add_argument("--into", type=Path, required=True, help="source tree to update")
+    ext.add_argument("--add-missing-ecus", action="store_true",
+                     help="add an ECU (addressing null) for every ecu_id the rows reference but ecus.json lacks")
+
+    top = sub.add_parser("import-topology", help="add topology.json networks from a known extraction CSV")
+    top.add_argument("--format", required=True, choices=automotive.TOPOLOGY_FORMATS)
+    top.add_argument("--csv", type=Path, required=True, help="input CSV (read only)")
+    top.add_argument("--into", type=Path, required=True, help="source tree to update")
+    top.add_argument("--platform", action="append", default=None,
+                     help="only rows for this platform / topology name (repeatable)")
+    top.add_argument("--confidence", default=None, choices=model.CONFIDENCE_VALUES,
+                     help="override the format's default confidence")
+    top.add_argument("--add-missing-ecus", action="store_true",
+                     help="add an ECU (addressing null; the bus addressing is in topology.json) for every new node")
+
     val = sub.add_parser("validate", help="validate a .gseoem file or an unpacked folder")
     val.add_argument("path", type=Path)
     val.add_argument("--json", action="store_true", help="print the report as JSON")
@@ -106,6 +150,16 @@ def _print_report(report, as_json: bool) -> None:
         print(f"  warning: {warn}")
     if report.counts:
         print("  counts: " + ", ".join(f"{k}={v}" for k, v in report.counts.items()))
+
+
+def _print_section_result(report: dict) -> int:
+    for warn in report["warnings"]:
+        print(f"  warning: {warn}")
+    for err in report["errors"]:
+        print(f"  error: {err}")
+    if report["errors"]:
+        print("  the tree was written but does not validate yet; fix the errors above before build")
+    return 1 if report["errors"] else 0
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -187,6 +241,50 @@ def main(argv: list[str] | None = None) -> int:
                     print(f"  warning: {warn}")
             print(f"generated {len(results)} package(s)")
             return 0
+
+        if args.command == "normalize":
+            pmap = {}
+            for item in args.protocol_map:
+                token, sep, proto = item.partition("=")
+                if not sep or not token.strip():
+                    print(f"error: --protocol-map '{item}' must be TOKEN=PROTOCOL", file=sys.stderr)
+                    return 2
+                pmap[token.strip()] = proto.strip()
+            report = automotive.normalize_tree(
+                args.src, args.out, regions=args.region, protocol_map=pmap, package_id=args.id,
+                version=args.version, transport_topology=not args.no_transport_topology,
+                makes=args.make, priority=args.priority)
+            print(f"normalized {args.src} -> {args.out} (format {report['format_version']})")
+            for change in report["changes"][:40]:
+                print(f"  {change}")
+            if len(report["changes"]) > 40:
+                print(f"  ... {len(report['changes']) - 40} more in import_report.json")
+            return _print_section_result(report)
+
+        if args.command == "combine":
+            report = automotive.combine_trees(
+                args.src, args.out, package_id=args.id, name=args.name, version=args.version, makes=args.make,
+                priority=args.priority)
+            c = report["counts"]
+            print(f"combined {len(args.src)} trees -> {args.out}")
+            print(f"  DTCs {c['dtcs']} ({c['dtc_text_conflicts']} descriptions left null where sources disagree); "
+                  f"ECUs {c['ecus']}; PIDs {c['pids']}; services {c['services']}; "
+                  f"conflicts listed in import_report.json: {len(report['conflicts'])}")
+            return _print_section_result(report)
+
+        if args.command == "import-extended":
+            report = automotive.import_extended(args.staging, args.into, add_missing_ecus=args.add_missing_ecus)
+            print(f"imported {args.staging} -> {args.into}")
+            for name, counts in report["summary"].items():
+                print(f"  {name}: {counts['added']} added, {counts['replaced']} replaced")
+            return _print_section_result(report)
+
+        if args.command == "import-topology":
+            report = automotive.import_topology(
+                args.format, args.csv, args.into, add_missing_ecus=args.add_missing_ecus,
+                confidence=args.confidence, platforms=args.platform)
+            print(f"imported {report['networks']} network(s), {report['nodes']} node(s) -> {args.into}")
+            return _print_section_result(report)
 
         if args.command == "validate":
             report = validate_path(args.path)

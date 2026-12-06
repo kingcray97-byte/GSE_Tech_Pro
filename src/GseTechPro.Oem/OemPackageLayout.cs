@@ -14,8 +14,23 @@ public static class OemPackageLayout
     public const string ProceduresDirectory = "procedures";
     public const string StringsDirectory = "strings";
 
-    /// <summary>Supported <c>format_version</c> of the manifest.</summary>
+    // Format 2 optional sections (ADR-015 §11).
+    public const string TopologyFile = "topology.json";
+    public const string CodingFile = "coding.json";
+    public const string ActuatorsFile = "actuators.json";
+    public const string ResetsFile = "resets.json";
+
+    /// <summary>Files that only a format-2 package may carry.</summary>
+    public static readonly IReadOnlyList<string> ExtendedFiles = new[] { TopologyFile, CodingFile, ActuatorsFile, ResetsFile };
+
+    /// <summary>Oldest supported <c>format_version</c> of the manifest.</summary>
     public const int SupportedFormatVersion = 1;
+
+    /// <summary>Newest supported <c>format_version</c>: 2 adds the optional automotive sections.</summary>
+    public const int MaxSupportedFormatVersion = 2;
+
+    /// <summary>The format version that introduced <see cref="ExtendedFiles"/>.</summary>
+    public const int ExtendedFormatVersion = 2;
 
     /// <summary>Default package root: <c>%ProgramData%\GseTechPro\oem</c>.</summary>
     public static string DefaultRootPath { get; } =

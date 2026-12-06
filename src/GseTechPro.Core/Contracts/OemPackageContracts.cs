@@ -421,6 +421,18 @@ public sealed record OemLoadedPackage
 
     /// <summary>Parsed vehicle entries.</summary>
     public IReadOnlyList<OemVehicleEntry> Vehicles { get; init; } = Array.Empty<OemVehicleEntry>();
+
+    /// <summary>Network topology (<c>topology.json</c>, format 2); empty when absent.</summary>
+    public IReadOnlyList<OemNetwork> Networks { get; init; } = Array.Empty<OemNetwork>();
+
+    /// <summary>ECU coding definitions (<c>coding.json</c>, format 2); empty when absent.</summary>
+    public IReadOnlyList<OemCodingDefinition> Codings { get; init; } = Array.Empty<OemCodingDefinition>();
+
+    /// <summary>Bi-directional controls / actuator tests (<c>actuators.json</c>, format 2); empty when absent.</summary>
+    public IReadOnlyList<OemActuatorTest> Actuators { get; init; } = Array.Empty<OemActuatorTest>();
+
+    /// <summary>Reset / relearn functions (<c>resets.json</c>, format 2); empty when absent.</summary>
+    public IReadOnlyList<OemResetService> Resets { get; init; } = Array.Empty<OemResetService>();
 }
 
 /// <summary>Stable composite-key helpers for package data (ADR-015 §6).</summary>

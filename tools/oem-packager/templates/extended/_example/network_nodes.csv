@@ -1,0 +1,4 @@
+network_id,ecu_id,ecu_name,request_id,response_id,diag_address,confidence,source
+example-diag-can,example-gw,EXAMPLE gateway,0x7A0,0x7A8,0x19,,
+example-diag-can,example-ecm,EXAMPLE engine module,0x7A1,0x7A9,0x01,,
+example-body-can,example-bcm,EXAMPLE body module,0x7A2,0x7AA,0x09,observed,EXAMPLE capture S01

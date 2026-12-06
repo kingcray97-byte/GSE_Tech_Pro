@@ -1,0 +1,2 @@
+coding_id,ecu_id,name,description,kind,did,adaptation_channel,length_bytes,session,requires_security_access,platforms,required_capability,safety_warning_refs,confidence,source
+example-bcm-coding,example-bcm,EXAMPLE body module long coding,EXAMPLE ONLY,long_coding,0xFE00,,2,0x03,false,EXAMPLE-PLATFORM,ecu_coding,coding-backup|key-on-engine-off,unverified,EXAMPLE ONLY - not real vehicle data

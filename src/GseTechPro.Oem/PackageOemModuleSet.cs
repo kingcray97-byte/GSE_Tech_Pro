@@ -81,8 +81,30 @@ public sealed class PackageOemModuleSet : IOemModule
     {
         var module = Select(profile);
         _active = module;
-        if (module is not null)
-            await module.LoadAsync(profile, adapter, cancellationToken).ConfigureAwait(false);
+        if (module is null)
+            return;
+
+        await module.LoadAsync(profile, adapter, cancellationToken).ConfigureAwait(false);
+
+        // Other matching packages fill DTC text the chosen one lacks (for example one make split into several
+        // packages by code range or transport). A companion that fails to open is skipped, never fatal.
+        var companions = new List<OemPackageSession>();
+        foreach (var other in _modules)
+        {
+            if (ReferenceEquals(other, module) || !other.CanHandle(profile))
+                continue;
+            try
+            {
+                companions.Add(await other
+                    .BuildSessionAsync(profile, adapter, module.Session?.ReportedEcuIds, cancellationToken)
+                    .ConfigureAwait(false));
+            }
+            catch (Exception ex) when (ex is not OperationCanceledException)
+            {
+            }
+        }
+
+        module.AttachCompanions(companions);
     }
 }
 

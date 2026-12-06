@@ -39,6 +39,7 @@ internal sealed class PackageBuilder
     public string Name { get; set; } = "Fake Test Package";
     public string Version { get; set; } = "0.1.0";
     public int Tier { get; set; } = 1;
+    public int FormatVersion { get; set; } = 1;
     public int Priority { get; set; }
     public string EngineMin { get; set; } = "1.0.0";
     public string EngineMax { get; set; } = "1.9.0";
@@ -90,7 +91,7 @@ internal sealed class PackageBuilder
 
         return new OemPackageManifest
         {
-            FormatVersion = 1,
+            FormatVersion = FormatVersion,
             Id = Id,
             Name = Name,
             Version = SemanticVersion.Parse(Version),

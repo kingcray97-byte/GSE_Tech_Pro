@@ -211,7 +211,7 @@ public sealed partial class MainShellViewModel
         if (session is not null && ReferenceEquals(session.Profile, profile))
         {
             ActiveOemPackageSession = session;
-            label = $"OEM package: {OemDtcText.PackageTag(session)}";
+            label = $"OEM package: {OemDtcText.SessionLabel(session)}";
         }
         else if (set.Select(profile) is { } matched)
         {
