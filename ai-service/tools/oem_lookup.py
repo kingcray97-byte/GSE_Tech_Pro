@@ -7,7 +7,6 @@ Results are short JSON the model can cite; null fields are omitted so the model 
 from __future__ import annotations
 
 import json
-import os
 import sqlite3
 from pathlib import Path
 from typing import Any, Optional
@@ -15,6 +14,7 @@ from typing import Any, Optional
 from pydantic import BaseModel, Field
 
 from rag.config import Config
+from recommender.oem import open_oem_index, resolve_index_path
 from tools.registry import MAX_TOOL_RESULT_CHARS, ToolContext, ToolResult, ToolSource, ToolSpec
 
 _NO_DESCRIPTION = "no description in package"
@@ -46,40 +46,13 @@ class LookupOemPidArgs(BaseModel):
 
 
 def _resolve_index_path(config: Config) -> Optional[Path]:
-    """Return the path to ``oem-index.db`` or None when none is configured and no default exists."""
-    if config.oem.index_path.strip():
-        return Path(config.oem.index_path.strip())
-    root = os.environ.get("GSETECHPRO_OEM_ROOT", "").strip()
-    if root:
-        return Path(root) / "oem-index.db"
-    return Path(os.environ.get("ProgramData", r"C:\ProgramData")) / "GseTechPro" / "oem" / "oem-index.db"
+    """Return the path to ``oem-index.db`` (shared with the recommender: recommender/oem.py)."""
+    return resolve_index_path(config)
 
 
 def _open_oem_index(path: Optional[str | Path]) -> Optional[sqlite3.Connection]:
-    """Open ``oem-index.db`` read-only and verify schema version 1. Returns None on any problem."""
-    if not path:
-        return None
-    p = Path(path)
-    if not p.is_file():
-        return None
-    try:
-        conn = sqlite3.connect(f"file:{p.as_posix()}?mode=ro", uri=True)
-        conn.row_factory = sqlite3.Row
-        conn.execute("PRAGMA busy_timeout=5000")
-        version = conn.execute("PRAGMA user_version").fetchone()
-        if version is None or version[0] != 1:
-            conn.close()
-            return None
-        # Sanity-check the tables the queries rely on; a missing table is treated as schema drift.
-        for table in ("oem_active", "oem_dtc", "oem_pid"):
-            conn.execute(f"SELECT 1 FROM {table} LIMIT 1").fetchone()
-        return conn
-    except (sqlite3.Error, OSError):
-        try:
-            conn.close()
-        except Exception:
-            pass
-        return None
+    """Open ``oem-index.db`` read-only, schema version 1, or None (shared with the recommender)."""
+    return open_oem_index(path)
 
 
 # ---------------------------------------------------------------- FTS helper

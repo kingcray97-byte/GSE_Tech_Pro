@@ -3493,6 +3493,43 @@
                             </StackPanel>
                         </Border>
 
+                        <!-- OEM package reference for the work order's codes (ADR-010 amendment 2026-12-09) -->
+                        <Border Background="{ThemeResource AppSurfaceBrush}"
+                                BorderBrush="{ThemeResource AppSubtleBorderBrush}"
+                                BorderThickness="1"
+                                CornerRadius="{StaticResource CardCornerRadius}"
+                                Padding="14,10"
+                                Visibility="{x:Bind ViewModel.RecommendationOemReferencesVisibility, Mode=OneWay}">
+                            <StackPanel Spacing="8">
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <FontIcon FontFamily="{StaticResource IconFontFamily}" Glyph="&#xE8A5;" FontSize="16" />
+                                    <TextBlock Text="OEM package reference for this work order's codes"
+                                               FontSize="{StaticResource FontSizeSubtitle}"
+                                               FontWeight="Bold" />
+                                </StackPanel>
+                                <TextBlock Text="{x:Bind ViewModel.RecommendationOemReferencesNote}"
+                                           FontSize="{StaticResource FontSizeSmall}"
+                                           Foreground="{ThemeResource AppTextSecondaryBrush}"
+                                           TextWrapping="Wrap" />
+                                <ItemsControl ItemsSource="{x:Bind ViewModel.RecommendationOemReferences, Mode=OneWay}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:OemDtcReferenceItemViewModel">
+                                            <StackPanel Spacing="2" Padding="0,6">
+                                                <StackPanel Orientation="Horizontal" Spacing="10">
+                                                    <TextBlock Text="{x:Bind CodeText}" FontWeight="Bold" />
+                                                    <TextBlock Text="{x:Bind MeaningText}" TextWrapping="Wrap" />
+                                                </StackPanel>
+                                                <TextBlock Text="{x:Bind DetailText}"
+                                                           FontSize="{StaticResource FontSizeSmall}"
+                                                           Foreground="{ThemeResource AppTextSecondaryBrush}"
+                                                           TextWrapping="Wrap" />
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </Border>
+
                         <!-- Empty State Card ("No similar past repairs found") -->
                         <Border Background="{ThemeResource AppSurfaceBrush}"
                                 BorderBrush="{ThemeResource AppSubtleBorderBrush}"

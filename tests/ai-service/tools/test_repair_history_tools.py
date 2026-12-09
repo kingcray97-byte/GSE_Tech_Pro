@@ -198,3 +198,43 @@ def test_repair_history_tools_without_a_database_say_so():
     ):
         result = _invoke(name, args, None)
         assert result.ok is False and "no database" in result.content, name
+
+
+# ---------------------------------------------------------------- OEM references in find_similar_repairs
+
+
+def test_oem_reference_lines_cite_the_package_and_never_invent_a_meaning():
+    from tools.repair_history import MAX_OEM_REFERENCE_LINES, _oem_reference_lines
+
+    assert _oem_reference_lines([]) == []
+    refs = [
+        {"code": "P3750", "package_id": "acme-trans", "version": "1.0.0", "description": "Synthetic fault A",
+         "system": "Transmission"},
+        {"code": "3751", "package_id": "acme-trans", "version": "1.0.0", "description_note": "no description in package"},
+        *({"code": f"X{i}", "package_id": "p", "version": "1"} for i in range(5)),
+    ]
+    lines = _oem_reference_lines(refs)
+    assert "NOT confirmation" in lines[0]
+    assert lines[1] == "- P3750: Synthetic fault A, system Transmission (acme-trans v1.0.0)"
+    assert lines[2] == "- 3751: no description in package (acme-trans v1.0.0)"
+    assert len(lines) == 1 + MAX_OEM_REFERENCE_LINES
+
+
+def test_find_similar_repairs_adds_oem_references_after_the_candidates(rh, monkeypatch):
+    import tools.repair_history as rhmod
+
+    path, ids = rh
+    real = rhmod.run_repair_history_search
+
+    def with_refs(*args, **kwargs):
+        out = real(*args, **kwargs)
+        out["oem_references"] = [{"code": "P3750", "package_id": "acme-trans", "version": "1.0.0",
+                                  "description_note": "no description in package"}]
+        return out
+
+    monkeypatch.setattr(rhmod, "run_repair_history_search", with_refs)
+    result = _invoke("find_similar_repairs", {"work_order_id": ids["trigger"]}, path)
+    assert result.ok is True
+    assert result.content.splitlines()[-1] == "- P3750: no description in package (acme-trans v1.0.0)"
+    assert len([line for line in result.content.splitlines() if line.startswith("[")]) == 2
+    assert len(result.content) <= MAX_TOOL_RESULT_CHARS

@@ -786,6 +786,48 @@ public sealed class SavedReadingRowViewModel
 }
 
 /// <summary>
+/// One <see cref="OemDtcReference"/> on the Repair Recommendations panel: what an installed OEM package says
+/// about a code recorded on the work order. Reference only; a missing description says so.
+/// </summary>
+public sealed class OemDtcReferenceItemViewModel
+{
+    public OemDtcReferenceItemViewModel(OemDtcReference reference)
+    {
+        Reference = reference;
+    }
+
+    public OemDtcReference Reference { get; }
+
+    /// <summary>"3750 → P3750" when the package's code differs from what was recorded, else the code.</summary>
+    public string CodeText =>
+        string.Equals(Reference.Code.Trim(), Reference.DisplayCode.Trim(), StringComparison.OrdinalIgnoreCase)
+            ? Reference.DisplayCode
+            : $"{Reference.Code} → {Reference.DisplayCode}";
+
+    public string MeaningText =>
+        Reference.HasDescription && !string.IsNullOrWhiteSpace(Reference.Description)
+            ? Reference.Description!
+            : "No description in package";
+
+    /// <summary>System, severity and SPN/FMI when the package has them; then the package and version.</summary>
+    public string DetailText
+    {
+        get
+        {
+            var parts = new List<string>();
+            if (!string.IsNullOrWhiteSpace(Reference.System))
+                parts.Add($"System: {Reference.System}");
+            if (!string.IsNullOrWhiteSpace(Reference.Severity))
+                parts.Add($"Severity: {Reference.Severity}");
+            if (Reference.Spn is int spn && Reference.Fmi is int fmi)
+                parts.Add(string.Create(CultureInfo.InvariantCulture, $"SPN {spn} / FMI {fmi}"));
+            parts.Add($"{Reference.PackageId} v{Reference.Version}");
+            return string.Join(" · ", parts);
+        }
+    }
+}
+
+/// <summary>
 /// View-model item for a single <see cref="RepairCandidate"/> returned by
 /// <see cref="GseTechPro.Core.Abstractions.IAiClient.SearchRepairHistoryAsync"/> (ADR-010).
 /// Preserves the service-assigned <see cref="Rank"/> (0 = best), renders the smoothed

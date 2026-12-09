@@ -31,7 +31,7 @@
 | 9 | Optional shop-server sync | ⬜ |
 | 10 | Owner change request 2026-11-19: llama.cpp + cloud route, Shop Foreman Pro look, GSE components, PicoScope-style scope | 🟡 Built: 10A done except real-tablet acceptance; 10B.1–10B.3 done (owner screenshot sign-off open); 10C done (10C.1–10C.5); 10D done (10D.1–10D.4), all checked in the app on the simulator (2026-11-21), real hardware still open |
 
-| 11 | Heavy/medium-duty OEM data packages (compiled engine + versioned `.gseoem` packages; spec in `C:\Users\cray1\.opencode\plan\oem-data-packages.md`, ADR 015) | ✅ **Slice 2 (widening) done 2026-11-28** — see §Phase 11 slice 2 below: 20 new families + `allison-0.2.0`, 21 tier-0 artifacts, loader-verified, 1318 C# tests + 124 packager tests pass. Slice 1 done 2026-11-27 (Phases 0–3 + Allison package, simulator only): 1225 C# tests + 87 packager tests pass; reviewer "approve with fixes", safety-gate fixes applied. ~~legacy `ClearDTCs` has no confirmation gate~~ fixed 2026-11-28 (`ClearDTCsParams{Confirmed}` in Core, `DtcClearGuard` in every adapter + host, `confirmation_required` error, app passes it only after the dialog; ADR 007 amendment). Open: real J2534/RP1210 hardware unverified; ~~OBD II modes refused on raw channels~~ decided 2026-11-28 (ADR 015 §5a); ~~raw channels read-only by construction~~ done 2026-11-28 (ADR 015 §5b + ADR 007 amendment); all packages are tier 0 (no addressing/units/descriptions for anything but Allison); slice 3 (AI `lookup_oem_dtc`/`lookup_oem_pid`, ADR-016) done 2026-11-29 (502 ai-service tests pass, 2 pre-existing failures unrelated); package-manager screen done 2026-11-29 (Setup › OEM Packages, see below); installer/updates done 2026-11-29 (see below); recommender integration still open |
+| 11 | Heavy/medium-duty OEM data packages (compiled engine + versioned `.gseoem` packages; spec in `C:\Users\cray1\.opencode\plan\oem-data-packages.md`, ADR 015) | ✅ **Slice 2 (widening) done 2026-11-28** — see §Phase 11 slice 2 below: 20 new families + `allison-0.2.0`, 21 tier-0 artifacts, loader-verified, 1318 C# tests + 124 packager tests pass. Slice 1 done 2026-11-27 (Phases 0–3 + Allison package, simulator only): 1225 C# tests + 87 packager tests pass; reviewer "approve with fixes", safety-gate fixes applied. ~~legacy `ClearDTCs` has no confirmation gate~~ fixed 2026-11-28 (`ClearDTCsParams{Confirmed}` in Core, `DtcClearGuard` in every adapter + host, `confirmation_required` error, app passes it only after the dialog; ADR 007 amendment). Open: real J2534/RP1210 hardware unverified; ~~OBD II modes refused on raw channels~~ decided 2026-11-28 (ADR 015 §5a); ~~raw channels read-only by construction~~ done 2026-11-28 (ADR 015 §5b + ADR 007 amendment); all packages are tier 0 (no addressing/units/descriptions for anything but Allison); slice 3 (AI `lookup_oem_dtc`/`lookup_oem_pid`, ADR-016) done 2026-11-29 (502 ai-service tests pass, 2 pre-existing failures unrelated); package-manager screen done 2026-11-29 (Setup › OEM Packages, see below); installer/updates done 2026-11-29 (see below); recommender integration done 2026-12-09 (see below) |
 
 ## Phase 11 — slice 2: widening heavy/medium-duty coverage ✅ Complete 2026-11-28
 
@@ -315,6 +315,25 @@ Slice 3 outcome — ✅ complete 2026-11-29 (reviewer subagent unavailable: prov
 - ~~Deferred: `AiServiceLauncher` does not pass `--oem-index`~~ **Done 2026-11-29:** `AiServiceLaunchOptions.OemIndexPath` is set in `App.xaml.cs` from the app's own package store (`OemPackages.Store.Index.DatabasePath`, so a `GSETECHPRO_OEM_ROOT` override and the ProgramData default both match), and the spawn passes `--oem-index "<path>"`. No store (bad package folder) = no flag, the service keeps its env/ProgramData fallback. 2 new launcher tests; C# 1346 passed / 0 failed; checked that the service resolves the flag into `oem.index_path`. Not checked: a spawned service from a real install (the dev PC runs attach-only).
 - Residual risk: no independent reviewer sign-off due to provider limits; manual review only.
 - ✅ The 2 pre-existing ai-service failures fixed 2026-11-29 (tests only): `test_installer_template_uses_the_same_lfm3_settings` did not fill the new `@MMPROJ@` placeholder (it now also fails on any unfilled `@X@`), and `offline_config()` did not clear the dev config's `llama_server.mmproj`, so `test_tablet_without_a_projector_cannot_inspect` failed on machines with the real projector. ai-service 504 passed / 97 skipped / 0 failed (two full runs); C# 1324 passed / 0 failed (the launcher token test passes). One full run also showed a one-off failure of `test_missing_token_is_401_on_every_endpoint[GET-/health-None]` that did not repeat in two more full runs or three file runs; likely a warm-up timing flake, not fixed.
+
+## Phase 11 — recommender uses installed OEM packages ✅ 2026-12-09 (dev PC, synthetic index)
+
+Owner chose "both" (2026-12-09). ADR-010 amendment 2026-12-09 has the rules.
+
+- **Matching:** `ai-service/recommender/oem.py` `DtcIdentity`. Past work orders now match the trigger's DTC when
+  J1939 SPN/FMI agree (whatever the code text), or when the active packages map both codes to one fault (display
+  ↔ numeric code, or a package code ↔ its SPN/FMI). Ambiguous codes keep the old `(code, protocol)` identity; no
+  index = old behaviour exactly. One batched index read per scoring batch, cached per search.
+- **References:** `POST /search/repair-history` returns `oem_references` for the trigger's codes (package +
+  version, description or "no description in package", system/severity/SPN/FMI when present). Core
+  `RepairHistorySearchResponse.OemReferences` + `OemDtcReference`; Repair Recommendations panel shows an "OEM
+  package reference" card with the not-confirmation note; `find_similar_repairs` adds up to 3 reference lines.
+- **Shared:** the index path/open helpers moved from `tools/oem_lookup.py` to `recommender/oem.py` (tool behaviour
+  unchanged).
+- **Tests:** `tests/ai-service/recommender/test_oem.py` (15), endpoint + chat-tool tests, C# client/VM asserts;
+  Python tests never read a real installed index (autouse `GSETECHPRO_OEM_ROOT` fixture).
+- **Open:** not checked in the running app or against the real installed packages; comeback detection (C#) still
+  uses the old DTC identity; most packages are tier 0, so references often say "no description in package".
 
 ## Phase 11 — package-manager screen ✅ 2026-11-29 (simulator / dev PC)
 

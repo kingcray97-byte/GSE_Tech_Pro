@@ -369,6 +369,34 @@ Where one refines an earlier section, that section has been patched to match.
   ~101 texts each; on CPU this can take seconds. Caching / pool-limiting is a follow-up. The
   deterministic-only (`fallback`) path is cheap.
 
+## Amendment 2026-12-09 — installed OEM packages (Phase 11, owner-approved)
+
+The recommender may read the installed OEM package index (`oem-index.db`, ADR-016; read-only, the C#
+`OemPackageIndex` stays its only writer). Path: config `oem.index_path`, else `GSETECHPRO_OEM_ROOT`, else
+`%ProgramData%\GseTechPro\oem`. A missing, unreadable or wrong-version index means "no packages": every rule
+above applies unchanged. Code: `ai-service/recommender/oem.py`.
+
+1. **DTC identity (patches §3 `dtc_sim` and implementation note 9).** A recorded DTC's identity is, first match wins:
+   - **J1939 SPN/FMI** — protocol `J1939` (case-folded, trimmed) with both `dtcs.spn` and `dtcs.fmi` recorded: the
+     pair `(spn, fmi)`. SAE J1939-73 defines a DM1 fault by SPN + FMI, so the code text does not matter.
+   - **Installed package** — the code (case-folded, trimmed) equals the `display_code` or `numeric_code` of rows
+     in the *active* package versions, and all those rows name **one** fault: that fault's SPN/FMI pair when the
+     row has both, else its display code. A code that names two faults (e.g. one numeric code in two makes'
+     packages) is ambiguous and is left alone.
+   - **Otherwise** the original `(lower(trim(code)), lower(trim(protocol)))`.
+   The weights, the formula and `SimilarityScore`'s meaning do not change; only which recorded codes count as
+   equal. Comeback detection (§6, C#) still uses the original identity; aligning it is a follow-up.
+2. **References (patches §7 wire contract, additive, protocol version stays 1).** The response gains
+   `oem_references`: for each DTC on the trigger work order (recorded order), active package rows by exact display
+   code, else numeric code, else (J1939 with SPN/FMI) by SPN + FMI; packages whose id contains the unit's make
+   first, then package id, then newest version; at most 3 per code and 20 in all. Each row carries the recorded
+   `code`/`protocol`, `package_id`, `version`, `display_code`, and only what the package has (`numeric_code`,
+   `description` or `description_note: "no description in package"`, `system`, `severity`, `spn`, `fmi`,
+   `source`). Empty list when there is no index or no match. It is **reference content, never confirmation that a
+   code applies to this unit**; the panel and the `find_similar_repairs` chat tool say so.
+3. Nothing is invented: no description is written for a row that has none, and no code is mapped without a
+   package row or the J1939 standard behind it (AGENTS.md rule 5).
+
 ## Alternatives considered
 
 - **BM25 over a repair-history FTS5 table instead of Jaccard:** higher precision on free text, but

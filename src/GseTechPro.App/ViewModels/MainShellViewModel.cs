@@ -4831,6 +4831,15 @@ public sealed partial class MainShellViewModel : ObservableObject, IAsyncDisposa
 
     public ObservableCollection<RecommendationTierGroupViewModel> RecommendationTierGroups { get; } = new();
 
+    /// <summary>What installed OEM packages say about the work order's DTCs (ADR-010 amendment 2026-12-09).</summary>
+    public ObservableCollection<OemDtcReferenceItemViewModel> RecommendationOemReferences { get; } = new();
+
+    public Visibility RecommendationOemReferencesVisibility =>
+        RecommendationOemReferences.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+
+    public string RecommendationOemReferencesNote =>
+        "Reference from installed OEM packages — not confirmation that a code applies to this unit. Follow the manufacturer's procedure.";
+
     [ObservableProperty]
     private string _recommendationQueryText = "";
 
@@ -5115,6 +5124,8 @@ public sealed partial class MainShellViewModel : ObservableObject, IAsyncDisposa
             {
                 RecommendationCandidates.Clear();
                 RecommendationTierGroups.Clear();
+                RecommendationOemReferences.Clear();
+                OnPropertyChanged(nameof(RecommendationOemReferencesVisibility));
                 OnPropertyChanged(nameof(HasNoRecommendations));
                 OnPropertyChanged(nameof(NoRecommendationsVisibility));
                 OnPropertyChanged(nameof(HasRecommendationsVisibility));
@@ -5138,6 +5149,10 @@ public sealed partial class MainShellViewModel : ObservableObject, IAsyncDisposa
 
             RecommendationCandidates.Clear();
             RecommendationTierGroups.Clear();
+            RecommendationOemReferences.Clear();
+            foreach (var reference in response.OemReferences ?? Array.Empty<OemDtcReference>())
+                RecommendationOemReferences.Add(new OemDtcReferenceItemViewModel(reference));
+            OnPropertyChanged(nameof(RecommendationOemReferencesVisibility));
 
             var now = Clock.UtcNow;
             for (int rank = 0; rank < response.Candidates.Count; rank++)

@@ -50,3 +50,9 @@ def empty_db(tmp_path):
     db = tmp_path / "empty.db"
     ensure_schema(db)
     return db
+
+
+@pytest.fixture(autouse=True)
+def _no_installed_oem_index(tmp_path, monkeypatch):
+    """Never read a real installed oem-index.db: with no configured path, the env root points at an empty folder."""
+    monkeypatch.setenv("GSETECHPRO_OEM_ROOT", str(tmp_path / "no-oem"))

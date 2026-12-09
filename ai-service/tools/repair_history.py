@@ -17,6 +17,7 @@ from pydantic import BaseModel, Field
 
 from rag.db import connect
 from recommender import UnknownWorkOrderError, run_repair_history_search
+from recommender.oem import resolve_index_path
 from recommender.scoring import wo_display_number
 from tools.registry import MAX_TOOL_RESULT_CHARS, ToolContext, ToolResult, ToolSource, ToolSpec
 
@@ -28,6 +29,7 @@ _LINE_CAP = 220  # one history line never dominates the result
 _DESCRIPTION_CAP = 120  # a repair description in a similar-repair line
 _HEADER_BUDGET = 200  # room for a header and a "not shown" note so the registry clip never cuts a line
 _NOT_RECORDED = "not recorded"
+MAX_OEM_REFERENCE_LINES = 3  # what installed OEM packages say about the work order's codes
 
 
 # ---------------------------------------------------------------- arguments
@@ -136,17 +138,23 @@ def _find_similar_repairs(ctx: ToolContext, args: BaseModel) -> ToolResult:
         return _no_database()
     try:
         out = run_repair_history_search(
-            ctx.db_path, args.work_order_id, top_k=FIND_TOP_K, query_embedder=ctx.embedder
+            ctx.db_path,
+            args.work_order_id,
+            top_k=FIND_TOP_K,
+            query_embedder=ctx.embedder,
+            oem_index_path=resolve_index_path(ctx.config) if ctx.config is not None else None,
         )
     except UnknownWorkOrderError:
         return ToolResult(False, f"No work order matches '{args.work_order_id}'. Do not guess a repair.")
     except ValueError:
         return ToolResult(False, "Invalid work order id. Do not guess a repair.")
     candidates = out["candidates"]
+    oem_lines = _oem_reference_lines(out.get("oem_references", []))
     if not candidates:
-        return ToolResult(
-            True, "No similar past repairs with a recorded outcome. Do not guess a repair; check the manuals."
-        )
+        body = "No similar past repairs with a recorded outcome. Do not guess a repair; check the manuals."
+        if oem_lines:
+            body += "\n" + "\n".join(oem_lines)
+        return ToolResult(True, body)
     first_ids = [c["source_work_order_ids"][0] for c in candidates if c["source_work_order_ids"]]
     labels = _work_order_labels(ctx, first_ids)
     lines: list[str] = []
@@ -163,7 +171,8 @@ def _find_similar_repairs(ctx: ToolContext, args: BaseModel) -> ToolResult:
             ToolSource(kind="work-order", display_text=c["evidence"], work_order_number=label or None)
         )
     # Whole candidates only: the registry clips at a character count, which could cut a WO number mid-line.
-    kept, dropped = _fit(lines, MAX_TOOL_RESULT_CHARS - _HEADER_BUDGET)
+    oem_budget = sum(len(line) + 1 for line in oem_lines)
+    kept, dropped = _fit(lines, MAX_TOOL_RESULT_CHARS - _HEADER_BUDGET - oem_budget)
     note = " (text-only ranking: no vectors)" if out["fallback"] else ""
     header = (
         f"Similar past repairs{note}. These are suggestions from recorded outcomes; "
@@ -172,7 +181,22 @@ def _find_similar_repairs(ctx: ToolContext, args: BaseModel) -> ToolResult:
     body = header + "\n" + "\n".join(kept)
     if dropped:
         body += f"\n{dropped} more candidate(s) not shown here."
+    if oem_lines:
+        body += "\n" + "\n".join(oem_lines)
     return ToolResult(True, body, _unique_sources(sources[: len(kept)]))
+
+
+def _oem_reference_lines(references: Sequence[dict[str, Any]]) -> list[str]:
+    """A few short lines citing installed OEM packages for the work order's codes. Reference only, never a fault."""
+    if not references:
+        return []
+    lines = ["OEM package reference for this work order's codes (NOT confirmation the code applies to this unit):"]
+    for ref in references[:MAX_OEM_REFERENCE_LINES]:
+        meaning = ref.get("description") or ref.get("description_note") or "no description in package"
+        system = f", system {ref['system']}" if ref.get("system") else ""
+        line = f"- {ref['code']}: {meaning}{system} ({ref['package_id']} v{ref['version']})"
+        lines.append(line[:_LINE_CAP])
+    return lines
 
 
 FIND_SIMILAR_REPAIRS = ToolSpec(

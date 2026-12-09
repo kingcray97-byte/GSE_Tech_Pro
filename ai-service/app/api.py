@@ -54,6 +54,7 @@ from ingest.pipeline import start_ingest_job
 from rag.config import VEC0_DIM
 from rag.db import connect
 from recommender import UnknownWorkOrderError, run_repair_history_search
+from recommender.oem import resolve_index_path
 from tools.manuals import run_manual_search
 from vision.inspect import ImageError, decode_image, inspect_photo, manual_search_fn
 from voice.transcribe import AudioError, decode_audio, loudest_window_dbfs, transcribe
@@ -230,6 +231,7 @@ def search_repair_history(body: RepairHistorySearchRequest, request: Request) ->
             body.query_text,
             body.top_k,
             query_embedder=svc.query_embedder(),
+            oem_index_path=resolve_index_path(svc.config),
         )
     except UnknownWorkOrderError as exc:
         raise ApiError(404, "not_found", "No work order matches this id.") from exc
@@ -249,7 +251,11 @@ def search_repair_history(body: RepairHistorySearchRequest, request: Request) ->
         candidates=len(out["candidates"]),
         fallback=out["fallback"],
     )
-    return RepairHistorySearchResponse(candidates=out["candidates"], fallback=bool(out["fallback"]))
+    return RepairHistorySearchResponse(
+        candidates=out["candidates"],
+        fallback=bool(out["fallback"]),
+        oem_references=out.get("oem_references", []),
+    )
 
 
 def _is_unc(raw: str) -> bool:
