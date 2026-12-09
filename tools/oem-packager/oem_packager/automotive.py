@@ -827,6 +827,7 @@ def combine_trees(srcs: list[Path], out: Path, *, package_id: str, name: str, ve
     m_makes: list[str] = []
     m_regions: list[str] = []
     m_protocols: list[str] = []
+    any_region = any_protocol = False  # an empty match list means "any"; one such input keeps the result open
     caps: list[str] = []
     sources: list[str] = []
     year_min = year_max = None
@@ -844,6 +845,8 @@ def combine_trees(srcs: list[Path], out: Path, *, package_id: str, name: str, ve
         add_unique(m_makes, match.get("makes"))
         add_unique(m_regions, match.get("regions"))
         add_unique(m_protocols, match.get("protocols"))
+        any_region = any_region or not match.get("regions")
+        any_protocol = any_protocol or not match.get("protocols")
         add_unique(caps, man.get("capabilities"))
         if man.get("source"):
             sources.append(f"{label}: {man['source']}")
@@ -908,11 +911,11 @@ def combine_trees(srcs: list[Path], out: Path, *, package_id: str, name: str, ve
         for veh in tree["vehicles"]:
             if veh not in vehicles:
                 vehicles.append(veh)
-        for name in model.EXTENDED_JSON:
-            for rec in tree.get(name) or []:
-                kept = sections[name].setdefault(rec["id"], rec)
+        for section in model.EXTENDED_JSON:  # not `name`: that is the package name argument
+            for rec in tree.get(section) or []:
+                kept = sections[section].setdefault(rec["id"], rec)
                 if kept is not rec and kept != rec:
-                    conflicts.append(f"{name} '{rec['id']}' differs in {label}; the first is kept")
+                    conflicts.append(f"{section} '{rec['id']}' differs in {label}; the first is kept")
         proc_dir = tree["path"] / "procedures"
         if proc_dir.is_dir():
             for f in sorted(proc_dir.glob("*.json")):
@@ -936,7 +939,8 @@ def combine_trees(srcs: list[Path], out: Path, *, package_id: str, name: str, ve
     tier = source.compute_tier(pids, ecus)
     if tier == 2 and (services or procedures):
         tier = 3
-    tier = min([tier] + [t["manifest"].get("tier", 0) for t in trees])
+    # The tier comes from the combined content (ADR-015 section 4), not the lowest input: merging an addressed
+    # package with a DTC-only one must not hide the addressing.
     manifest = {
         "format_version": model.SCHEMA_FORMAT_VERSION,
         "id": package_id,
@@ -946,7 +950,8 @@ def combine_trees(srcs: list[Path], out: Path, *, package_id: str, name: str, ve
         "engine_api_max": model.ENGINE_API_MAX,
         "tier": tier,
         "match": {"makes": [m.strip() for m in makes] if makes else m_makes, "year_min": year_min,
-                  "year_max": year_max, "regions": m_regions, "protocols": m_protocols, "ecu_ids": []},
+                  "year_max": year_max, "regions": [] if any_region else m_regions,
+                  "protocols": [] if any_protocol else m_protocols, "ecu_ids": []},
         "priority": priority if priority is not None else max(t["manifest"].get("priority", 0) for t in trees),
         "capabilities": caps,
         "files": [],

@@ -401,6 +401,17 @@ def test_combine_carries_sections_and_refuses_invalid_input(tmp_path):
     assert report["errors"] == []
     man = json.loads((tmp_path / "out" / "manifest.json").read_text(encoding="utf-8"))
     assert man["format_version"] == 2 and "ecu_coding" in man["capabilities"]
+    assert man["name"] == "C"  # the extended-section loop once overwrote the name argument
+
+    # An input that matches any protocol keeps the combined package open to any protocol.
+    for tree, protocols in ((a, ["uds"]), (b, [])):
+        mp = tree / "manifest.json"
+        m = json.loads(mp.read_text(encoding="utf-8"))
+        m["match"]["protocols"] = protocols
+        mp.write_text(json.dumps(m), encoding="utf-8")
+    automotive.combine_trees([a, b], tmp_path / "out2", package_id="fake.c2", name="C2", version="0.1.0")
+    m2 = json.loads((tmp_path / "out2" / "manifest.json").read_text(encoding="utf-8"))
+    assert m2["match"]["protocols"] == []
 
     bad = _extraction_tree(tmp_path / "bad")
     with pytest.raises(PackageError, match="run normalize first"):
