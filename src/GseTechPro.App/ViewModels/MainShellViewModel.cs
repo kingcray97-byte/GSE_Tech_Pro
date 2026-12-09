@@ -822,6 +822,8 @@ public sealed partial class MainShellViewModel : ObservableObject, IAsyncDisposa
     [RelayCommand]
     public async Task ConnectSimulatorAsync()
     {
+        // Disconnecting clears the active vehicle, so remember a vehicle picked in the selector first.
+        var pickedVehicle = ActiveVehicle;
         await StopPlaybackAndReturnToLiveAsync();
         ClearDiagnosticCollections();
         await DisconnectSimulatorAsync();
@@ -887,8 +889,12 @@ public sealed partial class MainShellViewModel : ObservableObject, IAsyncDisposa
                 Protocol = vehicleInfo.Protocol,
                 Source = VehicleProfileSource.Auto,
             };
-            SetActiveVehicle(autoProfile);
-            await LoadOemPackageSessionAsync(autoProfile, _activeAdapter);
+            // A vehicle picked in the selector survives a VIN that does not name another make.
+            var connectedProfile = VehicleProfileReconciler.Reconcile(pickedVehicle, autoProfile, out var vehicleNote);
+            if (vehicleNote is not null)
+                AppendDiagnosticLog(vehicleNote);
+            SetActiveVehicle(connectedProfile);
+            await LoadOemPackageSessionAsync(connectedProfile, _activeAdapter);
 
             DiscoveredEcus.Clear();
             foreach (var ecu in vehicleInfo.Ecus)
