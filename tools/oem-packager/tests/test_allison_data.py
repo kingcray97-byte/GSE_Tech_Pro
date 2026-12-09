@@ -11,7 +11,7 @@ from oem_packager.package import validate_path
 
 VEHICLE_DATA = reference.default_vehicle_data_dir()
 HAVE_REFERENCE = (VEHICLE_DATA / "Allison_Gen_3.BIN").is_file()
-REPO_PACKAGE = reference.REPO_ROOT / "data" / "oem-packages" / "allison" / "allison-0.1.0.gseoem"
+REPO_PACKAGE = reference.REPO_ROOT / "tools" / "oem-packager" / "base" / "allison-0.1.0" / "allison-0.1.0.gseoem"
 
 
 @pytest.mark.skipif(not HAVE_REFERENCE, reason="Reference/Heavy duty OEM NEXIQ data not present")

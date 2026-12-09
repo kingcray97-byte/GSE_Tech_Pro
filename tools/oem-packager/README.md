@@ -153,8 +153,8 @@ vehicle entries and source labels. `import_make` is recorded in the report only.
   source-scoped id (`<id>_<sha1-8>`), and the collision is reported.
 - **Allison 0.2.0 (`base_package`).** The 0.1.0 JSON is the base and is never regenerated. The WTEC document is merged
   in with these rules: a base row and its non-null description are kept; provenance is appended; a numeric code that
-  is absent from the base row or disagrees with it is left null and reported. `data/oem-packages/allison/` is read
-  only.
+  is absent from the base row or disagrees with it is left null and reported. The base, `base/allison-0.1.0/`, is read
+  only; the output is `data/oem-packages/allison/`.
 - **Zero-DTC families.** These build with an empty `dtcs.json`, get `capabilities: []` (no read_dtc claim), and carry
   the `zero_dtc` coverage suffix.
 - **Refusal.** Every selected family is read, merged, and checked in memory first. If any family fails (missing

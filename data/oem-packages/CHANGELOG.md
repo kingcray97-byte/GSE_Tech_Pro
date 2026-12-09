@@ -1,5 +1,11 @@
 # OEM package release notes
 
+## 2026-12-09 - One Allison folder
+
+- `allison-0.2.0/` (the current package, 0.6.0) is now `allison/`. The folder name had stayed at 0.2.0 while the version moved on.
+- Allison 0.1.0 is no longer shipped. Its tree moved to `tools/oem-packager/base/allison-0.1.0/`, where it is the packager's Allison base and the older version some tests install. Tablets that already have 0.1.0 keep it for roll back.
+- No package content changed: allison 0.6.0 is byte-identical.
+
 ## 2026-12-09 - Cummins 0.6.0: INSITE write records (documentation only)
 
 - Added 992 coding, 235 actuator and 136 reset records from the INSITE 8.8 extraction; format 2. None can be sent to a vehicle (loader: documentation only; real-hardware writes need ADR-017).

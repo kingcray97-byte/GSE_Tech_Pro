@@ -826,7 +826,7 @@ def merge_into_tree(package_dir: Path, out: Path, extractions: list[Extraction])
 
 
 def package_dir_for(packages: Path, pkg_id: str) -> Path:
-    """The tree holding the newest version of a package id (allison's lives in allison-0.2.0/)."""
+    """The tree holding the newest version of a package id."""
     best = None
     for m in packages.glob("*/manifest.json"):
         man = json.loads(m.read_text(encoding="utf-8"))

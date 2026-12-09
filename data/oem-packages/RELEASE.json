@@ -1,13 +1,8 @@
 {
-  "generated_utc": "2026-12-09T22:48:50.932772+00:00",
+  "generated_utc": "2026-12-09T23:21:35.351676+00:00",
   "packages": [
     {
-      "path": "allison/allison-0.1.0.gseoem",
-      "sha256": "8e67642c3878234e0b3b0fe114726dc78853066bb7abfa1700023ecf8ad5b6c3",
-      "bytes": 25128
-    },
-    {
-      "path": "allison-0.2.0/allison-0.6.0.gseoem",
+      "path": "allison/allison-0.6.0.gseoem",
       "sha256": "b2a642121ad5bf07fb804f2b99eae91c9c817ae54045e38223073c4879987937",
       "bytes": 59042
     },

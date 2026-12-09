@@ -2,7 +2,9 @@
 """Regenerate the Allison package from the NEXIQ reference data (developer-side, never shipped).
 
 Steps: import each family (BIN + EN) into a staging folder, merge the families into
-``data/oem-packages/allison`` (source tree + COVERAGE.md), build ``allison-0.1.0.gseoem``, then validate it.
+``tools/oem-packager/base/allison-0.1.0`` (source tree + COVERAGE.md), build ``allison-0.1.0.gseoem``, then validate it.
+That tree is the packager's Allison base (families.json ``base_package``); it is never shipped. The shipped
+Allison package is ``data/oem-packages/allison`` (0.6.0 and later), which this script never touches.
 Run from anywhere: ``python tools/oem-packager/scripts/make_allison.py``.
 """
 
@@ -18,7 +20,7 @@ TOOL_DIR = Path(__file__).resolve().parents[1]
 REPO_ROOT = TOOL_DIR.parents[1]
 REFERENCE_DIR = REPO_ROOT / "Reference" / "Heavy duty OEM"
 VEHICLE_DATA = REFERENCE_DIR / "NEXIQ" / "eTechnician" / "VehicleData"
-OUT_DIR = REPO_ROOT / "data" / "oem-packages" / "allison"
+OUT_DIR = TOOL_DIR / "base" / "allison-0.1.0"
 PACKAGE_VERSION = "0.1.0"
 
 # (package id, display name, BIN, EN, transmission family name used for the component-level vehicle entry).

@@ -22,7 +22,7 @@
   },
   "decisions": {
     "allison": "Fold WTEC into allison 0.2.0 using the shipped allison 0.1.0 JSON as the immutable base. Do not create allison-wtec: same-make packages would shadow one another under PackageOemModuleSet priority/version/id selection. WTECII and WTECIII contain byte-identical AllisonWTEC.odx-d files with identical SHA-256, so import one document and keep both labels for provenance. It contributes 243 unique DTC codes once, not 486, and supplies no II-vs-III distinction.",
-    "allison_output": "Write the new source tree to data/oem-packages/allison-0.2.0 and leave data/oem-packages/allison (0.1.0) untouched. Do not rerun make_allison.py for 0.2.0: its original BIN/EN inputs are gone.",
+    "allison_output": "Write the source tree to data/oem-packages/allison, the single shipped Allison folder. The 0.1.0 base lives in tools/oem-packager/base/allison-0.1.0 (developer-side, never shipped) and is never edited; make_allison.py regenerates only that base.",
     "ford": "Ship one ford package containing Ford_HCAN, Ford_ISO, Ford_SCP and FORD_MDX. Do not split by those source labels: they are not a safe one-to-one mapping to ProtocolType, unknown profile protocols pass every protocol-constrained package, and first-match selection could hide the other Ford packages.",
     "subsystem_modules": "Merge GM GMLAN subsystems, Volvo/Mack modules, PACCAR body/chassis, Bendix modules and WABCO modules into their respective make-level packages. The current matcher has no model or subsystem rule, so separate same-make packages would shadow one another.",
     "eaton_paccar": "Assign EatonPaccar_Transmission to paccar, not eaton. The eaton package contains EatonABS4 and EatonABS5 only. This avoids duplicating the PACCAR transmission source and follows the source label's explicit PACCAR routing.",
@@ -52,12 +52,12 @@
       "version": "0.6.0",
       "priority": 10,
       "tier": 0,
-      "output_dir": "data/oem-packages/allison-0.2.0",
+      "output_dir": "data/oem-packages/allison",
       "import_make": "Allison",
       "base_package": {
         "id": "allison",
         "version": "0.1.0",
-        "path": "data/oem-packages/allison",
+        "path": "tools/oem-packager/base/allison-0.1.0",
         "required": true,
         "rule": "Use the shipped 0.1.0 JSON content as the base and add the single distinct WTEC document. Do not replace the base with Allison_Gen_* PDX imports, overwrite the base directory, or copy its old .gseoem into the new source. Regenerate the manifest and file hashes for 0.2.0."
       },

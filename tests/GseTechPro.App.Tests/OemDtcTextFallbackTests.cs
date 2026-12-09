@@ -49,8 +49,9 @@ public sealed class OemDtcTextFallbackTests : IDisposable
 
     private static string PackagePath(string id, string version)
     {
-        if (id == "allison" && version == "0.2.0")
-            return Path.Combine(PackagesRoot, "allison-0.2.0", "allison-0.2.0.gseoem");
+        // Allison 0.1.0 is the packager's base, not a shipped package.
+        if (id == "allison" && version == "0.1.0")
+            return Path.Combine(FindRepoRoot(), "tools", "oem-packager", "base", "allison-0.1.0", "allison-0.1.0.gseoem");
         return Path.Combine(PackagesRoot, id, $"{id}-{version}.gseoem");
     }
 

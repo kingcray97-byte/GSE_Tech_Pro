@@ -8,7 +8,7 @@
     "ecu_ids": [
       "TCM"
     ],
-    "source": "NEXIQ Allison_Gen_3.BIN + Allison_Gen_3.EN: transmission family 'Gen 3' (component-level entry, not an OEM vehicle application; year and engine TODO: needs spec from manual)"
+    "source": "Retained unchanged from allison 0.1.0: NEXIQ Allison_Gen_3.BIN + Allison_Gen_3.EN transmission family; component-level entry, not an OEM vehicle application; year and engine TODO: needs spec from manual"
   },
   {
     "year": null,
@@ -19,7 +19,7 @@
     "ecu_ids": [
       "TCM"
     ],
-    "source": "NEXIQ Allison_Gen_4_1K2K.BIN + Allison_Gen_4.EN: transmission family 'Gen 4 1K/2K' (component-level entry, not an OEM vehicle application; year and engine TODO: needs spec from manual)"
+    "source": "Retained unchanged from allison 0.1.0: NEXIQ Allison_Gen_4_1K2K.BIN + Allison_Gen_4.EN transmission family; component-level entry, not an OEM vehicle application; year and engine TODO: needs spec from manual"
   },
   {
     "year": null,
@@ -30,6 +30,24 @@
     "ecu_ids": [
       "TCM"
     ],
-    "source": "NEXIQ Allison_Gen_4_3K4K.BIN + Allison_Gen_4.EN: transmission family 'Gen 4 3K/4K' (component-level entry, not an OEM vehicle application; year and engine TODO: needs spec from manual)"
+    "source": "Retained unchanged from allison 0.1.0: NEXIQ Allison_Gen_4_3K4K.BIN + Allison_Gen_4.EN transmission family; component-level entry, not an OEM vehicle application; year and engine TODO: needs spec from manual"
+  },
+  {
+    "year": null,
+    "make": "Allison",
+    "model": "WTEC II",
+    "region": "heavy_duty",
+    "engine": null,
+    "ecu_ids": [],
+    "source": "WTECII and WTECIII are labels for the same byte-identical AllisonWTEC.odx-d document; component-level source-label entry, not an OEM vehicle application. No II-vs-III distinction is available. Year, engine, ECU ids and fitment TODO: needs spec from manual"
+  },
+  {
+    "year": null,
+    "make": "Allison",
+    "model": "WTEC III",
+    "region": "heavy_duty",
+    "engine": null,
+    "ecu_ids": [],
+    "source": "WTECII and WTECIII are labels for the same byte-identical AllisonWTEC.odx-d document; component-level source-label entry, not an OEM vehicle application. No II-vs-III distinction is available. Year, engine, ECU ids and fitment TODO: needs spec from manual"
   }
 ]

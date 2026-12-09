@@ -4,7 +4,7 @@
 
 Generate the batch with the command under [Regeneration](#regeneration). The original batch is tier 0; the 26.1.1 merged packages compute tier from content (0-2).
 
-The existing `allison/` package is **Allison v0.1.0 and is immutable**. Do not edit, regenerate in place, or delete it. Allison 0.2.0 lives in `allison-0.2.0/`. It is built from the 0.1.0 JSON plus the WTEC document, and 0.1.0 is kept for rollback.
+`allison/` holds the one shipped Allison package (0.6.0). Its base, **Allison v0.1.0, is immutable** and lives in `tools/oem-packager/base/allison-0.1.0/` (developer-side, never shipped): the packager builds Allison from that JSON plus the WTEC document and later merges. Do not edit or regenerate the base in place; `make_allison.py` writes only there. Older tablets that installed 0.1.0 still keep it for roll back in their own store.
 
 ## Measured source limits (2026-11-28)
 
@@ -75,7 +75,7 @@ For v0.2.0:
 1. Start with the v0.1.0 JSON content, preserving every Gen 3/4 row and non-null description.
 2. Import the distinct WTECII and WTECIII documents independently; do not assert a II-versus-III equivalence the source no longer provides.
 3. Add the measured **243 unique DTC codes once**, not two 243-code sets. Do not claim an II/III distinction from this data.
-4. Write a new `allison-0.2.0/` source tree and regenerate its manifest and hashes. Never overwrite `allison/` or copy its old `.gseoem` into the new source.
+4. Write the `allison/` source tree and regenerate its manifest and hashes. Never overwrite the base in `tools/oem-packager/base/allison-0.1.0/` or copy its old `.gseoem` into the new source.
 5. Do not rerun `make_allison.py`; the original BIN/EN inputs are gone. Do not replace v0.1.0 content with PDX-only Gen 3/4 imports.
 
 ### Ford: one package
@@ -190,7 +190,7 @@ python -m oem_packager validate <file.gseoem|dir> --json
 
 Before importing, hash the extracted ODX documents and select each distinct document once. In particular, do not import the approximately 158 duplicate numeric CAT folders individually; WTECII and WTECIII are now distinct and each is imported once.
 
-Allison is the additive v0.1.0-base exception described above. Ordinary new families use `data/oem-packages/<id>/` as their output source directory; Allison uses `data/oem-packages/allison-0.2.0/`.
+Allison is the additive v0.1.0-base exception described above. Every family, Allison included, uses `data/oem-packages/<id>/` as its output source directory; only Allison also reads a base from `tools/oem-packager/base/`.
 
 ### Cummins INSITE merge
 

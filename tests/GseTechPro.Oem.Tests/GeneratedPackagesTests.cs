@@ -8,7 +8,7 @@ using Xunit;
 namespace GseTechPro.Oem.Tests;
 
 /// <summary>
-/// Loads all 21 bundled .gseoem artifacts through the real OemPackageLoader and verifies:
+/// Loads all 20 bundled .gseoem artifacts through the real OemPackageLoader and verifies:
 /// - Loader parity (every package validates and opens)
 /// - Zero-DTC packages load cleanly with no errors
 /// - Match selection against vehicle profiles
@@ -32,11 +32,10 @@ public class GeneratedPackagesTests
 
     private static readonly string PackagesRoot = Path.GetFullPath(Path.Combine(FindRepoRoot(), "data", "oem-packages"));
 
-    /// <summary>All 21 bundled .gseoem files with their expected DTC/PID counts.</summary>
+    /// <summary>All 20 bundled .gseoem files with their expected DTC/PID counts.</summary>
     private static readonly (string Id, string Version, int ExpectedDtcs, int ExpectedPids)[] PackageSpecsRaw = new[]
     {
         // Heavy/medium-duty OEM packages: NEXIQ 26.1.1 extraction merged (2026-12-09 rebuild)
-        ("allison", "0.1.0", 257, 682),   // Immutable rollback base
         ("allison", "0.6.0", 687, 1340),  // Base + WTEC II/III (format 2) + Allison DOC manual text
         ("bendix", "0.5.0", 315, 1133),    // + Bendix ACom SID/FMI fault text
         ("caterpillar", "0.5.0", 379, 505),  // + Cat ET (catengine.info cross-reference)
@@ -65,9 +64,9 @@ public class GeneratedPackagesTests
 
     private static string PackagePath(string id, string version)
     {
-        // the newer Allison package lives in allison-0.2.0/ (not inside allison/)
-        if (id == "allison" && version == "0.6.0")
-            return Path.Combine(PackagesRoot, "allison-0.2.0", "allison-0.6.0.gseoem");
+        // Allison 0.1.0 is not shipped any more: it is the packager's base, kept for tests that need an older version.
+        if (id == "allison" && version == "0.1.0")
+            return Path.Combine(FindRepoRoot(), "tools", "oem-packager", "base", "allison-0.1.0", "allison-0.1.0.gseoem");
         return Path.Combine(PackagesRoot, id, $"{id}-{version}.gseoem");
     }
 
@@ -233,7 +232,6 @@ public class GeneratedPackagesTests
         Assert.True(info010.IsActive);
 
         // Install allison 0.6.0 - should become active, 0.1.0 becomes previous
-        // Note: allison-0.2.0 has its own directory (not inside allison/)
         var path060 = PackagePath("allison", "0.6.0");
         Assert.True(File.Exists(path060), $"Missing package: {path060}");
         var info060 = await store.InstallAsync(path060);
