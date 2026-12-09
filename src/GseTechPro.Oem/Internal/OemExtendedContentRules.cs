@@ -5,7 +5,7 @@ namespace GseTechPro.Oem.Internal;
 
 /// <summary>
 /// Content rules for the format-2 sections (ADR-015 §11): <c>topology.json</c>, <c>coding.json</c>,
-/// <c>actuators.json</c>, <c>resets.json</c>. Mirrored by <c>tools/oem-packager/oem_packager/validate.py</c>.
+/// <c>actuators.json</c>, <c>resets.json</c>, <c>signals.json</c>. Mirrored by <c>tools/oem-packager/oem_packager/validate.py</c>.
 /// Entries that write to an ECU must name a capability the manifest declares and carry a safety warning,
 /// like state-changing service templates (ADR-015 §5). An entry whose bus identifier is still unknown is
 /// accepted as documentation only and reported as a warning.
@@ -28,6 +28,54 @@ internal static partial class OemExtendedContentRules
         CheckCoding(p.Codings, ecuIds, capabilities, errors, warnings);
         CheckActuators(p.Actuators, ecuIds, capabilities, errors, warnings);
         CheckResets(p.Resets, ecuIds, procedureIds, capabilities, errors, warnings);
+        CheckSignals(p.Signals, p.Networks, ecuIds, errors);
+    }
+
+    private static void CheckSignals(
+        IReadOnlyList<OemCanMessage> messages, IReadOnlyList<OemNetwork> networks, IReadOnlySet<string> ecuIds,
+        List<string> errors)
+    {
+        const string file = OemPackageLayout.SignalsFile;
+        var networkIds = new HashSet<string>(networks.Select(n => n.Id ?? ""), StringComparer.Ordinal);
+        var ids = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var m in messages)
+        {
+            var id = CheckId(file, "message", m.Id, ids, errors);
+            var what = $"message '{id}'";
+            if (m.CanId > (m.IsExtended ? MaxCanId : 0x7FFu))
+                errors.Add($"{file}: {what} can_id 0x{m.CanId:X} does not fit a {(m.IsExtended ? 29 : 11)}-bit identifier.");
+            if (m.LengthBytes is < 0 or > 64)
+                errors.Add($"{file}: {what} length_bytes must be 0..64.");
+            if (m.CycleTimeMs is <= 0)
+                errors.Add($"{file}: {what} cycle_time_ms must be positive.");
+            if (m.NetworkId is not null && !networkIds.Contains(m.NetworkId))
+                errors.Add($"{file}: {what} network_id '{m.NetworkId}' is not in topology.json.");
+            CheckEcu(file, what, m.TransmitterEcuId, ecuIds, required: false, errors);
+            CheckConfidence(file, what, m.Confidence, errors);
+            CheckStrings(file, $"{what} platforms", m.Platforms, errors);
+
+            var names = new HashSet<string>(StringComparer.Ordinal);
+            var bits = (m.LengthBytes ?? 64) * 8;
+            foreach (var s in m.Signals ?? Array.Empty<OemCanSignal>())
+            {
+                if (s is null || string.IsNullOrWhiteSpace(s.Name))
+                {
+                    errors.Add($"{file}: {what} has a signal without a name.");
+                    continue;
+                }
+
+                if (!names.Add(s.Name))
+                    errors.Add($"{file}: {what} lists signal '{s.Name}' twice.");
+                if (!OemByteOrders.All.Contains(s.ByteOrder ?? "", StringComparer.Ordinal))
+                    errors.Add($"{file}: {what} signal '{s.Name}' has unknown byte_order '{s.ByteOrder}'.");
+                if (s.BitLength is < 1 or > 64 || s.StartBit < 0 || s.StartBit >= bits)
+                    errors.Add($"{file}: {what} signal '{s.Name}' needs start_bit 0..{bits - 1} and bit_length 1-64.");
+                else if (s.ByteOrder == OemByteOrders.LittleEndian && s.StartBit + s.BitLength > bits)
+                    errors.Add($"{file}: {what} signal '{s.Name}' lies outside the {bits / 8}-byte payload.");
+                if (double.IsNaN(s.Scale) || double.IsInfinity(s.Scale) || double.IsNaN(s.Offset) || double.IsInfinity(s.Offset))
+                    errors.Add($"{file}: {what} signal '{s.Name}' scale and offset must be finite numbers.");
+            }
+        }
     }
 
     private static void CheckTopology(IReadOnlyList<OemNetwork> networks, IReadOnlySet<string> ecuIds, List<string> errors)

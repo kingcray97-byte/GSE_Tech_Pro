@@ -19,9 +19,10 @@ public static class OemPackageLayout
     public const string CodingFile = "coding.json";
     public const string ActuatorsFile = "actuators.json";
     public const string ResetsFile = "resets.json";
+    public const string SignalsFile = "signals.json";
 
     /// <summary>Files that only a format-2 package may carry.</summary>
-    public static readonly IReadOnlyList<string> ExtendedFiles = new[] { TopologyFile, CodingFile, ActuatorsFile, ResetsFile };
+    public static readonly IReadOnlyList<string> ExtendedFiles = new[] { TopologyFile, CodingFile, ActuatorsFile, ResetsFile, SignalsFile };
 
     /// <summary>Oldest supported <c>format_version</c> of the manifest.</summary>
     public const int SupportedFormatVersion = 1;

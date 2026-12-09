@@ -16,9 +16,10 @@ python -m oem_packager merge --src <dir> [--src <dir> ...] --id <id> --name <nam
 python -m oem_packager build --src <dir> --out <file.gseoem>
 python -m oem_packager validate <file.gseoem | dir> [--json]
 python -m oem_packager normalize --src <tree> --out <dir> [--region <r> ...] [--make <make> ...] [--priority <n>] [--protocol-map TOKEN=PROTOCOL ...] [--id <id>] [--version <semver>] [--no-transport-topology]
-python -m oem_packager combine --src <tree> --src <tree> [...] --out <dir> --id <id> --name <name> --version <semver> [--make <make> ...] [--priority <n>]
+python -m oem_packager combine --src <tree> --src <tree> [...] --out <dir> --id <id> --name <name> --version <semver> [--make <make> ...] [--priority <n>] [--note-conflicts]
 python -m oem_packager import-extended --staging <dir> --into <tree> [--add-missing-ecus]
 python -m oem_packager import-topology --format ford-ids-ecus|vw-can-topology --csv <file> --into <tree> [--platform <p> ...] [--confidence <c>] [--add-missing-ecus]
+python -m oem_packager import-opendbc --opendbc <opendbc checkout> --out <dir> [--brand <b> ...] [--version <semver>] [--priority <n>]
 python -m oem_packager generate-families [--families data/oem-packages/families.json] [--coverage-root <dir>] [--only <id>[,<id>...]] [--out-root data/oem-packages] [--json]
 python scripts/make_allison.py          # regenerates data/oem-packages/allison (0.1.0, frozen) end to end. Do not run for 0.2.0
 python -m pytest                        # the real-data tests skip when Reference/ is absent
@@ -51,6 +52,8 @@ record needs a safety warning ref. An entry whose bus identifier is unknown is k
   are left null and listed in `import_report.json`; differing ECUs/services/sections keep the first and are
   reported; a PID id reused with another name gets a source-scoped id). Use it only when one package must replace
   several. Do not reuse an id the app already ships (`data/oem-packages/`): installing it would replace that package.
+  `--note-conflicts` keeps the first `--src`'s DTC wording instead and appends each differing wording as
+  `(<package id> wording: ...)`, for when you have decided which source leads.
 - `import-extended` reads the CSV staging layout in `templates/extended/` (see `_example/`, fake data). List cells
   use `|`; numbers are decimal or `0x` hex; empty cells stay null. Rows upsert by id. `--add-missing-ecus` adds an
   ECU with null addressing for each referenced id that `ecus.json` lacks.
@@ -67,11 +70,39 @@ validated before; after `normalize` (plus `import-topology` for Ford IDS and VCP
 at `--priority 30`, legacy GDS 2 sets at 20, `gm` at 10 as the last fallback; about 0.25 s and 37 MB to load), a Ford uses `ford-ids` + `ford`, a Volkswagen `odis-vw` +
 `vcp6`. `CarOEM/build_gse_packages.py` reruns the whole conversion.
 
+## opendbc (`import-opendbc`)
+
+Reads an [opendbc](https://github.com/commaai/opendbc) checkout (comma.ai, MIT licence) and writes one tree per brand,
+`opendbc-<brand>`. opendbc is never imported or run: `values.py` and `fingerprints.py` are read as Python syntax
+trees, so no pycapnp is needed and none of its code executes.
+
+- **ECUs**: every `(Ecu, address, sub-address)` in `FW_VERSIONS` and `FW_QUERY_CONFIG.extra_ecus`. The request
+  id is the address openpilot queries; the response id follows opendbc's `get_rx_addr_for_tx_addr` (11-bit: +
+  the query's `rx_offset`, default 0x8; 29-bit: last two bytes swapped). When the queries that cover an ECU
+  use different offsets, the response id stays null and the conflict is reported. Functional ids are skipped.
+- **Sub-addressed ECUs** (Toyota ISO-TP extended addressing) keep null ids in `ecus.json`; the shared id and
+  the sub-address are only in `topology.json`, so nothing sends a plain request to a shared id.
+- **topology.json**: one network per id width, confidence `observed` (openpilot saw these answer on real
+  vehicles). Bus and bit rate are not stated, so they stay null.
+- **vehicles.json**: one row per make/model/year from the `CarDocs` names, with the ECUs seen on that platform.
+  `Škoda` is written `Skoda`, as the app's VIN decoder spells it.
+- Tier 0 (no DTC text or PIDs), priority 5: below every OEM package, so it leads only for makes nothing else
+  covers (Toyota, Honda, Hyundai/Kia/Genesis, Mazda, Nissan, Subaru, Tesla, …) and is a companion elsewhere.
+
 To fill gaps from bus captures (scan tool + SavvyCAN), start from `templates/savvycan/` (input layout for a future
 `import-savvycan` command; see its README).
 
 `import-nexiq` loads `parser.py` / `en_parser.py` **by path** from `Reference/Heavy duty OEM/bin_parser`
 (override with `--reference-dir` or `--parser-dir`). It does not copy them.
+
+## Community CAN data (`oem_packager/canid.py`)
+
+Readers, no CLI command: `parse_dbc` and `parse_kcd` give `signals.json` messages (DBC start-bit numbering; KCD
+big-endian offsets are converted), `parse_torque_csv` and `analyse_equation` give `pids.json` request fields
+(service, identifier, byte offset, width, sign, scale and offset, only when the Torque equation is linear in
+consecutive bytes; anything else keeps the equation in the description and leaves the position null). Equations are
+parsed as syntax trees and evaluated only after every node is checked to be arithmetic. Community data is marked
+`observed` or `unverified`, never `source`.
 
 ## ODX / PDX import (vendor coverage)
 
@@ -93,7 +124,8 @@ descriptions stay null. Packages built from it are **tier 0**.
   constraint) are left null, or the hint is omitted, and listed in `import_report.json`.
 - Refusals name the file: unreadable zip, missing `index.xml`, an index that lists a missing or unsafe file,
   malformed XML, a root that is not `<ODX>`, a DOCTYPE or ENTITY declaration.
-- **Size limit:** the loader takes 8 MB per file and 32 MB total. The whole 230-module coverage (about 18 MB of
+- **Size limit:** the packager allows 32 MiB per file and 64 MiB total (the app loader allows 64 MiB and 256 MiB;
+  the packager stays lower for tablet memory). The whole 230-module coverage (about 18 MB of
   `pids.json`) is refused. Import one family per package. Every single family fits. `build` also refuses
   oversize content before it writes anything.
 
@@ -126,7 +158,7 @@ vehicle entries and source labels. `import_make` is recorded in the report only.
 - **Zero-DTC families.** These build with an empty `dtcs.json`, get `capabilities: []` (no read_dtc claim), and carry
   the `zero_dtc` coverage suffix.
 - **Refusal.** Every selected family is read, merged, and checked in memory first. If any family fails (missing
-  module, malformed ODX, tier claim the content does not support, schema error, or a generated JSON over the 8 MiB cap),
+  module, malformed ODX, tier claim the content does not support, schema error, or a generated JSON over the 16 MiB cap),
   nothing is written, and the error names the family. The generated `.gseoem` is checked with `validate` before the
   command reports success.
 - **Determinism.** Collections are sorted, zip timestamps are fixed, and no clock values are written. Two runs are

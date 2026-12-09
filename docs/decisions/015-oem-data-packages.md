@@ -209,7 +209,7 @@ degrade (the raw path is only needed when an OEM package declares tier-2+ addres
 ### 11. Format 2: automotive sections (added 2026-12-06)
 
 Light-duty (automotive) OEM data brings content that heavy-duty packages did not have. Format 2 adds
-four **optional** list-shaped files next to `ecus.json`. A package that carries any of them must
+five **optional** list-shaped files next to `ecus.json`. A package that carries any of them must
 declare `format_version: 2`; a package without them stays `format_version: 1` and is byte-identical
 to before. The loader accepts format 1 and 2. An older app refuses a format-2 package with a clear
 message instead of misreading it.
@@ -220,6 +220,13 @@ message instead of misreading it.
 | `coding.json` | `OemCodingDefinition[]` | ECU coding / adaptation blocks: DID or channel, length, session, security access, bit fields with named values | `0x2E`, capability `ecu_coding` |
 | `actuators.json` | `OemActuatorTest[]` | bi-directional controls: `io_control` (`0x2F`, DID + control options) or `routine` (`0x31`), parameters, max duration, preconditions | capability `actuator_test` |
 | `resets.json` | `OemResetService[]` | resets/relearns: purpose (service interval, adaptation reset, relearn, …) and method (`0x11` reset type, `0x31` routine, `0x2E` DID write, or a procedure) | capability `reset_services` |
+| `signals.json` | `OemCanMessage[]` | broadcast CAN messages (added 2026-12-09): CAN id, 11/29-bit, length, cycle time, transmitting ECU, network, and signals with DBC semantics (start bit, length, `little_endian`/`big_endian`, signed, scale, offset, min/max, unit, named values, multiplexing) | read-only: decoded from frames on the bus, never sent |
+
+PID request fields (added 2026-12-09): a `pids.json` record may also say where the value lives:
+`ecu_id`, `service` (`0x01`, `0x22`, `0x21`, …), `identifier` (PID / DID / local id), `byte_offset` (first value
+byte after the echoed identifier), `bit_offset`, `bit_length`, `is_signed` and `byte_order` (default big endian).
+All are optional and null when the source does not give them; older records stay valid. Physical value =
+raw × `scale` + `offset` as before.
 
 Rules (enforced by `OemPackageLoader` and mirrored by `tools/oem-packager`):
 
@@ -231,7 +238,11 @@ Rules (enforced by `OemPackageLoader` and mirrored by `tools/oem-packager`):
   gate conditions of §5 still apply at run time; these files only describe data.
 - An entry whose bus identifier is still unknown (no DID, routine id, reset type, …) is accepted as
   **documentation only** and reported as a warning. The engine must not offer it for execution.
-- ECU references must exist in `ecus.json`; procedure references in `procedures/`.
+- ECU references must exist in `ecus.json`; procedure references in `procedures/`; a message's
+  `network_id` in `topology.json`.
+- A `signals.json` message id must fit its width (11-bit ≤ `0x7FF`); a little-endian signal must lie inside
+  the payload. Community-decoded data (bus captures, DBC files from public repositories) carries
+  `observed` or `unverified`, never `source`.
 - OEM transport names (`GMLAN_11`, `FORD_UDS_CAN`, …) never go in a `ProtocolType` field. The packager
   maps them to `uds`/`manufacturer` and keeps the raw name as a `topology.json` network `transport`.
   An automotive `global` region becomes `domestic`, `asian` and `european`, never `heavy_duty`.
@@ -241,7 +252,7 @@ Several packages per vehicle (added 2026-12-06): `PackageOemModuleSet` still pic
 matches the vehicle as a companion (`OemPackageSession.Companions`). `FindDtc` takes the first package in
 that order with a description; when another matching package words the code differently, the DTC row
 cites the package used and names the others. This lets one make span packages (GM GDS 2 is split by
-code range because one `dtcs.json` would exceed the 8 MB file limit) without the packager choosing
+code range because one `dtcs.json` would exceed the packager's per-file limit) without the packager choosing
 between module-dependent texts. A companion that fails to open is skipped.
 
 Not decided here: how the app presents and runs these sections (topology view, coding editor,

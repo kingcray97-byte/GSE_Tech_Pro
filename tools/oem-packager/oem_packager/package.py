@@ -25,9 +25,9 @@ from .validate import validate_content, validate_manifest
 ZIP_DATE_TIME = (1980, 1, 1, 0, 0, 0)
 ZIP_FILE_MODE = (stat.S_IFREG | 0o644) << 16
 
-MAX_ENTRIES = 200
-MAX_ENTRY_BYTES = 8 * 1024 * 1024
-MAX_TOTAL_BYTES = 32 * 1024 * 1024
+MAX_ENTRIES = 2048  # same as the app loader (OemPackageLimits.MaxEntries)
+MAX_ENTRY_BYTES = 32 * 1024 * 1024  # the app loader allows 64 MiB; raised 2026-12-09 for per-make merges
+MAX_TOTAL_BYTES = 64 * 1024 * 1024  # the app loader allows 256 MiB; raised 2026-12-09 for per-make merges
 MAX_COMPRESSION_RATIO = 200
 RATIO_CHECK_MIN_BYTES = 1024 * 1024
 

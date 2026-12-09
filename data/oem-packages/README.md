@@ -131,7 +131,7 @@ Allison is the additive v0.1.0-base exception described above. Ordinary new fami
 
 ### Generated-file size cap
 
-Generated JSON has an **8 MiB per-file cap** (8,388,608 bytes). A combined `pids.json` for all 230 modules is about 18 MB and is refused. Per-family output is expected to fit; the largest measured family source, `VolvoMackVMS` with 6,030 PIDs, builds and validates.
+Generated JSON has a **16 MiB per-file cap** (16,777,216 bytes). A combined `pids.json` for all 230 modules is about 18 MB and is still refused. Per-family output is expected to fit; the largest measured family source, `VolvoMackVMS` with 6,030 PIDs, builds and validates.
 
 If a future family exceeds the cap, stop and split it along a real matchable boundary. Never silently truncate rows, and do not create overlapping same-make packages that first-match selection would shadow.
 

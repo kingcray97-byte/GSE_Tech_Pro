@@ -15,7 +15,8 @@ from .package import MAX_ENTRY_BYTES, MAX_TOTAL_BYTES, PackageError, json_bytes
 
 
 def check_loader_limits(files: dict) -> None:
-    """Refuse content the tablet loader would reject (ADR-015 section 1: 8 MB per entry, 32 MB total).
+    """Refuse content the tablet loader would reject (32 MiB per entry, 64 MiB total;
+    the app loader itself allows 64 MiB per file and 256 MiB per package).
 
     A single family fits. The whole 230-module coverage does not, so it must be split into one package per family.
     """

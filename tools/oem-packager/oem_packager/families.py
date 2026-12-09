@@ -28,7 +28,7 @@ from .reference import REPO_ROOT
 
 TABLE_SCHEMA_VERSION = 1
 OUTPUT_PREFIX = "data/oem-packages/"
-MAX_GENERATED_JSON_BYTES = 8 * 1024 * 1024  # must equal generator_rules.max_generated_json_bytes in the table
+MAX_GENERATED_JSON_BYTES = 16 * 1024 * 1024  # must equal generator_rules.max_generated_json_bytes in the table
 DEFAULT_TABLE = "data/oem-packages/families.json"
 DEFAULT_OUT_ROOT = "data/oem-packages"
 PDX_SUFFIX = ".pdx"

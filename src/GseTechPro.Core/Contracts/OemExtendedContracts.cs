@@ -331,3 +331,108 @@ public sealed record OemResetService
     /// <summary>Citation, or null when unrecorded.</summary>
     public string? Source { get; init; }
 }
+
+/// <summary>Allowed values of <see cref="OemCanSignal.ByteOrder"/> and <see cref="OemPid.ByteOrder"/>.</summary>
+public static class OemByteOrders
+{
+    /// <summary>Intel order (DBC <c>@1</c>): the start bit is the least significant bit.</summary>
+    public const string LittleEndian = "little_endian";
+
+    /// <summary>Motorola order (DBC <c>@0</c>): the start bit is the most significant bit, DBC bit numbering.</summary>
+    public const string BigEndian = "big_endian";
+
+    /// <summary>Every allowed value.</summary>
+    public static readonly IReadOnlyList<string> All = new[] { LittleEndian, BigEndian };
+}
+
+/// <summary>
+/// One broadcast CAN message and its signals (<c>signals.json</c>, ADR-015 §11). Read-only: the engine
+/// only decodes frames it sees on the bus and never sends these.
+/// </summary>
+public sealed record OemCanMessage
+{
+    /// <summary>Stable id within the package.</summary>
+    public string Id { get; init; } = "";
+
+    /// <summary>Message name as the source gives it (e.g. "WHEEL_SPEEDS"); null when unnamed.</summary>
+    public string? Name { get; init; }
+
+    /// <summary>Description; null when unknown.</summary>
+    public string? Description { get; init; }
+
+    /// <summary>CAN arbitration id.</summary>
+    public uint CanId { get; init; }
+
+    /// <summary>True for a 29-bit identifier.</summary>
+    public bool IsExtended { get; init; }
+
+    /// <summary>Payload length in bytes (CAN 0-8, CAN FD up to 64); null when unknown.</summary>
+    public int? LengthBytes { get; init; }
+
+    /// <summary>Cycle time in milliseconds; null when unknown or event driven.</summary>
+    public int? CycleTimeMs { get; init; }
+
+    /// <summary>Network id from <c>topology.json</c>; null when unknown.</summary>
+    public string? NetworkId { get; init; }
+
+    /// <summary>ECU id from <c>ecus.json</c> that sends the message; null when unknown.</summary>
+    public string? TransmitterEcuId { get; init; }
+
+    /// <summary>Signals packed in the payload; empty when only the id is known.</summary>
+    public IReadOnlyList<OemCanSignal> Signals { get; init; } = Array.Empty<OemCanSignal>();
+
+    /// <summary>Platforms/vehicle models this message applies to; empty = all in the package.</summary>
+    public IReadOnlyList<string> Platforms { get; init; } = Array.Empty<string>();
+
+    /// <summary>One of <see cref="OemConfidence"/>.</summary>
+    public string Confidence { get; init; } = OemConfidence.Unverified;
+
+    /// <summary>Citation, or null when unrecorded.</summary>
+    public string? Source { get; init; }
+}
+
+/// <summary>One signal inside an <see cref="OemCanMessage"/> (DBC semantics). Physical = raw * scale + offset.</summary>
+public sealed record OemCanSignal
+{
+    /// <summary>Signal name.</summary>
+    public string Name { get; init; } = "";
+
+    /// <summary>Description; null when unknown.</summary>
+    public string? Description { get; init; }
+
+    /// <summary>Start bit, DBC numbering (byte * 8 + bit, bit 0 = least significant).</summary>
+    public int StartBit { get; init; }
+
+    /// <summary>Width in bits (1-64).</summary>
+    public int BitLength { get; init; } = 1;
+
+    /// <summary>One of <see cref="OemByteOrders"/>.</summary>
+    public string ByteOrder { get; init; } = OemByteOrders.LittleEndian;
+
+    /// <summary>True when the raw value is two's complement.</summary>
+    public bool IsSigned { get; init; }
+
+    /// <summary>Multiplier.</summary>
+    public double Scale { get; init; } = 1;
+
+    /// <summary>Offset.</summary>
+    public double Offset { get; init; }
+
+    /// <summary>Smallest physical value; null when unknown.</summary>
+    public double? Minimum { get; init; }
+
+    /// <summary>Largest physical value; null when unknown.</summary>
+    public double? Maximum { get; init; }
+
+    /// <summary>Unit; null when unknown.</summary>
+    public string? Unit { get; init; }
+
+    /// <summary>Named raw values; empty when none.</summary>
+    public IReadOnlyList<OemPidEnumValue> EnumValues { get; init; } = Array.Empty<OemPidEnumValue>();
+
+    /// <summary>True when this signal selects which multiplexed signals are present.</summary>
+    public bool IsMultiplexer { get; init; }
+
+    /// <summary>Multiplexer value this signal is present for; null when not multiplexed.</summary>
+    public long? MultiplexValue { get; init; }
+}

@@ -16,8 +16,8 @@
     "import_make": "Required by import-pdx. It is the single component/primary make passed to the importer; match.makes remains the authoritative manifest match list, including for multi-make vehicle families.",
     "coverage_note": "For a family with coverage_suffix, set coverage_note to coverage_specific followed by one space and coverage_note_suffixes[coverage_suffix]. For allison, use its complete coverage_note verbatim.",
     "vehicle_entries": "Use each family's vehicle_entries exactly as the package vehicles.json content. An empty array means no package-specific catalog entries. Do not retain an importer-invented default vehicle application.",
-    "max_generated_json_bytes": 8388608,
-    "oversize_rule": "8 MiB is the per-generated-JSON-file cap. Refuse an oversized family for manual splitting; never truncate or drop rows silently. Split only along a real matchable boundary so same-make packages cannot shadow one another."
+    "max_generated_json_bytes": 16777216,
+    "oversize_rule": "16 MiB is the per-generated-JSON-file cap. Refuse an oversized family for manual splitting; never truncate or drop rows silently. Split only along a real matchable boundary so same-make packages cannot shadow one another."
   },
   "decisions": {
     "allison": "Fold WTEC into allison 0.2.0 using the shipped allison 0.1.0 JSON as the immutable base. Do not create allison-wtec: same-make packages would shadow one another under PackageOemModuleSet priority/version/id selection. WTECII and WTECIII contain byte-identical AllisonWTEC.odx-d files with identical SHA-256, so import one document and keep both labels for provenance. It contributes 243 unique DTC codes once, not 486, and supplies no II-vs-III distinction.",
