@@ -1,0 +1,13 @@
+{
+  "id": "cc000006_infotext_info_gm_glow_plug_relay_2",
+  "name": "GM Glow Plug Relay",
+  "description": "The glow plug relay is a solid state device that operates the glow plugs based on the module commands. The glow plugs are heaters in each of the cylinders that turn On when the ignition switch is turned to the Run position prior to starting the engine. They remain pulsating a short time after starting, then they turn Off. A wait to start lamp on the instrument panel provides information on engine starting conditions. The wait to start lamp will not illuminate during post start glow plug operation. Test Tip: Operating conditions should be less than 30 Deg F",
+  "steps": [
+    "The glow plug relay is a solid state device that operates the glow plugs based on the module commands. The glow plugs are heaters in each of the cylinders that turn On when the ignition switch is turned to the Run position prior to starting the engine. They remain pulsating a short time after starting, then they turn Off. A wait to start lamp on the instrument panel provides information on engine starting conditions. The wait to start lamp will not illuminate during post start glow plug operation.",
+    "Test Tip:",
+    "Operating conditions should be less than 30 Deg F"
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_GM_Glow_Plug_Relay.html"
+}

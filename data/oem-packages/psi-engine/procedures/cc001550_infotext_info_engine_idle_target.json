@@ -1,0 +1,11 @@
+{
+  "id": "cc001550_infotext_info_engine_idle_target",
+  "name": "Engine Idle Target",
+  "description": "The Engine Idle Target test function is used to override IDLE RPM target to a set point within the limits specified in the diagnostic tool.",
+  "steps": [
+    "The Engine Idle Target test function is used to override IDLE RPM target to a set point within the limits specified in the diagnostic tool."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001550\\InfoText\\Info_Engine_Idle_Target.html"
+}

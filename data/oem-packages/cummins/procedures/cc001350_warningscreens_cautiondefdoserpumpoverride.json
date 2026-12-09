@@ -1,0 +1,17 @@
+{
+  "id": "cc001350_warningscreens_cautiondefdoserpumpoverride",
+  "name": "DefDoserPumpOverride",
+  "description": "Running this test without removing the DEF Dosing Valve from the exhaust may cause exhaust system damage. Before Running the Test: Make sure that the DEF Dosing Valve has been removed from the exhaust pipe and placed in a suitable container. Make sure that the DEF Tank has sufficient fluid to complete the test.",
+  "steps": [
+    "Make sure that the DEF Dosing Valve has been removed from the exhaust pipe and placed in a suitable container.",
+    "Make sure that the DEF Tank has sufficient fluid to complete the test.",
+    "Make sure that the DEF tank is at operating temperature; above 32°F (0°C) and below 125.6°F (52°C)."
+  ],
+  "safety_warning_refs": [
+    "sw-engine-state-change",
+    "sw-lockout-tagout",
+    "sw-wheel-chocks"
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001350\\WarningScreens\\CautionDefDoserPumpOverride.html"
+}

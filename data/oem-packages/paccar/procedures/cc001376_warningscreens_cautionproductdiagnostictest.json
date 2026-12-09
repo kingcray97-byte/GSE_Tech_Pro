@@ -1,0 +1,14 @@
+{
+  "id": "cc001376_warningscreens_cautionproductdiagnostictest",
+  "name": "ProductDiagnosticTest",
+  "description": "The Product Diagnostic Test increases the sensitivity of certain component or wiring diagnostics to identify intermittent issues of inactive fault codes. User Instructions:",
+  "steps": [
+    "Set the parking brake and chock the wheels.",
+    "Verify the transmission driver interface device is in Neutral.",
+    "Key on with engine off.",
+    "Verify no active fault codes in the transmission."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001376\\WarningScreens\\CautionProductDiagnosticTest.html"
+}

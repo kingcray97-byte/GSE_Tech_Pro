@@ -1,0 +1,21 @@
+{
+  "id": "cc001500_infotext_info_inj_code_prog_paccar",
+  "name": "Inj Code Prog Paccar",
+  "description": "The Injector Code Programing routine is designed to enable injector code programing following an injector replacement or location change. Diesel injectors are manufactured with very tight tolerances; slight variations will always occur. Because of this, all new injectors are \n\t\t\ttested and then stamped with a code number. The electronic control module (ECM) uses this code number to determine how much compensation is \n\t\t\trequired to achieve the optimum in lowering emissions and providing a smooth running engine. Instructions: Make a note of the code number associated with the injector. This code number can be on the injector itself or somewhere in the packaging. \n\t\t\t\tAfter replacing the injector, you must program the ECM with the new code number.",
+  "steps": [
+    "Install the new injector(s).",
+    "Clear the current injector code for the injector replaced.",
+    "Input the new injector's code.",
+    "Press the WRITE button.",
+    "Take out the injectors, switch them to each other's cylinder, and reinstall.",
+    "Press the SWAP button. This opens a separate screen.",
+    "Input which injectors need to be swapped by using cylinder location numbers.",
+    "Press the OK button. Going by the above example, the codes from injector 1 and 6 have swapped.",
+    "Press the WRITE button to set the codes.",
+    "Swapping injectors can be useful for detecting injector issues.",
+    "Installed injectors that have not been programmed can cause driveability issues."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001500\\InfoText\\Info_Inj_Code_Prog_Paccar.html"
+}

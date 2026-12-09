@@ -1,0 +1,11 @@
+{
+  "id": "cc000006_infotext_info_isuzu_shift_sol_6",
+  "name": "Isuzu Shift Sol",
+  "description": "Shift solenoids provide the necessary logic to distribute fluid to the correct clutches. The shift solenoids provide either pressure or exhaust to the head of each of the corresponding shift valves.",
+  "steps": [
+    "Shift solenoids provide the necessary logic to distribute fluid to the correct clutches. The shift solenoids provide either pressure or exhaust to the head of each of the corresponding shift valves."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_Isuzu_Shift_Sol.html"
+}

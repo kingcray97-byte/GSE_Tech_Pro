@@ -1,0 +1,19 @@
+{
+  "id": "cc001450_infotext_inforesetlearnedenginedata_1",
+  "name": "ResetLearnedEngineData",
+  "description": "The Reset Learned Engine Data routine should be used when one or more of the following components are replaced: Note: Resetting the Learned Engine Data without component replacement may result in additional faults or system component failures. During normal engine operation the Engine Control Unit (ECU) \"learns\" the performance characteristics of certain components, \n\t\t\t\tadapting to variations for optimal performance. When a component is replaced, the learned data for that component needs to be deleted \n\t\t\t\tso that the ECU can \"learn\" the performance characteristics of the new component.",
+  "steps": [
+    "EGR Differential Pressure Sensor",
+    "EGR Venturi Tube",
+    "EGR Cooler",
+    "EGR Temperature Sensor",
+    "Variable-Geometry Turbocharger or Actuator",
+    "Boost Pressure Sensor",
+    "Intake Manifold Temperature Sensor",
+    "NOx Sensor(s)",
+    "Engine Fuel Injector"
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001450\\InfoText\\InfoResetLearnedEngineData.html"
+}

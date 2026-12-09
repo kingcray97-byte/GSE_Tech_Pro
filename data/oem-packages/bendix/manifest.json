@@ -2,10 +2,10 @@
   "format_version": 1,
   "id": "bendix",
   "name": "Bendix (braking and TPMS source families)",
-  "version": "0.1.0",
+  "version": "0.5.0",
   "engine_api_min": "1.0.0",
   "engine_api_max": "1.9.0",
-  "tier": 0,
+  "tier": 2,
   "match": {
     "makes": [
       "Bendix"
@@ -19,8 +19,11 @@
     "ecu_ids": []
   },
   "priority": 10,
-  "capabilities": [],
+  "capabilities": [
+    "live_data",
+    "read_dtc"
+  ],
   "files": [],
-  "source": "ODX 2.2 PDX/ODX-D modules (developer-side import from Reference/Heavy duty OEM/output/coverage; BENDIX_EC16, BENDIX_EC17, BENDIX_EC30, BENDIX_EC30T, BENDIX_EC60, BENDIX_EC60T, BENDIX_EC80, BENDIX_TABS6ADV, BENDIX_TPMS, BendixEx); vendor pipeline output; no vendor binaries bundled; Reference/ not copied",
-  "coverage_note": "Every included Bendix module has zero DTC rows: BENDIX_EC16, EC17, EC30, EC30T, EC60, EC60T, EC80, TABS6ADV, BENDIX_TPMS and BendixEx. Selecting EC16, EC30, TPMS or another component model does not filter the merged PID-name reference, and no truck/trailer or controller fitment is claimed. Tier 0 only: this is a PID-name reference with no package DTC descriptions; PID names have no units or scaling, and there are no verified addresses, request templates, procedures, or live diagnostic capability. TODO: needs spec from manual: applicable DTC reference/descriptions, SPN/FMI, PID units/scaling, ECU addressing, request templates, procedures, safety warnings, protocol mapping, and verified model/year/application coverage."
+  "source": "ODX 2.2 PDX/ODX-D modules (developer-side import from Reference/Heavy duty OEM/output/coverage; BENDIX_EC16, BENDIX_EC17, BENDIX_EC30, BENDIX_EC30T, BENDIX_EC60, BENDIX_EC60T, BENDIX_EC80, BENDIX_TABS6ADV, BENDIX_TPMS, BendixEx); vendor pipeline output; no vendor binaries bundled; Reference/ not copied; merged NEXIQ 26.1.1 extraction (2026-12-09): +0 DTC, +867 PID, +0 ECU; merged vendor tool extraction(s) (2026-12-09): Bendix ACom; developer-side, no vendor binaries, calibrations or manuals bundled.",
+  "coverage_note": "Every included Bendix module has zero DTC rows: BENDIX_EC16, EC17, EC30, EC30T, EC60, EC60T, EC80, TABS6ADV, BENDIX_TPMS and BendixEx. Selecting EC16, EC30, TPMS or another component model does not filter the merged PID-name reference, and no truck/trailer or controller fitment is claimed. Tier 0 only: this is a PID-name reference with no package DTC descriptions; PID names have no units or scaling, and there are no verified addresses, request templates, procedures, or live diagnostic capability. TODO: needs spec from manual: applicable DTC reference/descriptions, SPN/FMI, PID units/scaling, ECU addressing, request templates, procedures, safety warnings, protocol mapping, and verified model/year/application coverage. Merged 26.1.1 extraction rows retain source-labelled DTC text and measured layout but do not add verified vehicle fitment; PID scaling/units are only those supported by the source name. Bendix ACom rows added 2026-12-09: DTC text is the tool's own catalogue/manual text with its source on each row (existing text kept where present); a code with different meanings in different modules lists each one. PID scale/offset only where the tool states them. Coding, actuator, reset and write content is not included, and no vehicle fitment beyond the tool's own catalogue is claimed."
 }

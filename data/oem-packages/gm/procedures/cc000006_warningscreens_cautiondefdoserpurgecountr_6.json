@@ -1,0 +1,13 @@
+{
+  "id": "cc000006_warningscreens_cautiondefdoserpurgecountr_6",
+  "name": "DEFDoserPurgeCountReset",
+  "description": "This procedure should only be run if the reductant supply tank has been replaced or any repairs to correct system purging have been performed.  The vehicle engine MUST NOT be running during this test.",
+  "steps": [
+    "This procedure should only be run if the reductant supply tank has been replaced or any repairs to correct system purging have been performed.  The vehicle engine MUST NOT be running during this test."
+  ],
+  "safety_warning_refs": [
+    "This procedure should only be run if the reductant supply tank has been replaced or any repairs to correct system purging have been performed.  The vehicle engine MUST NOT be running during this test."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\WarningScreens\\CautionDEFDoserPurgeCountReset.html"
+}

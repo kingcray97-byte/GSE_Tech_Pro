@@ -1,0 +1,17 @@
+{
+  "id": "cc001450_infotext_infocylindercompression_3",
+  "name": "CylinderCompression",
+  "description": "The Cylinder Compression Test is used to check the cylinder compression during a cranking session.  Once the cranking session is complete, a \n\t\t\tgraph will be displayed. Instructions: Fuel injection is inhibited during the test to prevent the engine from starting. Test Tips:",
+  "steps": [
+    "With the ignition On and the engine Off, press START.",
+    "The 10.0 second timer is displayed.",
+    "Turn the key to engage the starter and hold until the countdown ends.",
+    "The graph will automatically display after the countdown.",
+    "For accuracy, the test should be done when the engine is at operating temperature.",
+    "Acceptable compression values should be above 80% power output on the graph.",
+    "An excessively low cylinder compression value will correspond to a positive compensation in the Cylinder Balancing Test."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001450\\InfoText\\InfoCylinderCompression.html"
+}

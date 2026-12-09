@@ -1,0 +1,14 @@
+{
+  "id": "cc000006_infotext_info_lmtgeneric_injector_cutout_7",
+  "name": "LMTgeneric Injector Cutout",
+  "description": "The Injector Cutout Test is used to disable injectors for troubleshooting cylinder-specific concerns. The test monitors engine rpm, fuel rate, and engine load or torque, whichever applies.  \n\t\t\tMinimum, average, and maximum values are available at the end of the test. When an injector is disabled the Engine Control Unit (ECU) will try to compensate for the dead cylinder.  \n\t\t\tThe engine speed values in the test will change when an injector is cutout. Instructions:",
+  "steps": [
+    "The injector number represents the cylinder position, not the firing order.",
+    "There is no pass or fail message associated with this test.  The technician can confirm the selected injector is going inactive by\n\t\t\t\tthe rough idle of the engine that follows a cutout event. The RPM drop during a cutout event can also be analyzed.",
+    "If there is no change when the injector is cut, it is probable that the injector or one of the cylinder components is faulty.",
+    "Cylinders contributing less power will have lower fuel-rate test results in comparison to the other cylinders. Cylinders contributing more power \n\t\t\t\twill have higher fuel-rate test results in comparison to the other cylinders."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_LMTgeneric_Injector_Cutout.html"
+}

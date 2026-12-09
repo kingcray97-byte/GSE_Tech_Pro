@@ -1,0 +1,15 @@
+{
+  "id": "cc001350_infotext_infoegrdeltapressureautozero",
+  "name": "EGRDeltaPressureAutoZero",
+  "description": "This test allows running auto zero feature out of mission to help confirm successful troubleshooting of EGR differential pressure drop.",
+  "steps": [
+    "This test allows running auto zero feature out of mission to help confirm successful troubleshooting of EGR differential pressure drop."
+  ],
+  "safety_warning_refs": [
+    "sw-engine-state-change",
+    "sw-lockout-tagout",
+    "sw-wheel-chocks"
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001350\\InfoText\\InfoEGRDeltaPressureAutoZero.html"
+}

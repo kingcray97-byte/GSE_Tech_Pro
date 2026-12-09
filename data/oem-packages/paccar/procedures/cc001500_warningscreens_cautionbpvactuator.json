@@ -1,0 +1,15 @@
+{
+  "id": "cc001500_warningscreens_cautionbpvactuator",
+  "name": "BPVActuator",
+  "description": "Before Running the Test:",
+  "steps": [
+    "Ensure that the vehicle's air supply is above 100 PSI.",
+    "Use extreme caution around moving parts.",
+    "Keep clear of the Exhaust Back Pressure Valve (BPV) while test is running to avoid injury."
+  ],
+  "safety_warning_refs": [
+    "Use extreme caution around moving parts."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001500\\WarningScreens\\CautionBPVActuator.html"
+}

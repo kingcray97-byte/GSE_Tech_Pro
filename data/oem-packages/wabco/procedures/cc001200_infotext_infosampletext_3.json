@@ -1,0 +1,11 @@
+{
+  "id": "cc001200_infotext_infosampletext_3",
+  "name": "SampleText",
+  "description": "The purpose of this test is to check whether the ABS Motor is operating when commanded On.  Faulty circuit(s) or a faulty ABS Motor could be considered if not operating when commanded On.",
+  "steps": [
+    "The purpose of this test is to check whether the ABS Motor is operating when commanded On.  Faulty circuit(s) or a faulty ABS Motor could be considered if not operating when commanded On."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001200\\InfoText\\InfoSampleText.html"
+}

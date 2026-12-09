@@ -1,0 +1,16 @@
+{
+  "id": "cc001450_warningscreens_cautionboostpressurewarnin_1",
+  "name": "BoostPressureWarning",
+  "description": "Two people must be present when performing this test. One person drives the vehicle while the other person operates the test \n\t\t\ttool. Driving while operating a diagnostic test tool is dangerous and unlawful. This test also requires the vehicle to be fully loaded.  Exercise proper techniques and safe-loading strategies to achieve a \n\t\t\tfull load on the vehicle.",
+  "steps": [
+    "Failure to follow these warnings may result in death or serious injury to you or others.",
+    "Failure to follow these warnings may be punishable by law."
+  ],
+  "safety_warning_refs": [
+    "Two people must be present when performing this test. One person drives the vehicle while the other person operates the test \n\t\t\ttool. Driving while operating a diagnostic test tool is dangerous and unlawful.",
+    "Failure to follow these warnings may result in death or serious injury to you or others.",
+    "Failure to follow these warnings may be punishable by law."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001450\\WarningScreens\\CautionBoostPressureWarning.html"
+}

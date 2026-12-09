@@ -1,0 +1,14 @@
+{
+  "id": "cc000006_warningscreens_cautiondpfreplacement_3",
+  "name": "DPFReplacement",
+  "description": "This test allows the user to reset the soot load estimated values whenever the DPF has been replaced. The vehicle engine MUST NOT be running during this test.",
+  "steps": [
+    "This test allows the user to reset the soot load estimated values whenever the DPF has been replaced.",
+    "The vehicle engine MUST NOT be running during this test."
+  ],
+  "safety_warning_refs": [
+    "The vehicle engine MUST NOT be running during this test."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\WarningScreens\\CautionDPFReplacement.html"
+}

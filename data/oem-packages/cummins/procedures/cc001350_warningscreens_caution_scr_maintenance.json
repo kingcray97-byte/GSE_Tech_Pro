@@ -1,0 +1,13 @@
+{
+  "id": "cc001350_warningscreens_caution_scr_maintenance",
+  "name": "SCR Maintenance",
+  "description": "This test is used to reset learned values within the control module.  Do not run this test unless directed by service literature.  \n\t\t\tIt is recommended that this function be used by experienced technicians only.",
+  "steps": [
+    "This test is used to reset learned values within the control module.  Do not run this test unless directed by service literature.  \n\t\t\tIt is recommended that this function be used by experienced technicians only."
+  ],
+  "safety_warning_refs": [
+    "This test is used to reset learned values within the control module.  Do not run this test unless directed by service literature.  \n\t\t\tIt is recommended that this function be used by experienced technicians only."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001350\\WarningScreens\\Caution_SCR_Maintenance.html"
+}

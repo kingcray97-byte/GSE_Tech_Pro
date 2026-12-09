@@ -1,0 +1,12 @@
+{
+  "id": "cc000006_infotext_info_ford_self_test_koer",
+  "name": "Ford Self Test KOER",
+  "description": "Key On Engine Running (KOER) Self Test tests several inputs and outputs at normal operating conditions. The Brake Pedal Position Switch, Transmission Control Switch, and Power Steering Pressure Switch must be cycled during the test to ensure proper operation. On diesel engines, the KOER tests the Injection Control Pressure (ICP) and Exhaust Back Pressure (EBP) systems. During this test, engine RPM will increase; the Powertrain Control Module (PCM) will first command ICP high and low, and then command EBP high and low. If a fault is detected, it will be displayed at the end of the test. A/C must be turned off during the test to ensure accurate test results.",
+  "steps": [
+    "Key On Engine Running (KOER) Self Test tests several inputs and outputs at normal operating conditions. The Brake Pedal Position Switch, Transmission Control Switch, and Power Steering Pressure Switch must be cycled during the test to ensure proper operation.",
+    "On diesel engines, the KOER tests the Injection Control Pressure (ICP) and Exhaust Back Pressure (EBP) systems. During this test, engine RPM will increase; the Powertrain Control Module (PCM) will first command ICP high and low, and then command EBP high and low. If a fault is detected, it will be displayed at the end of the test. A/C must be turned off during the test to ensure accurate test results."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_Ford_Self_Test_KOER.html"
+}

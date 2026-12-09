@@ -1,0 +1,22 @@
+{
+  "id": "cc001350_infotext_infodefdosingheaterrelaytest",
+  "name": "DefDosingHeaterRelayTest",
+  "description": "The DEF Dosing Heater Relay Test is used to ensure that the heater and relay is working correctly. The duration that the relay is energized is \n\t\t\tdisplayed as the Relay Test Time. The Relay Test Time is limited to prevent system damage from overheating. There is also a limit to the number of \n\t\t\ttimes you can run the test without cycling the key switch. This value is displayed along with the description of Maximum Restart Attempts. \n\t\t\tBoth of these limits are determined by the engine's calibration. This test has a Start Delay Time feature that allows a maximum delay of 120 seconds\n            before the test actually starts to run. If desired, it can also be run with no delay\n            at all. The delay time can be adjusted from 0-120 seconds. The Delay Time is to\n            allow time to reach the DEF Dosing Heater Relay before the test starts. Upon entering\n            the test, 60 seconds is selected as the default value for the Start Delay Time. Instructions: Test Tips:",
+  "steps": [
+    "Touch anywhere inside the Start Delay Time entry box, and then use the on-screen keyboard to enter the desired new value. Note: The value entered must be within the Min / Max range indicated on the screen. If you enter a value that is not within \n\t\t\t\t\t\t\tthe range indicated, an error is displayed.",
+    "Select Start. Once the test starts, the Time Remaining for the duration of the test and a countdown timer are displayed. The test stops automatically once the Relay Test Time limit is reached.",
+    "Select Stop to end the test early. When the test stops, the Test State changes to Inactive.",
+    "To exit the test, select Quit. Note: You cannot quit the test while the test is still running. You must stop the test to enable the \n\t\t\t\t\tquit button.",
+    "The maximum amount of time that the test will run is 30 seconds, at which point the test will stop automatically. The current elapsed \n\t\t\t\t\ttest time value is displayed on the screen with a description of DEF Dosing Heater Relay Test Timer.",
+    "Once this test has been run, the maximum amount of time allowed by the engine calibration and Start is selected; the Test Status will \n\t\t\t\t\tindicate Retry Limit Reached.",
+    "Once the Test Status indicates Retry Limit Exceeded, the Ignition Switch must be turned off for a minimum of two (2) minutes to perform \n\t\t\t\t\tany additional testing on the Dosing Heater Relay.",
+    "If a high temperature condition is detected with the Dosing Heater Relay, the test will stop."
+  ],
+  "safety_warning_refs": [
+    "sw-engine-state-change",
+    "sw-lockout-tagout",
+    "sw-wheel-chocks"
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001350\\InfoText\\InfoDefDosingHeaterRelayTest.html"
+}

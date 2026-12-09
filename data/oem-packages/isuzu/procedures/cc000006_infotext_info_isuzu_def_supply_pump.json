@@ -1,0 +1,14 @@
+{
+  "id": "cc000006_infotext_info_isuzu_def_supply_pump",
+  "name": "Isuzu DEF Supply Pump",
+  "description": "The DEF Supply Pump test is used to check the DEF Supply Pump operation and for priming the system. This test can also be used to pressurize the system for leak checking. Instructions: Test Tips:",
+  "steps": [
+    "Before starting the test, if the DEF Injector (dosing valve) is suspected of leaking, remove the injector from the exhaust and use a container to catch any DEF \n\t\t\t\t\tthat may leak.",
+    "Pressing the START button will command the DEF Supply Pump to turn on.  Using the +/- buttons will allow the user to increase/decrease the pump duty cycle from 10% to \n\t\t\t\t\t20%.",
+    "The DEF pressure should be around 130 psi.",
+    "If the DEF injector is the cause of a leak, the pump has been pushing DEF into the exhaust when it's not meant to be there.  This can damage the SCR catalyst \n\t\t\t\t\t\tand other components.  In this case, the SCR system should be opened and inspected for issues."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_Isuzu_DEF_Supply_Pump.html"
+}

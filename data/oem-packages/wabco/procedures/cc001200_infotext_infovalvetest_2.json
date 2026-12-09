@@ -1,0 +1,12 @@
+{
+  "id": "cc001200_infotext_infovalvetest_2",
+  "name": "ValveTest",
+  "description": "Valve Activation The Valve Activation screen enables the user to activate the wheel valves.  In addition to checking for correct activation, this screen provides an easy way to make sure the valves are wired correctly and that wiring is not reversed. Procedure Overview",
+  "steps": [
+    "Select the valve you wish to test, then click on the Start button to select and cycle individual ABS modulator valves.",
+    "Listen to ensure the correct valve is cycling. This is also helpful in verifying correct operation, installation, and wiring."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001200\\InfoText\\InfoValveTest.html"
+}

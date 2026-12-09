@@ -1,0 +1,15 @@
+{
+  "id": "cc001051_infotext_inforelativecompression",
+  "name": "RelativeCompression",
+  "description": "This test measures the compression of each cylinder with the best one shown as 100% and the others are displayed as a percentage of the best \n\t\t\tcylinder. Check results for cylinders that are more than 10% lower than the highest reading. Instructions: With the ignition On follow the on-screen instructions. Turn the key to the Start position and hold until the engine stops cranking. Test Tips:",
+  "steps": [
+    "This test measures the compression of each cylinder with the best one shown as 100% and the others are displayed as a percentage of the best \n\t\t\tcylinder. Check results for cylinders that are more than 10% lower than the highest reading.",
+    "Instructions:",
+    "With the ignition On follow the on-screen instructions. Turn the key to the Start position and hold until the engine stops cranking.",
+    "Test Tips:",
+    "The test should be done when the engine is at operating temperature and the batteries are fully charged."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001051\\InfoText\\InfoRelativeCompression.html"
+}

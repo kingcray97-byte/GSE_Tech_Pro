@@ -1,0 +1,12 @@
+{
+  "id": "cc001475_warningscreens_warningdefpumprevertingvalve",
+  "name": "DefPumpRevertingValve",
+  "description": "Before Running:",
+  "steps": [
+    "Apply parking brake and chock wheels.",
+    "Leave transmission in Park/Neutral."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001475\\WarningScreens\\WarningDefPumpRevertingValve.html"
+}

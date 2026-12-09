@@ -1,0 +1,11 @@
+{
+  "id": "cc000006_infotext_info_gm_fuel_trim_enable_1850_4",
+  "name": "GM Fuel Trim Enable 1850",
+  "description": "This special test enables and disables the modules ability to learn new fuel trim parameters. The module enables Fuel Trim learning when conditions are appropriate for enabling long term fuel trim corrections. This is based on inputs from various sensors.",
+  "steps": [
+    "This special test enables and disables the modules ability to learn new fuel trim parameters. The module enables Fuel Trim learning when conditions are appropriate for enabling long term fuel trim corrections. This is based on inputs from various sensors."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_GM_Fuel_Trim_Enable_1850.html"
+}

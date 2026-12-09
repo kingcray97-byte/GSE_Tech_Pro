@@ -1,0 +1,20 @@
+{
+  "id": "cc001051_infotext_infocylindercutout",
+  "name": "CylinderCutout",
+  "description": "This test is used to disable injectors for troubleshooting cylinder-specific concerns. The test monitors engine rpm, fuel rate, and engine \n\t\t\tload. Minimum, average, and maximum values are available at the end of the test. When an injector is cutout, the Engine Control Unit (ECU) will try \n\t\t\tto compensate for the cylinder. The engine speed and fuel consumption values change when the injector is cutout. Instructions: There are two selections that change the way the test is executed, Automatic and Manual. Automatic: Enables the user to select a disable time. Starting the test will disable each injector in sequence for the duration selected. Only one \n\t\t\tinjector will be disabled per selected interval. Select Start to run the automatic test.",
+  "steps": [
+    "This test is used to disable injectors for troubleshooting cylinder-specific concerns. The test monitors engine rpm, fuel rate, and engine \n\t\t\tload. Minimum, average, and maximum values are available at the end of the test. When an injector is cutout, the Engine Control Unit (ECU) will try \n\t\t\tto compensate for the cylinder. The engine speed and fuel consumption values change when the injector is cutout.",
+    "Instructions:",
+    "There are two selections that change the way the test is executed, Automatic and Manual.",
+    "Automatic: Enables the user to select a disable time. Starting the test will disable each injector in sequence for the duration selected. Only one \n\t\t\tinjector will be disabled per selected interval. Select Start to run the automatic test.",
+    "Manual: Enables the user to disable/enable each injector for as long as necessary. Disable an injector by selecting the injector number from \n\t\t\tthe list on the left. While the injector is enabled, the button is green. The button is red when disabled.  Select the injector again to turn \n\t\t\tit back on.",
+    "Test Tips:",
+    "There is no pass or fail message associated with this test.",
+    "The technician can audibly confirm the selected injector is going inactive by the knocking, or rough idle, of the engine. The RPM drop during \n\t\t\tthe cutout can also be analyzed."
+  ],
+  "safety_warning_refs": [
+    "WARNING: PERSONAL INJURY"
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001051\\InfoText\\InfoCylinderCutout.html"
+}

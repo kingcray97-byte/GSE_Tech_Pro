@@ -1,0 +1,13 @@
+{
+  "id": "cc001325_warningscreens_cautionkoerinjector",
+  "name": "KoerInjector",
+  "description": "If the fuel system has been serviced, before starting the engine perform the following to prevent engine damage: 1) Disconnect the camshaft position sensor. 2) Use the hand primer to pump fuel into the fuel system. Note: To unlock the hand primer, turn the knob counter-clockwise. Use the hand primer until it is difficult to depress. This  indicates that the  fuel system is fully primed. Then, fully depress the knob, and turn it clockwise to return the knob to the locked position. 3) Crank the engine 3 times for 15 seconds each. Re-apply the hand primer after each crank cycle. 4) Once the hand primer is difficult to depress, reconnect the camshaft position sensor and start the engine. Note: To unlock the hand primer, turn the knob counter-clockwise. Use the hand primer until it is difficult to depress. This  indicates that the  fuel system is fully primed. Then, fully depress the knob, and turn it clockwise to return the knob to the locked position.",
+  "steps": [
+    "If the fuel system has been serviced, before starting the engine perform the following to prevent engine damage:",
+    "1) Disconnect the camshaft position sensor. 2) Use the hand primer to pump fuel into the fuel system. Note: To unlock the hand primer, turn the knob counter-clockwise. Use the hand primer until it is difficult to depress. This  indicates that the  fuel system is fully primed. Then, fully depress the knob, and turn it clockwise to return the knob to the locked position. 3) Crank the engine 3 times for 15 seconds each. Re-apply the hand primer after each crank cycle. 4) Once the hand primer is difficult to depress, reconnect the camshaft position sensor and start the engine.",
+    "Note: To unlock the hand primer, turn the knob counter-clockwise. Use the hand primer until it is difficult to depress. This  indicates that the  fuel system is fully primed. Then, fully depress the knob, and turn it clockwise to return the knob to the locked position."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001325\\WarningScreens\\CautionKoerInjector.html"
+}

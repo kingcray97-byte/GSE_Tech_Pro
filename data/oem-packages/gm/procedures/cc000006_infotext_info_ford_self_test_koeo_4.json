@@ -1,0 +1,11 @@
+{
+  "id": "cc000006_infotext_info_ford_self_test_koeo_4",
+  "name": "Ford Self Test KOEO",
+  "description": "This will test all inputs and outputs (circuits, sensors, regulators, relays, and solenoids) with the exception of the Injector Driver Module DTCs. If a fault is detected, it will be displayed at the end of the test.",
+  "steps": [
+    "This will test all inputs and outputs (circuits, sensors, regulators, relays, and solenoids) with the exception of the Injector Driver Module DTCs. If a fault is detected, it will be displayed at the end of the test."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_Ford_Self_Test_KOEO.html"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "cc001350_infotext_infofuelsysleak",
+  "name": "FuelSysLeak",
+  "description": "The Fuel System Leakage Test is used to pressurize the Fuel System; this test helps to identify fuel leaks in injectors, the rail pressure relief valve, the fuel pump, and fuel lines. If desired, the engine can then be run with one of the fuel injection lines disconnected while you count the seconds needed to fill a specific volume of fuel in a bucket. The flow rate can be compared between each of the cylinders to determine which injector has a leak. ISX and ISL Engines: Note: This test can be performed only on an engine that will start.",
+  "steps": [
+    "Connect the scan tool.",
+    "Select Start.",
+    "Monitor the Fuel Rail Pressure until it stabilizes (this may take a few minutes).",
+    "Shut the Engine Off and wait for it to stop completely.",
+    "Quickly turn on the Ignition Switch.",
+    "Record the Fuel Rail Pressure.",
+    "Wait 30 seconds, and record the Fuel Rail Pressure again.",
+    "Subtract the second measurement from the first measurement.",
+    "Check for fuel leaks from injectors, the rail pressure relief valve, the fuel pump, and fuel lines.",
+    "Select Stop to end the test.",
+    "This test will increase fuel rail pressure to the same level used at rated power.",
+    "By increasing fuel rail pressure, certain types of fuel leaks will be easier to find.",
+    "External leaks and return flows from the injectors, the rail pressure relief valve, and the fuel pump can be checked with this test.",
+    "Refer to the Troubleshooting and Repair Manual found in the Service Information for this engine for specifications."
+  ],
+  "safety_warning_refs": [
+    "sw-engine-state-change",
+    "sw-lockout-tagout",
+    "sw-wheel-chocks"
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001350\\InfoText\\InfoFuelSysLeak.html"
+}

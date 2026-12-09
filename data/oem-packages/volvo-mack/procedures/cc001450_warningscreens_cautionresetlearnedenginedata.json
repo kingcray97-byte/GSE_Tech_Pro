@@ -1,0 +1,19 @@
+{
+  "id": "cc001450_warningscreens_cautionresetlearnedenginedata",
+  "name": "ResetLearnedEngineData",
+  "description": "This should only be used when one or more of the following components are replaced. Resetting the Learned Engine Data without component replacement may result in additional faults or system component failures.",
+  "steps": [
+    "EGR Differential Pressure Sensor",
+    "EGR Venturi Tube",
+    "EGR Cooler",
+    "EGR Temperature Sensor",
+    "Variable-Geometry Turbocharger or Actuator",
+    "Boost Pressure Sensor",
+    "Intake Manifold Temperature Sensor",
+    "NOx Sensor(s)",
+    "Engine Fuel Injector"
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001450\\WarningScreens\\CautionResetLearnedEngineData.html"
+}

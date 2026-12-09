@@ -1,0 +1,16 @@
+{
+  "id": "cc001350_infotext_info_maintenance_monitor",
+  "name": "Maintenance Monitor",
+  "description": "The Maintenance Monitor feature is an on-board engine monitoring program used to reset maintenance monitor alerts. The feature can be set up to alert the operator when routine oil drains, associated oil filter changes, and other related maintenance events are due. The intervals used for the maintenance\n\t\t\t\t schedule can be calculated automatically by the Electronic Control Module (ECM) based on a customer-selected engine duty cycle. Alternatively, the limits can be set to the customer's\n\t\t\t\t  preferred limits based on distance traveled or time elapsed.",
+  "steps": [
+    "The Maintenance Monitor feature is an on-board engine monitoring program used to reset maintenance monitor alerts.",
+    "The feature can be set up to alert the operator when routine oil drains, associated oil filter changes, and other related maintenance events are due. The intervals used for the maintenance\n\t\t\t\t schedule can be calculated automatically by the Electronic Control Module (ECM) based on a customer-selected engine duty cycle. Alternatively, the limits can be set to the customer's\n\t\t\t\t  preferred limits based on distance traveled or time elapsed."
+  ],
+  "safety_warning_refs": [
+    "sw-engine-state-change",
+    "sw-lockout-tagout",
+    "sw-wheel-chocks"
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001350\\InfoText\\Info_Maintenance_Monitor.html"
+}

@@ -1,0 +1,16 @@
+{
+  "id": "cc001051_infotext_infointakethrottlevalve",
+  "name": "IntakeThrottleValve",
+  "description": "This test is used to actuate the Intake Throttle Valve (ITV). Instructions: The user inputs a desired percentage for the Intake Throttle Valve actuator.  A value of 100% indicates the ITV is fully closed. A value \n\t\t\t\tof zero percent indicates the ITV is fully open. There is no pass or fail message associated with this test.",
+  "steps": [
+    "This test is used to actuate the Intake Throttle Valve (ITV).",
+    "Instructions:",
+    "The user inputs a desired percentage for the Intake Throttle Valve actuator.  A value of 100% indicates the ITV is fully closed. A value \n\t\t\t\tof zero percent indicates the ITV is fully open.",
+    "There is no pass or fail message associated with this test.",
+    "Test Tip:",
+    "The technician can confirm the Operation of the ITV by comparing the Intake Air Throttle Position (IATP) parameter and the ITV. If the engine \n\t\t\t\tcontrol unit accepts the user-selected command, the ITP value will change to what the user commanded.  If the ITV is working, the IATP High and \n\t\t\t\tIATP Low should match the desired value."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001051\\InfoText\\InfoIntakeThrottleValve.html"
+}

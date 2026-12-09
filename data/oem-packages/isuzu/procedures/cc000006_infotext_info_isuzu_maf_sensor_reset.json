@@ -1,0 +1,14 @@
+{
+  "id": "cc000006_infotext_info_isuzu_maf_sensor_reset",
+  "name": "Isuzu MAF Sensor Reset",
+  "description": "The MAF Sensor Learned Adjustment Reset function clears any adjustments the ECU has learned regarding the Mass Air Flow (MAF) Sensor. This function should be used whenever the MAF Sensor is replaced. Instructions: Press the START button to clear the learned adjustments.",
+  "steps": [
+    "The MAF Sensor Learned Adjustment Reset function clears any adjustments the ECU has learned regarding the Mass Air Flow (MAF) Sensor.",
+    "This function should be used whenever the MAF Sensor is replaced.",
+    "Instructions:",
+    "Press the START button to clear the learned adjustments."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_Isuzu_MAF_Sensor_Reset.html"
+}

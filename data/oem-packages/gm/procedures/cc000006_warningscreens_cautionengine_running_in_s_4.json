@@ -1,0 +1,15 @@
+{
+  "id": "cc000006_warningscreens_cautionengine_running_in_s_4",
+  "name": "Engine Running In SpTest Warning",
+  "description": "IMPORTANT: Do not leave the vehicle unattended.",
+  "steps": [
+    "Apply the parking brake.",
+    "Start the engine.",
+    "Make sure the Transmission is in Park/Neutral."
+  ],
+  "safety_warning_refs": [
+    "IMPORTANT: Do not leave the vehicle unattended."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\WarningScreens\\CautionEngine_Running_In_SpTest_Warning.html"
+}

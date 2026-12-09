@@ -1,0 +1,20 @@
+{
+  "id": "cc000006_warningscreens_cautiondpfregen1_3",
+  "name": "DPFRegen1",
+  "description": "Tailpipe exhaust temp will be greater than 1000°F / 538°C during a service regeneration. To help prevent personal injury or property damage from high temperatures: Due to elevated engine temperatures, proper airflow across the radiator must be kept by:",
+  "steps": [
+    "Park the vehicle outdoors on a temperature resistant surface like concrete or gravel.",
+    "Keep people, other vehicles, and combustible material away from the vehicle's exhaust. Do not leave the vehicle unattended. Do not connect any shop exhaust hoses to the vehicle's tailpipe.",
+    "Do not leave the vehicle unattended.",
+    "Do not connect any shop exhaust hoses to the vehicle's tailpipe.",
+    "Opening the hood.",
+    "Positioning the front of the vehicle in an open environment."
+  ],
+  "safety_warning_refs": [
+    "Keep people, other vehicles, and combustible material away from the vehicle's exhaust. Do not leave the vehicle unattended. Do not connect any shop exhaust hoses to the vehicle's tailpipe.",
+    "Do not leave the vehicle unattended.",
+    "Do not connect any shop exhaust hoses to the vehicle's tailpipe."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\WarningScreens\\CautionDPFRegen1.html"
+}

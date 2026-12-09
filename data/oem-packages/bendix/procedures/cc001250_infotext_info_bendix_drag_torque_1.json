@@ -1,0 +1,13 @@
+{
+  "id": "cc001250_infotext_info_bendix_drag_torque_1",
+  "name": "Bendix Drag Torque",
+  "description": "The Drag Torque test is used to check that the ABS control module can properly control the engine over the J1939 data bus. Wheel slip is common on a drive axle due to driveline inertia. This condition is addressed by the Drag Torque function by increasing the engine \n\t\t\ttorque to overcome the inertia. This test requires the engine to remain at idle speed. The RPM will slightly increase and decrease twice.",
+  "steps": [
+    "The Drag Torque test is used to check that the ABS control module can properly control the engine over the J1939 data bus.",
+    "Wheel slip is common on a drive axle due to driveline inertia. This condition is addressed by the Drag Torque function by increasing the engine \n\t\t\ttorque to overcome the inertia.",
+    "This test requires the engine to remain at idle speed. The RPM will slightly increase and decrease twice."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001250\\InfoText\\Info_Bendix_Drag_Torque.html"
+}

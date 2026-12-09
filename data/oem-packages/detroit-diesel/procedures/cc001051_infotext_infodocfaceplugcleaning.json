@@ -1,0 +1,24 @@
+{
+  "id": "cc001051_infotext_infodocfaceplugcleaning",
+  "name": "DOCFacePlugCleaning",
+  "description": "The DOC Face Plug Cleaning routine is used to eliminate restrictions on the diesel oxidation catalyst (DOC) upstream face. *Before starting this routine, the issue(s) that lead to DOC face plugging must be diagnosed and repaired. Do not run this test if DOC Inlet Pressure is greater than 2.9 psi. This routine runs for 4 hours and 45 minutes.",
+  "steps": [
+    "This function requests the technician to press the regeneration button on the dash. On newer vehicles equipped with a cluster menu \n\t\t\t\t\tscreen, the technician must navigate through this menu, via the steering wheel controls, to the regeneration option. The technician \n\t\t\t\t\tmust select \"OK\" twice to initiate a regeneration.",
+    "The DOC Inlet Temperature needs to reach 750°F (400°C) or the test will abort. If the technician finds this threshold \n\t\t\t\t\tunattainable, they can block off part of the radiator, however, they should stay with the vehicle and monitor coolant \n\t\t\t\t\ttemperatures for the duration of the routine.",
+    "Cleaning has the highest success rate when the engine has the lowest possible load. It is recommended to turn off all accessories \n\t\t\t\t\tincluding HVAC, lighting, and PTO.",
+    "After successfully cleaning for 4 hours, a standard parked regeneration will initiate. This regeneration will run for 45 minutes. \n\t\t\t\t\tThe routine is not complete until the regeneration is finished and the exhaust cools down.",
+    "EPA10: 1.2 psi (8 kPa)",
+    "GHG14 TC: 0.9 psi (6 kPa)",
+    "GHG14 DD15 AT: 1.1 psi (7.5 kPa)",
+    "GHG14 DD13: 0.7 psi (5 kPa)",
+    "DD16 TC: 0.9 psi (6 kPa)",
+    "DD15 AT: 1.1 psi (7.5 kPa)",
+    "DD13: 0.7 psi (5 kPa)",
+    "Every 2-Box system should be below 1.9 psi (13 kPa), regardless of platform."
+  ],
+  "safety_warning_refs": [
+    "Do not run this test if DOC Inlet Pressure is greater than 2.9 psi."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001051\\InfoText\\InfoDOCFacePlugCleaning.html"
+}

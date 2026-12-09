@@ -1,0 +1,12 @@
+{
+  "id": "cc001475_infotext_infovntactuation",
+  "name": "VntActuation",
+  "description": "This test is used to control the operation of the Variable Nozzle Turbocharger.  The user inputs a desired percentage for the VNT opening.  A value of zero percent equates to the \n\t\t\tVNT Actuator being commanded to its wide-open position, which allows more exhaust out of the turbo.  A value of 100% would indicate the VNT actuator is commanded to its closed/near-closed position, \n\t\t\twhich allows more boost to be created. Proper operation is determined through the comparison of the Desired VNT Opening parameter and the Actual VNT Opening parameter.  If the ECU accepts the user-selected command, \n\t\t\tthe Desired VNT Opening value will change to what the user commanded.  Furthermore, if the VNT actuator is working, the Actual VNT Opening value should match the desired value. Test Tips:",
+  "steps": [
+    "This test can be activated with the engine off or running.",
+    "When the engine is running, there should be an audible verification of the actuator being manipulated.  \n\t\t\t\t\t\tAn actuator being commanded more closed (higher percentage) will produce a turbo spool-up noise and intake \n\t\t\t\t\t\tpressure should increase slightly."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001475\\InfoText\\InfoVntActuation.html"
+}

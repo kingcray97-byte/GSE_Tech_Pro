@@ -1,0 +1,12 @@
+{
+  "id": "cc000006_infotext_info_gm_pc_solenoid_pwm_1",
+  "name": "GM PC Solenoid PWM",
+  "description": "The Pressure Control Solenoid Valve is attached to the valve body. The valve controls the line pressure by moving a pressure regulator valve against spring pressure. The PC solenoid valve takes the place of the throttle valve or the vacuum modulator, which was used on past model transmissions. The module varies line pressure based on engine load. Line pressure is actually varied by changing the amperage applied to the PC Solenoid Valve from 0 amps, high pressure to 1.1 amps, low pressure. The PC Solenoid valve current is periodically pulsed in order to prevent contamination from sticking the pressure regulator valve.",
+  "steps": [
+    "The Pressure Control Solenoid Valve is attached to the valve body. The valve controls the line pressure by moving a pressure regulator valve against spring pressure. The PC solenoid valve takes the place of the throttle valve or the vacuum modulator, which was used on past model transmissions.",
+    "The module varies line pressure based on engine load. Line pressure is actually varied by changing the amperage applied to the PC Solenoid Valve from 0 amps, high pressure to 1.1 amps, low pressure. The PC Solenoid valve current is periodically pulsed in order to prevent contamination from sticking the pressure regulator valve."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_GM_PC_Solenoid_PWM.html"
+}

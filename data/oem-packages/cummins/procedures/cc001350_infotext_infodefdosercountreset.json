@@ -1,0 +1,15 @@
+{
+  "id": "cc001350_infotext_infodefdosercountreset",
+  "name": "DEFDoserCountReset",
+  "description": "The test will monitor and reset Diesel Exhaust Fluid (DEF) doser pump purge counts, both complete and incomplete. \n\t\t\t\tAfter key off, the Doser will purge to prevent frozen fluid in DEF pump. \n\t\t\t\tIf Doser does not purge, the incomplete purge count will be logged. Warning: DEF Doser counts should only be reset after replacing DEF pump.",
+  "steps": [
+    "The test will monitor and reset Diesel Exhaust Fluid (DEF) doser pump purge counts, both complete and incomplete. \n\t\t\t\tAfter key off, the Doser will purge to prevent frozen fluid in DEF pump. \n\t\t\t\tIf Doser does not purge, the incomplete purge count will be logged.",
+    "Warning:",
+    "DEF Doser counts should only be reset after replacing DEF pump."
+  ],
+  "safety_warning_refs": [
+    "Warning:"
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001350\\InfoText\\InfoDEFDoserCountReset.html"
+}

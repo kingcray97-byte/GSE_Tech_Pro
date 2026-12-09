@@ -1,0 +1,17 @@
+{
+  "id": "cc000006_warningscreens_cautionfordkoeo_3",
+  "name": "FordKoeo",
+  "description": "Key On Engine Off The vehicle must be prepared for Self Test: Ensure that the following initial conditions are met:",
+  "steps": [
+    "– Do not activate vehicle switches during the test.",
+    "– Check to make sure Air Conditioning is off.",
+    "Vehicle is not moving.",
+    "The transmission is in Park/Neutral.",
+    "The parking brake is engaged."
+  ],
+  "safety_warning_refs": [
+    "– Do not activate vehicle switches during the test."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\WarningScreens\\CautionFordKoeo.html"
+}

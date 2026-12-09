@@ -1,0 +1,12 @@
+{
+  "id": "cc000006_infotext_info_gm_starter_relay_5",
+  "name": "GM Starter Relay",
+  "description": "Activate the starter relay Battery voltage flows from the Engine Control Module (ECM), through the starter relay, to the starter solenoid. This test allows the user to activate the starter relay to verify that it is not faulty.",
+  "steps": [
+    "Activate the starter relay",
+    "Battery voltage flows from the Engine Control Module (ECM), through the starter relay, to the starter solenoid. This test allows the user to activate the starter relay to verify that it is not faulty."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_GM_Starter_Relay.html"
+}

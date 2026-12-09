@@ -1,0 +1,13 @@
+{
+  "id": "cc001475_infotext_infoinjcoil",
+  "name": "InjCoil",
+  "description": "This test is used to activate the Ignition Coil for the Igniters in the Burner System. The Burner has two spark plug-like devices installed on the sides of the Atomizer Nozzle called Igniters.  \n\t\t\tWhile spark plugs create a spark in a small gap at the tip of one plug, these Igniters create a spark between two plugs.  \n\t\t\tOne plug receives a high voltage, low current charge from the Ignition Coil.  The charge is strong enough to jump the gap between \n\t\t\tthe two plugs and heat is supplied to ignite the air/fuel mixture coming from the Atomizer Nozzle. The two plugs are in a continuous loop controlled by the Burner Control Module. Test Tips:",
+  "steps": [
+    "The Igniters use spark plug wires just like automotive ignition systems.  \n\t\t\t\tA grounded spark plug tester can be used to check system integrity, however, the Igniters will still require testing.",
+    "Removing the Atomizer Nozzle that is between the plugs gives a straight view of the spark area.  Wear safety glasses while performing this inspection.",
+    "There is a tool to set Igniter gap through the Atomizer Nozzle hole."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001475\\InfoText\\InfoInjCoil.html"
+}

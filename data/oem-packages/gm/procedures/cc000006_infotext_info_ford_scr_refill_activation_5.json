@@ -1,0 +1,11 @@
+{
+  "id": "cc000006_infotext_info_ford_scr_refill_activation_5",
+  "name": "Ford SCR Refill Activation",
+  "description": "Used to force a quick refill detection strategy, if necessary, after the reductant (DEF) tank has been refilled during service.",
+  "steps": [
+    "Used to force a quick refill detection strategy, if necessary, after the reductant (DEF) tank has been refilled during service."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_Ford_SCR_Refill_Activation.html"
+}

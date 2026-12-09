@@ -1,0 +1,12 @@
+{
+  "id": "cc001450_infotext_infoegrvalvecontrol_2",
+  "name": "EGRValveControl",
+  "description": "The EGR Valve Control test is used to check the function of the Exhaust Gas Recirculation (EGR) valve. The test must be done before the engine warms up.  When the engine reaches a certain temperature, the engine controller will take over command \n\t\t\tof the EGR valve.  A cool down period is required before testing again. Note:",
+  "steps": [
+    "The EGR Valve Position parameter is calculated by the engine controller using the EGR Mass Flow parameter.  The EGR Valve does not have \n\t\t\t\t\ta position sensor.",
+    "After the test has completed, it will not be possible to immediately reactivate the test.  A wait period of few minutes,or a key cycle, \n\t\t\t\t\tis required before testing again."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001450\\InfoText\\InfoEGRValveControl.html"
+}

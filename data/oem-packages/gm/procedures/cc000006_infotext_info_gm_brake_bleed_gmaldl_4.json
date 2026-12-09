@@ -1,0 +1,15 @@
+{
+  "id": "cc000006_infotext_info_gm_brake_bleed_gmaldl_4",
+  "name": "GM Brake Bleed GMALDL",
+  "description": "IMPORTANT: Bleeding ABS system requires the use of a scan tool. An assistant is required when performing bleeding procedures. The Brake Bleed test uses a scan tool to cycle the system solenoid valves and run the pump in order to purge any air from the secondary circuits. These circuits are normally closed off, and are only opened during system initialization at vehicle start up and during ABS operation. The Brake Bleed Test procedure opens these secondary circuits and allows any air trapped in these circuits to flow out away from the brake modulator assembly, which is then forced out at the brake corners by the pressure bleeder.",
+  "steps": [
+    "Raise and support vehicle. Begin bleeding at right rear wheel. Install a clear plastic hose to bleed screw. Immerse other end of hose in container thatis partially filled with clean brake fluid.",
+    "Open bleed screw 1/2 to 1 full turn. Have assistant slowly depress brake pedal until it reaches full travel. Hold pedal until bleed screw is closed. Release brake pedal and wait 10-15 seconds. Repeat until clean bubble-free brake fluid is present at wheel bleed screw.",
+    "Check master cylinder fluid level every 4-6 strokes of brake pedal to avoid running system dry. Repeat procedure on left rear, then right front, then left front. After bleeding all 4 wheels, go to next step.",
+    "Using the scan tool Brake Bleed test, run the test 4 times consecutively while applying the brake pedal firmly. Release brake pedal between each test.",
+    "Manually rebleed all 4 wheels to remove remaining air from brake system. Ensure brake pedal feel is appropriate before attempting to drive vehicle. Manually rebleed as many times as necessary to obtain appropriate pedal feel."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_GM_Brake_Bleed_GMALDL.html"
+}

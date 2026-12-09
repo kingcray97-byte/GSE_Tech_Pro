@@ -1,0 +1,19 @@
+{
+  "id": "cc001500_warningscreens_cautionevanoxbacm_1",
+  "name": "EvaNoxBAcm",
+  "description": "WARNING: Do not remove the NOx sensor from engine when the test is running. Before Running the Test: Make sure the Vehicle Motion State is Parked.",
+  "steps": [
+    "Make sure the Vehicle Motion State is Parked.",
+    "Make sure the Engine Operation State is Stationary.",
+    "Make sure the Actual Fuel Value is 0.",
+    "Make sure the Battery Voltage is greater than 11 V and less than 16 V.",
+    "Make sure the Engine Coolant Temperature is greater than -58 °F and less than 212 °F.",
+    "Make sure the Ambient Air Temperature is greater than -58 °F."
+  ],
+  "safety_warning_refs": [
+    "WARNING:",
+    "Do not remove the NOx sensor from engine when the test is running."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001500\\WarningScreens\\CautionEvaNoxBAcm.html"
+}

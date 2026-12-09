@@ -1,0 +1,18 @@
+{
+  "id": "cc001450_infotext_infoaftdpfreset_1",
+  "name": "AFTDPFReset",
+  "description": "The Aftertreatment DPF System Reset function is used after cleaning or replacing either the Hydrocarbon Dosing Valve or the DPF filter in order \n\t\t\tto clear learned values from the ECM. The following sections describe the resets: Hydrocarbon Dosing Valve Fuel is dispensed in the exhaust before the DOC via the Hydrocarbon Dosing Valve in order to achieve and maintain the temperature \n\t\t\t\trequired for regeneration of the DPF. The ECM controls the activation signal to the Hydrocarbon Dosing Valve.",
+  "steps": [
+    "The Aftertreatment DPF System Reset function is used after cleaning or replacing either the Hydrocarbon Dosing Valve or the DPF filter in order \n\t\t\tto clear learned values from the ECM.",
+    "The following sections describe the resets:",
+    "Hydrocarbon Dosing Valve",
+    "Fuel is dispensed in the exhaust before the DOC via the Hydrocarbon Dosing Valve in order to achieve and maintain the temperature \n\t\t\t\trequired for regeneration of the DPF. The ECM controls the activation signal to the Hydrocarbon Dosing Valve.",
+    "Due to clogging of the dosing valve the activation signal is adapted in order to compensate as performance of the system becomes degraded. \n\t\t\t\tThis adapted signal must be reset after replacing or cleaning the dosing valve.",
+    "Aftertreatment Diesel Particulate Filter",
+    "When the DPF filter is replaced or reinstalled after cleaning, the soot value must be reset. This reset is needed to avoid an unnecessary \n\t\t\t\tregeneration after the vehicle has been put back into service.",
+    "Resetting this value when the filter is not clean may result in disruption of active regeneration when it is needed. This \n\t\t\t\tdisruption can lead to the filter becoming prematurely overloaded with soot."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001450\\InfoText\\InfoAFTDPFReset.html"
+}

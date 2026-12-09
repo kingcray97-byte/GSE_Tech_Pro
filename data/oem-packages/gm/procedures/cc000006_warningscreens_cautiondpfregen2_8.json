@@ -1,0 +1,23 @@
+{
+  "id": "cc000006_warningscreens_cautiondpfregen2_8",
+  "name": "DPFRegen2",
+  "description": "Before Running: Service Notes:",
+  "steps": [
+    "Apply the parking brake.",
+    "Chock vehicle wheels.",
+    "Start the engine.",
+    "Keep the transmission in Park/Neutral.",
+    "Check coolant and oil levels before and after the procedure.",
+    "Engine and exhaust system damage can occur due to improper use of the Normal Regeneration procedure.",
+    "Do not initiate the regeneration if non-DPF faults are present on the vehicle.",
+    "After DPF service regeneration an oil change may be required.",
+    "Normal Regeneration could take 20 to 60 minutes to complete.",
+    "The engine will return to idle when the test has completed.",
+    "This function can be ended only by turning the ignition OFF."
+  ],
+  "safety_warning_refs": [
+    "Do not initiate the regeneration if non-DPF faults are present on the vehicle."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\WarningScreens\\CautionDPFRegen2.html"
+}

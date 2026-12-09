@@ -1,0 +1,11 @@
+{
+  "id": "cc000006_infotext_info_gm_gear_enable_3",
+  "name": "GM Gear Enable",
+  "description": "This special test allows the user to command the control module to upshift and downshift the transmission. The associated parameters should correspond with the shift solenoid combination.",
+  "steps": [
+    "This special test allows the user to command the control module to upshift and downshift the transmission. The associated parameters should correspond with the shift solenoid combination."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_GM_Gear_Enable.html"
+}

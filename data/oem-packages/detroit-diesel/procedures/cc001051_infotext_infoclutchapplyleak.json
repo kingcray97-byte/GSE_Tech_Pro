@@ -1,0 +1,13 @@
+{
+  "id": "cc001051_infotext_infoclutchapplyleak",
+  "name": "ClutchApplyLeak",
+  "description": "Information: The Clutch Apply Leak Test checks the intgrity of the clutch circuit. The test monitors the transmission air supply pressure while setting the clutch actuator at specific set values. This is to check for any deviations in air supply \n\t\t\t\tand/or actualy clutch position. The routine will keep the shift controller clutch solenoid valve open for 30 seconds to check for air leaks and possible clutch position deviations. If a leak is not found, a message will appear stating that the test has passed.",
+  "steps": [
+    "Information:",
+    "The Clutch Apply Leak Test checks the intgrity of the clutch circuit. The test monitors the transmission air supply pressure while setting the clutch actuator at specific set values. This is to check for any deviations in air supply \n\t\t\t\tand/or actualy clutch position.",
+    "The routine will keep the shift controller clutch solenoid valve open for 30 seconds to check for air leaks and possible clutch position deviations. If a leak is not found, a message will appear stating that the test has passed."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001051\\InfoText\\InfoClutchApplyLeak.html"
+}

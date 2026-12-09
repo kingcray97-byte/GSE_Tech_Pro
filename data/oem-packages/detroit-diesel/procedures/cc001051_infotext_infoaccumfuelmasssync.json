@@ -1,0 +1,11 @@
+{
+  "id": "cc001051_infotext_infoaccumfuelmasssync",
+  "name": "AccumFuelMassSync",
+  "description": "The Accumulated Fuel Mass Sync function is used to synchronize the total fuel mass data between the ACM and MCM following a replacement \n\t\t\tof either module or both. Note:",
+  "steps": [
+    "If both modules are to be replaced, record the ATS Distance value before replacement occurs. The technician needs to supply this \n\t\t\t\t\tvalue to sync both modules."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001051\\InfoText\\InfoAccumFuelMassSync.html"
+}

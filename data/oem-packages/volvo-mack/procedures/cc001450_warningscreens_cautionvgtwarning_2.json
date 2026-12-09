@@ -1,0 +1,15 @@
+{
+  "id": "cc001450_warningscreens_cautionvgtwarning_2",
+  "name": "VGTWarning",
+  "description": "This test is a multi-part test: The tests can be run independently of each other, however it is recommended to first run the Ignition On and Engine Off \n\t\t\t\tportions (Full Stroke and Step Test) before running the Engine running portion (Sensor values Monitoring). This is the most effective and efficient way to utilize this test. Before Running:",
+  "steps": [
+    "The first part requires that the Ignition is On, and the Engine is Off.",
+    "The second part of the test requires the Engine be running at the normal low idle.",
+    "Apply the Parking Brake.",
+    "Place the Gear Selector in the Neutral position.",
+    "Place the Ignition Switch in the On position with the Engine not running."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001450\\WarningScreens\\CautionVGTWarning.html"
+}

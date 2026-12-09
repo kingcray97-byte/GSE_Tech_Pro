@@ -1,0 +1,12 @@
+{
+  "id": "cc001500_infotext_info_def_derate_disable_paccar_1",
+  "name": "DEF Derate Disable Paccar",
+  "description": "The Disable DEF De-rate function allows the vehicle to operate normally even if the ECM is requesting derated performance. DEF derate starts when P1518 and/or P151A become active. After fixing the underlying issues that caused these codes, the derate can be disabled by \n\t\t\tusing this function.",
+  "steps": [
+    "The Disable DEF De-rate function allows the vehicle to operate normally even if the ECM is requesting derated performance.",
+    "DEF derate starts when P1518 and/or P151A become active. After fixing the underlying issues that caused these codes, the derate can be disabled by \n\t\t\tusing this function."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001500\\InfoText\\Info_DEF_Derate_Disable_Paccar.html"
+}

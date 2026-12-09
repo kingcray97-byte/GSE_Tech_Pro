@@ -1,0 +1,12 @@
+{
+  "id": "cc001250_infotext_info_bendix_etrac_solenoid_1",
+  "name": "Bendix eTrac Solenoid",
+  "description": "The eTrac Solenoid test checks the function of the eTrac Solenoid by energizing the solenoid for five (5) seconds. The non-drive axle suspension air bags are exhausted during these five (5) seconds.  The test then de-energizes the solenoid and the air bags \n\t\t\twill refill. Test Tips:",
+  "steps": [
+    "Under normal operating conditions, the eTrac system vents the air pressure of the tag axle suspension air bags, and increases the \n\t\t\t\t\tair pressure in the drive axle suspension air bags to a pre determined maximum. This action helps the drive axle to gain more traction.",
+    "The eTrac System is used for 6x2 tractors."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001250\\InfoText\\Info_Bendix_eTrac_Solenoid.html"
+}

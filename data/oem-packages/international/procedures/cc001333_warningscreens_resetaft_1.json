@@ -1,0 +1,17 @@
+{
+  "id": "cc001333_warningscreens_resetaft_1",
+  "name": "ResetAFT",
+  "description": "Overview Entry Condition: Procedure:",
+  "steps": [
+    "Repair cause of DTC before doing this Reset.",
+    "Key On, Engine Off",
+    "Accelerator Pedal (0%)",
+    "Brake Pedal (Released)",
+    "Parking Brake (Set)",
+    "Repair cause of DTC",
+    "Press Start button"
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001333\\WarningScreens\\ResetAFT.html"
+}

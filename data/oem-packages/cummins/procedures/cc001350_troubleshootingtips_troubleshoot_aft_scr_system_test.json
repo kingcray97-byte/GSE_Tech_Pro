@@ -1,0 +1,15 @@
+{
+  "id": "cc001350_troubleshootingtips_troubleshoot_aft_scr_system_test",
+  "name": "Troubleshoot AFT SCR System Test",
+  "description": "Test Stopped Action: None Test is running Test Completed",
+  "steps": [
+    "Troubleshoot the active fault code."
+  ],
+  "safety_warning_refs": [
+    "sw-engine-state-change",
+    "sw-lockout-tagout",
+    "sw-wheel-chocks"
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001350\\TroubleShootingTips\\Troubleshoot_AFT_SCR_System_Test.html"
+}

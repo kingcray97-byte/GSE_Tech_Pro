@@ -1,0 +1,13 @@
+{
+  "id": "cc000006_warningscreens_cautionlinepressuresolenoi_5",
+  "name": "LinePressureSolenoid",
+  "description": "This procedure will allow command of the Line Pressure Solenoid. As the Line Pressure Solenoid values are increased or decreased, the (technician installed) Pressure Gauge reading should increase or decrease in value. NOTE: The commanded pressure values will not exactly match the expected PSI values or KPA Gauge values.",
+  "steps": [
+    "This procedure will allow command of the Line Pressure Solenoid.",
+    "As the Line Pressure Solenoid values are increased or decreased, the (technician installed) Pressure Gauge reading should increase or decrease in value.",
+    "NOTE: The commanded pressure values will not exactly match the expected PSI values or KPA Gauge values."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\WarningScreens\\CautionLinePressureSolenoid.html"
+}

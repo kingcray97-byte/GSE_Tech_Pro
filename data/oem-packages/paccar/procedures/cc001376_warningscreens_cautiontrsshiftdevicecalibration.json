@@ -1,0 +1,14 @@
+{
+  "id": "cc001376_warningscreens_cautiontrsshiftdevicecalibration",
+  "name": "TrsShiftDeviceCalibration",
+  "description": "Transmissions equipped with a \"T-Handle\" style Shift Lever use a cable linkage connected to the Transmission Range Sensor (TRS). The TRS verifies the transmission achieves the requested shift mode. The TRS Calibration is used to compensate for the cable adjustment or minor variances in the TRS. This calibration is required after any installation of a shifter cable or replacement of the Transmission Control Module (TCM), \"T-Handle\" style Shift Lever, or TRS or any time Fault Code 135 with FMI 13 is set Active. User Instructions: Note: The test will not start until the transmission is in PARK and the engine is off.",
+  "steps": [
+    "Set the parking brake and chock the wheels.",
+    "Verify the transmission shift lever is in PARK.",
+    "Key on with engine off.",
+    "Verify vehicle battery voltage is within range (10 - 14V)."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001376\\WarningScreens\\CautionTrsShiftDeviceCalibration.html"
+}

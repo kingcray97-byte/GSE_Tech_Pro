@@ -1,0 +1,13 @@
+{
+  "id": "cc001450_infotext_infoexhaustaftsystem",
+  "name": "ExhaustAFTSystem",
+  "description": "The Exhaust AFT System Active Diagnostic Test test is used to monitor the Aftertreatment fuel pressure in relation to the sequence of the shutoff \n\t\t\tvalve and the purge air valve in order to determine if the system is working correctly. The test takes approximately 1-3 minutes. This test consists of a sequence of component activations within the system. The pressure is monitored by the aftertreatment fuel pressure sensor and self-evaluated.",
+  "steps": [
+    "This test consists of a sequence of component activations within the system.",
+    "The pressure is monitored by the aftertreatment fuel pressure sensor and self-evaluated.",
+    "If the pressures are as expected, the test will complete in one test sequence. If not, the test sequence will be run several times before \n\t\t\t\t\tthe test stops."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001450\\InfoText\\InfoExhaustAFTSystem.html"
+}

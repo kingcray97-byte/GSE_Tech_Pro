@@ -1,0 +1,15 @@
+{
+  "id": "cc001500_warningscreens_cautioncheckleakagefueldos_1",
+  "name": "CheckLeakageFuelDosingValve",
+  "description": "WARNING: Performing this test procedure carelessly can cause injury and damage to the vehicle. Make sure that the test procedure finishes successfully. Before Running the Test: Make sure that the Fuel Dosing Valve has been removed and placed in a suitable container.",
+  "steps": [
+    "Make sure that the Fuel Dosing Valve has been removed and placed in a suitable container.",
+    "Make sure that the Engine Operating State is Idling.",
+    "Make sure that the Park Brake is engaged."
+  ],
+  "safety_warning_refs": [
+    "WARNING:"
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001500\\WarningScreens\\CautionCheckLeakageFuelDosingValve.html"
+}

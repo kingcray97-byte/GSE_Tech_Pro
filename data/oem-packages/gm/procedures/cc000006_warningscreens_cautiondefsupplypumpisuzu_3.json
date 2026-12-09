@@ -1,0 +1,14 @@
+{
+  "id": "cc000006_warningscreens_cautiondefsupplypumpisuzu_3",
+  "name": "DEFSupplyPumpIsuzu",
+  "description": "This test may involve handling diesel exhaust fluid (DEF).  DEF is extremely corrosive to metal, particularly aluminum and copper. \n\t\t\t\t\tMake sure all electrical terminals are connected and protected from any contact with the DEF. If exposure to DEF occurs, do not try to clean or rinse connections.  DEF causes almost instant oxidization to metal and creeps into wiring. \n\t\t\t\t\tConnections that come in contact with DEF must be removed as soon as possible and replaced.",
+  "steps": [
+    "This test may involve handling diesel exhaust fluid (DEF).  DEF is extremely corrosive to metal, particularly aluminum and copper. \n\t\t\t\t\tMake sure all electrical terminals are connected and protected from any contact with the DEF.",
+    "If exposure to DEF occurs, do not try to clean or rinse connections.  DEF causes almost instant oxidization to metal and creeps into wiring. \n\t\t\t\t\tConnections that come in contact with DEF must be removed as soon as possible and replaced."
+  ],
+  "safety_warning_refs": [
+    "If exposure to DEF occurs, do not try to clean or rinse connections.  DEF causes almost instant oxidization to metal and creeps into wiring. \n\t\t\t\t\tConnections that come in contact with DEF must be removed as soon as possible and replaced."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\WarningScreens\\CautionDEFSupplyPumpIsuzu.html"
+}

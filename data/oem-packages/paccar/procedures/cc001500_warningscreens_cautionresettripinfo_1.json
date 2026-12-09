@@ -1,0 +1,11 @@
+{
+  "id": "cc001500_warningscreens_cautionresettripinfo_1",
+  "name": "ResetTripInfo",
+  "description": "Running this test will reset trip information stored in your vehicle.  It is recommended that you first print or store the current trip parameter values prior to resetting as current trip information will be deleted.",
+  "steps": [
+    "Running this test will reset trip information stored in your vehicle.  It is recommended that you first print or store the current trip parameter values prior to resetting as current trip information will be deleted."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001500\\WarningScreens\\CautionResetTripInfo.html"
+}

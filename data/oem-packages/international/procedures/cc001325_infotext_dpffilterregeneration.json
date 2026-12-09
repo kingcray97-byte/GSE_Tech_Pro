@@ -1,0 +1,19 @@
+{
+  "id": "cc001325_infotext_dpffilterregeneration",
+  "name": "KOER After Treatment The Onboard Filter Cleanliness Test will run a complete Parked Regen. Entry Conditions: (Non-Big bore) KOER Standard Test must be run prior this test. Engine Coolant Temperature (Above 160 F) Accelerator Pedal Position (0%) Brake Switch (Released) Parking Brake (Set) Vehicle Speed (0 MPH) MaxxForce 11  13 (2007-09) AFI Flow Test - This Test will verify the condition of the Aftertreatment Fuel Injector (AFI) by injecting a measurable amount to fuel. \n\t\t\t\tThe technician will need to place injector into a measuring container prior to running this test. AFS Leak Test - This test will close the Aftertreatment Fuel Supply (AFS) valve and open the Aftertreatment Fuel Drain (AFD) valve, \n\t\t\t\tallowing a technician to inspect for fuel leaking past the supply valve. AFT System Leak Test - This test will open the Aftertreatment Fuel Supply (AFS) valve and close the Aftertreatment Fuel Drain (AFD) valve, \n\t\t\t\tallowing the technician to inspect for fuel leaking from lines or the dosing unit.",
+  "description": "KOER After Treatment The Onboard Filter Cleanliness Test will run a complete Parked Regen. Entry Conditions: (Non-Big bore) KOER Standard Test must be run prior this test. Engine Coolant Temperature (Above 160 F) Accelerator Pedal Position (0%) Brake Switch (Released) Parking Brake (Set) Vehicle Speed (0 MPH) MaxxForce 11  13 (2007-09) AFI Flow Test - This Test will verify the condition of the Aftertreatment Fuel Injector (AFI) by injecting a measurable amount to fuel. \n\t\t\t\tThe technician will need to place injector into a measuring container prior to running this test. AFS Leak Test - This test will close the Aftertreatment Fuel Supply (AFS) valve and open the Aftertreatment Fuel Drain (AFD) valve, \n\t\t\t\tallowing a technician to inspect for fuel leaking past the supply valve. AFT System Leak Test - This test will open the Aftertreatment Fuel Supply (AFS) valve and close the Aftertreatment Fuel Drain (AFD) valve, \n\t\t\t\tallowing the technician to inspect for fuel leaking from lines or the dosing unit. After Treatment The Onboard Filter Cleanliness Test will run a complete Parked Regen. Entry Conditions:",
+  "steps": [
+    "(Non-Big bore) KOER Standard Test must be run prior this test.",
+    "Engine Coolant Temperature (Above 160 F)",
+    "Accelerator Pedal Position (0%)",
+    "Brake Switch (Released)",
+    "Parking Brake (Set)",
+    "Vehicle Speed (0 MPH)",
+    "AFI Flow Test - This Test will verify the condition of the Aftertreatment Fuel Injector (AFI) by injecting a measurable amount to fuel. \n\t\t\t\tThe technician will need to place injector into a measuring container prior to running this test.",
+    "AFS Leak Test - This test will close the Aftertreatment Fuel Supply (AFS) valve and open the Aftertreatment Fuel Drain (AFD) valve, \n\t\t\t\tallowing a technician to inspect for fuel leaking past the supply valve.",
+    "AFT System Leak Test - This test will open the Aftertreatment Fuel Supply (AFS) valve and close the Aftertreatment Fuel Drain (AFD) valve, \n\t\t\t\tallowing the technician to inspect for fuel leaking from lines or the dosing unit."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001325\\InfoText\\DPFFilterRegeneration.html"
+}

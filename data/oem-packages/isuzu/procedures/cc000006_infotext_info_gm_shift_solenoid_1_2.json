@@ -1,0 +1,13 @@
+{
+  "id": "cc000006_infotext_info_gm_shift_solenoid_1_2",
+  "name": "GM Shift Solenoid 1 2",
+  "description": "The 1-2 Shift Solenoid is a normally open exhaust valve that is attached to the valve body. The module controls the solenoid by grounding the solenoid through an internal quad driver. The 1-2 Shift Solenoid valve is On in 1st and 4th gear, When commanded On, the 1-2 Shift Solenoid valve redirects fluid to act on the 1-2 Shift Valve. Test Tip: The module continuously monitors the 1-2 Shift Solenoid circuit for an open or a short to ground condition. If a fault is detected, the module commands maximum line pressure, freezes shift adapts from being updated, and inhibits 3-2 downshifts.",
+  "steps": [
+    "The 1-2 Shift Solenoid is a normally open exhaust valve that is attached to the valve body. The module controls the solenoid by grounding the solenoid through an internal quad driver. The 1-2 Shift Solenoid valve is On in 1st and 4th gear, When commanded On, the 1-2 Shift Solenoid valve redirects fluid to act on the 1-2 Shift Valve.",
+    "Test Tip:",
+    "The module continuously monitors the 1-2 Shift Solenoid circuit for an open or a short to ground condition. If a fault is detected, the module commands maximum line pressure, freezes shift adapts from being updated, and inhibits 3-2 downshifts."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_GM_Shift_Solenoid_1_2.html"
+}

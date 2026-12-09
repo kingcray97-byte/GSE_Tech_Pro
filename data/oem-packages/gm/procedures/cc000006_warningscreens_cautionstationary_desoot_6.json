@@ -1,0 +1,15 @@
+{
+  "id": "cc000006_warningscreens_cautionstationary_desoot_6",
+  "name": "Stationary Desoot",
+  "description": "This procedure will initiate a Stationary Desoot. The Stationary Desoot process requires up to 80 minutes to complete, plus the needed warm-up time before\n    Desoot begins. The following conditions must be met for the Stationary Desoot procedure to begin: – Vehicle in Park – Parking Brake set – Vehicle at operating temperature – Vehicle speed zero – Fuel level greater than four gallons Correct any active DTCs that are not related to Desoot. Stationary Desoot will be aborted if any of the above mentioned conditions are no longer met,\n    including fuel level, or if any DTCs are set, which can disable Desoot. The vehicle must be parked on a non-flammable surface, the spare tire must be lowered, and a 12-ft perimeter must be established around the rear of the\n    vehicle.",
+  "steps": [
+    "– Vehicle in Park",
+    "– Parking Brake set",
+    "– Vehicle at operating temperature",
+    "– Vehicle speed zero",
+    "– Fuel level greater than four gallons"
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\WarningScreens\\CautionStationary_Desoot.html"
+}

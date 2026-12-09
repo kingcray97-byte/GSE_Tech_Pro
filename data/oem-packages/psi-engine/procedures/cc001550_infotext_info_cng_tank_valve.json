@@ -1,0 +1,11 @@
+{
+  "id": "cc001550_infotext_info_cng_tank_valve",
+  "name": "CNG Tank Valve",
+  "description": "This test is used to command the CNG Tank 1 and Tank 2 Valve Open and Closed.",
+  "steps": [
+    "This test is used to command the CNG Tank 1 and Tank 2 Valve Open and Closed."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001550\\InfoText\\Info_CNG_Tank_Valve.html"
+}

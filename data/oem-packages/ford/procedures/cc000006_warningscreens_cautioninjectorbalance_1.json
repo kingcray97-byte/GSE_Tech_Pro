@@ -1,0 +1,12 @@
+{
+  "id": "cc000006_warningscreens_cautioninjectorbalance_1",
+  "name": "InjectorBalance",
+  "description": "– Ensure all the fuel lines are connected. Connect fuel pressure gauge to the fuel line. – Please note that each injector can only be pulsed once per ignition cycle.",
+  "steps": [
+    "– Ensure all the fuel lines are connected. Connect fuel pressure gauge to the fuel line.",
+    "– Please note that each injector can only be pulsed once per ignition cycle."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\WarningScreens\\CautionInjectorBalance.html"
+}

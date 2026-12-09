@@ -1,0 +1,16 @@
+{
+  "id": "cc000006_warningscreens_cautiondefdoserprimeoverri_11",
+  "name": "DEFDoserPrimeOverride",
+  "description": "This test will check the system's ability to prime, and should be run to confirm if the system is able to build proper pressure.  Inability to prime could be caused by leaks or restrictions within the system. Once the test is completed, turn the ignition to the OFF position for at least one minute.  DO NOT disconnect power to vehicle at this time. The vehicle engine must not be running during this test.",
+  "steps": [
+    "This test will check the system's ability to prime, and should be run to confirm if the system is able to build proper pressure.  Inability to prime could be caused by leaks or restrictions within the system.",
+    "Once the test is completed, turn the ignition to the OFF position for at least one minute.  DO NOT disconnect power to vehicle at this time.",
+    "The vehicle engine must not be running during this test."
+  ],
+  "safety_warning_refs": [
+    "Once the test is completed, turn the ignition to the OFF position for at least one minute.  DO NOT disconnect power to vehicle at this time.",
+    "The vehicle engine must not be running during this test."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\WarningScreens\\CautionDEFDoserPrimeOverride.html"
+}

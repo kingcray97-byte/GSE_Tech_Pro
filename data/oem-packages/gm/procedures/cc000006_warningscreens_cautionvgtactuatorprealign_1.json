@@ -1,0 +1,15 @@
+{
+  "id": "cc000006_warningscreens_cautionvgtactuatorprealign_1",
+  "name": "VGTActuatorPreAlign",
+  "description": "This function, combined with the Service literature available in \"Section 09 - Engine,\" or the documentation provided with each new actuator, will guide you through the steps necessary to replace the electronic actuator of the VGT. **Important** Before continuing, please ensure that the coolant has been partially drained and that the VG Actuator has been removed from the Turbocharger.  The Actuator will fail if the removal step is not completed prior to continuing. After running this VGT Actuator Prealign special test procedure, the VGT Actuator Self Calibration special test procedure must also be performed.",
+  "steps": [
+    "This function, combined with the Service literature available in \"Section 09 - Engine,\" or the documentation provided with each new actuator, will guide you through the steps necessary to replace the electronic actuator of the VGT.",
+    "**Important**",
+    "Before continuing, please ensure that the coolant has been partially drained and that the VG Actuator has been removed from the Turbocharger.  The Actuator will fail if the removal step is not completed prior to continuing.",
+    "After running this VGT Actuator Prealign special test procedure, the VGT Actuator Self Calibration special test procedure must also be performed.",
+    "Failure to do so could result in active faults related to the Turbocharger or the VGT that cannot be cleared."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\WarningScreens\\CautionVGTActuatorPreAlign.html"
+}

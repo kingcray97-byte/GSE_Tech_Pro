@@ -1,0 +1,11 @@
+{
+  "id": "cc000006_infotext_info_ford_abs_self_test_1",
+  "name": "Ford ABS Self Test",
+  "description": "This is a functional test of the ECU carried out on-demand with the key on and the engine off. This test carries out checks on certain sensor and actuator circuits. A fault must be present at the time of testing for the on-demand self-test to detect the concern. When a concern is detected, the fault will be displayed at the end of the test.",
+  "steps": [
+    "This is a functional test of the ECU carried out on-demand with the key on and the engine off. This test carries out checks on certain sensor and actuator circuits. A fault must be present at the time of testing for the on-demand self-test to detect the concern. When a concern is detected, the fault will be displayed at the end of the test."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_Ford_ABS_Self_Test.html"
+}

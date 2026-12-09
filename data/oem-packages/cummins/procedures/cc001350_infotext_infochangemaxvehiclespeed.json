@@ -1,0 +1,17 @@
+{
+  "id": "cc001350_infotext_infochangemaxvehiclespeed",
+  "name": "ChangeMaxVehicleSpeed",
+  "description": "The Change Maximum Vehicle Speed parameter is used to set the maximum speed of the vehicle while traveling on level ground. The Maximum Vehicle Speed parameter is designed to LIMIT your vehicle speed. If the engine achieves a certain speed and feels like it should have more power to accelerate, you are most likely traveling at the vehicle's maximum vehicle speed limit. Setting the Cruise Control Maximum Vehicle Speed slightly higher than the Maximum Vehicle Speed provides an incentive for drivers to operate the Cruise Control. This can have a positive effect on fuel consumption. If Maximum Cruise Control Speed is set 2-4 MPH below the Maximum Vehicle Speed, the operator will \"feel\" like he has a little extra power when the accelerator pedal is needed for passing. Note:",
+  "steps": [
+    "The Change Maximum Vehicle Speed parameter is used to set the maximum speed of the vehicle while traveling on level ground.",
+    "The Maximum Vehicle Speed parameter is designed to LIMIT your vehicle speed. If the engine achieves a certain speed and feels like it should have more power to accelerate, you are most likely traveling at the vehicle's maximum vehicle speed limit. Setting the Cruise Control Maximum Vehicle Speed slightly higher than the Maximum Vehicle Speed provides an incentive for drivers to operate the Cruise Control. This can have a positive effect on fuel consumption. If Maximum Cruise Control Speed is set 2-4 MPH below the Maximum Vehicle Speed, the operator will \"feel\" like he has a little extra power when the accelerator pedal is needed for passing.",
+    "Note:"
+  ],
+  "safety_warning_refs": [
+    "sw-engine-state-change",
+    "sw-lockout-tagout",
+    "sw-wheel-chocks"
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001350\\InfoText\\InfoChangeMaxVehicleSpeed.html"
+}

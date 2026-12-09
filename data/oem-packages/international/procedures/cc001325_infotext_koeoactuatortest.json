@@ -1,0 +1,20 @@
+{
+  "id": "cc001325_infotext_koeoactuatortest",
+  "name": "KOER",
+  "description": "KOER Output State High - Low Test KOEO (Key On Engine Off) Output State tests will cycle the actuators longer than the Standard test. These tests will need to be stopped by pressing the Stop test button. Entry Conditions:",
+  "steps": [
+    "Key On, Engine Off state.",
+    "KOEO Standard Test must be run before any other KOEO Test.",
+    "Actuator movement inspection",
+    "Voltage measurements on the controlled actuator circuit.",
+    "Glow Plug/Intake Air Heater test will cycle the Glow Plug of Intake Air Heater for a much longer period of time then the previous \n\t\t\t\ttest allowing sufficient time to an amp probe to measure current at the Glow plugs or Heater element. This test will only run twice per key cycle. \n\t\t\t\t(This test is only allowed to run 2 times per key cycle to prevent component damage).",
+    "Not all engines display these signals correctly.",
+    "2010 MaxxForce 7 will only cycle actuators during the Output State Test HIGH",
+    "Pre-MaxxForce engines signals do not show changes during this test."
+  ],
+  "safety_warning_refs": [
+    "Pre-MaxxForce engines signals do not show changes during this test."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001325\\InfoText\\KOEOActuatorTest.html"
+}

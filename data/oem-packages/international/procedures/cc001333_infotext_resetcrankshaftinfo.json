@@ -1,0 +1,16 @@
+{
+  "id": "cc001333_infotext_resetcrankshaftinfo",
+  "name": "ResetCrankshaftInfo",
+  "description": "Overview: Reset Crankshaft Learn, after any of the following parts are removed or replaced.",
+  "steps": [
+    "Crank Sensor",
+    "Flywheel",
+    "Clutch",
+    "Crankshaft",
+    "Rods",
+    "Pistions"
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001333\\InfoText\\ResetCrankshaftInfo.html"
+}

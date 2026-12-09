@@ -1,0 +1,17 @@
+{
+  "id": "cc000006_warningscreens_cautiondpfregen3_6",
+  "name": "DPFRegen3",
+  "description": null,
+  "steps": [
+    "Some vehicles require the engine run time to be approximately 20 minutes before the test will begin.",
+    "This test could take as long as 30 minutes to complete.",
+    "The engine will return to idle when the test has completed.",
+    "Switching off the ignition.",
+    "Depressing the brake pedal, which will return the vehicle to idle speed.",
+    "Selecting the QUIT button.",
+    "Powering off or disconnecting the scan tool (this will also interrupt the DPF Service Regeneration procedure)."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\WarningScreens\\CautionDPFRegen3.html"
+}

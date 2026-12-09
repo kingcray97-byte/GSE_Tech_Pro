@@ -1,0 +1,11 @@
+{
+  "id": "cc000006_infotext_info_ford_scr_visual_leak_test_5",
+  "name": "Ford SCR Visual Leak Test",
+  "description": "Used to prepare and pressurize the SCR system so that a visual leak check can be performed.",
+  "steps": [
+    "Used to prepare and pressurize the SCR system so that a visual leak check can be performed."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_Ford_SCR_Visual_Leak_Test.html"
+}

@@ -1,0 +1,17 @@
+{
+  "id": "cc001450_infotext_infoclutchcylinder_2",
+  "name": "ClutchCylinder",
+  "description": "Purpose: Check the Clutch Piston Control. Description: The following can be checked:",
+  "steps": [
+    "Clutch piston position.",
+    "Clutch piston stroke length.",
+    "Engage and disengage the clutch with the buttons",
+    "Check that the value changes during engaging and disengaging",
+    "The value must be stable when the clutch is disengaged",
+    "Start the test by pressing engage button",
+    "The difference between the engaged and disengaged position should be approximately the same as the stroke length"
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001450\\InfoText\\InfoClutchCylinder.html"
+}

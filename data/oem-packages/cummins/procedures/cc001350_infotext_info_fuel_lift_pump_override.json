@@ -1,0 +1,15 @@
+{
+  "id": "cc001350_infotext_info_fuel_lift_pump_override",
+  "name": "Fuel Lift Pump Override",
+  "description": "The Fuel Lift Pump Override test is an automated test that will manually operate the lift pump and prime the fuel system to help eliminate any air in the system.",
+  "steps": [
+    "The Fuel Lift Pump Override test is an automated test that will manually operate the lift pump and prime the fuel system to help eliminate any air in the system."
+  ],
+  "safety_warning_refs": [
+    "sw-engine-state-change",
+    "sw-lockout-tagout",
+    "sw-wheel-chocks"
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001350\\InfoText\\Info_Fuel_Lift_Pump_Override.html"
+}

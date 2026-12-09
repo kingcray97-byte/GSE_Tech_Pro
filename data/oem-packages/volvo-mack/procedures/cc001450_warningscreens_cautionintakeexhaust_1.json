@@ -1,0 +1,15 @@
+{
+  "id": "cc001450_warningscreens_cautionintakeexhaust_1",
+  "name": "IntakeExhaust",
+  "description": "The Intake and Exhaust Systems Check test requires the engine to be running at or near wide open throttle (WOT) for \n\t\t\t\tshort periods. It is recommended to have the vehicle in a well ventilated area or to connect the exhaust pipe to an exhaust \n\t\t\t\tventilation system. Before Running:",
+  "steps": [
+    "Apply the Parking Brake.",
+    "Chock vehicle wheels.",
+    "Ensure that the transmission is in Park/Neutral.",
+    "Connect exhaust ventilation (if not available, proceed to test in a well ventilated area).",
+    "Start the engine."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001450\\WarningScreens\\CautionIntakeExhaust.html"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "cc001051_infotext_infoatdmaxsensvalreset_1",
+  "name": "ATDMaxSensValReset",
+  "description": "The Aftertreatment Device (ATD) Maximum Sensor Value Reset routine is used to reset the maximum temperature and pressure values in the ATD system. This function should only be \n\t\t\tused following a repair to DPF temperature or pressure issues.",
+  "steps": [
+    "The Aftertreatment Device (ATD) Maximum Sensor Value Reset routine is used to reset the maximum temperature and pressure values in the ATD system. This function should only be \n\t\t\tused following a repair to DPF temperature or pressure issues."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001051\\InfoText\\InfoATDMaxSensValReset.html"
+}

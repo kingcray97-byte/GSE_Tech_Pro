@@ -1,0 +1,14 @@
+{
+  "id": "cc001450_infotext_infosootreset_3",
+  "name": "SootReset",
+  "description": "The Soot Level Reset is used following a Diesel Particulate Filter (DPF) replacement or after DPF reinstallation \n\t\t\tfollowing a filter cleaning. The reset is needed to indicate to the system that the filter is new or cleaned. After a reset, the Soot Load value should be approximately 19%. This allows the vehicle to perform a Parked Regen. During the Parked Regen, \n\t\t\tthe vehicle will perform a self-evaluation of the Aftertreatment system.  The soot level may drop below 19% following a successful regeneration and \n\t\t\tself-evaluation. Info: A reset and a regeneration are necessary after a filter replacement to reset the whole DPF system. Not doing so can result in damage to the \n\t\t\t\tnew filter or limiting the filter lifespan.",
+  "steps": [
+    "The Soot Level Reset is used following a Diesel Particulate Filter (DPF) replacement or after DPF reinstallation \n\t\t\tfollowing a filter cleaning. The reset is needed to indicate to the system that the filter is new or cleaned.",
+    "After a reset, the Soot Load value should be approximately 19%. This allows the vehicle to perform a Parked Regen. During the Parked Regen, \n\t\t\tthe vehicle will perform a self-evaluation of the Aftertreatment system.  The soot level may drop below 19% following a successful regeneration and \n\t\t\tself-evaluation.",
+    "Info:",
+    "A reset and a regeneration are necessary after a filter replacement to reset the whole DPF system. Not doing so can result in damage to the \n\t\t\t\tnew filter or limiting the filter lifespan."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001450\\InfoText\\InfoSootReset.html"
+}

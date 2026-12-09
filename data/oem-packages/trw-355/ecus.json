@@ -6,8 +6,10 @@
     "request_id": null,
     "response_id": null,
     "target_address": null,
-    "source_address": null,
-    "protocols": [],
-    "source": "ODX TRW_355 / TRW_355.odx-d: DIAG-LAYER-CONTAINER TRW_355; addressing TODO: needs spec from manual; ODX SDG protocol J1939 (recorded, not mapped)"
+    "source_address": 11,
+    "protocols": [
+      "j1939"
+    ],
+    "source": "ODX TRW_355 / TRW_355.odx-d: DIAG-LAYER-CONTAINER TRW_355; addressing TODO: needs spec from manual; ODX SDG protocol J1939 (recorded, not mapped) || NEXIQ 26.1.1 extraction: TRW_355"
   }
 ]

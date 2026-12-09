@@ -1,0 +1,16 @@
+{
+  "id": "cc001350_infotext_info_aft_maintenance_filter_installation",
+  "name": "AFT Maintenance Filter Installation",
+  "description": "This procedure resets values stored in the Electronic Control Module (ECM) following replacement of the Diesel Particulate Filter.  This causes the ECM to enter \n\t\t\ta de-greening mode for an initial period of operation.  During de-greening, the ECM disables aftertreatment drive-cycle monitoring.  Disabling Aftertreatment \n\t\t\tDrive-Cycle Monitoring gives the filter a temporary adjustment phase, during which potential faults caused by the new filter are not logged. Before running this procedure:",
+  "steps": [
+    "Ensure the Diesel Particulate Filter has been replaced.",
+    "Clear ALL aftertreatment fault codes."
+  ],
+  "safety_warning_refs": [
+    "sw-engine-state-change",
+    "sw-lockout-tagout",
+    "sw-wheel-chocks"
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001350\\InfoText\\Info_AFT_Maintenance_Filter_Installation.html"
+}

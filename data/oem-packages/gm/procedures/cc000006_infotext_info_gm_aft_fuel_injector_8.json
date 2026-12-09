@@ -1,0 +1,11 @@
+{
+  "id": "cc000006_infotext_info_gm_aft_fuel_injector_8",
+  "name": "GM AFT Fuel Injector",
+  "description": "This test is used to verify functionality of the HC Injector by allowing HC Injector output to be commanded to a specific duty cycle.",
+  "steps": [
+    "This test is used to verify functionality of the HC Injector by allowing HC Injector output to be commanded to a specific duty cycle."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_GM_AFT_Fuel_Injector.html"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "cc000006_infotext_info_gm_fuel_pump_relay_gmlan",
+  "name": "GM Fuel Pump Relay GMLAN",
+  "description": "The Engine Control Module (ECM) enables the fuel pump relay when the ignition switch is turned On. This test allows the user to activate the fuel pump relay to verify that it is not faulty.",
+  "steps": [
+    "The Engine Control Module (ECM) enables the fuel pump relay when the ignition switch is turned On. This test allows the user to activate the fuel pump relay to verify that it is not faulty."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_GM_Fuel_Pump_Relay_GMLAN.html"
+}

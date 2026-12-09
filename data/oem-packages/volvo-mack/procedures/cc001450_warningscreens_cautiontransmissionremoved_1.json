@@ -1,0 +1,14 @@
+{
+  "id": "cc001450_warningscreens_cautiontransmissionremoved_1",
+  "name": "TransmissionRemovedWarning",
+  "description": "Danger: This calibration may only be performed on a transmission that is removed from the vehicle. If this calibration is performed in the vehicle, component damage,\n\t\t\t\tpersonal injury or death may result due to the unexpected vehicle movement.",
+  "steps": [
+    "Danger:",
+    "This calibration may only be performed on a transmission that is removed from the vehicle. If this calibration is performed in the vehicle, component damage,\n\t\t\t\tpersonal injury or death may result due to the unexpected vehicle movement."
+  ],
+  "safety_warning_refs": [
+    "Danger:"
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001450\\WarningScreens\\CautionTransmissionRemovedWarning.html"
+}

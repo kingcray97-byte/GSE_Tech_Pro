@@ -1,0 +1,13 @@
+{
+  "id": "cc000006_warningscreens_cautionvgtactuatorselfcali_7",
+  "name": "VGTActuatorSelfCalibrate",
+  "description": "**Important** The turbocharger actuator must be installed on the turbocharger before performing this step. Incomplete installation of the actuator will result in failure of the calibration procedure. If the VGT Actuator Prealign and VGT Actuator Self Calibration special test procedure need to be repeated, please key cycle the engine on and off between runs.",
+  "steps": [
+    "**Important**",
+    "The turbocharger actuator must be installed on the turbocharger before performing this step. Incomplete installation of the actuator will result in failure of the calibration procedure.",
+    "If the VGT Actuator Prealign and VGT Actuator Self Calibration special test procedure need to be repeated, please key cycle the engine on and off between runs."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\WarningScreens\\CautionVGTActuatorSelfCalibrate.html"
+}

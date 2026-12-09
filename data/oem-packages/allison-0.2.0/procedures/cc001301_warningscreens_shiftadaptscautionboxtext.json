@@ -1,0 +1,12 @@
+{
+  "id": "cc001301_warningscreens_shiftadaptscautionboxtext",
+  "name": "ShiftAdaptsCautionBoxText",
+  "description": "Before initiating this procedure: Resetting the shift adapts will temporarily change the shifting behavior of the transmission. \n\t\t\tPress OK if you are sure you want to do this.",
+  "steps": [
+    "Before initiating this procedure:",
+    "Resetting the shift adapts will temporarily change the shifting behavior of the transmission. \n\t\t\tPress OK if you are sure you want to do this."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001301\\WarningScreens\\ShiftAdaptsCautionBoxText.html"
+}

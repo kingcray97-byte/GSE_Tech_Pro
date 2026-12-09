@@ -2,7 +2,7 @@
   "kind": "family",
   "family_id": "eaton",
   "name": "Eaton ABS",
-  "version": "0.1.0",
+  "version": "0.3.0",
   "table_schema_version": 1,
   "source_root": "Reference/Heavy duty OEM/output/coverage",
   "import_make": "Eaton",
@@ -81,9 +81,28 @@
     "vehicles": 2,
     "services": 0
   },
+  "external_dtc_rows": 0,
+  "external_dtc_added": 0,
+  "external_dtc_source": null,
   "dtc_without_display_code": 0,
   "dop_without_name": 0,
   "conflicts_left_null": [],
   "base_collisions": [],
-  "non_integer_trouble_codes": []
+  "non_integer_trouble_codes": [],
+  "vendor_tool_merges": [
+    {
+      "date": "2026-12-09",
+      "old_version": "0.4.0",
+      "new_version": "0.5.0",
+      "tools": [
+        "Eaton ServiceRanger 3"
+      ],
+      "added_ecus": 0,
+      "dtcs_added": 643,
+      "dtc_text_filled": 0,
+      "dtc_existing_text_kept": 0,
+      "pids_added": 186,
+      "vehicles_added": 0
+    }
+  ]
 }

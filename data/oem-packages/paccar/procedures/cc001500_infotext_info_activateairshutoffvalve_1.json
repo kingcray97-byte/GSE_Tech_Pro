@@ -1,0 +1,11 @@
+{
+  "id": "cc001500_infotext_info_activateairshutoffvalve_1",
+  "name": "ActivateAirShutOffValve",
+  "description": "This test procedure activates the output for 10 seconds. After that it automatically deactivates the output.",
+  "steps": [
+    "This test procedure activates the output for 10 seconds. After that it automatically deactivates the output."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001500\\InfoText\\Info_ActivateAirShutOffValve.html"
+}

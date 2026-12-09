@@ -1,0 +1,16 @@
+{
+  "id": "cc001550_infotext_info_lpg_fuel_system_test",
+  "name": "LPG Fuel System Test",
+  "description": "This test allows fuel system components to be commanded individually or simultaneously. LP Fuel Pump Control: This test enables the user to command the primary LP\n                        fuel pump on and off. LP Fuel Pump Control 2: This test enables the user to command LP fuel pump\n                        2 on and off if the vehicle is equipped with a second LP fuel pump. LP Tank Return Valve: This test is used to command the LP Tank Return Valve\n                        open and closed.",
+  "steps": [
+    "LP Fuel Pump Control: This test enables the user to command the primary LP\n                        fuel pump on and off.",
+    "LP Fuel Pump Control 2: This test enables the user to command LP fuel pump\n                        2 on and off if the vehicle is equipped with a second LP fuel pump.",
+    "LP Tank Return Valve: This test is used to command the LP Tank Return Valve\n                        open and closed.",
+    "LP Tank Supply Valve: This test is used to command the LP tank Supply Valve open and closed.",
+    "LP Tank Supply Valve 2: This test is used to command the LP Tank Supply Valve 2 open and closed.",
+    "Wait to Start: This test enables the user to command the WAIT TO START lamp on and off."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001550\\InfoText\\Info_LPG_Fuel_System_Test.html"
+}

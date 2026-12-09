@@ -7,7 +7,10 @@
     "response_id": null,
     "target_address": null,
     "source_address": null,
-    "protocols": [],
-    "source": "ODX hino / Hino.odx-d: DIAG-LAYER-CONTAINER Hino; addressing TODO: needs spec from manual; ODX SDG protocol ISO15765 (recorded, not mapped)"
+    "protocols": [
+      "uds",
+      "j1939"
+    ],
+    "source": "ODX hino / Hino.odx-d: DIAG-LAYER-CONTAINER Hino; addressing TODO: needs spec from manual; ODX SDG protocol ISO15765 (recorded, not mapped) || NEXIQ 26.1.1 extraction: hino"
   }
 ]

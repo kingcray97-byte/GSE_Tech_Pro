@@ -1,0 +1,30 @@
+{
+  "id": "cc001350_infotext_infoaftdefsystemleak",
+  "name": "AftDefSystemLeak",
+  "description": "The Aftertreatment Diesel Exhaust Fluid System Leak Test commands the dosing system \n\t\t\t\tto prime and maintain DEF pressure. This test is used to verify that the system is free of leaks and should be used for: Instructions: Test Tips:",
+  "steps": [
+    "A routine system leak check.",
+    "To verify there aren't any leaks after having the system open/apart (following a repair).",
+    "To verify the DEF Pump is priming and holding pressure correctly.",
+    "Press the START button. The DEF Pump will activate.",
+    "Wait for the system to prime. Pressure should hold around 130 PSI.",
+    "Perform a thorough inspection of the system.",
+    "If the system loses pressure during the test for any reason, the test will stop to allow \n\t\t\t\t\t\ttime for the operator to determine the source of the pressure loss.  The test will require \n\t\t\t\t\t\tacknowledgement of the pressure loss before continuing.",
+    "The system will remain primed and at pressure until the timer reaches zero; or, \n\t\t\t\t\t\tStop can be selected to end the test before the timer reaches zero.",
+    "Turning the Ignition Switch Off is required to stop the test while it is priming.",
+    "If the system fails to prime, or the Engine is started during the test, turning the Ignition \n\t\t\t\t\t\tSwitch Off will be required to reset the test.",
+    "The test has a 20 minute countdown timer that will start once the system is primed.  If the system \n\t\t\t\t\t\tinspection is completed prior to the timer expiring, select Stop to end the test.",
+    "If the test fails to stop when the Stop button is selected, turning the Ignition Switch Off \n\t\t\t\t\t\twill be required to stop the test.",
+    "An active Aftertreatment Fault Code is present.",
+    "The engine is started.",
+    "The countdown timer reaches zero.",
+    "Stop is selected."
+  ],
+  "safety_warning_refs": [
+    "sw-engine-state-change",
+    "sw-lockout-tagout",
+    "sw-wheel-chocks"
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001350\\InfoText\\InfoAftDefSystemLeak.html"
+}

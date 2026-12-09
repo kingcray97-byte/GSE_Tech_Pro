@@ -1,0 +1,13 @@
+{
+  "id": "cc001450_infotext_infoinjectorclicktest_1",
+  "name": "InjectorClickTest",
+  "description": "The Injector Click Test performs the forced injector self-check when engine is not running. This test checks the spill valve and needle valve on the injectors Note: Test results are in the test datapoints list.",
+  "steps": [
+    "The Injector Click Test performs the forced injector self-check when engine is not running.",
+    "This test checks the spill valve and needle valve on the injectors",
+    "Note: Test results are in the test datapoints list."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001450\\InfoText\\InfoInjectorClickTest.html"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "cc001250_infotext_info_bendix_retarder_relay_9",
+  "name": "Bendix Retarder Relay",
+  "description": "The Retarder Relay test is used to control the Retarder Disable Relay on the vehicle. On low traction surfaces, application of the retarder can cause drive axle wheel slip. To avoid this, the ABS module switches off the retarder \n\t\t\t\tby activating the Retarder Disable Relay. The ABS module will disable the retarder the moment a lock-up is detected at one or more of the drive \n\t\t\t\taxle wheels.  The retarder activation wire is routed to the normally-closed contacts of the relay. The ABS module provides a ground to the \n\t\t\t\tcontrol-side of the relay, pulling open the normally-closed contacts. This disables the activation circuit for the retarder. Test Tips:",
+  "steps": [
+    "Using a multi-meter at the relay can help verify if the test is providing the ground to the control-side of the relay.",
+    "This output may be wired directly to a Transmission ECU instead of a retarder relay."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001250\\InfoText\\Info_Bendix_Retarder_Relay.html"
+}

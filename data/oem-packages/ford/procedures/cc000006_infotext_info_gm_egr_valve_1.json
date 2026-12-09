@@ -1,0 +1,11 @@
+{
+  "id": "cc000006_infotext_info_gm_egr_valve_1",
+  "name": "GM EGR Valve",
+  "description": "The EGR valve has a built-in position sensor that feeds the valve position back to the module. The sensor is located on the output gear of the actuator and is a non-contacting type sensor. The module senses a reference voltage through the 5 volt reference circuit to the EGR position sensor. The module provides a voltage return path for the sensor through the low reference circuit. A variable voltage signal, based on the EGR valve position is sent to the module through the EGR position sensor signal circuit. The EGR Valve is controlled by the control module through EGR motor high control and EGR motor low control circuits. The module commands the required valve position based on engine requirements. The outlet of the EGR valve flows directly into the intake manifold. The purpose of this test is to check whether the EGR valve is traveling the full range when commanded.",
+  "steps": [
+    "The EGR valve has a built-in position sensor that feeds the valve position back to the module. The sensor is located on the output gear of the actuator and is a non-contacting type sensor. The module senses a reference voltage through the 5 volt reference circuit to the EGR position sensor. The module provides a voltage return path for the sensor through the low reference circuit. A variable voltage signal, based on the EGR valve position is sent to the module through the EGR position sensor signal circuit. The EGR Valve is controlled by the control module through EGR motor high control and EGR motor low control circuits. The module commands the required valve position based on engine requirements. The outlet of the EGR valve flows directly into the intake manifold. The purpose of this test is to check whether the EGR valve is traveling the full range when commanded."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_GM_EGR_Valve.html"
+}

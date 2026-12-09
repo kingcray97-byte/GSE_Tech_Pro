@@ -1,0 +1,13 @@
+{
+  "id": "cc000006_infotext_info_ford_injector_buzz_7",
+  "name": "Ford Injector Buzz",
+  "description": "This test is used to cycle or pulse the Fuel Injectors to verify that they operate, and also to determine if any of the Injectors are setting Diagnostic Trouble Codes during operation. Note: This test can be used only in the KOEO (Key On Engine Off) state.",
+  "steps": [
+    "This test is used to cycle or pulse the Fuel Injectors to verify that they operate, and also to determine if any of the Injectors are setting Diagnostic Trouble Codes during operation.",
+    "Note:",
+    "This test can be used only in the KOEO (Key On Engine Off) state."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_Ford_Injector_Buzz.html"
+}

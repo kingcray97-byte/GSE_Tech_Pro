@@ -1,0 +1,13 @@
+{
+  "id": "cc000006_infotext_info_gm_ignition_relay_7",
+  "name": "GM Ignition Relay",
+  "description": "Engine Control Module (ECM) monitors and compares the ignition voltage from two relays. One is supplied from the EC Ignition Relay and the other is supplied by the run/crank relay. This test allows the user to activate the EC Ignition Relay to verify that it is not faulty. Test Tip: The EC Ignition Relay may also be labeled the ECM Relay or the Main Relay. The Run/Crank Relay may also be labeled the Ignition Run Relay, the Ignition Main Relay, the Ignition 1 Relay, or the Ignition Relay.",
+  "steps": [
+    "Engine Control Module (ECM) monitors and compares the ignition voltage from two relays. One is supplied from the EC Ignition Relay and the other is supplied by the run/crank relay. This test allows the user to activate the EC Ignition Relay to verify that it is not faulty.",
+    "Test Tip:",
+    "The EC Ignition Relay may also be labeled the ECM Relay or the Main Relay. The Run/Crank Relay may also be labeled the Ignition Run Relay, the Ignition Main Relay, the Ignition 1 Relay, or the Ignition Relay."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_GM_Ignition_Relay.html"
+}

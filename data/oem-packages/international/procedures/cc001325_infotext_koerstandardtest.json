@@ -1,0 +1,15 @@
+{
+  "id": "cc001325_infotext_koerstandardtest",
+  "name": "KOER",
+  "description": "KOER Standard Test KOER (Key On Engine Running) Standard Test cycles the actuators High and Low. Entry Conditions:",
+  "steps": [
+    "Key On, Engine Running state.",
+    "Brake Switch (Released)",
+    "Parking Brake (Set)",
+    "Actuator movement inspection",
+    "Voltage measurements on the controlled actuator circuit."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001325\\InfoText\\KOERStandardTest.html"
+}

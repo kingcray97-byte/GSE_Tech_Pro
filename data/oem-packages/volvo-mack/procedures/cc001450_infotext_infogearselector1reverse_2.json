@@ -1,0 +1,19 @@
+{
+  "id": "cc001450_infotext_infogearselector1reverse_2",
+  "name": "GearSelector1Reverse",
+  "description": "This is KOEO test. Purpose: Check the Gear selector cylinder 1/R functionality Components to be tested are:",
+  "steps": [
+    "Position sensor",
+    "Solenoid valve",
+    "Air cylinder",
+    "Start the test Activate gear selector solenoid valves in sequence Listen to the component and verify that it activates Check that the value changes",
+    "Activate gear selector solenoid valves in sequence",
+    "Listen to the component and verify that it activates",
+    "Check that the value changes",
+    "Start the test Listen to the component and verify that it activates Check that the shift time values are withing limits",
+    "Check that the shift time values are withing limits"
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001450\\InfoText\\InfoGearSelector1Reverse.html"
+}

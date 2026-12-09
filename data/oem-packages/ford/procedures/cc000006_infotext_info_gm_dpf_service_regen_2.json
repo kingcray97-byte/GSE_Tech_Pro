@@ -1,0 +1,31 @@
+{
+  "id": "cc000006_infotext_info_gm_dpf_service_regen_2",
+  "name": "GM DPF Service Regen",
+  "description": "The DPF Service Regeneration procedure forces a stationary regeneration (regen) of the Diesel Particulate Filter (DPF). A service regen is required when the driving regens can't handle the amount of soot accumulated on the filter. The DPF needs a service regen when \n\t\t\t\tthe DPF Accumulation Status parameter displays 30 grams or more of accumulated soot. WARNING: Tailpipe outlet exhaust temperature will be greater than 572°F (300°C) during this procedure. Wear heat protective gear and keep others \n\t\t\t\taway from the vehicle.",
+  "steps": [
+    "Check the following fluid levels before and after this procedure: Diesel Exhaust Fluid (DEF), engine oil, engine coolant, \n\t\t\t\t\t\t\tpower steering and transmission fluid.",
+    "Non-DPF related DTCs should be diagnosed and repaired prior to DPF regen. Clear the DTCs.",
+    "With the vehicle in Park, use the throttle to increase the engine speed to 3000 RPM while looking for the speedometer to move \n\t\t\t\t\t\t\tslightly (greater than 1 mph). If this signal noise exists, inch the vehicle forward, place in Park, and repeat until there is no response \n\t\t\t\t\t\t\tseen from the speedometer. This will avoid an interruption of the regeneration due to the ECU sensing 'vehicle-in-motion'.",
+    "Completely open the vehicle's hood.",
+    "8 minute warm-up phase.",
+    "Engine speed is increased to 2000 RPM and then to 2500 RPM to reach regen temperature.",
+    "With regen temperature reached, the ECM maintains engine speed between 2000 and 2500 RPM for about 20 \n\t\t\t\t\t\t\tminutes. The regeneration is taking place during this phase.",
+    "ECM cools the DPF by slowly decreasing engine speed to 1600 RPM, 800 RPM, and normal idle speed over a 5 minute period.",
+    "Allow the engine to cool by idling for an additional 15 minutes.",
+    "Shut down the engine.",
+    "Change engine oil after the vehicle is sufficiently cooled down.",
+    "The Brake Pedal is pressed.",
+    "The ECU senses abnormal conditions and terminates the process.",
+    "The regeneration is commanded off using the scan tool.",
+    "The scan tool is disconnected from the vehicle.",
+    "DTC P202E may set after the regeneration. Excessive exhaust temperatures created during the regeneration causes the diesel exhaust fluid \n\t\t\t\t\t(DEF) to crystallize. Crystallized DEF will cause the DEF injector to stick. Idling the engine for 15 minutes will cause the DEF to liquefy \n\t\t\t\t\tand un-stick the injector.",
+    "The ECU will warn the driver through the Instrument Cluster when it is imperative to park the truck and initiate a regen.",
+    "It may not be necessary to change the engine oil after the regen if the oil has been changed recently, however, this precaution should be \n\t\t\t\t\tfollowed as regen temperatures can overheat the oil and ruin the lubrication efficiency."
+  ],
+  "safety_warning_refs": [
+    "WARNING:",
+    "It may not be necessary to change the engine oil after the regen if the oil has been changed recently, however, this precaution should be \n\t\t\t\t\tfollowed as regen temperatures can overheat the oil and ruin the lubrication efficiency."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_GM_DPF_Service_Regen.html"
+}

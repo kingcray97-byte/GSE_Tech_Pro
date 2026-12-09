@@ -78,5 +78,21 @@
   "dop_without_name": 0,
   "conflicts_left_null": [],
   "base_collisions": [],
-  "non_integer_trouble_codes": []
+  "non_integer_trouble_codes": [],
+  "vendor_tool_merges": [
+    {
+      "date": "2026-12-09",
+      "old_version": "0.5.0",
+      "new_version": "0.6.0",
+      "tools": [
+        "Allison DOC"
+      ],
+      "added_ecus": 0,
+      "dtcs_added": 187,
+      "dtc_text_filled": 38,
+      "dtc_existing_text_kept": 143,
+      "pids_added": 260,
+      "vehicles_added": 0
+    }
+  ]
 }

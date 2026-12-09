@@ -1,0 +1,11 @@
+{
+  "id": "cc000006_infotext_info_gm_abs_motor_gmlan_3",
+  "name": "GM ABS Motor GMLAN",
+  "description": "The EBCM uses brake pressure application to control traction by transferring torque through the driveline to wheels. The ABS motor is commanded On and Off to apply brake pressure to the slipping wheel(s). Brake pressure is used in an attempt to maintain equal wheel speed signals. The purpose of this test is to check whether the ABS Motor is operating when commanded On.",
+  "steps": [
+    "The EBCM uses brake pressure application to control traction by transferring torque through the driveline to wheels. The ABS motor is commanded On and Off to apply brake pressure to the slipping wheel(s). Brake pressure is used in an attempt to maintain equal wheel speed signals. The purpose of this test is to check whether the ABS Motor is operating when commanded On."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_GM_ABS_Motor_GMLAN.html"
+}

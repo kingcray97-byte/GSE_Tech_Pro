@@ -1,0 +1,15 @@
+{
+  "id": "cc000006_warningscreens_cautiongenericsafetykoeo_5",
+  "name": "GenericSafetyKOEO",
+  "description": "Before Performing the Test:",
+  "steps": [
+    "Chock vehicle wheels.",
+    "Put vehicle in Park.",
+    "Turn ignition on, engine off.",
+    "Verify that no trouble codes are Set.",
+    "Apply the brake pedal."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\WarningScreens\\CautionGenericSafetyKOEO.html"
+}

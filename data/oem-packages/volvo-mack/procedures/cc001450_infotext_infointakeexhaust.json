@@ -1,0 +1,17 @@
+{
+  "id": "cc001450_infotext_infointakeexhaust",
+  "name": "IntakeExhaust",
+  "description": "The Intake and Exhaust Systems Check is a parameter viewing test with a supplemental graph for the purpose of checking the function of the \n\t\t\tintake manifold pressure sensor as well as restrictions in the intake or exhaust systems. Instructions: Start the engine and make sure the clogged air filter icon is not displayed on the instrument cluster.  Wearing safety glasses, \n\t\t\t\t\tyou may also view the air filter minder on the intake system.  If either indicates a clogged air filter, abort the test and repair \n\t\t\t\t\taccordingly. Start the test.",
+  "steps": [
+    "Start the engine and make sure the clogged air filter icon is not displayed on the instrument cluster.  Wearing safety glasses, \n\t\t\t\t\tyou may also view the air filter minder on the intake system.  If either indicates a clogged air filter, abort the test and repair \n\t\t\t\t\taccordingly.",
+    "Start the test.",
+    "Increase throttle to a high level and hold for 10 seconds, allowing graph to stabilize; then, release. Repeat two more times.",
+    "It is best to run this test when the vehicle has reached operating temperature.",
+    "The graph should show increases across all three parameters when the throttle is increased.",
+    "Intake manifold pressure should increase when the throttle is increased, and then decrease slightly until it stabilizes.",
+    "If intake manifold pressure does not increase, causes could be, but not limited to, failure of the intake manifold pressure sensor, \n\t\t\t\t\ta restriction in the intake, or possible turbocharger issues."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001450\\InfoText\\InfoIntakeExhaust.html"
+}

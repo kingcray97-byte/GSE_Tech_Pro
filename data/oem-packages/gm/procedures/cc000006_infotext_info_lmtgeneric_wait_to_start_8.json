@@ -1,0 +1,12 @@
+{
+  "id": "cc000006_infotext_info_lmtgeneric_wait_to_start_8",
+  "name": "LMTgeneric Wait to Start",
+  "description": "This test controls the Wait to Start lamp in the Instrument Panel Cluster The test will command the lamp On or OFF. When commanded ON or OFF, the system remains in the commanded state until cancelled by the scan tool.",
+  "steps": [
+    "This test controls the Wait to Start lamp in the Instrument Panel Cluster",
+    "The test will command the lamp On or OFF. When commanded ON or OFF, the system remains in the commanded state until cancelled by the scan tool."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_LMTgeneric_Wait_to_Start.html"
+}

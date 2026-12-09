@@ -1,0 +1,17 @@
+{
+  "id": "cc001376_infotext_infolinepressurecalibration",
+  "name": "LinePressureCalibration",
+  "description": "The Line Pressure Calibration adjusts for variances of the transmission system to command and hold supply oil line pressure across a range of pressure values. This calibration is required after any replacement of the Transmission Control Module (TCM), Triple Pressure Sensor (TPS), Line Pressure Solenoid (LPS), or Pump Assembly (PA) or any time Fault Code 210 with FMI 13 is set Active. User Instructions: Notice: During this test, live datapoint updates in the tool may be temporarily paused until the test completes.",
+  "steps": [
+    "Set the parking brake and chock the wheels.",
+    "Verify the transmission driver interface device is in Neutral or Park.",
+    "Select Park if equipped with Shift Lever.",
+    "Select Neutral if equipped with Push Button.",
+    "Verify no faults associated with Line Pressure.",
+    "Start the engine and allow it to run at idle speed (650-1100 rpm).",
+    "Ensure proper transmission oil level per the Service Manual."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001376\\InfoText\\InfoLinePressureCalibration.html"
+}

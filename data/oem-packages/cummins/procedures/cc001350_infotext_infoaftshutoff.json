@@ -1,0 +1,21 @@
+{
+  "id": "cc001350_infotext_infoaftshutoff",
+  "name": "AftShutoff",
+  "description": "The Aftertreatment Shutoff Valve and Injector Override Test is used to troubleshoot possible \n\t\t\tproblems associated with a faulty Aftertreatment Fuel Injector, a faulty Aftertreatment Fuel Drain \n\t\t\tValve, and or a faulty Aftertreatment Fuel Shutoff Valve. This test has three modes: AFT Dosing System Test Used to test the ability of the Aftertreatment Fuel Injection system to dispense 300 ml of fuel in \n\t\t\t\t\t2.5 minutes. The operator can measure the fuel actually dispensed from the injector and determine whether or not it equals 300 ml. \n\t\t\t\t\tDuring this test the Aftertreatment Fuel Shutoff Valve is open and the Aftertreatment Fuel Drain Valve is closed. Prior to running this test,\n\t\t\t\t\tyou must remove the dosing injector.  Place the injector in a graduated container.  This enables you to measure the fuel actually dispensed \n\t\t\t\t\tfrom the injector and determine whether or not it equals 300 ml. This test stops automatically after 2.5 minutes, plus any Delay Time if \n\t\t\t\t\tapplicable; see procedure steps below for more information about a Delay Time.",
+  "steps": [
+    "AFT Dosing System Test Used to test the ability of the Aftertreatment Fuel Injection system to dispense 300 ml of fuel in \n\t\t\t\t\t2.5 minutes. The operator can measure the fuel actually dispensed from the injector and determine whether or not it equals 300 ml. \n\t\t\t\t\tDuring this test the Aftertreatment Fuel Shutoff Valve is open and the Aftertreatment Fuel Drain Valve is closed. Prior to running this test,\n\t\t\t\t\tyou must remove the dosing injector.  Place the injector in a graduated container.  This enables you to measure the fuel actually dispensed \n\t\t\t\t\tfrom the injector and determine whether or not it equals 300 ml. This test stops automatically after 2.5 minutes, plus any Delay Time if \n\t\t\t\t\tapplicable; see procedure steps below for more information about a Delay Time.",
+    "AFT Shutoff Valve Test Used to determine if the Aftertreatment Fuel Shutoff Valve is \n\t\t\t\t\toperating correctly. This  test opens the Aftertreatment Fuel Shutoff Valve, closes the Aftertreatment \n\t\t\t\t\tFuel Drain Valve, and closes the Aftertreatment Fuel Injector. The Shutoff Valve Test stops automatically \n\t\t\t\t\tafter 60 seconds plus any delay time if applicable.",
+    "AFT Injector Leak Test Used to pressurize the Aftertreatment fuel system so that it can be checked for leaks. This test opens the \n\t\t\t\t\tAftertreatment Fuel Shutoff Valve, closes the Aftertreatment Fuel Drain Valve, and closes the Aftertreatment Fuel Injector. Prior to running \n\t\t\t\t\tthis test, you must remove the dosing injector.  Place the injector in a graduated container.  This test stops automatically after 60 seconds \n\t\t\t\t\tplus any delay time if applicable.",
+    "Input delay time (if desired).",
+    "Select the test that you want to run from the AFT Dosing Test Mode drop-down menu.",
+    "Select Start.",
+    "The test will stop automatically."
+  ],
+  "safety_warning_refs": [
+    "sw-engine-state-change",
+    "sw-lockout-tagout",
+    "sw-wheel-chocks"
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001350\\InfoText\\InfoAftShutoff.html"
+}

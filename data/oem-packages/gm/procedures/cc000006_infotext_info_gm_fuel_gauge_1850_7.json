@@ -1,0 +1,13 @@
+{
+  "id": "cc000006_infotext_info_gm_fuel_gauge_1850_7",
+  "name": "GM Fuel Gauge 1850",
+  "description": "The Fuel Gauge test allows the user to command the Fuel Gauge to different positions while monitoring the gauge on the Instrument Cluster. Info: The fuel level sensor changes resistance in response to the fuel level. The Powertrain Control Module (PCM) monitors the signal circuit of the fuel \n\t\t\t\tlevel sensor in order to determine the fuel level. When the fuel tank is full, the sensor resistance is high and the PCM senses a high signal voltage. \n\t\t\t\tWhen the fuel tank is empty, the sensor resistance is low and the PCM senses a low voltage signal. The PCM uses the signal circuit of the fuel level \n\t\t\t\tsensor in order to calculate the percentage of fuel remaining in the tank.",
+  "steps": [
+    "The Fuel Gauge test allows the user to command the Fuel Gauge to different positions while monitoring the gauge on the Instrument Cluster.",
+    "Info:",
+    "The fuel level sensor changes resistance in response to the fuel level. The Powertrain Control Module (PCM) monitors the signal circuit of the fuel \n\t\t\t\tlevel sensor in order to determine the fuel level. When the fuel tank is full, the sensor resistance is high and the PCM senses a high signal voltage. \n\t\t\t\tWhen the fuel tank is empty, the sensor resistance is low and the PCM senses a low voltage signal. The PCM uses the signal circuit of the fuel level \n\t\t\t\tsensor in order to calculate the percentage of fuel remaining in the tank."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_GM_Fuel_Gauge_1850.html"
+}

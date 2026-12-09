@@ -1,0 +1,14 @@
+{
+  "id": "cc000006_warningscreens_cautiondeffluidquality1_6",
+  "name": "DEFFluidQuality1",
+  "description": "**Important** Do not leave the vehicle unattended. Apply parking brake and start engine with transmission in Park/ Neutral. Fuel level should be greater than 15%. Test could take up to 30 minutes. Tests is completed when engine returns to idle. DEF Fluid Quality Test Status parameter should display PASSED.",
+  "steps": [
+    "**Important**",
+    "Do not leave the vehicle unattended. Apply parking brake and start engine with transmission in Park/ Neutral. Fuel level should be greater than 15%. Test could take up to 30 minutes. Tests is completed when engine returns to idle. DEF Fluid Quality Test Status parameter should display PASSED."
+  ],
+  "safety_warning_refs": [
+    "Do not leave the vehicle unattended. Apply parking brake and start engine with transmission in Park/ Neutral. Fuel level should be greater than 15%. Test could take up to 30 minutes. Tests is completed when engine returns to idle. DEF Fluid Quality Test Status parameter should display PASSED."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\WarningScreens\\CautionDEFFluidQuality1.html"
+}

@@ -1,0 +1,16 @@
+{
+  "id": "cc001376_infotext_infoclutchpressurecalibration",
+  "name": "ClutchPressureCalibration",
+  "description": "The Clutch Pressure Calibration compensates for minor variations of the transmission system to command and hold oil pressure to engage the Primary and Secondary Clutches. This calibration is required after any replacement of the Clutch Module, Triple Pressure Sensor (TPS), Pressure Control Primary Solenoid (PCPS), or Pressure Control Secondary Solenoid (PCSS). This calibration is also required any time Fault Code 255 with FMI 0, 1, 7, 15, or 17 is set Active or Fault Code 240 with FMI 0, 1, 7, 15, or 17 is set Active. User Instructions: Note: The calibration process will not initiate unless the transmission is in Neutral or Park and the engine has reached idle speed.",
+  "steps": [
+    "Set the parking brake and chock the wheels.",
+    "Verify the transmission Driver Interface Device is in Neutral or Park.",
+    "Select Park if equipped with Shift Lever.",
+    "Select Neutral if equipped with Push Button.",
+    "Start the engine and allow it to run at idle speed (650-900 rpm).",
+    "Ensure proper transmission oil level per Service Manual TRSM0990 - Oil Level Inspection Procedure."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001376\\InfoText\\InfoClutchPressureCalibration.html"
+}

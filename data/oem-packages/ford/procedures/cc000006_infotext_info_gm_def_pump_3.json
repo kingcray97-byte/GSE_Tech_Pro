@@ -1,0 +1,11 @@
+{
+  "id": "cc000006_infotext_info_gm_def_pump_3",
+  "name": "GM DEF Pump",
+  "description": "DEF Pump",
+  "steps": [
+    "DEF Pump"
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_GM_DEF_Pump.html"
+}

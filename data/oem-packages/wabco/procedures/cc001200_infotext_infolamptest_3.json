@@ -1,0 +1,26 @@
+{
+  "id": "cc001200_infotext_infolamptest_3",
+  "name": "LampTest",
+  "description": "ABS Warning Lamp The ABS Warning Lamp enables the operator to monitor the ABS at all times. The trailer ABS warning lamp indicates the status of the trailer ABS. If it\n    comes ON, and stays ON, when the brakes are applied to a moving vehicle, there is an ABS malfunction. It is normal for the lamp to come ON and go OFF to\n    perform a bulb check. However, it should not stay ON when the vehicle is moving above 4 mph. How the warning lamp operates depends on whether the ABS is powered by stoplight or constant power: Special Test Overview",
+  "steps": [
+    "If the trailer was manufactured prior to February 28, 1998, the ABS may be either stoplight or constant powered.",
+    "If the trailer was manufactured on March 1, 1998 or later, and was manufactured in the United States, it requires all sensed wheels to detect a 4 mph\n    signal to shut off the ABS warning lamp. Do not confuse this with a faulty ABS system. If the warning lamp stays on when the brakes are applied to a moving\n    vehicle, service the ABS system.",
+    "Most trailers manufactured prior to February 1998 require that the brakes be applied to operate the ABS warning lamp. If the warning lamp stays on when\n    the brakes are applied to a moving vehicle, service the ABS system.",
+    "During power-up (e.g. when the vehicle is started for approximately 2.5 seconds). The ATC lamp turns off after the self-test is completed, providing no\n    Diagnostic Trouble Codes are present.",
+    "When ATC is disabled for any reason.",
+    "During an ATC event. The light turns off when the event has ended.",
+    "When one drive wheel is spinning at a different speed than the other, ATC momentarily applies the brake until traction is regained.",
+    "When both drive wheels are spinning on a poor-traction surface, ATC automatically reduces engine power to attain optimum tire-to-road traction. ATC will\n    automatically turn On and Off. Driver input is not required to turn this feature on. If the vehicle experiences a traction control event, the ATC indicator\n    lamp will come on, indicating ATC is active. The lamp turns Off when the event has ended."
+  ],
+  "safety_warning_refs": [
+    "ABS Warning Lamp",
+    "The ABS Warning Lamp enables the operator to monitor the ABS at all times. The trailer ABS warning lamp indicates the status of the trailer ABS. If it\n    comes ON, and stays ON, when the brakes are applied to a moving vehicle, there is an ABS malfunction. It is normal for the lamp to come ON and go OFF to\n    perform a bulb check. However, it should not stay ON when the vehicle is moving above 4 mph.",
+    "How the warning lamp operates depends on whether the ABS is powered by stoplight or constant power:",
+    "If the trailer was manufactured on March 1, 1998 or later, and was manufactured in the United States, it requires all sensed wheels to detect a 4 mph\n    signal to shut off the ABS warning lamp. Do not confuse this with a faulty ABS system. If the warning lamp stays on when the brakes are applied to a moving\n    vehicle, service the ABS system.",
+    "Most trailers manufactured prior to February 1998 require that the brakes be applied to operate the ABS warning lamp. If the warning lamp stays on when\n    the brakes are applied to a moving vehicle, service the ABS system.",
+    "This special test enables the user to command the ABS warning lamp ON or OFF which enables the user to diagnose wiring and bulb malfunctions.",
+    "This special test enables the user to command the ATC warning lamp ON or OFF which enables the user to diagnose wiring and bulb malfunctions."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001200\\InfoText\\InfoLampTest.html"
+}

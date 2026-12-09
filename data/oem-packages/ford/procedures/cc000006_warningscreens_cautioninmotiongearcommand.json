@@ -1,0 +1,16 @@
+{
+  "id": "cc000006_warningscreens_cautioninmotiongearcommand",
+  "name": "InMotionGearCommand",
+  "description": "DANGER: In-Motion Gear Shift Test Hazards NOTICE: Please refer to the manufacturer for detailed information about this test.",
+  "steps": [
+    "Sudden Drive Wheel Lock-up: If a low gear (e.g., 1st or 2nd) is commanded at high road speeds, the sudden RPM jump can exceed the engine's mechanical limits or cause the rear wheels to lock up instantly. This may result in an immediate loss of control, fishtailing, or a high-speed crash.",
+    "Severe Torque Reaction: A commanded shift under high throttle can cause a violent torque reaction, potentially breaking engine/transmission mounts or causing the vehicle to pull sharply to one side, leading to a lane departure.",
+    "Distracted Driving: Operating a diagnostic tablet or laptop while driving is extremely dangerous. NEVER perform an in-motion gear command test alone. One person must focus entirely on driving while a second person operates the diagnostic tool from the passenger seat."
+  ],
+  "safety_warning_refs": [
+    "DANGER: In-Motion Gear Shift Test Hazards",
+    "Distracted Driving: Operating a diagnostic tablet or laptop while driving is extremely dangerous. NEVER perform an in-motion gear command test alone. One person must focus entirely on driving while a second person operates the diagnostic tool from the passenger seat."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\WarningScreens\\CautionInMotionGearCommand.html"
+}

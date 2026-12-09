@@ -1,0 +1,16 @@
+{
+  "id": "cc000006_warningscreens_cautionshiftsolenoidvalve_2",
+  "name": "ShiftSolenoidValve",
+  "description": null,
+  "steps": [
+    "This test is for vehicles with an automatic transmission only.",
+    "Before starting this test:",
+    "1. Shift the transmission into Park.",
+    "2. Turn the ignition on with the engine off.",
+    "3. Set the park brake.",
+    "4. Shift the transmission into Drive."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\WarningScreens\\CautionShiftSolenoidValve.html"
+}

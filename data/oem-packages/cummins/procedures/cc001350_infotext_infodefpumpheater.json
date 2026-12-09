@@ -1,0 +1,15 @@
+{
+  "id": "cc001350_infotext_infodefpumpheater",
+  "name": "DEFPumpHeater",
+  "description": "This test will check the Diesel Exhaust Fluid Pump Heating System health including pump heater relay, heater coil, and two temperature sensors.",
+  "steps": [
+    "This test will check the Diesel Exhaust Fluid Pump Heating System health including pump heater relay, heater coil, and two temperature sensors."
+  ],
+  "safety_warning_refs": [
+    "sw-engine-state-change",
+    "sw-lockout-tagout",
+    "sw-wheel-chocks"
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001350\\InfoText\\InfoDEFPumpHeater.html"
+}

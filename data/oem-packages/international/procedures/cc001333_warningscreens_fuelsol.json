@@ -1,0 +1,17 @@
+{
+  "id": "cc001333_warningscreens_fuelsol",
+  "name": "FuelSol",
+  "description": "Entry Condition: Procedure:",
+  "steps": [
+    "Glow Plug / Intlet Heater Control Mode (Enable)",
+    "Key On, Engine Off",
+    "Accelerator Pedal (0%)",
+    "Brake Switch (Released)",
+    "Parking Brake Switch (Set)",
+    "Verify Entry Conditions are met.",
+    "Press Start."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001333\\WarningScreens\\FuelSol.html"
+}

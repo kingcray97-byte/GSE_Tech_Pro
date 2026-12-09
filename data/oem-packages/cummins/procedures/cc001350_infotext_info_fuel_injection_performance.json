@@ -1,0 +1,16 @@
+{
+  "id": "cc001350_infotext_info_fuel_injection_performance",
+  "name": "Fuel Injection Performance",
+  "description": "The Fuel Injector Performance Test is used to identify malfunctioning fuel injectors without the need for specialized tools or equipment. It is \n\t\t\tan automatic test that only requires user input for initiation. Note: Check for active fault codes prior to performing this procedure.  Do not perform this test while active \n\t\t\tcodes are present. When initiated, the test will increase engine speed to between 1800 and 2000 RPM and then perform a number of engine decelerations. \n\t\t\t\tDuring these engine decelerations, engine speed will drop to approximately 1000 RPM.  This is when fuel injector operation is evaluated. The \n\t\t\t\tinjectors are fired multiple times at different fuel pressures while pressure stability and pressure drop are monitored. The injectors will \n\t\t\t\tbe identified as either a pass or fail after the engine returns to idle. This process can repeat up to 24 times and the full test can take up to 30 minutes to complete.",
+  "steps": [
+    "The Fuel Injector Performance Test is used to identify malfunctioning fuel injectors without the need for specialized tools or equipment. It is \n\t\t\tan automatic test that only requires user input for initiation.",
+    "Note: Check for active fault codes prior to performing this procedure.  Do not perform this test while active \n\t\t\tcodes are present.",
+    "When initiated, the test will increase engine speed to between 1800 and 2000 RPM and then perform a number of engine decelerations. \n\t\t\t\tDuring these engine decelerations, engine speed will drop to approximately 1000 RPM.  This is when fuel injector operation is evaluated. The \n\t\t\t\tinjectors are fired multiple times at different fuel pressures while pressure stability and pressure drop are monitored. The injectors will \n\t\t\t\tbe identified as either a pass or fail after the engine returns to idle.",
+    "This process can repeat up to 24 times and the full test can take up to 30 minutes to complete."
+  ],
+  "safety_warning_refs": [
+    "Note: Check for active fault codes prior to performing this procedure.  Do not perform this test while active \n\t\t\tcodes are present."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001350\\InfoText\\Info_Fuel_Injection_Performance.html"
+}

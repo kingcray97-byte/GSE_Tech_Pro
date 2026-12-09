@@ -162,6 +162,10 @@ or another pipe client grant itself the capability, and it has to keep §5a (OBD
 raw channels) and the clear-DTCs confirmation. Until then, real-device raw channels are reads only:
 UDS `0x10`, `0x3E`, `0x19`, `0x22`.
 
+Proposed 2026-12-09: ADR-017 (`017-real-hardware-state-changing-services.md`) keeps `send-request`
+read-only and adds a separate, host-checked `send-write` path. Until it is accepted and built, this
+section stands unchanged.
+
 ### 6. DTC identity
 
 DTCs are keyed by **(package id, display code)**, never by numeric trouble code. Numeric codes are

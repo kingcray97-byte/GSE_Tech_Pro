@@ -1,0 +1,12 @@
+{
+  "id": "cc001475_warningscreens_warningfuelleakcheck2",
+  "name": "FuelLeakCheck2",
+  "description": "This test commands the high pressure fuel system to near maximum levels.  Fuel pressures will meet or exceed 20,000 psi.  It is imperative that the necessary \n\t\t\t\tprotective gear is worn while in proximity to the vehicle.  A breach in the system could result in a high pressure stream of fuel that could easily cut through soft material.  \n\t\t\t\tWounds from this scenario could be severe or fatal. This test will run indefinitely and must be stopped by the user.",
+  "steps": [
+    "This test commands the high pressure fuel system to near maximum levels.  Fuel pressures will meet or exceed 20,000 psi.  It is imperative that the necessary \n\t\t\t\tprotective gear is worn while in proximity to the vehicle.  A breach in the system could result in a high pressure stream of fuel that could easily cut through soft material.  \n\t\t\t\tWounds from this scenario could be severe or fatal.",
+    "This test will run indefinitely and must be stopped by the user."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001475\\WarningScreens\\WarningFuelLeakCheck2.html"
+}

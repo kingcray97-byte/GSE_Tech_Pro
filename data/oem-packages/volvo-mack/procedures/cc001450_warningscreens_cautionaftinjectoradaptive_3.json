@@ -1,0 +1,12 @@
+{
+  "id": "cc001450_warningscreens_cautionaftinjectoradaptive_3",
+  "name": "AftInjectorAdaptiveFactorReset",
+  "description": "Aftertreatment Injector Adaptive Factor Reset function should only be used after the injector is cleaned or replaced. Resetting of the Aftertreatment Injector Adaptive Factor learned values without performing an injector cleaning or \n\t\t\treplacement may cause additional system faults or aftertreament system component failures.",
+  "steps": [
+    "Aftertreatment Injector Adaptive Factor Reset function should only be used after the injector is cleaned or replaced.",
+    "Resetting of the Aftertreatment Injector Adaptive Factor learned values without performing an injector cleaning or \n\t\t\treplacement may cause additional system faults or aftertreament system component failures."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001450\\WarningScreens\\CautionAftInjectorAdaptiveFactorReset.html"
+}

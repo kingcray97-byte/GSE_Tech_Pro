@@ -1,0 +1,30 @@
+{
+  "id": "cc001250_infotext_info_bendix_lamps_9",
+  "name": "Bendix Lamps",
+  "description": "The Lamps test is used to activate and deactivate warning lamps on the Instrument Cluster. It is also used to activate and deactivate \n\t\t\t\tthe ABS Warning Lamp on a trailer. On the EC-30 module it may be used to test the LED diagnostic lights. Instructions: Warning and diagnostic lamps can be switched by touching the image of the corresponding lamp on the test screen.  An activated lamp's \n\t\t\t\timage will be illuminated on the test screen.  A deactivated lamp's image will be darkened. Test Tips:",
+  "steps": [
+    "If a lamp doesn't illuminate when activated, a faulty circuit or bad bulb can be considered.",
+    "Use this test to check the bulb/circuit if warning lamps are not illuminated but active faults are present.",
+    "A solid lamp for 2.5 seconds means both torque limiting and differential braking are being used.",
+    "ON, OFF, ON, OFF = Torque Limiting.",
+    "ON, OFF, ON, OFF, ON, OFF = Differential Braking.",
+    "The green VLT light is constantly illuminated. However, if supply voltage is out of range (see Supply Voltage Ranges, below), \n\t\t\t\t\t\t\t\tthe light will flash until the voltage is brought back into specification.",
+    "If the SEN+FRT+RER lights flash together, it means the ABS is configured for four ABS Sensors (SEN+FRT+MID+RER means a six-sensor \n\t\t\t\t\t\t\t\tconfiguration).",
+    "If the TRC light flashes it means the traction control is configured to utilize differential braking. TRC+MOD lights flashing \n\t\t\t\t\t\t\t\ttogether means the system is configured for torque limiting.",
+    "EC-16: 11v - 17v",
+    "EC-17: 11v - 17v",
+    "EC-30: 9v - 16v",
+    "EC-60: 9v - 17v",
+    "EC-80: 9v - 17v",
+    "EC-60: 20v - 33.5v",
+    "EC-80: 20v - 33.5v"
+  ],
+  "safety_warning_refs": [
+    "The Lamps test is used to activate and deactivate warning lamps on the Instrument Cluster. It is also used to activate and deactivate \n\t\t\t\tthe ABS Warning Lamp on a trailer. On the EC-30 module it may be used to test the LED diagnostic lights.",
+    "Warning and diagnostic lamps can be switched by touching the image of the corresponding lamp on the test screen.  An activated lamp's \n\t\t\t\timage will be illuminated on the test screen.  A deactivated lamp's image will be darkened.",
+    "Use this test to check the bulb/circuit if warning lamps are not illuminated but active faults are present.",
+    "WARNING:"
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001250\\InfoText\\Info_Bendix_Lamps.html"
+}

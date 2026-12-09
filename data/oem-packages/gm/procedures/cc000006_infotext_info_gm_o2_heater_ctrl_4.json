@@ -1,0 +1,11 @@
+{
+  "id": "cc000006_infotext_info_gm_o2_heater_ctrl_4",
+  "name": "GM O2 Heater Ctrl",
+  "description": "This special test activates the oxygen sensor heater. On a cold engine, with key On, engine Off, the oxygen sensor heater signal will continue to drop below bias when commanded On.",
+  "steps": [
+    "This special test activates the oxygen sensor heater. On a cold engine, with key On, engine Off, the oxygen sensor heater signal will continue to drop below bias when commanded On."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_GM_O2_Heater_Ctrl.html"
+}

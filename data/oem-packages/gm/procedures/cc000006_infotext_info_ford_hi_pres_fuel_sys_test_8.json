@@ -1,0 +1,18 @@
+{
+  "id": "cc000006_infotext_info_ford_hi_pres_fuel_sys_test_8",
+  "name": "Ford Hi Pres Fuel Sys Test",
+  "description": "*Extreme High Pressure Warning* Fuel pressures will reach or exceed 28,000psi (190,000kpa).  Directed high pressures can cause severe bodily injury or death. USE EXTREME CAUTION when inspecting fuel system. This test puts the fuel system through a range of pressures to identify incorrect fuel pressure build-up and drop-down phases caused by internal or external problems in the system.  High pressure pump performance is evaluated during the build-up phase.  Injectors, Volume Control Valve (VCV) and Pressure Control Valve (PCV) are evaluated during the drop-down phase.  The engine will eventually shutdown in the final phase to assess system leak-down times.  Upon completion of the test, a system leak-down pass/fail chart will be displayed.",
+  "steps": [
+    "*Extreme High Pressure Warning*",
+    "Fuel pressures will reach or exceed 28,000psi (190,000kpa).  Directed high pressures can cause severe bodily injury or death.",
+    "USE EXTREME CAUTION when inspecting fuel system.",
+    "This test puts the fuel system through a range of pressures to identify incorrect fuel pressure build-up and drop-down phases caused by internal or external problems in the system.  High pressure pump performance is evaluated during the build-up phase.  Injectors, Volume Control Valve (VCV) and Pressure Control Valve (PCV) are evaluated during the drop-down phase.  The engine will eventually shutdown in the final phase to assess system leak-down times.  Upon completion of the test, a system leak-down pass/fail chart will be displayed.",
+    "This test may require air conditioning to be turned off."
+  ],
+  "safety_warning_refs": [
+    "*Extreme High Pressure Warning*",
+    "USE EXTREME CAUTION when inspecting fuel system."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_Ford_Hi_Pres_Fuel_Sys_Test.html"
+}

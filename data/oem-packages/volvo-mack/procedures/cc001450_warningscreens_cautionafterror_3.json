@@ -1,0 +1,12 @@
+{
+  "id": "cc001450_warningscreens_cautionafterror_3",
+  "name": "AFTError",
+  "description": "Attention: If this test is repeated multiple times when the exhaust system is not warm enough, an error will occur due to accumulation of \n\t\t\tunburned fuel.",
+  "steps": [
+    "Attention:",
+    "If this test is repeated multiple times when the exhaust system is not warm enough, an error will occur due to accumulation of \n\t\t\tunburned fuel."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001450\\WarningScreens\\CautionAFTError.html"
+}

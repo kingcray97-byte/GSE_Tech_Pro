@@ -1,0 +1,11 @@
+{
+  "id": "cc000006_infotext_info_isuzu_tachometer_8",
+  "name": "Isuzu Tachometer",
+  "description": "The Tachometer test commands the Tachometer in the instrument cluster to a selected RPM reading. Instructions: The +/- buttons control the desired RPM value. Press the START button to send the RPM command. Once the test is started, the setting can be changed actively \n\t\t\t\t\twithout pressing START again. View the Tachometer in the vehicle for test verification. The +/- buttons will increase/decrease the desired value by 500 RPM. *This test is not supported on the 5.2L (4HK1) engine. Test Tip: Other RPM settings can be set by pressing on the desired value box and typing a value on the pop-up keyboard.",
+  "steps": [
+    "Other RPM settings can be set by pressing on the desired value box and typing a value on the pop-up keyboard."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_Isuzu_Tachometer.html"
+}

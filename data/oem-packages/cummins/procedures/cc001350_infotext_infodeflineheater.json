@@ -1,0 +1,19 @@
+{
+  "id": "cc001350_infotext_infodeflineheater",
+  "name": "DefLineHeater",
+  "description": "The DEF Line Heater test is used to ensure that the heaters and the relay are working correctly.  The duration that the relay is energized is \n\t\t\tdisplayed as the Relay Test Time.  The Relay Test Time is limited to prevent system damage resulting from overheating.  There is also a limit to the \n\t\t\tnumber of times you can run the test without cycling the Ignition Switch.  This value is displayed along with the description of Maximum Restart Attempts. \n\t\t\tBoth of these limits are determined by the engine's calibration. Instructions: Select START. Once the test starts, the Time Remaining for the duration of the test and a countdown timer are displayed.  The test stops automatically \n\t\t\t\t\t\tonce the Relay Test Time limit is reached. Select STOP to end the test early.",
+  "steps": [
+    "Select START. Once the test starts, the Time Remaining for the duration of the test and a countdown timer are displayed.  The test stops automatically \n\t\t\t\t\t\tonce the Relay Test Time limit is reached.",
+    "Select STOP to end the test early.",
+    "Select QUIT to exit the test.",
+    "If a high temperature condition is detected with the Line Heater Relay, the test will stop.",
+    "Once the retry limit is reached, a key cycle will be required before additional heater testing can occur."
+  ],
+  "safety_warning_refs": [
+    "sw-engine-state-change",
+    "sw-lockout-tagout",
+    "sw-wheel-chocks"
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001350\\InfoText\\InfoDefLineHeater.html"
+}

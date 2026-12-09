@@ -1,0 +1,15 @@
+{
+  "id": "cc001350_infotext_infofuelinjectorreset",
+  "name": "FuelInjectorReset",
+  "description": "The Fuel Injector Reset feature is used to reset the fuel injectors.",
+  "steps": [
+    "The Fuel Injector Reset feature is used to reset the fuel injectors."
+  ],
+  "safety_warning_refs": [
+    "sw-engine-state-change",
+    "sw-lockout-tagout",
+    "sw-wheel-chocks"
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001350\\InfoText\\InfoFuelInjectorReset.html"
+}

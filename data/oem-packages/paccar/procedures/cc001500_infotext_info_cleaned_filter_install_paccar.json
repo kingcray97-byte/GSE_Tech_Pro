@@ -1,0 +1,12 @@
+{
+  "id": "cc001500_infotext_info_cleaned_filter_install_paccar",
+  "name": "Cleaned Filter Install Paccar",
+  "description": "The Cleaned Filter - DPF Reinstallation function is used when the DPF is removed for ash cleaning/soot cleaning. After installing the cleaned filter, \n\t\t\tthe ash level stored in the aftertreatment module must be reset. *This function should only be used when the DPF has been cleaned and reinstalled.",
+  "steps": [
+    "The Cleaned Filter - DPF Reinstallation function is used when the DPF is removed for ash cleaning/soot cleaning. After installing the cleaned filter, \n\t\t\tthe ash level stored in the aftertreatment module must be reset.",
+    "*This function should only be used when the DPF has been cleaned and reinstalled."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001500\\InfoText\\Info_Cleaned_Filter_Install_Paccar.html"
+}

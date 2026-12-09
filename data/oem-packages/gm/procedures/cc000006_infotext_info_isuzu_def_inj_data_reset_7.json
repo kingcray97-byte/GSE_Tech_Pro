@@ -1,0 +1,11 @@
+{
+  "id": "cc000006_infotext_info_isuzu_def_inj_data_reset_7",
+  "name": "Isuzu DEF Inj Data Reset",
+  "description": "The DEF Injector Data Reset function clears the state of the DEF Injector. Instructions: Press the START button to clear the state of the injector. The test screen will display a 'pass' or 'fail' message \n\t\t\t\tdepending on the DEF Control Module (DEFCM) response to the clear command. Test Tip:",
+  "steps": [
+    "This function should be used when the DEF Injector or SCR Catalyst are replaced."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_Isuzu_DEF_Inj_Data_Reset.html"
+}

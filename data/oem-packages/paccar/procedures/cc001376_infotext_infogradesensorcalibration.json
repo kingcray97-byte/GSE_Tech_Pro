@@ -1,0 +1,16 @@
+{
+  "id": "cc001376_infotext_infogradesensorcalibration",
+  "name": "GradeSensorCalibration",
+  "description": "The Grade Sensor Calibration must be performed with the vehicle stopped on level ground. This routine adjusts for\n\t\t\ttransmission mounting angle so grade data stays accurate for launch performance, shift quality, and Hill Start Aid. This calibration is completed at the OEM factory and is required again after TCU replacement. If Fault Code 385\n\t\t\t(SPN 583) FMI 13 is active, perform this calibration. Service Routine: Surface Limits:",
+  "steps": [
+    "Park on level ground and set the parking brake.",
+    "Turn the key ON with the engine OFF.",
+    "Confirm the suspension is fully aired (if equipped).",
+    "Confirm the suspension is at proper ride height.",
+    "Preferred surface: within +/-0.5% grade (+/-0.28°).",
+    "Maximum allowed: within +/-0.87% grade (+/-0.5°)."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001376\\InfoText\\InfoGradeSensorCalibration.html"
+}

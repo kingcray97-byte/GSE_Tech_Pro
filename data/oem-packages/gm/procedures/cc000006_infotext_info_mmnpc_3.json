@@ -1,0 +1,18 @@
+{
+  "id": "cc000006_infotext_info_mmnpc_3",
+  "name": "MMNPC",
+  "description": "Misfire Monitor Neutral Profile Correction This procedure should be performed following PCM replacement Internal engine repairs CKP sensor or trigger replacement When directed by TSB or Workshop Manual Before performing the Misfire Profile Correction procedure, make sure the following conditions have been met: Vehicle in Park or Neutral with Park Brake set Air conditioning or Defrost off No power steering or accessory loads present engine at normal operating temperature Note: The Misfire Monitor is not enabled unless a valid Misfire Profile Correction has been learned.",
+  "steps": [
+    "PCM replacement",
+    "Internal engine repairs",
+    "CKP sensor or trigger replacement",
+    "When directed by TSB or Workshop Manual",
+    "Vehicle in Park or Neutral with Park Brake set",
+    "Air conditioning or Defrost off",
+    "No power steering or accessory loads present",
+    "engine at normal operating temperature"
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_MMNPC.html"
+}

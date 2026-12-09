@@ -1,0 +1,13 @@
+{
+  "id": "cc001475_infotext_infoureascrrelmemreset",
+  "name": "UreaScrRelMemReset",
+  "description": "This function is used to clear a Selective Catalyst Reduction (SCR) system hard code. Some Hino diagnostic trouble codes (DTCs) are logged in their respective system's module as well as the Engine Control Module (ECU). \n\t\t\tFor example, a NOx Sensor blackout code will be stored in the Dosing Control Module (DCU) as general NOx sensor code, however, a more specific \n\t\t\tNOx sensor code will be stored in the ECU along with it.  These codes can be stubborn and may require a memory reset to clear from the ECU. Instructions: When this function is started, the ECU will begin a reset function for SCR related parameters. After the user performs the function they must quit the test and go to the Faults Tab. Once on the faults page, press the Clear All Faults button. This will run the normal clear faults function and hard SCR codes should clear like any other code.",
+  "steps": [
+    "Some DTCs are very stubborn, forcing the user to use this function multiple times.",
+    "Hard DTCs (pre-reset) will reappear soon following a code clear.",
+    "Any code that appears after a test drive requires further investigation."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001475\\InfoText\\InfoUreaScrRelMemReset.html"
+}

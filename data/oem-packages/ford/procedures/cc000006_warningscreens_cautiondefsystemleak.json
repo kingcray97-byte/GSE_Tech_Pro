@@ -1,0 +1,12 @@
+{
+  "id": "cc000006_warningscreens_cautiondefsystemleak",
+  "name": "DEFSystemLeak",
+  "description": "**Important** This test is used to pressurize the DEF system in order to perform a visual inspection for leaks. With KOEO command the test ON, allows the pressure to build up for 30 seconds, and then observe DEF Pressure parameter. There should be no leaks in the system. A system purge will be required once the test is complete. For more information, refer to Service Manual.",
+  "steps": [
+    "**Important**",
+    "This test is used to pressurize the DEF system in order to perform a visual inspection for leaks. With KOEO command the test ON, allows the pressure to build up for 30 seconds, and then observe DEF Pressure parameter. There should be no leaks in the system. A system purge will be required once the test is complete. For more information, refer to Service Manual."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\WarningScreens\\CautionDEFSystemLeak.html"
+}

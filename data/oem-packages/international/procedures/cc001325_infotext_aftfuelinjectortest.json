@@ -1,0 +1,15 @@
+{
+  "id": "cc001325_infotext_aftfuelinjectortest",
+  "name": "Instructions:",
+  "description": "This test can be used to troubleshoot the AFT Fuel Injector by allowing the user to command the valve. Instructions: Test Tips:",
+  "steps": [
+    "Select On/Off.",
+    "Adjust the Delay time (if desired).",
+    "Press the Start button.",
+    "This test does not report any test results. It will energize the actuator for 10 seconds unless cancelled by the user.",
+    "This test allows measuring of the actuator voltage output in different states and/or visual confirmation the actuator is working."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001325\\InfoText\\AFTFuelInjectorTest.html"
+}

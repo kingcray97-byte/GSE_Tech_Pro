@@ -1,0 +1,16 @@
+{
+  "id": "cc001475_warningscreens_cautiondpfregeneration",
+  "name": "DpfRegeneration",
+  "description": "IMPORTANT: Vehicles equipped with an aftertreatment system generate high exhaust gas temperatures \n\t\t\texceeding 1000 °F during regeneration of the Diesel Particulate Filter.  \n\t\t\tAll regenerations should be performed outdoors on a surface tolerant of high temperatures. Do not connect an exhaust vent hose to the vehicle as they are not designed to \n\t\t\thandle regen temperatures.  Ensure flammable objects are away from exhaust. Failure to follow these recommendations may result in high-temperature exhaust gases overheating \n\t\t\tnearby structures or components, which may result in a fire.  Have a fire extinguisher nearby.",
+  "steps": [
+    "IMPORTANT:",
+    "Vehicles equipped with an aftertreatment system generate high exhaust gas temperatures \n\t\t\texceeding 1000 °F during regeneration of the Diesel Particulate Filter.  \n\t\t\tAll regenerations should be performed outdoors on a surface tolerant of high temperatures.",
+    "Do not connect an exhaust vent hose to the vehicle as they are not designed to \n\t\t\thandle regen temperatures.  Ensure flammable objects are away from exhaust.",
+    "Failure to follow these recommendations may result in high-temperature exhaust gases overheating \n\t\t\tnearby structures or components, which may result in a fire.  Have a fire extinguisher nearby."
+  ],
+  "safety_warning_refs": [
+    "Do not connect an exhaust vent hose to the vehicle as they are not designed to \n\t\t\thandle regen temperatures.  Ensure flammable objects are away from exhaust."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001475\\WarningScreens\\CautionDpfRegeneration.html"
+}

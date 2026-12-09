@@ -1,0 +1,12 @@
+{
+  "id": "cc001051_infotext_inforeplacequantitycontrolvalve",
+  "name": "ReplaceQuantityControlValve",
+  "description": "The Replace Quantity Control Valve function is used to view or clear Quantity Control Valve adaptive values. *Clearing the adaptive values should only be done after the Quantity Control Valve has been replaced.",
+  "steps": [
+    "The Replace Quantity Control Valve function is used to view or clear Quantity Control Valve adaptive values.",
+    "*Clearing the adaptive values should only be done after the Quantity Control Valve has been replaced."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001051\\InfoText\\InfoReplaceQuantityControlValve.html"
+}

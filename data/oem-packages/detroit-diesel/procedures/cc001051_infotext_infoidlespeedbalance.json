@@ -1,0 +1,29 @@
+{
+  "id": "cc001051_infotext_infoidlespeedbalance",
+  "name": "IdleSpeedBalance",
+  "description": "The Idle Speed Balance test is used to view the current injector compensation values and reset them to \"0\" if necessary. Information: The ECM monitors crankshaft speed variation and compensates the fuel injectors to achieve efficient engine operation.  The compensation values are automatically \n\t\t\t\tlearned and stored in the ECM whenever the engine is at, or near, idle speed.  The percentage of compensation can fall anywhere between -100% and +100% where \n\t\t\t\t0% indicates that compensation is not necessary. Instructions:",
+  "steps": [
+    "If an injector is under-fueling, the ECM will compensate by trying to add more fuel. This is would be a positive compensation value.",
+    "If an injector is over-fueling, the ECM will compensate by trying to reduce fuel.  This would be a negative compensation value.",
+    "New fuel systems generally have compensation values around +40 or -40.  This is normal.",
+    "Values above +70% or below -70% indicate that compensation is nearing the limit and might require further inspection.",
+    "Values maxed out at +100% or -100% indicate that the ECM is compensating as far as the software is able and a problem is present in the \n\t\t\t\t\t\trespective cylinder.",
+    "View the table and record the compensation values. Identify which cylinders have extreme compensation values. If any cylinder has a +100 or -100 \n\t\t\t\t\t\tvalue, quit this test and run the Cylinder Compression Test. If all cylinders pass the compression test - continue to Step 2. If any cylinders fail the compression test - inspect for mechanical failures and fix them accordingly.",
+    "If all cylinders pass the compression test - continue to Step 2.",
+    "If any cylinders fail the compression test - inspect for mechanical failures and fix them accordingly.",
+    "Start the test to reset the compensation values to 0%.  Allow engine to run at idle for three minutes to learn new compensation values. If the values \n\t\t\t\t\t\thave not renewed in three minutes, operate the engine at 1200 RPM for one minute. Record these values. Important - Compensation values may reach +/-100 during the learning process. Ignore these until the learning process is complete.",
+    "Important - Compensation values may reach +/-100 during the learning process. Ignore these until the learning process is complete.",
+    "If any cylinders remain at +/-100, inspect the following: If the fuel line between the injector and the fuel rail is kinked or plugged, repair and return to Step 2. If repaired and compensation \n\t\t\t\t\t\t\t\tremains around +/- 70, Go to Step 4. If the fuel line connection at the injector or the fuel rail is leaking, repair and return to Step 2. If repaired and compensation remains \n\t\t\t\t\t\t\t\taround +/- 70, Go to Step 4. Run the Compression test and identify if the problem cylinder is underperforming. Repair, if necessary, and return to Step 2. If repaired \n\t\t\t\t\t\t\t\tand compensation remains around +/-70, Go to Step 4.",
+    "If the fuel line between the injector and the fuel rail is kinked or plugged, repair and return to Step 2. If repaired and compensation \n\t\t\t\t\t\t\t\tremains around +/- 70, Go to Step 4.",
+    "If the fuel line connection at the injector or the fuel rail is leaking, repair and return to Step 2. If repaired and compensation remains \n\t\t\t\t\t\t\t\taround +/- 70, Go to Step 4.",
+    "Run the Compression test and identify if the problem cylinder is underperforming. Repair, if necessary, and return to Step 2. If repaired \n\t\t\t\t\t\t\t\tand compensation remains around +/-70, Go to Step 4.",
+    "After verifying that mechanical failures are not the culprit, cylinders with a value of +70% and above or -70% and below indicate a failed/failing \n\t\t\t\t\t\tinjector.  Replace injector(s).",
+    "Recheck compensation by repeating Step 2.",
+    "Compare final compensation values with previous recorded values to verify repair."
+  ],
+  "safety_warning_refs": [
+    "Do not initiate the test until instructed.  Taking a photo of the test screen or recording with pen and paper are recommended during this test."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001051\\InfoText\\InfoIdleSpeedBalance.html"
+}

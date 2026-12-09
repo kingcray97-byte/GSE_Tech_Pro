@@ -1,0 +1,11 @@
+{
+  "id": "cc000006_infotext_info_isuzu_ect_gauge_3",
+  "name": "Isuzu ECT Gauge",
+  "description": "The Engine Coolant Temperature (ECT) Gauge test controls the ECT Gauge in the instrument cluster. Instructions: Press the COLD or CENTER button to command the ECT Gauge to that position.  The ECT Gauge needle should immediately move to the desired temperature reading. Test Tip:",
+  "steps": [
+    "Failure of the needle to move to the desired position does not condemn the gauge.  Possible (but not limited to) causes are a faulty gauge, a fault in wiring, \n\t\t\t\t\tor a fault from the ECU."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_Isuzu_ECT_Gauge.html"
+}

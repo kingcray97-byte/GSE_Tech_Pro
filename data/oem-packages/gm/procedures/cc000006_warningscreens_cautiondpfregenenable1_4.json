@@ -1,0 +1,16 @@
+{
+  "id": "cc000006_warningscreens_cautiondpfregenenable1_4",
+  "name": "DPFRegenEnable1",
+  "description": "DPF Regeneration Enable is required when specific service procedures have been performed. Do not perform a DPF Regenration Enable unless instructed to do so in the repair instruction section of the service procedure. After the system repair, perform the following to avoid possible damage to the DPF: With the ignition On, clear all DTCs with scanning tool. Select DPF Regeneration Enable from the special tests menu. Select Enable. The selection can be confirmed by the DPF Regeneration Reason parameter indicating device control. The vehicle will perform an active regeneration as soon as the engine running conditions are met.",
+  "steps": [
+    "With the ignition On, clear all DTCs with scanning tool.",
+    "Select DPF Regeneration Enable from the special tests menu.",
+    "Select Enable. The selection can be confirmed by the DPF Regeneration Reason parameter indicating device control.",
+    "The vehicle will perform an active regeneration as soon as the engine running conditions are met."
+  ],
+  "safety_warning_refs": [
+    "DPF Regeneration Enable is required when specific service procedures have been performed. Do not perform a DPF Regenration Enable unless instructed to do so in the repair instruction section of the service procedure."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\WarningScreens\\CautionDPFRegenEnable1.html"
+}

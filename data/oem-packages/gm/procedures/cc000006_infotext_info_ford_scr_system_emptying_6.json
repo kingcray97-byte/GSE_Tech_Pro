@@ -1,0 +1,11 @@
+{
+  "id": "cc000006_infotext_info_ford_scr_system_emptying_6",
+  "name": "Ford SCR System Emptying",
+  "description": "Used to depressurize the SCR system and empty the reductant (DEF) from the SCR system hydraulic lines. SCR System Emptying may also be requested by other SCR tests in order to put the system into a known default state.",
+  "steps": [
+    "Used to depressurize the SCR system and empty the reductant (DEF) from the SCR system hydraulic lines. SCR System Emptying may also be requested by other SCR tests in order to put the system into a known default state."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_Ford_SCR_System_Emptying.html"
+}

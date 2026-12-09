@@ -1,0 +1,12 @@
+{
+  "id": "cc001450_warningscreens_cautionaftdpfreset_3",
+  "name": "AFTDPFReset",
+  "description": "Attention: This operation should only be performed if the Diesel Particulate Filter has been replaced or removed for service.",
+  "steps": [
+    "Attention:",
+    "This operation should only be performed if the Diesel Particulate Filter has been replaced or removed for service."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001450\\WarningScreens\\CautionAFTDPFReset.html"
+}

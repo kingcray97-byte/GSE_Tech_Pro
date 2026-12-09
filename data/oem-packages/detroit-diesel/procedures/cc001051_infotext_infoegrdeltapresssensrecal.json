@@ -1,0 +1,13 @@
+{
+  "id": "cc001051_infotext_infoegrdeltapresssensrecal",
+  "name": "EGRDeltaPressSensRecal",
+  "description": "The EGR Delta Pressure Sensor Recalibration is used to calibrate the Delta P Sensor. The Delta P Sensor is mounted on the EGR Venturi Pipe and senses the incoming and outgoing pressure across the venturi. The Motor Control \n\t\t\tModule (MCM) uses this change (delta) in pressure to calculate the EGR flow rate. Note:",
+  "steps": [
+    "EPA07 and EPA10 engines use the delta pressure calculation in aftertreatment functionality.  GHG14 and later engines do not."
+  ],
+  "safety_warning_refs": [
+    "EPA07 and EPA10 engines use the delta pressure calculation in aftertreatment functionality.  GHG14 and later engines do not."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001051\\InfoText\\InfoEGRDeltaPressSensRecal.html"
+}

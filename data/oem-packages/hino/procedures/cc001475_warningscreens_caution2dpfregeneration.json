@@ -1,0 +1,14 @@
+{
+  "id": "cc001475_warningscreens_caution2dpfregeneration",
+  "name": "2DpfRegeneration",
+  "description": "Before Running:",
+  "steps": [
+    "Park vehicle in safe location for DPF regeneration.",
+    "Apply the parking brake and chock wheels.",
+    "Start the engine.",
+    "Leave transmission in Park/Neutral."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001475\\WarningScreens\\Caution2DpfRegeneration.html"
+}

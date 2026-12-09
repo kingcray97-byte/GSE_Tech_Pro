@@ -1,0 +1,11 @@
+{
+  "id": "cc000006_infotext_info_ford_clear_egr_adapt_tables_5",
+  "name": "Ford Clear EGR Adapt Tables",
+  "description": "This test is a scan tool procedure that resets the default EGR valve adaptive values. The adaptive tables should only be reset when repairs are made on the EGR system.",
+  "steps": [
+    "This test is a scan tool procedure that resets the default EGR valve adaptive values. The adaptive tables should only be reset when repairs are made on the EGR system."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_Ford_Clear_EGR_Adapt_Tables.html"
+}

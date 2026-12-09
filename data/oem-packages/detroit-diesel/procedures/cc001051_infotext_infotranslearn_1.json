@@ -1,0 +1,12 @@
+{
+  "id": "cc001051_infotext_infotranslearn_1",
+  "name": "TransLearn",
+  "description": "Information: The Transmission Learn Procedure configures all initial set points for the transmission, clutch, and shift actuators. These are programmed into the TCM after they are learned. \n\t\t\t\tWhen the TCM is replaced on a vehicle, this procedure must be run to ensure that the module learns the nominal values of the clutch, rail, split, range, and gear sensors.",
+  "steps": [
+    "Information:",
+    "The Transmission Learn Procedure configures all initial set points for the transmission, clutch, and shift actuators. These are programmed into the TCM after they are learned. \n\t\t\t\tWhen the TCM is replaced on a vehicle, this procedure must be run to ensure that the module learns the nominal values of the clutch, rail, split, range, and gear sensors."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001051\\InfoText\\InfoTransLearn.html"
+}

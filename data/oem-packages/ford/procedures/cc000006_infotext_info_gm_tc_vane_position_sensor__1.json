@@ -1,0 +1,11 @@
+{
+  "id": "cc000006_infotext_info_gm_tc_vane_position_sensor__1",
+  "name": "GM TC Vane Position Sensor 1850",
+  "description": "The control module uses the vanes to vary the amount of boost pressure supplied to the combustion chambers dependent upon the load requirements of the engine. The turbocharger vanes are normally open when the engine is not under a load. The Exhaust Gas Recirculation (EGR)  uses the turbocharger vane position sensor to monitor the turbocharger vane angle.",
+  "steps": [
+    "The control module uses the vanes to vary the amount of boost pressure supplied to the combustion chambers dependent upon the load requirements of the engine. The turbocharger vanes are normally open when the engine is not under a load. The Exhaust Gas Recirculation (EGR)  uses the turbocharger vane position sensor to monitor the turbocharger vane angle."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_GM_TC_Vane_Position_Sensor_1850.html"
+}

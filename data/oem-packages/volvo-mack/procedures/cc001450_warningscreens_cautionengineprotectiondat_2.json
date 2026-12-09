@@ -1,0 +1,13 @@
+{
+  "id": "cc001450_warningscreens_cautionengineprotectiondat_2",
+  "name": "EngineProtectionData",
+  "description": "KOEO Do not run the engine during the test.",
+  "steps": [
+    "KOEO Do not run the engine during the test."
+  ],
+  "safety_warning_refs": [
+    "KOEO Do not run the engine during the test."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001450\\WarningScreens\\CautionEngineProtectionData.html"
+}

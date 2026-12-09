@@ -1,0 +1,16 @@
+{
+  "id": "cc001051_infotext_infosplitactivate_1",
+  "name": "SplitActivate",
+  "description": "Information: The purpose of this procedure is to give the user manual control in actuating the internal transmission components to test that they function correctly. The Split Activation procedure is used to check for any split shift circuit air leaks. Leaving this routine:",
+  "steps": [
+    "Information:",
+    "The purpose of this procedure is to give the user manual control in actuating the internal transmission components to test that they function correctly.",
+    "The Split Activation procedure is used to check for any split shift circuit air leaks.",
+    "Leaving this routine:",
+    "While using this routine, the user will take control over the functionality of the transmission. If changes are made to the gear, split or range activation, the Return Control button will become active. This allows the user to return control to the transmission control module manually.",
+    "If the user leaves the test screen, control will automatically be given back to the transmission control module."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001051\\InfoText\\InfoSplitActivate.html"
+}

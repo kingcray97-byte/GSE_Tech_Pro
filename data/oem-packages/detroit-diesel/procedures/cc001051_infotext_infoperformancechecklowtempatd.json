@@ -1,0 +1,23 @@
+{
+  "id": "cc001051_infotext_infoperformancechecklowtempatd",
+  "name": "PerformanceCheckLowTempATD",
+  "description": "The Perform Performance Check - Low Temperature ATD routine is used to help the technician diagnos aftertreatment sensor drift.  This function \n\t\t\tstates it is performing a regeneration. While a regeneration is started, this is not a true regeneration as the hydrocarbon (fuel) dosing \n\t\t\tis disabled. This test is performed differently depending on the engine platform. GHG17: GHG17/DDEC16 vehicles do not require disabling of DEF systems to perform this test.",
+  "steps": [
+    "GHG17/DDEC16 vehicles do not require disabling of DEF systems to perform this test.",
+    "This test does not provide results at completion will end on its own after 30 minutes. The technician should stay with the \n\t\t\t\t\tvehicle and monitor the temperature readings until completion.",
+    "The system will continue to warm up until the DOC Inlet temperature reaches 518°F (270°C). The fuel dosing system will \n\t\t\t\t\tengage and perform its safety checks but will not dose.",
+    "DOC Inlet, DOC Outlet, DPF Outlet, SCR Inlet and SCR Outlet temperatures should stabilize near 750-800°F (399-427°C). \n\t\t\t\t\tEach temperature reading should be within 45°F (27°C) of each other. If temperatures are outside the 45°F range, the \n\t\t\t\t\tsensor(s) are drifting.",
+    "GHG14 vehicles require disabling of the DEF system by unplugging the 8-pin connector on the DEF Dosing Unit. Ignore the \n\t\t\t\t\tfault(s).",
+    "DOC Inlet, DOC Outlet, DPF Outlet temperatures should stabilize near 600-650°F (315-343°C).",
+    "When the temperature readings have stabilized, observe the SCR Inlet NOx and SCR Outlet NOx parameters. They should be within \n\t\t\t\t\t15% of each other.",
+    "If the NOx readings are outside the 15% range, the sensor(s) are drifting. Stop this test, reconnect DEF Dosing Unit connector,\n\t\t\t\t\tnavigate to the Faults section and clear the fault(s).",
+    "EPA10 vehicles require disabling of the DEF system by unplugging the connector on the DEF Metering Unit. Ignore \n\t\t\t\t\tthe fault(s).",
+    "DOC Inlet, DOC Outlet, DPF Outlet temperatures should stabilize near 600°F (315°C).",
+    "If the NOx readings are outside the 15% range, the sensor(s) are drifting. Stop this test, reconnect DEF Metering Unit connector,\n\t\t\t\t\tnavigate to the Faults section and clear the fault(s)."
+  ],
+  "safety_warning_refs": [
+    "GHG17/DDEC16 vehicles do not require disabling of DEF systems to perform this test."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001051\\InfoText\\InfoPerformanceCheckLowTempATD.html"
+}

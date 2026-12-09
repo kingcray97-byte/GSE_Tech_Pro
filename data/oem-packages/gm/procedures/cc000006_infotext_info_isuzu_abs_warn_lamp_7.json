@@ -1,0 +1,15 @@
+{
+  "id": "cc000006_infotext_info_isuzu_abs_warn_lamp_7",
+  "name": "Isuzu ABS Warn Lamp",
+  "description": "The ABS Warning Relay Test The purpose of this test is to check whether the ABS Warning relay is operating when commanded On.  Faulty circuit(s) or an open bulb could be considered if not operating when commanded On.",
+  "steps": [
+    "The ABS Warning Relay Test",
+    "The purpose of this test is to check whether the ABS Warning relay is operating when commanded On.  Faulty circuit(s) or an open bulb could be considered if not operating when commanded On."
+  ],
+  "safety_warning_refs": [
+    "The ABS Warning Relay Test",
+    "The purpose of this test is to check whether the ABS Warning relay is operating when commanded On.  Faulty circuit(s) or an open bulb could be considered if not operating when commanded On."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_Isuzu_ABS_Warn_Lamp.html"
+}

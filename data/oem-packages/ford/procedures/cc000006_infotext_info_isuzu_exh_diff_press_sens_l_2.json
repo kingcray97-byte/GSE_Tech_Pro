@@ -1,0 +1,12 @@
+{
+  "id": "cc000006_infotext_info_isuzu_exh_diff_press_sens_l_2",
+  "name": "Isuzu Exh Diff Press Sens Learn",
+  "description": "The Exhaust Differential Pressure Sensor Learn function allows the ECU to learn the differential pressure of the Diesel Particulate Filter (DPF). This function should be performed when the ECU or Exhaust Differential Pressure Sensor is replaced. Instructions: Press the START button to initiate the learning process.",
+  "steps": [
+    "The differential pressure is the difference of pressure between incoming and outgoing exhaust gas through the DPF system. High differential pressure is a sign of DPF restriction.  See the info text in the DPF Normal/Slow Regeneration test for more information.",
+    "High differential pressure is a sign of DPF restriction.  See the info text in the DPF Normal/Slow Regeneration test for more information."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_Isuzu_Exh_Diff_Press_Sens_Learn.html"
+}

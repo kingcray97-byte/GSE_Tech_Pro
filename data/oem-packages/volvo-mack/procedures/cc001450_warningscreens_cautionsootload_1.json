@@ -1,0 +1,12 @@
+{
+  "id": "cc001450_warningscreens_cautionsootload_1",
+  "name": "SootLoad",
+  "description": "This calibration changes the DPF Soot Load reading in the ECU.  \n\t\t\tIf programmed too high, the ECU will demand a regeneration of the DPF when one isn't required.  \n\t\t\tIf programmed too low, the ECU may not demand a regeneration when one is required. Only experienced technicians should alter this value.",
+  "steps": [
+    "This calibration changes the DPF Soot Load reading in the ECU.  \n\t\t\tIf programmed too high, the ECU will demand a regeneration of the DPF when one isn't required.  \n\t\t\tIf programmed too low, the ECU may not demand a regeneration when one is required.",
+    "Only experienced technicians should alter this value."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001450\\WarningScreens\\CautionSootLoad.html"
+}

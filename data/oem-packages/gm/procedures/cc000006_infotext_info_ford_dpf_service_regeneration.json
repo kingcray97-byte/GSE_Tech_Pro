@@ -1,0 +1,17 @@
+{
+  "id": "cc000006_infotext_info_ford_dpf_service_regeneration",
+  "name": "Ford DPF Service Regeneration",
+  "description": "WARNING: INITIATE A SERVICE REGENERATION OF THE DIESEL PARTICULATE FILTER ONLY WHEN THE VEHICLE IS ON THE GROUND WITH THE AREA AROUND THE TAILPIPE FREE OF PEOPLE, OBSTRUCTIONS, FOREIGN MATERIAL OR OTHER ITEMS. SERVICE REGENERATION CAUSES THE EXHAUST GAS TO QUICKLY GET VERY HOT. FAILURE TO FOLLOW THESE INSTRUCTIONS MAY RESULT IN SERIOUS PERSONAL INJURY. DPF Service Regeneration The DPF Service Regeneration test commands the powertrain control module (PCM) to carry out a diesel particulate filter regeneration. When the diesel particulate filter Service Regeneration test is initiated the PCM checks several operating conditions to determine if the diesel particulate filter service regeneration can begin. The engine speed may increase during the diesel particulate filter service regeneration.",
+  "steps": [
+    "WARNING:",
+    "INITIATE A SERVICE REGENERATION OF THE DIESEL PARTICULATE FILTER ONLY WHEN THE VEHICLE IS ON THE GROUND WITH THE AREA AROUND THE TAILPIPE FREE OF PEOPLE, OBSTRUCTIONS, FOREIGN MATERIAL OR OTHER ITEMS. SERVICE REGENERATION CAUSES THE EXHAUST GAS TO QUICKLY GET VERY HOT. FAILURE TO FOLLOW THESE INSTRUCTIONS MAY RESULT IN SERIOUS PERSONAL INJURY.",
+    "DPF Service Regeneration",
+    "The DPF Service Regeneration test commands the powertrain control module (PCM) to carry out a diesel particulate filter regeneration. When the diesel particulate filter Service Regeneration test is initiated the PCM checks several operating conditions to determine if the diesel particulate filter service regeneration can begin. The engine speed may increase during the diesel particulate filter service regeneration.",
+    "Certain customer driving habits may prevent a complete regeneration from occurring during normal operation. This test may be used to assist in diagnosing a diesel particulate filter concern related to customer driving habits."
+  ],
+  "safety_warning_refs": [
+    "WARNING:"
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_Ford_DPF_Service_Regeneration.html"
+}

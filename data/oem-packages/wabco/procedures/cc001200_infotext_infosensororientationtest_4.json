@@ -1,0 +1,16 @@
+{
+  "id": "cc001200_infotext_infosensororientationtest_4",
+  "name": "SensorOrientationTest",
+  "description": "The Sensor Orientation Test This test is used during vehicle assembly or ECU replacement, ensuring the modulation / isolation valves are correctly orientated in respect to wheel speed sensors.\nThis test requires that the wheels be spun in a specific order.   Follow the on-screen prompts for the current wheel under test. Test Steps: Select the ECU mounting direction. This is determined by the speed sensor connectors facing the front or rear of trailer. The wheels are rotated in turn, starting at the front curbside. After the speed is detected on any sensor the wheel will either turn green (pass) or red (fail). Correct orientation (pass) the test waits until all wheels have stopped spinning before continuing. Incorrect orientation (fail) the test quits and display an error. The test is complete either when all sensors have passed or an error occurred. Test Steps:",
+  "steps": [
+    "Select the ECU mounting direction. This is determined by the speed sensor connectors facing the front or rear of trailer.",
+    "The wheels are rotated in turn, starting at the front curbside.",
+    "After the speed is detected on any sensor the wheel will either turn green (pass) or red (fail). Correct orientation (pass) the test waits until all wheels have stopped spinning before continuing. Incorrect orientation (fail) the test quits and display an error.",
+    "Correct orientation (pass) the test waits until all wheels have stopped spinning before continuing.",
+    "Incorrect orientation (fail) the test quits and display an error.",
+    "The test is complete either when all sensors have passed or an error occurred."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001200\\InfoText\\InfoSensorOrientationTest.html"
+}

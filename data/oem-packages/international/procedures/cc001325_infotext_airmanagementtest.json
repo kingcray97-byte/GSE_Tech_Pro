@@ -1,0 +1,21 @@
+{
+  "id": "cc001325_infotext_airmanagementtest",
+  "name": "KOER Test",
+  "description": "KOER Test Engine Throttle Position will have little effect on Intake Manifold Pressure. TC1WC does not affect engine preformance and is removed from post-production engines. Entry Conditions: Instructions:",
+  "steps": [
+    "Engine Speed (Low Idle - below 750 RPM)",
+    "Engine Coolant Temperature (Above 160 F)",
+    "Parameter: 77532 Maximum Standstill Engine Speed (Above 1650 RPM)",
+    "N13 SCR (Early cal release: SCR Inlet Temp above 450 F)",
+    "11L Only: AFT Regen Status (Not Active)",
+    "Accelerator Pedal Position (0%)",
+    "Brake Switch (Released)",
+    "Parking Brake (Set)",
+    "Run engine low idle below 750 RPM.",
+    "Monitoring the effects each actuator has on Intake Manifold Pressure (IMP) sensor.",
+    "Pressure should drop each time an actuator is commanded open. If a problem is noticed, Run the Engine Off, Actuator Test to diagnose the suspected actuator for movement."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001325\\InfoText\\AirManagementTest.html"
+}

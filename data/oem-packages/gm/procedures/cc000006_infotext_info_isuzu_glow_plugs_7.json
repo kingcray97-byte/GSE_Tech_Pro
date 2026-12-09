@@ -1,0 +1,12 @@
+{
+  "id": "cc000006_infotext_info_isuzu_glow_plugs_7",
+  "name": "Isuzu Glow Plugs",
+  "description": "The Glow Plug Control Test commands the plugs on for a limited amount of time. Instructions: Pressing the START button initiates the test. The first time using this test (per key cycle) allows the Glow Plugs to remain energized until the ECU decides to turn them off. If the user leaves the plugs on \n\t\t\t\t\tfor longer than 3 seconds, a 12 second cooldown period applies.  Any attempts to energize the plugs during the cooldown are blocked and every energized sequence after \n\t\t\t\t\tthe cooldown only lasts for 3 seconds.",
+  "steps": [
+    "The lamp doesn't energize during this test.",
+    "Engaging the glow plugs multiple times may result in a burnout event. In this case any damaged glow plugs will need to be replaced and any damage to the \n\t\t\t\t\tcontrol system will need to be repaired."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_Isuzu_Glow_Plugs.html"
+}

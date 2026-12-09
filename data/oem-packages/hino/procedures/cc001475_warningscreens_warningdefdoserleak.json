@@ -1,0 +1,16 @@
+{
+  "id": "cc001475_warningscreens_warningdefdoserleak",
+  "name": "DefDoserLeak",
+  "description": "This test involves direct contact with the exhaust system.  Allow the exhaust to cool before \n\t\t\tcontact or wear heat protective gear.  Failure to follow this warning may result in burns or other bodily harm. This test involves handling diesel exhaust fluid (DEF).  DEF is extremely corrosive to metal, \n\t\t\tparticularly aluminum and copper.  Make sure all electrical terminals are connected and protected from any contact with the DEF. If exposure to DEF occurs, do not try to clean or rinse connections. DEF causes almost instant oxidization to metal and creeps into wiring. Connections that come \n\t\t\tin contact with DEF must be removed as soon as possible and replaced.",
+  "steps": [
+    "This test involves direct contact with the exhaust system.  Allow the exhaust to cool before \n\t\t\tcontact or wear heat protective gear.  Failure to follow this warning may result in burns or other bodily harm.",
+    "This test involves handling diesel exhaust fluid (DEF).  DEF is extremely corrosive to metal, \n\t\t\tparticularly aluminum and copper.  Make sure all electrical terminals are connected and protected from any contact with the DEF.",
+    "If exposure to DEF occurs, do not try to clean or rinse connections. DEF causes almost instant oxidization to metal and creeps into wiring. Connections that come \n\t\t\tin contact with DEF must be removed as soon as possible and replaced."
+  ],
+  "safety_warning_refs": [
+    "This test involves direct contact with the exhaust system.  Allow the exhaust to cool before \n\t\t\tcontact or wear heat protective gear.  Failure to follow this warning may result in burns or other bodily harm.",
+    "If exposure to DEF occurs, do not try to clean or rinse connections. DEF causes almost instant oxidization to metal and creeps into wiring. Connections that come \n\t\t\tin contact with DEF must be removed as soon as possible and replaced."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001475\\WarningScreens\\WarningDefDoserLeak.html"
+}

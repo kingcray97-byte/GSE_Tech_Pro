@@ -1,0 +1,15 @@
+{
+  "id": "cc001500_infotext_info_reset_trip_paccar",
+  "name": "Reset Trip Paccar",
+  "description": "The Reset Trip Info feature is used to reset the resettable trip data. Useful times to reset this data include the following: Trip Info should be reset on a regular basis to gain a better understanding of how the vehicle is performing and being operated. Trip information is a useful way to track both engine performance and operator's driving habits. Trip information can also aid in diagnosing \n\t\t\tvehicle performance issues. The trip data can be used as an incentive for operator improvement. Targets for fuel economy, time in top gear, time in \n\t\t\tcruise control, etc. can be established and used to measure the efficiency of each operator. The Trip Info feature monitors, collects, and stores engine related operational information. This information can useful in providing vehicle \n\t\t\toperating information to the vehicle owner. Operational data is recorded in two ways:",
+  "steps": [
+    "End of trips",
+    "Changes in loading practices",
+    "Changes in operators",
+    "Non-resettable cumulative data, which consists of running totals.",
+    "Resettable trip data, which consists of data collected only since the last trip reset."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001500\\InfoText\\Info_Reset_Trip_Paccar.html"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "cc000006_warningscreens_cautionfuelpressureoverrid_2",
+  "name": "FuelPressureOverrideTest",
+  "description": "In order to perform this test, the following conditions must be met: The test will display \"Begin taking Measurement\" when the Fuel Pressure Command is at the correct level for this test. The measured fuel sample should be collected while \"Begin taking Measurement\" is displayed. Engine rpm will increase during the time the Measurements are being taken. The test will complete once the engine rpm returns to idle. NOTE: Please refer to the Injector Return Flow Test found in service information for updated return flow specs (29 - Non-DTC Diagnostics / Driveability - Diesel / Diagnosis and Testing).",
+  "steps": [
+    "– Engine must be running.",
+    "– Engine must be at idle.",
+    "– Vehicle must not be moving.",
+    "– Brake Pedal must not be pressed.",
+    "– Transmission must be in Park if Automatic and the parking brake must be set if Manual.",
+    "– Engine coolant temperature must be above 180 DegF (82 DegC)."
+  ],
+  "safety_warning_refs": [
+    "– Vehicle must not be moving.",
+    "– Brake Pedal must not be pressed."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\WarningScreens\\CautionFuelPressureOverrideTest.html"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "cc001350_warningscreens_caution_pm_sensor_regen",
+  "name": "PM Sensor Regen",
+  "description": "Aftertreatment systems generate high exhaust gas temperatures during regeneration of the Particulate Matter Sensor (PM Sensor). \n\t\t\tExercise caution and wear the proper protective gear if working near the vehicle. Safety Procedure:",
+  "steps": [
+    "Keep personnel and flammable materials at a 6 ft. (1.8 m) minimum distance from the exhaust pipes.",
+    "A fire extinguisher should be readily accessible.",
+    "Do not connect an exhaust vent hose to the vehicle unless it is rated for at least 1500°F (800°C).  It is recommended to \n\t\t\t\t\tpark the vehicle in a suitable place outdoors.",
+    "If the exhaust is directed towards the ground, it is recommended to soak the ground below with water to prevent damage to \n\t\t\t\t\tthe surface, or if possible position the vehicle on a gravel surface.",
+    "Chock the vehicle wheels."
+  ],
+  "safety_warning_refs": [
+    "Aftertreatment systems generate high exhaust gas temperatures during regeneration of the Particulate Matter Sensor (PM Sensor). \n\t\t\tExercise caution and wear the proper protective gear if working near the vehicle.",
+    "Do not connect an exhaust vent hose to the vehicle unless it is rated for at least 1500°F (800°C).  It is recommended to \n\t\t\t\t\tpark the vehicle in a suitable place outdoors."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001350\\WarningScreens\\Caution_PM_Sensor_Regen.html"
+}

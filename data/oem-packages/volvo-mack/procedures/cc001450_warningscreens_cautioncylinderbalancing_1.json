@@ -1,0 +1,19 @@
+{
+  "id": "cc001450_warningscreens_cautioncylinderbalancing_1",
+  "name": "CylinderBalancing",
+  "description": "IMPORTANT: Do not leave the vehicle unattended. Before Running:",
+  "steps": [
+    "Apply the Parking Brake.",
+    "Start the Engine.",
+    "Accelerator Pedal released.",
+    "Engine speed below 750 rpm.",
+    "Transmission in Neutral.",
+    "Engine coolant temperature above 95°F (35°C).",
+    "PTO deactivated (if equipped)."
+  ],
+  "safety_warning_refs": [
+    "Do not leave the vehicle unattended."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001450\\WarningScreens\\CautionCylinderBalancing.html"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "cc000006_infotext_info_gm_tc_vane_position_6",
+  "name": "GM TC Vane Position",
+  "description": "Pulse width modulation is used to control the solenoid valve The position of the 9 turbocharger vanes is controlled by the module. The module utilizes a turbocharger vane control solenoid valve and a turbocharger vane position sensor to control the vanes. The module will vary boost dependent on the load requirements of the engine. The vane control solenoid uses 2 circuits, a high voltage control circuit and a low reference circuit. The module uses pulse width modulation on the high control circuit to control the solenoid valve. The module provides a ground on the low reference circuit.",
+  "steps": [
+    "Pulse width modulation is used to control the solenoid valve",
+    "The position of the 9 turbocharger vanes is controlled by the module. The module utilizes a turbocharger vane control solenoid valve and a turbocharger vane position sensor to control the vanes. The module will vary boost dependent on the load requirements of the engine. The vane control solenoid uses 2 circuits, a high voltage control circuit and a low reference circuit. The module uses pulse width modulation on the high control circuit to control the solenoid valve. The module provides a ground on the low reference circuit."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_GM_TC_Vane_Position.html"
+}

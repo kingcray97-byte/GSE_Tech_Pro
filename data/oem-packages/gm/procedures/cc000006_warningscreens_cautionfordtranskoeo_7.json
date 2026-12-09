@@ -1,0 +1,15 @@
+{
+  "id": "cc000006_warningscreens_cautionfordtranskoeo_7",
+  "name": "FordTransKOEO",
+  "description": "IMPORTANT: Do not leave the vehicle unattended.",
+  "steps": [
+    "Turn the Key On and Engine Off.",
+    "Make sure the Transmission is in Park/Neutral.",
+    "No VSS and TR Sensor DTCs are set."
+  ],
+  "safety_warning_refs": [
+    "IMPORTANT: Do not leave the vehicle unattended."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\WarningScreens\\CautionFordTransKOEO.html"
+}

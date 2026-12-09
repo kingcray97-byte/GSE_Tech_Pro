@@ -1,0 +1,22 @@
+{
+  "id": "cc001333_warningscreens_defsystemleak",
+  "name": "DEFSystemLeak",
+  "description": "Overview: Entry Condition: Procedure:",
+  "steps": [
+    "This test will build and hold pressure, allowing user to check for system leaks.",
+    "Key On, Engine Off",
+    "DEF Tank Volume (Above 30%)",
+    "DEF Tank Temperature (Above 32 F)",
+    "Accelerator Pedal (0%)",
+    "Brake Pedal (Released)",
+    "Parking Brake (Set)",
+    "(Pre-Test) DEF System Intact, all mechanical joints connected.",
+    "Verify Entry Conditions are met.",
+    "Press Start.",
+    "Inspect system for leaks.",
+    "Press Stop to Complete."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001333\\WarningScreens\\DEFSystemLeak.html"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "cc001250_warningscreens_caution_sensor_sequence",
+  "name": "Sensor Sequence",
+  "description": "Before Running:",
+  "steps": [
+    "Apply the Parking Brake.",
+    "Place transmission in neutral.",
+    "Secure vehicle with wheel chocks.",
+    "Raise vechicle and support on jack stands."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001250\\WarningScreens\\Caution_Sensor_Sequence.html"
+}

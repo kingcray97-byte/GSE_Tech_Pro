@@ -1,0 +1,16 @@
+{
+  "id": "cc001350_infotext_infostarterlockoutoverride",
+  "name": "StarterLockoutOverride",
+  "description": "The Starter Lockout Relay Driver Override Test allows the user to manually override the starter lockout relay driver.  This inhibits or allows the engine to be started. Information: The test can be initiated for a maximum of 1 minute.  The user can command the relay driver into either an open or closed position. Positions:",
+  "steps": [
+    "If Close is selected, the engine should be able to start.",
+    "If Open is selected, the engine should be inhibited from starting."
+  ],
+  "safety_warning_refs": [
+    "sw-engine-state-change",
+    "sw-lockout-tagout",
+    "sw-wheel-chocks"
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001350\\InfoText\\InfoStarterLockoutOverride.html"
+}

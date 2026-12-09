@@ -1,0 +1,18 @@
+{
+  "id": "cc000006_warningscreens_cautionfordtransfirmshift_1",
+  "name": "FordTransFirmShift",
+  "description": "IMPORTANT: Do not leave the vehicle unattended.",
+  "steps": [
+    "Engine speed should be greater than 1300 rpm.",
+    "Make sure the Transmission is in Overdrive.",
+    "Vehicle Speed is greater than 5 kph (3 mph).",
+    "Brake is off when vehicle speed is below 32 kph (20 mph)",
+    "No VSS and TR Sensor DTCs are set.",
+    "Transmission Fluid Temperature is between 17 DegC (63 DegF) and 135 DegC (275 DegF)."
+  ],
+  "safety_warning_refs": [
+    "IMPORTANT: Do not leave the vehicle unattended."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\WarningScreens\\CautionFordTransFirmShift.html"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "cc001500_infotext_info_def_pump_heater_paccar",
+  "name": "DEF Pump Heater Paccar",
+  "description": "The DEF Pump Heater test is used to check the function of the heater elements located inside the pump module. The pump module is heated and defrosted by electrical heater elements located inside the module.  These heater elements prevent the diesel exhaust \n\t\t\tfluid (DEF) from freezing during operation of the pump module.  Defrosting of the pump module is closed-loop controlled based on the temperature sensor \n\t\t\tinside the pump module for temperatures below 40°F (4.4°C).  Heating of the pump module is open-loop controlled based on the ambient temperature \n\t\t\tsensor with a hysteresis.  The heating is switched on below 41°F (5°C); it is switched off at 50°F (10°C).  The duty cycle depends \n\t\t\ton the ambient temperature. Test Tips:",
+  "steps": [
+    "To prevent system damage resulting from overheating, the electronic control module (ECM) limits the number of times you can run the test.",
+    "Once the ECM device control limit is reached, an ignition cycle will be required to reset and run additional tests."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001500\\InfoText\\Info_DEF_Pump_Heater_Paccar.html"
+}

@@ -7,5 +7,3357 @@
     "engine": null,
     "ecu_ids": [],
     "source": "Reference/Heavy duty OEM/output/coverage/Cummins.pdx and Cummins_extracted/: component-level engine entry, not an OEM vehicle application; engine model, year, ECU ids and vehicle fitment TODO: needs spec from manual"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISM-Fuel Control Module -CM570",
+    "region": "heavy_duty",
+    "engine": "ISM-Fuel Control Module -CM570",
+    "ecu_ids": [
+      "insite_module_110"
+    ],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSK 19G/38G/60G, QSV81/91 - SSM558/CM2358",
+    "region": "heavy_duty",
+    "engine": "QSK 19G/38G/60G, QSV81/91 - SSM558/CM2358",
+    "ecu_ids": [
+      "insite_module_63",
+      "insite_module_64"
+    ],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSK19/23 - CM500",
+    "region": "heavy_duty",
+    "engine": "QSK19/23 - CM500",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "L Gas Plus",
+    "region": "heavy_duty",
+    "engine": "L Gas Plus",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISLe4 (6 cylinder)",
+    "region": "heavy_duty",
+    "engine": "ISLe4 (6 cylinder)",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISBe4 (4 and 6 cylinder)",
+    "region": "heavy_duty",
+    "engine": "ISBe4 (4 and 6 cylinder)",
+    "ecu_ids": [
+      "insite_module_108"
+    ],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSK38 - CM850/CM2850/CM2150 - MCRS - Primary",
+    "region": "heavy_duty",
+    "engine": "QSK38 - CM850/CM2850/CM2150 - MCRS - Primary",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSK38 - CM850/CM2850/CM2150E - MCRS - Secondary",
+    "region": "heavy_duty",
+    "engine": "QSK38 - CM850/CM2850/CM2150E - MCRS - Secondary",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSK50/60 CM850/CM2850 MCRS/QSK50/60 CM2150 MCRS- Primary",
+    "region": "heavy_duty",
+    "engine": "QSK50/60 CM850/CM2850 MCRS/QSK50/60 CM2150 MCRS- Primary",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSK50/60 CM850/CM2850 MCRS/QSK50/60 CM2150 MCRS- Secondary",
+    "region": "heavy_duty",
+    "engine": "QSK50/60 CM850/CM2850 MCRS/QSK50/60 CM2150 MCRS- Secondary",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSK50/60 CM850/CM2850 MCRS Power Gen/QSK50/60 CM2150 MCRS Power Gen - Primary",
+    "region": "heavy_duty",
+    "engine": "QSK50/60 CM850/CM2850 MCRS Power Gen/QSK50/60 CM2150 MCRS Power Gen - Primary",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSK50/60 CM850/CM2850 MCRS Power Gen/QSK50/60 CM2150 MCRS Power Gen - Secondary",
+    "region": "heavy_duty",
+    "engine": "QSK50/60 CM850/CM2850 MCRS Power Gen/QSK50/60 CM2150 MCRS Power Gen - Secondary",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSK19 CM850/CM2850 MCRS/QSK19 CM2150 MCRS",
+    "region": "heavy_duty",
+    "engine": "QSK19 CM850/CM2850 MCRS/QSK19 CM2150 MCRS",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "INSITE Plus - Single/Parent ECM",
+    "region": "heavy_duty",
+    "engine": "INSITE Plus - Single/Parent ECM",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "INSITE Plus - Child ECM",
+    "region": "heavy_duty",
+    "engine": "INSITE Plus - Child ECM",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "CENSE",
+    "region": "heavy_duty",
+    "engine": "CENSE",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSX15",
+    "region": "heavy_duty",
+    "engine": "QSX15",
+    "ecu_ids": [
+      "insite_module_71"
+    ],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "Signature/ISX",
+    "region": "heavy_duty",
+    "engine": "Signature/ISX",
+    "ecu_ids": [
+      "insite_module_39",
+      "insite_module_90"
+    ],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISM - CM876",
+    "region": "heavy_duty",
+    "engine": "ISM - CM876",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISX - CM871",
+    "region": "heavy_duty",
+    "engine": "ISX - CM871",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISB - CM2150D",
+    "region": "heavy_duty",
+    "engine": "ISB - CM2150D",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISC - CM2150D",
+    "region": "heavy_duty",
+    "engine": "ISC - CM2150D",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISL - CM2150D",
+    "region": "heavy_duty",
+    "engine": "ISL - CM2150D",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISL G - CM2180A",
+    "region": "heavy_duty",
+    "engine": "ISL G - CM2180A",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISDe - CM2150C",
+    "region": "heavy_duty",
+    "engine": "ISDe - CM2150C",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISLe - CM2150C",
+    "region": "heavy_duty",
+    "engine": "ISLe - CM2150C",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSK19 CM850/CM2850 MCRS Power Gen/QSK19 CM2150 MCRS Power Gen",
+    "region": "heavy_duty",
+    "engine": "QSK19 CM850/CM2850 MCRS Power Gen/QSK19 CM2150 MCRS Power Gen",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSK38 CM850/CM2850 MCRS Power Gen/QSK38 CM2150 MCRS Power Gen- Primary",
+    "region": "heavy_duty",
+    "engine": "QSK38 CM850/CM2850 MCRS Power Gen/QSK38 CM2150 MCRS Power Gen- Primary",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSK38 CM850/CM2850 MCRS Power Gen/QSK38 CM2150 MCRS Power Gen- Secondary",
+    "region": "heavy_duty",
+    "engine": "QSK38 CM850/CM2850 MCRS Power Gen/QSK38 CM2150 MCRS Power Gen- Secondary",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISX/ISZ13 CM2150 SN",
+    "region": "heavy_duty",
+    "engine": "ISX/ISZ13 CM2150 SN",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSL9 - CM850/CM2850 - Power Gen",
+    "region": "heavy_duty",
+    "engine": "QSL9 - CM850/CM2850 - Power Gen",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSM 11 - CM876 - Power Gen",
+    "region": "heavy_duty",
+    "engine": "QSM 11 - CM876 - Power Gen",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSB7-DM CM850/CM2850 - Power Gen/Marine Auxiliary",
+    "region": "heavy_duty",
+    "engine": "QSB7-DM CM850/CM2850 - Power Gen/Marine Auxiliary",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSB3.3 CM2150",
+    "region": "heavy_duty",
+    "engine": "QSB3.3 CM2150",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISBe2/3 - CM850",
+    "region": "heavy_duty",
+    "engine": "ISBe2/3 - CM850",
+    "ecu_ids": [
+      "insite_module_128"
+    ],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSK 23/60/78 CM850 Power Gen Interface",
+    "region": "heavy_duty",
+    "engine": "QSK 23/60/78 CM850 Power Gen Interface",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSK 23/60/78 CM500 Power Gen",
+    "region": "heavy_duty",
+    "engine": "QSK 23/60/78 CM500 Power Gen",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QST30 - CM850 - Power Gen",
+    "region": "heavy_duty",
+    "engine": "QST30 - CM850 - Power Gen",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QST30 - Power Gen",
+    "region": "heavy_duty",
+    "engine": "QST30 - Power Gen",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "Gas Cense - CM850",
+    "region": "heavy_duty",
+    "engine": "Gas Cense - CM850",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "Gas Cense - CM850 - child",
+    "region": "heavy_duty",
+    "engine": "Gas Cense - CM850 - child",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISF2.8 CM2220 E",
+    "region": "heavy_duty",
+    "engine": "ISF2.8 CM2220 E",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISF3.8 CM2220 AN",
+    "region": "heavy_duty",
+    "engine": "ISF3.8 CM2220 AN",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISF2.8/3.8 CM2220",
+    "region": "heavy_duty",
+    "engine": "ISF2.8/3.8 CM2220",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISF2.8 CM2220 AN",
+    "region": "heavy_duty",
+    "engine": "ISF2.8 CM2220 AN",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISB6.7 CM2250",
+    "region": "heavy_duty",
+    "engine": "ISB6.7 CM2250",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISC8.3 CM2250",
+    "region": "heavy_duty",
+    "engine": "ISC8.3 CM2250",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISL9 CM2250",
+    "region": "heavy_duty",
+    "engine": "ISL9 CM2250",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSB 6.7 CM2250",
+    "region": "heavy_duty",
+    "engine": "QSB 6.7 CM2250",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSB 6.7/QSL 9 CM2250 Komatsu",
+    "region": "heavy_duty",
+    "engine": "QSB 6.7/QSL 9 CM2250 Komatsu",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSL 9 - CM2250",
+    "region": "heavy_duty",
+    "engine": "QSL 9 - CM2250",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISB4.5-6.7 ISD4.5-6.7 CM2150 SN (Euro 4.5)",
+    "region": "heavy_duty",
+    "engine": "ISB4.5-6.7 ISD4.5-6.7 CM2150 SN (Euro 4.5)",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISL8.9 CM2150 SN (Euro 4.5)",
+    "region": "heavy_duty",
+    "engine": "ISL8.9 CM2150 SN (Euro 4.5)",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISB4.5/6.7 ISD4.5/6.7 CM2150 SN (Euro 5)",
+    "region": "heavy_duty",
+    "engine": "ISB4.5/6.7 ISD4.5/6.7 CM2150 SN (Euro 5)",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISL8.9 CM2150 SN (Euro 5)",
+    "region": "heavy_duty",
+    "engine": "ISL8.9 CM2150 SN (Euro 5)",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISX 12/11.9/15 CM2250",
+    "region": "heavy_duty",
+    "engine": "ISX 12/11.9/15 CM2250",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSX11.9/15 CM2250 ECF",
+    "region": "heavy_duty",
+    "engine": "QSX11.9/15 CM2250 ECF",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "VTA903 CM2250",
+    "region": "heavy_duty",
+    "engine": "VTA903 CM2250",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSK19 - CM2350 - MCRS",
+    "region": "heavy_duty",
+    "engine": "QSK19 - CM2350 - MCRS",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISM11 CM876 SN",
+    "region": "heavy_duty",
+    "engine": "ISM11 CM876 SN",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSK50/60 - CM2350 - MCRS - Primary",
+    "region": "heavy_duty",
+    "engine": "QSK50/60 - CM2350 - MCRS - Primary",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSK50/60 - CM2350 - MCRS - Secondary",
+    "region": "heavy_duty",
+    "engine": "QSK50/60 - CM2350 - MCRS - Secondary",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISB5.9 G/ISC8.3 G CM2180",
+    "region": "heavy_duty",
+    "engine": "ISB5.9 G/ISC8.3 G CM2180",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "B3.9/5.9/C8.3 CM2150",
+    "region": "heavy_duty",
+    "engine": "B3.9/5.9/C8.3 CM2150",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "Westport HD CM2250",
+    "region": "heavy_duty",
+    "engine": "Westport HD CM2250",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISF2.8 CM2220 ECF",
+    "region": "heavy_duty",
+    "engine": "ISF2.8 CM2220 ECF",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISX11.9 G CM2180",
+    "region": "heavy_duty",
+    "engine": "ISX11.9 G CM2180",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "Viking Vanguard CM3230",
+    "region": "heavy_duty",
+    "engine": "Viking Vanguard CM3230",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSB3.3 CM2250 ECF",
+    "region": "heavy_duty",
+    "engine": "QSB3.3 CM2250 ECF",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSB4.5 CM2250 ECF",
+    "region": "heavy_duty",
+    "engine": "QSB4.5 CM2250 ECF",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSB6.7-M CM2250",
+    "region": "heavy_duty",
+    "engine": "QSB6.7-M CM2250",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISB4.5 CM2350 B104",
+    "region": "heavy_duty",
+    "engine": "ISB4.5 CM2350 B104",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISB4.5 CM2350 B103",
+    "region": "heavy_duty",
+    "engine": "ISB4.5 CM2350 B103",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISX15 CM2250 SN",
+    "region": "heavy_duty",
+    "engine": "ISX15 CM2250 SN",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISB6.7 CM2350 ENCFQIAYN",
+    "region": "heavy_duty",
+    "engine": "ISB6.7 CM2350 ENCFQIAYN",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "Westport GX15 CM871",
+    "region": "heavy_duty",
+    "engine": "Westport GX15 CM871",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSN14 CM876",
+    "region": "heavy_duty",
+    "engine": "QSN14 CM876",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISF2.8 CM2220 IAN",
+    "region": "heavy_duty",
+    "engine": "ISF2.8 CM2220 IAN",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISF3.8 CM2220 IAN",
+    "region": "heavy_duty",
+    "engine": "ISF3.8 CM2220 IAN",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISL9 CM2350 ENCFQIAYN",
+    "region": "heavy_duty",
+    "engine": "ISL9 CM2350 ENCFQIAYN",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISF2.8/3.8 CM2220 AN",
+    "region": "heavy_duty",
+    "engine": "ISF2.8/3.8 CM2220 AN",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSB 6.7/QSL 9 CM2250",
+    "region": "heavy_duty",
+    "engine": "QSB 6.7/QSL 9 CM2250",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISX12/15 CM2350 X101/X102",
+    "region": "heavy_duty",
+    "engine": "ISX12/15 CM2350 X101/X102",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "Sao Paulo",
+    "region": "heavy_duty",
+    "engine": "Sao Paulo",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSB4.5/6.7 QSL9 CM2150",
+    "region": "heavy_duty",
+    "engine": "QSB4.5/6.7 QSL9 CM2150",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISC8.3/ISL8.9/ISL9.5 CM2150 SN",
+    "region": "heavy_duty",
+    "engine": "ISC8.3/ISL8.9/ISL9.5 CM2150 SN",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISB3.9 CM2220 SN",
+    "region": "heavy_duty",
+    "engine": "ISB3.9 CM2220 SN",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSZ13 CM2150",
+    "region": "heavy_duty",
+    "engine": "QSZ13 CM2150",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISD4.5 ISF3.8 CM2220 F103",
+    "region": "heavy_duty",
+    "engine": "ISD4.5 ISF3.8 CM2220 F103",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISB6.7 ISD 6.7 CM2150",
+    "region": "heavy_duty",
+    "engine": "ISB6.7 ISD 6.7 CM2150",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "Next Generation Cense CM2330",
+    "region": "heavy_duty",
+    "engine": "Next Generation Cense CM2330",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSB6.7 CM2350 ECIAN",
+    "region": "heavy_duty",
+    "engine": "QSB6.7 CM2350 ECIAN",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSX 11.9/15 CM2350 QFCENA",
+    "region": "heavy_duty",
+    "engine": "QSX 11.9/15 CM2350 QFCENA",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSL9 CM2350 ECIAN",
+    "region": "heavy_duty",
+    "engine": "QSL9 CM2350 ECIAN",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISL8.9 CM2150 SN",
+    "region": "heavy_duty",
+    "engine": "ISL8.9 CM2150 SN",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISB4.5/6.7 ISD4.5/6.7 CM2150 SN",
+    "region": "heavy_duty",
+    "engine": "ISB4.5/6.7 ISD4.5/6.7 CM2150 SN",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSK95 - CM2350 - PowerGen - Primary",
+    "region": "heavy_duty",
+    "engine": "QSK95 - CM2350 - PowerGen - Primary",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSK95 - CM2350 - PowerGen - Secondary",
+    "region": "heavy_duty",
+    "engine": "QSK95 - CM2350 - PowerGen - Secondary",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSK95 - CM2350 - Primary",
+    "region": "heavy_duty",
+    "engine": "QSK95 - CM2350 - Primary",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSK95 - CM2350 - Secondary",
+    "region": "heavy_duty",
+    "engine": "QSK95 - CM2350 - Secondary",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSNT14 CM876 N103",
+    "region": "heavy_duty",
+    "engine": "QSNT14 CM876 N103",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISN14 CM876 SN",
+    "region": "heavy_duty",
+    "engine": "ISN14 CM876 SN",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISZ13 CM2880 SN",
+    "region": "heavy_duty",
+    "engine": "ISZ13 CM2880 SN",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISD6.7 CM2150 SN",
+    "region": "heavy_duty",
+    "engine": "ISD6.7 CM2150 SN",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISD6.7 CM2150 WFLD",
+    "region": "heavy_duty",
+    "engine": "ISD6.7 CM2150 WFLD",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSZ CM2150",
+    "region": "heavy_duty",
+    "engine": "QSZ CM2150",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISF2.8/3.8 CM2220 IAN",
+    "region": "heavy_duty",
+    "engine": "ISF2.8/3.8 CM2220 IAN",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISB5.9L CM2150",
+    "region": "heavy_duty",
+    "engine": "ISB5.9L CM2150",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISB5.9/6.7 CM2880 ISN",
+    "region": "heavy_duty",
+    "engine": "ISB5.9/6.7 CM2880 ISN",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISF3.8 CM2220 SN",
+    "region": "heavy_duty",
+    "engine": "ISF3.8 CM2220 SN",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSF2.8 CM2880",
+    "region": "heavy_duty",
+    "engine": "QSF2.8 CM2880",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSF2.8 CM2880 F104/QSF3.8 CM2880 F108",
+    "region": "heavy_duty",
+    "engine": "QSF2.8 CM2880 F104/QSF3.8 CM2880 F108",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISB 5.9L NS4",
+    "region": "heavy_duty",
+    "engine": "ISB 5.9L NS4",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSL9 CM2880",
+    "region": "heavy_duty",
+    "engine": "QSL9 CM2880",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSB6.7 CM2350/QSL8.9 CM2350 T4F",
+    "region": "heavy_duty",
+    "engine": "QSB6.7 CM2350/QSL8.9 CM2350 T4F",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSB5.9/6.7 CM2880",
+    "region": "heavy_duty",
+    "engine": "QSB5.9/6.7 CM2880",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISD4.5/6.7 CM2880 SN",
+    "region": "heavy_duty",
+    "engine": "ISD4.5/6.7 CM2880 SN",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISC8.3 CM2880 SN",
+    "region": "heavy_duty",
+    "engine": "ISC8.3 CM2880 SN",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSK23/60/78 CM2250 Power Gen",
+    "region": "heavy_duty",
+    "engine": "QSK23/60/78 CM2250 Power Gen",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSB4.5 CM2350",
+    "region": "heavy_duty",
+    "engine": "QSB4.5 CM2350",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSB3.8 CM2350",
+    "region": "heavy_duty",
+    "engine": "QSB3.8 CM2350",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QST30 CM2350 Primary",
+    "region": "heavy_duty",
+    "engine": "QST30 CM2350 Primary",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QST30 CM2350 Secondary",
+    "region": "heavy_duty",
+    "engine": "QST30 CM2350 Secondary",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISV5 CM3230 V103",
+    "region": "heavy_duty",
+    "engine": "ISV5 CM3230 V103",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSG12 CM2350 G110",
+    "region": "heavy_duty",
+    "engine": "QSG12 CM2350 G110",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSF2.8 CM2880A F105 / QSF2.8 CM2880 F106",
+    "region": "heavy_duty",
+    "engine": "QSF2.8 CM2880A F105 / QSF2.8 CM2880 F106",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSC8.3 CM2250 C000/QSL9 CM2250 L000",
+    "region": "heavy_duty",
+    "engine": "QSC8.3 CM2250 C000/QSL9 CM2250 L000",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISB6.7 G CM2180",
+    "region": "heavy_duty",
+    "engine": "ISB6.7 G CM2180",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSB6.7 CM2880",
+    "region": "heavy_duty",
+    "engine": "QSB6.7 CM2880",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISF3.8 CM2350 F109",
+    "region": "heavy_duty",
+    "engine": "ISF3.8 CM2350 F109",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "Engine Fuel Supply Pump",
+    "region": "heavy_duty",
+    "engine": "Engine Fuel Supply Pump",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSL9 T4F CM2350",
+    "region": "heavy_duty",
+    "engine": "QSL9 T4F CM2350",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSB7 T4F CM2350",
+    "region": "heavy_duty",
+    "engine": "QSB7 T4F CM2350",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISL 8.9 CM2350 L111",
+    "region": "heavy_duty",
+    "engine": "ISL 8.9 CM2350 L111",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "X15 CM2350 X114B/X116B",
+    "region": "heavy_duty",
+    "engine": "X15 CM2350 X114B/X116B",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "B6.7 CM2350 B121B/B141B",
+    "region": "heavy_duty",
+    "engine": "B6.7 CM2350 B121B/B141B",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISF2.8 CM2220 F117",
+    "region": "heavy_duty",
+    "engine": "ISF2.8 CM2220 F117",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSK 78 Industrial Tier 4 MCRS Parent",
+    "region": "heavy_duty",
+    "engine": "QSK 78 Industrial Tier 4 MCRS Parent",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSK 78 Industrial Tier 4 MCRS Child",
+    "region": "heavy_duty",
+    "engine": "QSK 78 Industrial Tier 4 MCRS Child",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSK60 G CM2358 K124",
+    "region": "heavy_duty",
+    "engine": "QSK60 G CM2358 K124",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISL9.5 CM2880 NS5",
+    "region": "heavy_duty",
+    "engine": "ISL9.5 CM2880 NS5",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "B5.9G",
+    "region": "heavy_duty",
+    "engine": "B5.9G",
+    "ecu_ids": [
+      "insite_module_6"
+    ],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "L10G",
+    "region": "heavy_duty",
+    "engine": "L10G",
+    "ecu_ids": [
+      "insite_module_20"
+    ],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "Celect Plus",
+    "region": "heavy_duty",
+    "engine": "Celect Plus",
+    "ecu_ids": [
+      "insite_module_12"
+    ],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "C8.3G",
+    "region": "heavy_duty",
+    "engine": "C8.3G",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "Centinel",
+    "region": "heavy_duty",
+    "engine": "Centinel",
+    "ecu_ids": [
+      "insite_module_61"
+    ],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "Celect Plus Industrial",
+    "region": "heavy_duty",
+    "engine": "Celect Plus Industrial",
+    "ecu_ids": [
+      "insite_module_15"
+    ],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "Turbo Actuator Controller",
+    "region": "heavy_duty",
+    "engine": "Turbo Actuator Controller",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSM11",
+    "region": "heavy_duty",
+    "engine": "QSM11",
+    "ecu_ids": [
+      "insite_module_75",
+      "insite_module_76"
+    ],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISM",
+    "region": "heavy_duty",
+    "engine": "ISM",
+    "ecu_ids": [
+      "insite_module_59",
+      "insite_module_95"
+    ],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "Aftertreatment Diesel Exhaust Fluid Controller",
+    "region": "heavy_duty",
+    "engine": "Aftertreatment Diesel Exhaust Fluid Controller",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSB4.5/5.9/6.7 - CM850/CM2850",
+    "region": "heavy_duty",
+    "engine": "QSB4.5/5.9/6.7 - CM850/CM2850",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISB-CM850",
+    "region": "heavy_duty",
+    "engine": "ISB-CM850",
+    "ecu_ids": [
+      "insite_module_104"
+    ],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISBe (4 and 6 Cylinder)",
+    "region": "heavy_duty",
+    "engine": "ISBe (4 and 6 Cylinder)",
+    "ecu_ids": [
+      "insite_module_100"
+    ],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "Celect",
+    "region": "heavy_duty",
+    "engine": "Celect",
+    "ecu_ids": [
+      "insite_module_1",
+      "insite_module_2",
+      "insite_module_3",
+      "insite_module_4"
+    ],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "Signature/ISX - CM870",
+    "region": "heavy_duty",
+    "engine": "Signature/ISX - CM870",
+    "ecu_ids": [
+      "insite_module_93",
+      "insite_module_94"
+    ],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSK 19/23/45/60/78",
+    "region": "heavy_duty",
+    "engine": "QSK 19/23/45/60/78",
+    "ecu_ids": [
+      "insite_module_14",
+      "insite_module_41",
+      "insite_module_42",
+      "insite_module_44"
+    ],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "CENTRY",
+    "region": "heavy_duty",
+    "engine": "CENTRY",
+    "ecu_ids": [
+      "insite_module_5"
+    ],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "C Gas/B Gas Plus",
+    "region": "heavy_duty",
+    "engine": "C Gas/B Gas Plus",
+    "ecu_ids": [
+      "insite_module_21"
+    ],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSC8.3 - CM850/CM2850",
+    "region": "heavy_duty",
+    "engine": "QSC8.3 - CM850/CM2850",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSL9 - CM850/CM2850",
+    "region": "heavy_duty",
+    "engine": "QSL9 - CM850/CM2850",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISC/Transit Bus ISL8.3 - CM850",
+    "region": "heavy_duty",
+    "engine": "ISC/Transit Bus ISL8.3 - CM850",
+    "ecu_ids": [
+      "insite_module_114"
+    ],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISL8.9 - CM850",
+    "region": "heavy_duty",
+    "engine": "ISL8.9 - CM850",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "480C-E",
+    "region": "heavy_duty",
+    "engine": "480C-E",
+    "ecu_ids": [
+      "insite_module_33"
+    ],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "PIM",
+    "region": "heavy_duty",
+    "engine": "PIM",
+    "ecu_ids": [
+      "insite_module_69"
+    ],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "Gas Compression GTA, KTA",
+    "region": "heavy_duty",
+    "engine": "Gas Compression GTA, KTA",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSK 19G/38G/60G, QSV81/91 - CM700/CM2358",
+    "region": "heavy_duty",
+    "engine": "QSK 19G/38G/60G, QSV81/91 - CM700/CM2358",
+    "ecu_ids": [
+      "insite_module_62",
+      "insite_module_65"
+    ],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QST30",
+    "region": "heavy_duty",
+    "engine": "QST30",
+    "ecu_ids": [
+      "insite_module_130",
+      "insite_module_131"
+    ],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSK 78 Industrial Tier 4 MCRS Child 2",
+    "region": "heavy_duty",
+    "engine": "QSK 78 Industrial Tier 4 MCRS Child 2",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSK 78 Industrial Tier 4 MCRS Child 3",
+    "region": "heavy_duty",
+    "engine": "QSK 78 Industrial Tier 4 MCRS Child 3",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISF2.8 CM2220",
+    "region": "heavy_duty",
+    "engine": "ISF2.8 CM2220",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISB4.5 CM2350",
+    "region": "heavy_duty",
+    "engine": "ISB4.5 CM2350",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISB6.7 CM2350",
+    "region": "heavy_duty",
+    "engine": "ISB6.7 CM2350",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "6D125/6D140/6D170 - CM850/CM2850",
+    "region": "heavy_duty",
+    "engine": "6D125/6D140/6D170 - CM850/CM2850",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "4D95 3.3 CM2250",
+    "region": "heavy_duty",
+    "engine": "4D95 3.3 CM2250",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "6D125/6D140/6D170 11/15/23 CM2250",
+    "region": "heavy_duty",
+    "engine": "6D125/6D140/6D170 11/15/23 CM2250",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "6D170 23 CM2250",
+    "region": "heavy_duty",
+    "engine": "6D170 23 CM2250",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "4D95 3.3L CM2350",
+    "region": "heavy_duty",
+    "engine": "4D95 3.3L CM2350",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "6D125/6D140/6D170 11/15/23 CM2350",
+    "region": "heavy_duty",
+    "engine": "6D125/6D140/6D170 11/15/23 CM2350",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "6D170 CM2350",
+    "region": "heavy_duty",
+    "engine": "6D170 CM2350",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "12V140 - CM850/CM2850",
+    "region": "heavy_duty",
+    "engine": "12V140 - CM850/CM2850",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "4D95 CM2150C/CM2150D",
+    "region": "heavy_duty",
+    "engine": "4D95 CM2150C/CM2150D",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "12V140 30 CM2250",
+    "region": "heavy_duty",
+    "engine": "12V140 30 CM2250",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "12V140 CM2350",
+    "region": "heavy_duty",
+    "engine": "12V140 CM2350",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "L9 CM2350 L116B/L123B",
+    "region": "heavy_duty",
+    "engine": "L9 CM2350 L116B/L123B",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "L9 CM2350 L119B",
+    "region": "heavy_duty",
+    "engine": "L9 CM2350 L119B",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISF3.8 CM2350",
+    "region": "heavy_duty",
+    "engine": "ISF3.8 CM2350",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSG12 CM2880 G112",
+    "region": "heavy_duty",
+    "engine": "QSG12 CM2880 G112",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "Aftertreatment Diesel Exhaust Fluid Dosing Unit",
+    "region": "heavy_duty",
+    "engine": "Aftertreatment Diesel Exhaust Fluid Dosing Unit",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "Woodward Fuel Control Valve",
+    "region": "heavy_duty",
+    "engine": "Woodward Fuel Control Valve",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISB5.9 CM2880",
+    "region": "heavy_duty",
+    "engine": "ISB5.9 CM2880",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSK78 G CM2358 Primary",
+    "region": "heavy_duty",
+    "engine": "QSK78 G CM2358 Primary",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSK78 G CM2358 Secondary",
+    "region": "heavy_duty",
+    "engine": "QSK78 G CM2358 Secondary",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSB6.7 CM2350 B136",
+    "region": "heavy_duty",
+    "engine": "QSB6.7 CM2350 B136",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSL9 CM2350 L120",
+    "region": "heavy_duty",
+    "engine": "QSL9 CM2350 L120",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSC8.3 CM2880",
+    "region": "heavy_duty",
+    "engine": "QSC8.3 CM2880",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISZ13 CM2150",
+    "region": "heavy_duty",
+    "engine": "ISZ13 CM2150",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSB5.9 CM2880",
+    "region": "heavy_duty",
+    "engine": "QSB5.9 CM2880",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISD4.5/6.7 CM2880",
+    "region": "heavy_duty",
+    "engine": "ISD4.5/6.7 CM2880",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "X12 CM2350 X119B",
+    "region": "heavy_duty",
+    "engine": "X12 CM2350 X119B",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "Agility Fuel Delivery System",
+    "region": "heavy_duty",
+    "engine": "Agility Fuel Delivery System",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "Ignition Control Module",
+    "region": "heavy_duty",
+    "engine": "Ignition Control Module",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISL G - CM2180/CM2380",
+    "region": "heavy_duty",
+    "engine": "ISL G - CM2180/CM2380",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISB5.9 G/ISC8.3 G CM2180/CM2380",
+    "region": "heavy_duty",
+    "engine": "ISB5.9 G/ISC8.3 G CM2180/CM2380",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISX12 G CM2180/CM2380 EJ",
+    "region": "heavy_duty",
+    "engine": "ISX12 G CM2180/CM2380 EJ",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISB6.7 G CM2180/CM2380 B118",
+    "region": "heavy_duty",
+    "engine": "ISB6.7 G CM2180/CM2380 B118",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISB6.7G CM2380",
+    "region": "heavy_duty",
+    "engine": "ISB6.7G CM2380",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISL8.9G CM2380",
+    "region": "heavy_duty",
+    "engine": "ISL8.9G CM2380",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISX11.9G CM2380",
+    "region": "heavy_duty",
+    "engine": "ISX11.9G CM2380",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSF3.8 CM2350",
+    "region": "heavy_duty",
+    "engine": "QSF3.8 CM2350",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSK95 HedgeHog Marine T2 Primary",
+    "region": "heavy_duty",
+    "engine": "QSK95 HedgeHog Marine T2 Primary",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSK95 HedgeHog Marine T2 Secondary",
+    "region": "heavy_duty",
+    "engine": "QSK95 HedgeHog Marine T2 Secondary",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "F3.8 CM2350 F120B",
+    "region": "heavy_duty",
+    "engine": "F3.8 CM2350 F120B",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "Electric Fuel Lift Pump",
+    "region": "heavy_duty",
+    "engine": "Electric Fuel Lift Pump",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "X15 CM2350",
+    "region": "heavy_duty",
+    "engine": "X15 CM2350",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "R2.8 CM2220 R101B",
+    "region": "heavy_duty",
+    "engine": "R2.8 CM2220 R101B",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "F3.8 CM2220",
+    "region": "heavy_duty",
+    "engine": "F3.8 CM2220",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISF 2.8 Global VI",
+    "region": "heavy_duty",
+    "engine": "ISF 2.8 Global VI",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISF 3.8L",
+    "region": "heavy_duty",
+    "engine": "ISF 3.8L",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISF 3.8L NS VI",
+    "region": "heavy_duty",
+    "engine": "ISF 3.8L NS VI",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "Elladan ISB 4.5L",
+    "region": "heavy_duty",
+    "engine": "Elladan ISB 4.5L",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISF 4.5L NS VI",
+    "region": "heavy_duty",
+    "engine": "ISF 4.5L NS VI",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISB 4L NS VI",
+    "region": "heavy_duty",
+    "engine": "ISB 4L NS VI",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSK38 CM2350 - Primary",
+    "region": "heavy_duty",
+    "engine": "QSK38 CM2350 - Primary",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSK38 CM2350 - Secondary",
+    "region": "heavy_duty",
+    "engine": "QSK38 CM2350 - Secondary",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISL 8.9L CM2450",
+    "region": "heavy_duty",
+    "engine": "ISL 8.9L CM2450",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISD6.7 CM2670 I",
+    "region": "heavy_duty",
+    "engine": "ISD6.7 CM2670 I",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISD6.7 CM2670 E",
+    "region": "heavy_duty",
+    "engine": "ISD6.7 CM2670 E",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISD6.7 CM2670 C",
+    "region": "heavy_duty",
+    "engine": "ISD6.7 CM2670 C",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISL8.9 CM2670 I",
+    "region": "heavy_duty",
+    "engine": "ISL8.9 CM2670 I",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISL8.9 CM2670 C",
+    "region": "heavy_duty",
+    "engine": "ISL8.9 CM2670 C",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISL8.9 CM2670 E",
+    "region": "heavy_duty",
+    "engine": "ISL8.9 CM2670 E",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISB6.2 CM2670 C",
+    "region": "heavy_duty",
+    "engine": "ISB6.2 CM2670 C",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISB6.2 CM2670 E",
+    "region": "heavy_duty",
+    "engine": "ISB6.2 CM2670 E",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "X12 CM2670 X121B",
+    "region": "heavy_duty",
+    "engine": "X12 CM2670 X121B",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "X13 CM2670 X122B",
+    "region": "heavy_duty",
+    "engine": "X13 CM2670 X122B",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISZ13.5 CM2670",
+    "region": "heavy_duty",
+    "engine": "ISZ13.5 CM2670",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISB 5.6L BSVI",
+    "region": "heavy_duty",
+    "engine": "ISB 5.6L BSVI",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "X15 CM2450A",
+    "region": "heavy_duty",
+    "engine": "X15 CM2450A",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSX15 Marine CM2350",
+    "region": "heavy_duty",
+    "engine": "QSX15 Marine CM2350",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISD 5L EU VI",
+    "region": "heavy_duty",
+    "engine": "ISD 5L EU VI",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISL9 CM2350A",
+    "region": "heavy_duty",
+    "engine": "ISL9 CM2350A",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "X10 CM2670 X126B",
+    "region": "heavy_duty",
+    "engine": "X10 CM2670 X126B",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "Z13 NSV 2150E IAT",
+    "region": "heavy_duty",
+    "engine": "Z13 NSV 2150E IAT",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "BEV CM2450 EV101B",
+    "region": "heavy_duty",
+    "engine": "BEV CM2450 EV101B",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISL9.5 NS5 2880E IAT",
+    "region": "heavy_duty",
+    "engine": "ISL9.5 NS5 2880E IAT",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISZ13 NSV 2880E IAT",
+    "region": "heavy_duty",
+    "engine": "ISZ13 NSV 2880E IAT",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "Centry CM2940",
+    "region": "heavy_duty",
+    "engine": "Centry CM2940",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "F4.0",
+    "region": "heavy_duty",
+    "engine": "F4.0",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "D4.0",
+    "region": "heavy_duty",
+    "engine": "D4.0",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISM11 CM876 M103",
+    "region": "heavy_duty",
+    "engine": "ISM11 CM876 M103",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSX15 CM2350ALF Power Gen",
+    "region": "heavy_duty",
+    "engine": "QSX15 CM2350ALF Power Gen",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSX15 CM2350ALF",
+    "region": "heavy_duty",
+    "engine": "QSX15 CM2350ALF",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "Turbocharger Compressor Bypass Control Valve",
+    "region": "heavy_duty",
+    "engine": "Turbocharger Compressor Bypass Control Valve",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "Fuel Control Valve",
+    "region": "heavy_duty",
+    "engine": "Fuel Control Valve",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "Throttle Actuator",
+    "region": "heavy_duty",
+    "engine": "Throttle Actuator",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "Stage V Komatsu 3D95",
+    "region": "heavy_duty",
+    "engine": "Stage V Komatsu 3D95",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "Stage V Komatsu HD K28",
+    "region": "heavy_duty",
+    "engine": "Stage V Komatsu HD K28",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "Stage V Komatsu HD K29",
+    "region": "heavy_duty",
+    "engine": "Stage V Komatsu HD K29",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "Stage V Komatsu MR",
+    "region": "heavy_duty",
+    "engine": "Stage V Komatsu MR",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "X14N CM2451",
+    "region": "heavy_duty",
+    "engine": "X14N CM2451",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISX15 CM2350 X129",
+    "region": "heavy_duty",
+    "engine": "ISX15 CM2350 X129",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISB6.7 CM2670 BS VI",
+    "region": "heavy_duty",
+    "engine": "ISB6.7 CM2670 BS VI",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "D6.7 CM2670 D102B",
+    "region": "heavy_duty",
+    "engine": "D6.7 CM2670 D102B",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "Z14 CM2670 Z103B",
+    "region": "heavy_duty",
+    "engine": "Z14 CM2670 Z103B",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISB 5.6L BS VI",
+    "region": "heavy_duty",
+    "engine": "ISB 5.6L BS VI",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "X11 CM2670 X126B",
+    "region": "heavy_duty",
+    "engine": "X11 CM2670 X126B",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "CM876 99N14+",
+    "region": "heavy_duty",
+    "engine": "CM876 99N14+",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "B4.5 CM2620 NS VI",
+    "region": "heavy_duty",
+    "engine": "B4.5 CM2620 NS VI",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "B6.7 CM2450 B155B",
+    "region": "heavy_duty",
+    "engine": "B6.7 CM2450 B155B",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSF4.5 CM2620 CS IV",
+    "region": "heavy_duty",
+    "engine": "QSF4.5 CM2620 CS IV",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSX12 CM2670 CS IV",
+    "region": "heavy_duty",
+    "engine": "QSX12 CM2670 CS IV",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSL8.9 CM2670 CS IV",
+    "region": "heavy_duty",
+    "engine": "QSL8.9 CM2670 CS IV",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSB6.7 CM2670 CS IV",
+    "region": "heavy_duty",
+    "engine": "QSB6.7 CM2670 CS IV",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "B5.9 CM2670 CS IV",
+    "region": "heavy_duty",
+    "engine": "B5.9 CM2670 CS IV",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "B4.5 CM2150 B1001B",
+    "region": "heavy_duty",
+    "engine": "B4.5 CM2150 B1001B",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "F2.8 CM2620 BZL P8",
+    "region": "heavy_duty",
+    "engine": "F2.8 CM2620 BZL P8",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "F3.8 CM2620 BZL P8",
+    "region": "heavy_duty",
+    "engine": "F3.8 CM2620 BZL P8",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "F4.5 CM2620 BZL P8",
+    "region": "heavy_duty",
+    "engine": "F4.5 CM2620 BZL P8",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSF4.5 CM2350 MR",
+    "region": "heavy_duty",
+    "engine": "QSF4.5 CM2350 MR",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSN14 CM876 CS IV",
+    "region": "heavy_duty",
+    "engine": "QSN14 CM876 CS IV",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSN14 CM2670 CS IV",
+    "region": "heavy_duty",
+    "engine": "QSN14 CM2670 CS IV",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "EACS CM1881",
+    "region": "heavy_duty",
+    "engine": "EACS CM1881",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "X12 CM2450 X137B",
+    "region": "heavy_duty",
+    "engine": "X12 CM2450 X137B",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "F4.5 CM2620 F145B",
+    "region": "heavy_duty",
+    "engine": "F4.5 CM2620 F145B",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "AFT 2.8/3.8 CM1881 BSVI",
+    "region": "heavy_duty",
+    "engine": "AFT 2.8/3.8 CM1881 BSVI",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "AFT 5.3/5.7 CM1881 BSVI",
+    "region": "heavy_duty",
+    "engine": "AFT 5.3/5.7 CM1881 BSVI",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSK19 CM2350 K144",
+    "region": "heavy_duty",
+    "engine": "QSK19 CM2350 K144",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSK38 CM2350 K145G",
+    "region": "heavy_duty",
+    "engine": "QSK38 CM2350 K145G",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSK50 CM2350 K146G",
+    "region": "heavy_duty",
+    "engine": "QSK50 CM2350 K146G",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSK60 CM2350 Parent",
+    "region": "heavy_duty",
+    "engine": "QSK60 CM2350 Parent",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSK60 CM2350 Child",
+    "region": "heavy_duty",
+    "engine": "QSK60 CM2350 Child",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "X12 CM2670 X136B",
+    "region": "heavy_duty",
+    "engine": "X12 CM2670 X136B",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSK 50 Industrial DualFuel Diesel CM2350",
+    "region": "heavy_duty",
+    "engine": "QSK 50 Industrial DualFuel Diesel CM2350",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "B4.5 CM2350 B160M/B161M",
+    "region": "heavy_duty",
+    "engine": "B4.5 CM2350 B160M/B161M",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "F3.8 CM2620 F147B",
+    "region": "heavy_duty",
+    "engine": "F3.8 CM2620 F147B",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "3D95 2.4L",
+    "region": "heavy_duty",
+    "engine": "3D95 2.4L",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "4D95 3.3L/6D125 11L/6D140 15L",
+    "region": "heavy_duty",
+    "engine": "4D95 3.3L/6D125 11L/6D140 15L",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSB6.7/QSL8.9 CM2350 CSIV",
+    "region": "heavy_duty",
+    "engine": "QSB6.7/QSL8.9 CM2350 CSIV",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISB5.6 CM2670 B152B",
+    "region": "heavy_duty",
+    "engine": "ISB5.6 CM2670 B152B",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "X15 CM2350 X139C",
+    "region": "heavy_duty",
+    "engine": "X15 CM2350 X139C",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "X12 CM2670 X121B/X136B",
+    "region": "heavy_duty",
+    "engine": "X12 CM2670 X121B/X136B",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "B6.2 CM2670 B156B",
+    "region": "heavy_duty",
+    "engine": "B6.2 CM2670 B156B",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "L9 CM2670 L128B",
+    "region": "heavy_duty",
+    "engine": "L9 CM2670 L128B",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSB7-G CM2670 CPCB IV+",
+    "region": "heavy_duty",
+    "engine": "QSB7-G CM2670 CPCB IV+",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSB6.7 CM2670 BSIV",
+    "region": "heavy_duty",
+    "engine": "QSB6.7 CM2670 BSIV",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "X15 CM2670 NSVI-C",
+    "region": "heavy_duty",
+    "engine": "X15 CM2670 NSVI-C",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "X15 CM2670 NSVI-D",
+    "region": "heavy_duty",
+    "engine": "X15 CM2670 NSVI-D",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "F4.0 CM2620 NSVI",
+    "region": "heavy_duty",
+    "engine": "F4.0 CM2620 NSVI",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSB6.7 CM2450 KT4",
+    "region": "heavy_duty",
+    "engine": "QSB6.7 CM2450 KT4",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSL8.9 CM2450 KT4",
+    "region": "heavy_duty",
+    "engine": "QSL8.9 CM2450 KT4",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "B6.7 CM2670 EUVI",
+    "region": "heavy_duty",
+    "engine": "B6.7 CM2670 EUVI",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSZ14 CM2670 CSIV",
+    "region": "heavy_duty",
+    "engine": "QSZ14 CM2670 CSIV",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "B3.9 CM2620 B171C",
+    "region": "heavy_duty",
+    "engine": "B3.9 CM2620 B171C",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSK19 CM2450 CPCB IV+",
+    "region": "heavy_duty",
+    "engine": "QSK19 CM2450 CPCB IV+",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "B6.7 CM2670 B153B",
+    "region": "heavy_duty",
+    "engine": "B6.7 CM2670 B153B",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "B6.7 CM2670 B167B/B168B/B169B",
+    "region": "heavy_duty",
+    "engine": "B6.7 CM2670 B167B/B168B/B169B",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "X12 CM2670 X135C6",
+    "region": "heavy_duty",
+    "engine": "X12 CM2670 X135C6",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISF4.5 CM2620 BSVI",
+    "region": "heavy_duty",
+    "engine": "ISF4.5 CM2620 BSVI",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "Z13 CM2880 Z104G",
+    "region": "heavy_duty",
+    "engine": "Z13 CM2880 Z104G",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "B6.7 CM2450 B181B",
+    "region": "heavy_duty",
+    "engine": "B6.7 CM2450 B181B",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "B6.7 CM2670 B182B",
+    "region": "heavy_duty",
+    "engine": "B6.7 CM2670 B182B",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSF3.8/F3.8 CM2350 F107/F118/F119/F125/F133C/F142C",
+    "region": "heavy_duty",
+    "engine": "QSF3.8/F3.8 CM2350 F107/F118/F119/F125/F133C/F142C",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "F3.8 CM2350 F128C/F143C",
+    "region": "heavy_duty",
+    "engine": "F3.8 CM2350 F128C/F143C",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "CM2491 Converter",
+    "region": "heavy_duty",
+    "engine": "CM2491 Converter",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "B6.7N CM2380 NSVI",
+    "region": "heavy_duty",
+    "engine": "B6.7N CM2380 NSVI",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "X15 CM2450 X142B",
+    "region": "heavy_duty",
+    "engine": "X15 CM2450 X142B",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "B4.5 CM2620 B180B",
+    "region": "heavy_duty",
+    "engine": "B4.5 CM2620 B180B",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "B6.7 CM2670 B176B",
+    "region": "heavy_duty",
+    "engine": "B6.7 CM2670 B176B",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISZ13 CM2150 Z106B",
+    "region": "heavy_duty",
+    "engine": "ISZ13 CM2150 Z106B",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "M15 CM2670 M106B",
+    "region": "heavy_duty",
+    "engine": "M15 CM2670 M106B",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSK95 CM2350 K143C",
+    "region": "heavy_duty",
+    "engine": "QSK95 CM2350 K143C",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "X15 CM2670 X145B",
+    "region": "heavy_duty",
+    "engine": "X15 CM2670 X145B",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ISF2.5 CM2620 NSVI",
+    "region": "heavy_duty",
+    "engine": "ISF2.5 CM2620 NSVI",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "DS Test Product",
+    "region": "heavy_duty",
+    "engine": "DS Test Product",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "B6.7 CM2450 B184C",
+    "region": "heavy_duty",
+    "engine": "B6.7 CM2450 B184C",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "GZ04 CM2450 T4",
+    "region": "heavy_duty",
+    "engine": "GZ04 CM2450 T4",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "GZ04 CM2450 T2",
+    "region": "heavy_duty",
+    "engine": "GZ04 CM2450 T2",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "B6.7 CM2670 B163B",
+    "region": "heavy_duty",
+    "engine": "B6.7 CM2670 B163B",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "B6.7 CM2670 B162B",
+    "region": "heavy_duty",
+    "engine": "B6.7 CM2670 B162B",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "L9 CM2670 L132B",
+    "region": "heavy_duty",
+    "engine": "L9 CM2670 L132B",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "L9 CM2670 L131B",
+    "region": "heavy_duty",
+    "engine": "L9 CM2670 L131B",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "F3.8 CM2620 F144B",
+    "region": "heavy_duty",
+    "engine": "F3.8 CM2620 F144B",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "F4.5 CM2620 F146B",
+    "region": "heavy_duty",
+    "engine": "F4.5 CM2620 F146B",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "B4.5 CM2670 B178G",
+    "region": "heavy_duty",
+    "engine": "B4.5 CM2670 B178G",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "R2.8 CM2220 R102C",
+    "region": "heavy_duty",
+    "engine": "R2.8 CM2220 R102C",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSB4.5 CM2350 B189C",
+    "region": "heavy_duty",
+    "engine": "QSB4.5 CM2350 B189C",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "B6.7 CM2670 BZL P8",
+    "region": "heavy_duty",
+    "engine": "B6.7 CM2670 BZL P8",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "L9 CM2670 BZL P8",
+    "region": "heavy_duty",
+    "engine": "L9 CM2670 BZL P8",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "B6.7 CM2620 B162B",
+    "region": "heavy_duty",
+    "engine": "B6.7 CM2620 B162B",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "B6.7 CM2670 B188B",
+    "region": "heavy_duty",
+    "engine": "B6.7 CM2670 B188B",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "X15 CM2450 X146B",
+    "region": "heavy_duty",
+    "engine": "X15 CM2450 X146B",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "B5.6 CM2670 B187B",
+    "region": "heavy_duty",
+    "engine": "B5.6 CM2670 B187B",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "B4.5 CM2220 B186B",
+    "region": "heavy_duty",
+    "engine": "B4.5 CM2220 B186B",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "M15 CM2670 CSIV",
+    "region": "heavy_duty",
+    "engine": "M15 CM2670 CSIV",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSL9 CM2670 L145G",
+    "region": "heavy_duty",
+    "engine": "QSL9 CM2670 L145G",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "B6.7 CM2670 B175G",
+    "region": "heavy_duty",
+    "engine": "B6.7 CM2670 B175G",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "QSM15 CM2670 M110G",
+    "region": "heavy_duty",
+    "engine": "QSM15 CM2670 M110G",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "B6.7 CM2670 BSVI",
+    "region": "heavy_duty",
+    "engine": "B6.7 CM2670 BSVI",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "B3.9/B5.9/B6.7/L8.9 CM2880 PG",
+    "region": "heavy_duty",
+    "engine": "B3.9/B5.9/B6.7/L8.9 CM2880 PG",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "BBK - Unknown Part Number",
+    "region": "heavy_duty",
+    "engine": "BBK - Unknown Part Number",
+    "ecu_ids": [],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ENC - Unknown Part Number",
+    "region": "heavy_duty",
+    "engine": "ENC - Unknown Part Number",
+    "ecu_ids": [
+      "insite_module_18",
+      "insite_module_50",
+      "insite_module_51",
+      "insite_module_19",
+      "insite_module_47",
+      "insite_module_52"
+    ],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "ENI - Unknown Part Number",
+    "region": "heavy_duty",
+    "engine": "ENI - Unknown Part Number",
+    "ecu_ids": [
+      "insite_module_80",
+      "insite_module_81"
+    ],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
+  },
+  {
+    "year": null,
+    "make": "Cummins",
+    "model": "IS2 - Unknown Part Number",
+    "region": "heavy_duty",
+    "engine": "IS2 - Unknown Part Number",
+    "ecu_ids": [
+      "insite_module_98",
+      "insite_module_99"
+    ],
+    "source": "Cummins INSITE 8.8 CalSelectConfig.dat engine programme; component-level engine entry, not an OEM vehicle application"
   }
 ]

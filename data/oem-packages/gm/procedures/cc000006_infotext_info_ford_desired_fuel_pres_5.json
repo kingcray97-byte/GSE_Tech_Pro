@@ -1,0 +1,9 @@
+{
+  "id": "cc000006_infotext_info_ford_desired_fuel_pres_5",
+  "name": "Ford Desired Fuel Pres",
+  "description": null,
+  "steps": [],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_Ford_Desired_Fuel_Pres.html"
+}

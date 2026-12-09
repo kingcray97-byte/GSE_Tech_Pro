@@ -1,0 +1,11 @@
+{
+  "id": "cc000006_infotext_info_gm_loop_status_2",
+  "name": "GM Loop Status",
+  "description": "This special test displays the open or closed loop status of the Oxygen Sensor system. Closed Loop indicates the control module is controlling the fuel delivery according to the heated oxygen sensor voltages. Open Loop indicates that the control module is not adjusting based on heated oxygen sensor inputs. In open loop the control module bases fuel delivery on the throttle position, engine coolant temperature, and the mass air flow sensor inputs.",
+  "steps": [
+    "This special test displays the open or closed loop status of the Oxygen Sensor system. Closed Loop indicates the control module is controlling the fuel delivery according to the heated oxygen sensor voltages. Open Loop indicates that the control module is not adjusting based on heated oxygen sensor inputs. In open loop the control module bases fuel delivery on the throttle position, engine coolant temperature, and the mass air flow sensor inputs."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_GM_Loop_Status.html"
+}

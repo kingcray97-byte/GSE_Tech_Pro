@@ -1,0 +1,11 @@
+{
+  "id": "cc000006_infotext_info_ford_tcc_solenoid_can_1",
+  "name": "Ford TCC Solenoid CAN",
+  "description": "The Torque Converter Clutch solenoid is a directly proportional Variable Force Solenoid. The pressure output device is proportional to the applied direct current supplied through an electronically controlled driver which varies current between 0 and 1 amp from the module. The three possible states of this solenoid are locked, unlocked, and trans control.",
+  "steps": [
+    "The Torque Converter Clutch solenoid is a directly proportional Variable Force Solenoid. The pressure output device is proportional to the applied direct current supplied through an electronically controlled driver which varies current between 0 and 1 amp from the module. The three possible states of this solenoid are locked, unlocked, and trans control."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_Ford_TCC_Solenoid_CAN.html"
+}

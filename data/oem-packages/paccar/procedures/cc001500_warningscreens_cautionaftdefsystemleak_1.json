@@ -1,0 +1,15 @@
+{
+  "id": "cc001500_warningscreens_cautionaftdefsystemleak_1",
+  "name": "AftDefSystemLeak",
+  "description": "Before Running the Test: Make sure that the Aftertreatment Diesel Exhaust Fluid system is intact, and all mechanical joints have been reassembled. Place the Ignition Switch in the On position with the engine NOT running. Make sure that there are no active Aftertreatment (AFT) fault codes.",
+  "steps": [
+    "Make sure that the Aftertreatment Diesel Exhaust Fluid system is intact, and all mechanical joints have been reassembled.",
+    "Place the Ignition Switch in the On position with the engine NOT running.",
+    "Make sure that there are no active Aftertreatment (AFT) fault codes.",
+    "Make sure that Diesel Exhaust Fluid tank has sufficient fluid to complete the test.",
+    "Make sure that Diesel Exhaust Fluid tank is at operating temperature. It should be above 32 °F (0 °C) and below 125.6 °F (52 °C)."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001500\\WarningScreens\\CautionAftDefSystemLeak.html"
+}

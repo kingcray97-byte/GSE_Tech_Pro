@@ -1,0 +1,17 @@
+{
+  "id": "cc001450_infotext_infooilpressuretest",
+  "name": "OilPressureTest",
+  "description": "Oil Pressure Test service routine checks that the sequence of the fuel injection is inhibited, preventing the engine from starting. This allows the starter motor to rotate the engine so that the oil pressure can be observed during cranking. Reading with External Pressure Gauge: Action",
+  "steps": [
+    "Connect measurment tools.",
+    "Ignition in 'Start' position.",
+    "Have a partner crank the engine for 10 seconds.",
+    "Observe measurment tool reading during cranking.",
+    "Ignition in 'On' position.",
+    "Crank the engine for 10 seconds.",
+    "Observe the reading on the tool."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001450\\InfoText\\InfoOilPressureTest.html"
+}

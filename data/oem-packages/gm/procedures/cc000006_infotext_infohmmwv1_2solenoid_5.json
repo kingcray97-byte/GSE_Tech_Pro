@@ -1,0 +1,13 @@
+{
+  "id": "cc000006_infotext_infohmmwv1_2solenoid_5",
+  "name": "HMMWV1 2Solenoid",
+  "description": "The Transmission Control Module (TCM) commands the 1-2 Shift Solenoid valve On and Off. The scan tool 1-2 Solenoid parameter should match the commanded state. The scan tool PRNDL Switch (Transmission Range) parameter should correspond with the shift solenoid combination. Refer to the Shift Solenoid Valve State and Gear Ratio table below. When the ignition is On, and the engine is Off, there are no limits to this control. The solenoid remains On until commanded Off, and vice versa. When the test is exited, the solenoid state is determined by the TCM. Shift Solenoid Valve State and Gear Ratio Table",
+  "steps": [
+    "The Transmission Control Module (TCM) commands the 1-2 Shift Solenoid valve On and Off. The scan tool 1-2 Solenoid parameter should match the commanded state. The scan tool PRNDL Switch (Transmission Range) parameter should correspond with the shift solenoid combination. Refer to the Shift Solenoid Valve State and Gear Ratio table below.",
+    "When the ignition is On, and the engine is Off, there are no limits to this control. The solenoid remains On until commanded Off, and vice versa. When the test is exited, the solenoid state is determined by the TCM.",
+    "Shift Solenoid Valve State and Gear Ratio Table"
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\InfoHMMWV1_2Solenoid.html"
+}

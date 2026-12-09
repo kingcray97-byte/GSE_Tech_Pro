@@ -1,0 +1,14 @@
+{
+  "id": "cc000006_warningscreens_cautionshifttransmission_7",
+  "name": "ShiftTransmission",
+  "description": null,
+  "steps": [
+    "– Shifts in transmission may be harsh.",
+    "– If the Engine is running, press the brake pedal.",
+    "– Shift gear selector to D4.",
+    "– Shift gear selector slowly so the Control Module can recognize the shift request."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\WarningScreens\\CautionShiftTransmission.html"
+}

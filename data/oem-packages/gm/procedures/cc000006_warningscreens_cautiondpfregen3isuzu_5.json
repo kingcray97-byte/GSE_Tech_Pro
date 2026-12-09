@@ -1,0 +1,11 @@
+{
+  "id": "cc000006_warningscreens_cautiondpfregen3isuzu_5",
+  "name": "DPFRegen3Isuzu",
+  "description": "IMPORTANT: Only run the DPF Normal Regeneration procedure if the DPF Differential Pressure Sensor parameter reads lower than \n\t\t\t0.44 PSI (3.0 kPa).  If the differential pressure is above 0.44 PSI but under 0.9 PSI (6.2 kPa), the Slow Regeneration procedure should be used.",
+  "steps": [
+    "IMPORTANT: Only run the DPF Normal Regeneration procedure if the DPF Differential Pressure Sensor parameter reads lower than \n\t\t\t0.44 PSI (3.0 kPa).  If the differential pressure is above 0.44 PSI but under 0.9 PSI (6.2 kPa), the Slow Regeneration procedure should be used."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\WarningScreens\\CautionDPFRegen3Isuzu.html"
+}

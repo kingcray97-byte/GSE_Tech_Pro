@@ -1,0 +1,12 @@
+{
+  "id": "cc001450_warningscreens_cautioninjectorclicktest_1",
+  "name": "InjectorClickTest",
+  "description": "IMPORTANT: This test may cause injection of fuel into the cylinders when the engine is not running. Start the engine and run it for 2 minutes after every third consecutive execution.  This may cause serious damage to the \n\t\t\tengine if not fulfilled.",
+  "steps": [
+    "IMPORTANT: This test may cause injection of fuel into the cylinders when the engine is not running.",
+    "Start the engine and run it for 2 minutes after every third consecutive execution.  This may cause serious damage to the \n\t\t\tengine if not fulfilled."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001450\\WarningScreens\\CautionInjectorClickTest.html"
+}

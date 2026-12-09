@@ -1,0 +1,14 @@
+{
+  "id": "cc000006_warningscreens_cautiondefsuctionlineheate_6",
+  "name": "DEFSuctionLineHeaterTest",
+  "description": "This test will energize the DEF (Reductant) system suction line heater and run the diagnostics for this heater. This test should be used after a DEF (Reductant) system suction line repair for confirmation. If the repair was successful, any remaining faults for this heater will switch from active to stored status so that they can be cleared from the ECM.  The vehicle engine MUST NOT be running during this test.",
+  "steps": [
+    "This test will energize the DEF (Reductant) system suction line heater and run the diagnostics for this heater. This test should be used after a DEF (Reductant) system suction line repair for confirmation.",
+    "If the repair was successful, any remaining faults for this heater will switch from active to stored status so that they can be cleared from the ECM.  The vehicle engine MUST NOT be running during this test."
+  ],
+  "safety_warning_refs": [
+    "If the repair was successful, any remaining faults for this heater will switch from active to stored status so that they can be cleared from the ECM.  The vehicle engine MUST NOT be running during this test."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\WarningScreens\\CautionDEFSuctionLineHeaterTest.html"
+}

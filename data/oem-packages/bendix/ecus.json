@@ -3,110 +3,160 @@
     "id": "BENDIX_EC16",
     "name": "BENDIX_EC16",
     "description": null,
-    "request_id": null,
-    "response_id": null,
+    "request_id": 416943089,
+    "response_id": 417001739,
     "target_address": null,
-    "source_address": null,
-    "protocols": [],
-    "source": "ODX BENDIX_EC16 / BENDIX_EC16.odx-d: DIAG-LAYER-CONTAINER BENDIX_EC16; addressing TODO: needs spec from manual; ODX SDG protocol J1587 (recorded, not mapped)"
+    "source_address": 11,
+    "protocols": [
+      "j1708",
+      "j1939",
+      "uds"
+    ],
+    "source": "ODX BENDIX_EC16 / BENDIX_EC16.odx-d: DIAG-LAYER-CONTAINER BENDIX_EC16; addressing TODO: needs spec from manual; ODX SDG protocol J1587 (recorded, not mapped) || NEXIQ 26.1.1 extraction: BENDIX_EC16",
+    "is_extended": true
   },
   {
     "id": "BENDIX_EC30",
     "name": "BENDIX_EC30",
     "description": null,
-    "request_id": null,
-    "response_id": null,
+    "request_id": 416943089,
+    "response_id": 417001739,
     "target_address": null,
-    "source_address": null,
-    "protocols": [],
-    "source": "ODX BENDIX_EC30 / BENDIX_EC30.odx-d: DIAG-LAYER-CONTAINER BENDIX_EC30; addressing TODO: needs spec from manual; ODX SDG protocol J1587 (recorded, not mapped)"
+    "source_address": 11,
+    "protocols": [
+      "j1708",
+      "j1939",
+      "uds"
+    ],
+    "source": "ODX BENDIX_EC30 / BENDIX_EC30.odx-d: DIAG-LAYER-CONTAINER BENDIX_EC30; addressing TODO: needs spec from manual; ODX SDG protocol J1587 (recorded, not mapped) || NEXIQ 26.1.1 extraction: BENDIX_EC30",
+    "is_extended": true
   },
   {
     "id": "BENDIX_EC30T",
     "name": "BENDIX_EC30T",
     "description": null,
-    "request_id": null,
-    "response_id": null,
+    "request_id": 416943089,
+    "response_id": 417001739,
     "target_address": null,
-    "source_address": null,
-    "protocols": [],
-    "source": "ODX BENDIX_EC30T / BENDIX_EC30T.odx-d: DIAG-LAYER-CONTAINER BENDIX_EC30T; addressing TODO: needs spec from manual; ODX SDG protocol J1587 (recorded, not mapped)"
+    "source_address": 11,
+    "protocols": [
+      "j1708",
+      "j1939",
+      "uds"
+    ],
+    "source": "ODX BENDIX_EC30T / BENDIX_EC30T.odx-d: DIAG-LAYER-CONTAINER BENDIX_EC30T; addressing TODO: needs spec from manual; ODX SDG protocol J1587 (recorded, not mapped) || NEXIQ 26.1.1 extraction: BENDIX_EC30T",
+    "is_extended": true
   },
   {
     "id": "BENDIX_EC60",
     "name": "BENDIX_EC60",
     "description": null,
-    "request_id": null,
-    "response_id": null,
+    "request_id": 416943089,
+    "response_id": 417001739,
     "target_address": null,
-    "source_address": null,
-    "protocols": [],
-    "source": "ODX BENDIX_EC60 / BENDIX_EC60.odx-d: DIAG-LAYER-CONTAINER BENDIX_EC60; addressing TODO: needs spec from manual; ODX SDG protocol J1587 (recorded, not mapped)"
+    "source_address": 11,
+    "protocols": [
+      "j1708",
+      "j1939",
+      "uds"
+    ],
+    "source": "ODX BENDIX_EC60 / BENDIX_EC60.odx-d: DIAG-LAYER-CONTAINER BENDIX_EC60; addressing TODO: needs spec from manual; ODX SDG protocol J1587 (recorded, not mapped) || NEXIQ 26.1.1 extraction: BENDIX_EC60",
+    "is_extended": true
   },
   {
     "id": "BENDIX_EC60T",
     "name": "BENDIX_EC60T",
     "description": null,
-    "request_id": null,
-    "response_id": null,
+    "request_id": 416943089,
+    "response_id": 417001739,
     "target_address": null,
-    "source_address": null,
-    "protocols": [],
-    "source": "ODX BENDIX_EC60T / BENDIX_EC60T.odx-d: DIAG-LAYER-CONTAINER BENDIX_EC60T; addressing TODO: needs spec from manual; ODX SDG protocol J1587 (recorded, not mapped)"
+    "source_address": 11,
+    "protocols": [
+      "j1708",
+      "j1939",
+      "uds"
+    ],
+    "source": "ODX BENDIX_EC60T / BENDIX_EC60T.odx-d: DIAG-LAYER-CONTAINER BENDIX_EC60T; addressing TODO: needs spec from manual; ODX SDG protocol J1587 (recorded, not mapped) || NEXIQ 26.1.1 extraction: BENDIX_EC60T",
+    "is_extended": true
   },
   {
     "id": "BENDIX_EC80",
     "name": "BENDIX_EC80",
     "description": null,
-    "request_id": null,
-    "response_id": null,
+    "request_id": 416943089,
+    "response_id": 417001739,
     "target_address": null,
-    "source_address": null,
-    "protocols": [],
-    "source": "ODX BENDIX_EC80 / BENDIX_EC80.odx-d: DIAG-LAYER-CONTAINER BENDIX_EC80; addressing TODO: needs spec from manual; ODX SDG protocol ISO15765 (recorded, not mapped)"
+    "source_address": 11,
+    "protocols": [
+      "j1708",
+      "j1939",
+      "uds"
+    ],
+    "source": "ODX BENDIX_EC80 / BENDIX_EC80.odx-d: DIAG-LAYER-CONTAINER BENDIX_EC80; addressing TODO: needs spec from manual; ODX SDG protocol ISO15765 (recorded, not mapped) || NEXIQ 26.1.1 extraction: BENDIX_EC80",
+    "is_extended": true
   },
   {
     "id": "BENDIX_TABS6ADV",
     "name": "BENDIX_TABS6ADV",
     "description": null,
-    "request_id": null,
-    "response_id": null,
+    "request_id": 416943089,
+    "response_id": 417001739,
     "target_address": null,
-    "source_address": null,
-    "protocols": [],
-    "source": "ODX BENDIX_TABS6ADV / BENDIX_TABS6ADV.odx-d: DIAG-LAYER-CONTAINER BENDIX_TABS6ADV; addressing TODO: needs spec from manual"
+    "source_address": 11,
+    "protocols": [
+      "j1708",
+      "j1939",
+      "uds"
+    ],
+    "source": "ODX BENDIX_TABS6ADV / BENDIX_TABS6ADV.odx-d: DIAG-LAYER-CONTAINER BENDIX_TABS6ADV; addressing TODO: needs spec from manual || NEXIQ 26.1.1 extraction: BENDIX_TABS6ADV",
+    "is_extended": true
   },
   {
     "id": "BENDIX_TPMS",
     "name": "BENDIX_TPMS",
     "description": null,
-    "request_id": null,
-    "response_id": null,
+    "request_id": 416943089,
+    "response_id": 417001739,
     "target_address": null,
-    "source_address": null,
-    "protocols": [],
-    "source": "ODX BENDIX_TPMS / BENDIX_TPMS.odx-d: DIAG-LAYER-CONTAINER BENDIX_TPMS; addressing TODO: needs spec from manual; ODX SDG protocol J1939 (recorded, not mapped)"
+    "source_address": 11,
+    "protocols": [
+      "j1708",
+      "j1939",
+      "uds"
+    ],
+    "source": "ODX BENDIX_TPMS / BENDIX_TPMS.odx-d: DIAG-LAYER-CONTAINER BENDIX_TPMS; addressing TODO: needs spec from manual; ODX SDG protocol J1939 (recorded, not mapped) || NEXIQ 26.1.1 extraction: BENDIX_TPMS",
+    "is_extended": true
   },
   {
     "id": "BendixEx",
     "name": "BendixEx",
     "description": null,
-    "request_id": null,
-    "response_id": null,
+    "request_id": 416943089,
+    "response_id": 417001739,
     "target_address": null,
-    "source_address": null,
-    "protocols": [],
-    "source": "ODX BendixEx / BendixEx.odx-d: DIAG-LAYER-CONTAINER BendixEx; addressing TODO: needs spec from manual; ODX SDG protocol ISO15765 (recorded, not mapped)"
+    "source_address": 11,
+    "protocols": [
+      "j1708",
+      "j1939",
+      "uds"
+    ],
+    "source": "ODX BendixEx / BendixEx.odx-d: DIAG-LAYER-CONTAINER BendixEx; addressing TODO: needs spec from manual; ODX SDG protocol ISO15765 (recorded, not mapped) || NEXIQ 26.1.1 extraction: BendixEx",
+    "is_extended": true
   },
   {
     "id": "Bendix_EC17",
     "name": "Bendix_EC17",
     "description": null,
-    "request_id": null,
-    "response_id": null,
+    "request_id": 416943089,
+    "response_id": 417001739,
     "target_address": null,
-    "source_address": null,
-    "protocols": [],
-    "source": "ODX BENDIX_EC17 / Bendix_EC17.odx-d: DIAG-LAYER-CONTAINER Bendix_EC17; addressing TODO: needs spec from manual; ODX SDG protocol J1587 (recorded, not mapped)"
+    "source_address": 11,
+    "protocols": [
+      "j1708",
+      "j1939",
+      "uds"
+    ],
+    "source": "ODX BENDIX_EC17 / Bendix_EC17.odx-d: DIAG-LAYER-CONTAINER Bendix_EC17; addressing TODO: needs spec from manual; ODX SDG protocol J1587 (recorded, not mapped) || NEXIQ 26.1.1 extraction: BENDIX_EC17",
+    "is_extended": true
   }
 ]

@@ -1,0 +1,13 @@
+{
+  "id": "cc001051_infotext_infoatddesaturation_1",
+  "name": "ATDdesaturation",
+  "description": "The Aftertreatment Device(ATD) Desaturation procedure helps with the removal of raw fuel from the system after an upstream failure. This test \n\t\t\tusually runs for 30 minutes as long as DPF temperatures remain below 930°F (500°C). Note: The technician needs to remain in the vehicle in case DPF temperatures exceed the 930° threshold. In this event, the test \n\t\t\t\tis disabled and the technician must increase engine RPM (100% pedal) to cool down the exhaust below 392°F (200°C). The test must \n\t\t\t\tbe stopped via the on-screen controls before it can be started again.",
+  "steps": [
+    "The Aftertreatment Device(ATD) Desaturation procedure helps with the removal of raw fuel from the system after an upstream failure. This test \n\t\t\tusually runs for 30 minutes as long as DPF temperatures remain below 930°F (500°C).",
+    "Note:",
+    "The technician needs to remain in the vehicle in case DPF temperatures exceed the 930° threshold. In this event, the test \n\t\t\t\tis disabled and the technician must increase engine RPM (100% pedal) to cool down the exhaust below 392°F (200°C). The test must \n\t\t\t\tbe stopped via the on-screen controls before it can be started again."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001051\\InfoText\\InfoATDdesaturation.html"
+}

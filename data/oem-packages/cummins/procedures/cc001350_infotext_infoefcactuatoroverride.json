@@ -1,0 +1,19 @@
+{
+  "id": "cc001350_infotext_infoefcactuatoroverride",
+  "name": "EFCActuatorOverride",
+  "description": "The EFC Actuator Override Test is used to control the Electronic Fuel Control Actuator for diagnostic testing. Information: Located on the side of the high-pressure fuel injection pump, the EFC Actuator is the metering valve of the fuel system. It determines how much fuel is sent to the fuel rail while \n\t\t\t\tthe remainder is sent back to the fuel tank. Testing:",
+  "steps": [
+    "The EFC Actuator Override Test is used to control the Electronic Fuel Control Actuator for diagnostic testing.",
+    "Information:",
+    "Located on the side of the high-pressure fuel injection pump, the EFC Actuator is the metering valve of the fuel system. It determines how much fuel is sent to the fuel rail while \n\t\t\t\tthe remainder is sent back to the fuel tank.",
+    "Testing:",
+    "The test can be initiated for a maximum of 1 minute.  While the test is active the user can switch the actuator between open and closed positions.  This allows the user to check \n\t\t\t\tresistance readings at the actuator for testing."
+  ],
+  "safety_warning_refs": [
+    "sw-engine-state-change",
+    "sw-lockout-tagout",
+    "sw-wheel-chocks"
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001350\\InfoText\\InfoEFCActuatorOverride.html"
+}

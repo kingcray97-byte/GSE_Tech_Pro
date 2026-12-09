@@ -1,0 +1,21 @@
+{
+  "id": "cc000006_warningscreens_cautionreductantsystemmalf_1",
+  "name": "ReductantSystemMalfunctionTest",
+  "description": "Caution: Tailpipe outlet exhaust temperature will be greater than 300°C (572°F) during this procedure. Due to the elevated engine temperatures created while performing this procedure it is imperative to open the hood and to keep the front of the vehicle in an open environment, away from any walls of buildings, in order to keep proper air flow across the radiator. This procedure can be interrupted at any time in an emergency by switching off the ignition, depressing the brake pedal or with the scan tool.",
+  "steps": [
+    "Park the vehicle outdoors and keep people, other vehicles and combustible material away from it during the test.",
+    "Do not leave vehicle unattended.",
+    "Do not connect any shop exhaust hoses to the vehicle's tailpipe.",
+    "Check coolant level and oil level before and after each procedure.",
+    "Engine and exhaust system damage can occur due to improper use of this procedure.",
+    "Do not initiate this test if faults are present on the vehicle."
+  ],
+  "safety_warning_refs": [
+    "Caution: Tailpipe outlet exhaust temperature will be greater than 300°C (572°F) during this procedure.",
+    "Do not leave vehicle unattended.",
+    "Do not connect any shop exhaust hoses to the vehicle's tailpipe.",
+    "Do not initiate this test if faults are present on the vehicle."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\WarningScreens\\CautionReductantSystemMalfunctionTest.html"
+}

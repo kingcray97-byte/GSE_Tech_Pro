@@ -1,0 +1,19 @@
+{
+  "id": "cc001325_infotext_outputstatelowkoer",
+  "name": "KOER",
+  "description": "KOER Output State Low Test KOER (Key On Engine Running) Output State Low test cycles the actuators longer than the Standard test. \n\t\t\tTest will need to be stopped by pressing the Stop test button. Entry Conditions:",
+  "steps": [
+    "Key On, Engine Running state.",
+    "KOER Standard Test must be run before any other KOER Test.",
+    "Actuator movement inspection",
+    "Voltage measurements on the controlled actuator circuit.",
+    "Not all engines display these signals correctly.",
+    "2010 MaxxForce 7 will only cycle actuators during the Output State Test HIGH",
+    "Pre-MaxxForce engines signals do not show changes during this test."
+  ],
+  "safety_warning_refs": [
+    "Pre-MaxxForce engines signals do not show changes during this test."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001325\\InfoText\\OutputStateLowKOER.html"
+}

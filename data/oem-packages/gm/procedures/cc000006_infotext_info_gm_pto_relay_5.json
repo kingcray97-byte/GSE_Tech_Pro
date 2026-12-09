@@ -1,0 +1,13 @@
+{
+  "id": "cc000006_infotext_info_gm_pto_relay_5",
+  "name": "GM PTO Relay",
+  "description": "The PTO Relay Control Test commands the PTO Relay on or off. Instructions: The ON and OFF buttons control the relay commanded state.",
+  "steps": [
+    "The PTO Relay Control Test commands the PTO Relay on or off.",
+    "Instructions:",
+    "The ON and OFF buttons control the relay commanded state."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_GM_PTO_Relay.html"
+}

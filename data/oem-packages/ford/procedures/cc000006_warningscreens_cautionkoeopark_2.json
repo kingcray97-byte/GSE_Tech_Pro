@@ -1,0 +1,13 @@
+{
+  "id": "cc000006_warningscreens_cautionkoeopark_2",
+  "name": "KoeoPark",
+  "description": "Before Performing the Test:",
+  "steps": [
+    "Put the vehicle in Park.",
+    "Turn ignition on, engine off.",
+    "Set the parking brake."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\WarningScreens\\CautionKoeoPark.html"
+}

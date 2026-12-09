@@ -1,0 +1,16 @@
+{
+  "id": "cc001350_warningscreens_cautionvgthysteresis",
+  "name": "VgtHysteresis",
+  "description": "Before  running the test:",
+  "steps": [
+    "Make sure that the Engine Coolant Temperature is greater than 160°F (72°C).",
+    "Place the Ignition Switch in the On position with the Engine not running."
+  ],
+  "safety_warning_refs": [
+    "sw-engine-state-change",
+    "sw-lockout-tagout",
+    "sw-wheel-chocks"
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001350\\WarningScreens\\CautionVgtHysteresis.html"
+}

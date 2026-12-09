@@ -1,0 +1,24 @@
+{
+  "id": "cc001450_infotext_inforesettripdata",
+  "name": "ResetTripData",
+  "description": "The View and Reset All Trip Data test is used to reset trip data, including data accumulations and occurrences that have been logged since \n\t\t\tthe last reset of the service trip. Stored Trip Values:",
+  "steps": [
+    "Trip Distance",
+    "Trip Fuel Average",
+    "Trip Fuel Actual",
+    "Trip Over-revs",
+    "Trip Uneconomy revs",
+    "Trip Fuel Uneconomy revs",
+    "Trip Average Speed",
+    "Trip Overspeed",
+    "Trip Engine Hours",
+    "Trip Idle Time",
+    "Trip Idle Fuel",
+    "Trip PTO Hours",
+    "Trip PTO Fuel",
+    "Trip Cruise"
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001450\\InfoText\\InfoResetTripData.html"
+}

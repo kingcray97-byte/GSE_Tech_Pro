@@ -1,0 +1,16 @@
+{
+  "id": "cc000006_infotext_info_ford_power_balance_2",
+  "name": "Ford Power Balance",
+  "description": "The Power Balance test presents a graphic representation of how each cylinder is contributing to engine performance. The graph, from left to right, represents two complete crankshaft rotations. The Crankshaft Sensor provides crankshaft rotational velocity, while the Camshaft Position Sensor provides a reference for cylinder identification. During the test, the system monitors crankshaft rotational velocity fluctuation as each cylinder contributes to power output. When an engine misfire occurs, the crankshaft slows down momentarily. The slowdown is identified by a negative value and is displayed on the graph as a sharp drop. Conversely, cylinders contributing higher power are identified on the graph by larger, positive values. Individual cylinders are represented by the green buttons at the bottom of the graph. You can manually disable each cylinder by touching the associated button for that cylinder. Only one cylinder may be disabled at a time. When selected, the green button turns red, which indicates that the cylinder is currently disabled.",
+  "steps": [
+    "The Power Balance test presents a graphic representation of how each cylinder is contributing to engine performance. The graph, from left to right, represents two complete crankshaft rotations. The Crankshaft Sensor provides crankshaft rotational velocity, while the Camshaft Position Sensor provides a reference for cylinder identification.",
+    "During the test, the system monitors crankshaft rotational velocity fluctuation as each cylinder contributes to power output.",
+    "When an engine misfire occurs, the crankshaft slows down momentarily. The slowdown is identified by a negative value and is displayed on the graph as a sharp drop. Conversely, cylinders contributing higher power are identified on the graph by larger, positive values.",
+    "Individual cylinders are represented by the green buttons at the bottom of the graph. You can manually disable each cylinder by touching the associated button for that cylinder. Only one cylinder may be disabled at a time. When selected, the green button turns red, which indicates that the cylinder is currently disabled.",
+    "Test Tip:",
+    "Monitoring cylinder contribution under various load conditions may help identify a cylinder, or cylinders, contributing low power or intermittent power output."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_Ford_Power_Balance.html"
+}

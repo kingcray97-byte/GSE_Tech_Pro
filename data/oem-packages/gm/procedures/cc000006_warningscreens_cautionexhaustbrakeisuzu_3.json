@@ -1,0 +1,15 @@
+{
+  "id": "cc000006_warningscreens_cautionexhaustbrakeisuzu_3",
+  "name": "ExhaustBrakeIsuzu",
+  "description": "IMPORTANT: Do not leave the vehicle unattended. Before Running:",
+  "steps": [
+    "Apply the Parking Brake and chock wheels.",
+    "Start the engine.",
+    "Leave Transmission in Park/Neutral."
+  ],
+  "safety_warning_refs": [
+    "IMPORTANT: Do not leave the vehicle unattended."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\WarningScreens\\CautionExhaustBrakeIsuzu.html"
+}

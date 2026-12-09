@@ -1,0 +1,15 @@
+{
+  "id": "cc001051_infotext_infoscrsystemparkedeffciency",
+  "name": "ScrSystemParkedEffciency",
+  "description": "This test is used to diagnose and verify Selective Catalyst Reduction (SCR) system integrity from engine warm up through Nitrogen Oxide \n\t\t\t(NOx) efficiency. Instructions: The engine must be at operating temperature for accurate results. Check for other emission-related fault codes before running the SCR \n\t\t\t\tSystem - Parked Efficiency test. If any Selective Catalyst Reduction (SCR) or Diesel Particulate Filter (DPF) related fault codes are present \n\t\t\t\tdiagnose and repair these first. Verify repair. Test Tips:",
+  "steps": [
+    "This test is used to diagnose and verify Selective Catalyst Reduction (SCR) system integrity from engine warm up through Nitrogen Oxide \n\t\t\t(NOx) efficiency.",
+    "Instructions:",
+    "The engine must be at operating temperature for accurate results. Check for other emission-related fault codes before running the SCR \n\t\t\t\tSystem - Parked Efficiency test. If any Selective Catalyst Reduction (SCR) or Diesel Particulate Filter (DPF) related fault codes are present \n\t\t\t\tdiagnose and repair these first. Verify repair.",
+    "Test Tips:",
+    "This test is usefull when codes or issues are present for the Diesel Exhaust Fluid (DEF) tank level, DEF metering valve, DEF pump, DEF quality, \n\t\t\t\tNOx sensors, NOx efficiency, a blocked DEF line, SCR harness and/or SCR sensor."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001051\\InfoText\\InfoScrSystemParkedEffciency.html"
+}

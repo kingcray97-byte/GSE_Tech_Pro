@@ -1,0 +1,14 @@
+{
+  "id": "cc001450_infotext_infonoxconversiontest",
+  "name": "NOxConversionTest",
+  "description": "The NOx Conversion Test is used to compare system behavior before and after a repair. The test performs a NOx sensor offset evaluation. Caution: This operation should only be used in the following circumstances: Information:",
+  "steps": [
+    "Reference from diagnostic/service information or Technical support",
+    "Relevant DTCs: P207F, P20EE, P225E, P225C"
+  ],
+  "safety_warning_refs": [
+    "Caution:"
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001450\\InfoText\\InfoNOxConversionTest.html"
+}

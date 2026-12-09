@@ -1,0 +1,12 @@
+{
+  "id": "cc001250_infotext_info_bendix_engine_limiting_5",
+  "name": "Bendix Engine Limiting",
+  "description": "The Engine Torque Limiting test is used to check that the ABS module can properly control the engine over the J1939 data bus. An on-screen prompt requests the user to increase the engine to approximately 1200 RPM and hold for the duration of the test.  While holding \n\t\t\t\tthe accelerator pedal in the same position, the RPM will decrease and increase twice.  The engine should plain out around 1200 RPM when the test \n\t\t\t\tis finished. Test Tips:",
+  "steps": [
+    "The Cruise/PTO function should be used to maintain 1200 RPM throughout the test.",
+    "Torque limiting is only supported on certain Bendix modules."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001250\\InfoText\\Info_Bendix_Engine_Limiting.html"
+}

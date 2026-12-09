@@ -1,0 +1,15 @@
+{
+  "id": "cc001350_infotext_infochangemaxcruisecontrolspeed",
+  "name": "ChangeMaxCruiseControlSpeed",
+  "description": "The Change Maximum Cruise Control Speed parameter is used to set the maximum speed of the vehicle when the Cruise Control option is enabled. This parameter can be set to limit road speed while the operator is using Cruise Control. Setting the Cruise Control Maximum Vehicle Speed slightly higher than the Maximum Vehicle Speed provides an incentive for drivers to operate in Cruise Control. This can have a positive effect on fuel consumption. If Maximum Cruise Control Speed is set 2-4 MPH below the Maximum Vehicle Speed, the operator will \"feel\" like he has a little extra power when the accelerator pedal is needed for passing. Note:",
+  "steps": [
+    "It is possible to set the Maximum Cruise Control speed higher than the vehicle can really go.  If programed to its top limit, the vehicle's actual top speed will be limited by the vehicle's configuration.  Key components of the vehicle's configuration are maximum engine RPM, transmission gearing, axle ratio, and tire size."
+  ],
+  "safety_warning_refs": [
+    "sw-engine-state-change",
+    "sw-lockout-tagout",
+    "sw-wheel-chocks"
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001350\\InfoText\\InfoChangeMaxCruiseControlSpeed.html"
+}

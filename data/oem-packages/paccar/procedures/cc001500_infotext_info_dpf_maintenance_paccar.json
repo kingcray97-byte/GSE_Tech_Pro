@@ -1,0 +1,18 @@
+{
+  "id": "cc001500_infotext_info_dpf_maintenance_paccar",
+  "name": "DPF Maintenance Paccar",
+  "description": "The DPF Maintenance function is used to reset the Diesel Oxidation Catalyst (DOC), DPF Soot Level, or Fuel Dosing Valve following a repair. Descriptions: DOC Reset When the ECU considers the DOC blocked, severe fault codes will be present and the aftertreatment system will be disabled. This function \n\t\t\t\t\t\tis used to reset the system and is only possible when DOC-related codes are present.",
+  "steps": [
+    "The DPF Maintenance function is used to reset the Diesel Oxidation Catalyst (DOC), DPF Soot Level, or Fuel Dosing Valve following a repair.",
+    "Descriptions:",
+    "DOC Reset",
+    "When the ECU considers the DOC blocked, severe fault codes will be present and the aftertreatment system will be disabled. This function \n\t\t\t\t\t\tis used to reset the system and is only possible when DOC-related codes are present.",
+    "Soot Level Reset",
+    "If the Diesel Particulate Filter (DPF) has reached the highest soot level, activation of a stationary regeneration is blocked.  With this \n\t\t\t\t\t\treset function, the stored soot level in the ECM is lowered, and a stationary regeneration can be activated.  Once reset, a stationary \n\t\t\t\t\t\tregeneration must be performed and allowed to finish. Resetting soot load and forcing a regeneration should only be carried out by technicians experienced with aftertreatment systems. \n\t\t\t\t\t\tPlugged filters can get too hot and cause damage/injury to exhaust components, the vehicle, and bystanders.",
+    "Fuel Dosing Valve Reset",
+    "Fuel dosing may be prohibited by various aftertreatment system malfunctions. After repair(s) of the malfuntion(s), the system must be \n\t\t\t\t\t\treset to enable fuel dosing. Like the DOC Reset, this reset is only possible when DTCs relating to the fuel dosing system are present."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001500\\InfoText\\Info_DPF_Maintenance_Paccar.html"
+}

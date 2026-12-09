@@ -1,0 +1,12 @@
+{
+  "id": "cc000006_infotext_info_isuzu_supply_pump_learn_2",
+  "name": "Isuzu Supply Pump Learn",
+  "description": "The Supply Pump Learn Reset function is used to reset the Fuel Supply Pump. The pump is gear-driven and spins with a 1:1 ratio with the crankshaft.  The Fuel Pressure Regulator(FPR) and Fuel Temperature Sensor(FTS) \n\t\t\t\tare part of the pump. \n\t\t\t\t\n\t\t\t\tThe ECM uses the FPR and FTS to regulate low pressure fuel into a chamber within the pump assembly where high pressure is created for the common rail. The ECM controls the FPR by supplying different levels of current.  No current to the FPR solenoid results in maximum fuel pressure to the chamber.  \n\t\t\t\tFull current results in no fuel flow.  This allows the ECM to control fuel pressure to the chamber and common rail regardless of engine speed. Instructions:",
+  "steps": [
+    "This function must be used when the pump, engine, or ECM are replaced.",
+    "The pump draws fuel from the fuel tank.  This is the low pressure side of the pump."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_Isuzu_Supply_Pump_Learn.html"
+}

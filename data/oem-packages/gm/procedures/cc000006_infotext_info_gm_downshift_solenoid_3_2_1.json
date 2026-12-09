@@ -1,0 +1,13 @@
+{
+  "id": "cc000006_infotext_info_gm_downshift_solenoid_3_2_1",
+  "name": "GM Downshift Solenoid 3 2",
+  "description": "Enable and Disable the 3-2 Downshift Solenoid This special test allows the user to Enable and Disable the 3-2 Downshift Solenoid. The Powertrain Control Module (PCM) commands the 3-2 Downshift Solenoid parameter On and Off. The commanded state of this solenoid is based on the transmission temperature. The solenoid will change states during a 3-2 downshift to regulate the appropriate pressure. The commanded state of the solenoid occurs at approximately 30 mph with a throttle increase.",
+  "steps": [
+    "Enable and Disable the 3-2 Downshift Solenoid",
+    "This special test allows the user to Enable and Disable the 3-2 Downshift Solenoid. The Powertrain Control Module (PCM) commands the 3-2 Downshift Solenoid parameter On and Off.",
+    "The commanded state of this solenoid is based on the transmission temperature. The solenoid will change states during a 3-2 downshift to regulate the appropriate pressure. The commanded state of the solenoid occurs at approximately 30 mph with a throttle increase."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_GM_Downshift_Solenoid_3_2.html"
+}

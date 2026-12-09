@@ -1,0 +1,14 @@
+{
+  "id": "cc001325_infotext_aftpurgeairvalvetest",
+  "name": "Instructions:",
+  "description": "This test can be used to troubleshoot the AFT Purge Air Valve, by allowing the technician to command the valve open (retract) or closed (extend), to measure the \n\t\t\tactuator voltage output and confirm the actuator is working. Instructions: * This test does not report any test results. It will energize the actuator for 10 seconds unless canceled by the user. Test Tips:",
+  "steps": [
+    "Adjust the delay time, if test start delay is desired.",
+    "Press the Start button.",
+    "The delay time is a buffer between pressing the Start button and the test beginning.",
+    "This is useful if the diagnostic tool doesn't have a long enough cable to reach the component to be tested. The technician can get into \n\t\t\t\t\tposition in order to view a multimeter/scope or perform a visual check before the test begins."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001325\\InfoText\\AFTPurgeAirValveTest.html"
+}

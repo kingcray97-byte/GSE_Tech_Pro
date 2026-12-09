@@ -2,10 +2,10 @@
   "format_version": 1,
   "id": "international",
   "name": "International",
-  "version": "0.1.0",
+  "version": "0.5.0",
   "engine_api_min": "1.0.0",
   "engine_api_max": "1.9.0",
-  "tier": 0,
+  "tier": 1,
   "match": {
     "makes": [
       "International"
@@ -19,8 +19,11 @@
     "ecu_ids": []
   },
   "priority": 10,
-  "capabilities": [],
+  "capabilities": [
+    "live_data",
+    "read_dtc"
+  ],
   "files": [],
-  "source": "ODX 2.2 PDX/ODX-D modules (developer-side import from Reference/Heavy duty OEM/output/coverage; International, InternationalEx, InternationalExA26); vendor pipeline output; no vendor binaries bundled; Reference/ not copied",
-  "coverage_note": "All included sources have zero DTC rows. InternationalExA26 data may over-match non-A26 profiles because neither model nor engine is a match dimension. NavistarDLB and NavistarMaxxForce are excluded because they have zero DTCs and zero PID names. Tier 0 only: this is a PID-name reference with no package DTC descriptions; PID names have no units or scaling, and there are no verified addresses, request templates, procedures, or live diagnostic capability. TODO: needs spec from manual: applicable DTC reference/descriptions, SPN/FMI, PID units/scaling, ECU addressing, request templates, procedures, safety warnings, protocol mapping, and verified model/year/application coverage."
+  "source": "ODX 2.2 PDX/ODX-D modules (developer-side import from Reference/Heavy duty OEM/output/coverage; International, InternationalEx, InternationalExA26); vendor pipeline output; no vendor binaries bundled; Reference/ not copied; merged NEXIQ 26.1.1 extraction (2026-12-09): +0 DTC, +1994 PID, +2 ECU; merged vendor tool extraction(s) (2026-12-09): Navistar ServiceMaxx, Navistar MasterDiagnostics 32; developer-side, no vendor binaries, calibrations or manuals bundled.",
+  "coverage_note": "All included sources have zero DTC rows. InternationalExA26 data may over-match non-A26 profiles because neither model nor engine is a match dimension. NavistarDLB and NavistarMaxxForce are excluded because they have zero DTCs and zero PID names. Tier 0 only: this is a PID-name reference with no package DTC descriptions; PID names have no units or scaling, and there are no verified addresses, request templates, procedures, or live diagnostic capability. TODO: needs spec from manual: applicable DTC reference/descriptions, SPN/FMI, PID units/scaling, ECU addressing, request templates, procedures, safety warnings, protocol mapping, and verified model/year/application coverage. Merged 26.1.1 extraction rows retain source-labelled DTC text and measured layout but do not add verified vehicle fitment; PID scaling/units are only those supported by the source name. Navistar ServiceMaxx, Navistar MasterDiagnostics 32 rows added 2026-12-09: DTC text is the tool's own catalogue/manual text with its source on each row (existing text kept where present); a code with different meanings in different modules lists each one. PID scale/offset only where the tool states them. Coding, actuator, reset and write content is not included, and no vehicle fitment beyond the tool's own catalogue is claimed."
 }

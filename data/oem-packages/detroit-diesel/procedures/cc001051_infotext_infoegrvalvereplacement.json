@@ -1,0 +1,13 @@
+{
+  "id": "cc001051_infotext_infoegrvalvereplacement",
+  "name": "EGRValveReplacement",
+  "description": "The EGR Valve Replacement function is used to clear learned values following a replacement of the EGR Valve. Note: This test should be followed by the EGR Actuator Slow Learn function.  See Tests Section.",
+  "steps": [
+    "The EGR Valve Replacement function is used to clear learned values following a replacement of the EGR Valve.",
+    "Note:",
+    "This test should be followed by the EGR Actuator Slow Learn function.  See Tests Section."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001051\\InfoText\\InfoEGRValveReplacement.html"
+}

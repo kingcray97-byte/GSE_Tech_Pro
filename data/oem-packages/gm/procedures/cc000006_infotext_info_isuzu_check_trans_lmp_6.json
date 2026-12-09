@@ -1,0 +1,12 @@
+{
+  "id": "cc000006_infotext_info_isuzu_check_trans_lmp_6",
+  "name": "Isuzu Check Trans Lmp",
+  "description": "The Check Transmission Lamp test controls the lamp in the Instrument Cluster. Instructions: The ON and OFF buttons control the lamp commanded state.  The commanded state on the tool will change instantly, the lamp in the Instrument Cluster \n\t\t\t\twill turn on/off momentarily. Once commanded the system remains in the commanded state until cancelled by the scan tool. Test Tip:",
+  "steps": [
+    "The OFF command may not work if there are active Diagnostic Trouble Codes (DTCs).",
+    "If the lamp doesn't illuminate when commanded to ON, a faulty circuit or a bad bulb can be considered."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_Isuzu_Check_Trans_Lmp.html"
+}

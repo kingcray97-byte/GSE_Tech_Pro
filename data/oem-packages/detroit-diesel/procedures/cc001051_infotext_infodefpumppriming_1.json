@@ -1,0 +1,17 @@
+{
+  "id": "cc001051_infotext_infodefpumppriming_1",
+  "name": "DEFPumpPriming",
+  "description": "The DEF Pump Priming function is used to prime the DEF System and should be utilized whenever the DEF system has been opened and \n\t\t\tair has entered the system. Important: To avoid pump damage DO NOT use this test if the DEF is frozen. Instructions: Select the START button.",
+  "steps": [
+    "Select the START button.",
+    "Upon initiating the test, the DEF Pump primes the system to operating pressure (130 PSI / 896 kPa / 8.96 Bar).",
+    "Priming is disabled once operating pressure is reached.",
+    "This test runs a maximum of 2 minutes.",
+    "If operating pressure is not achieved in the alotted time, run this test again and inspect for leaks while the system is priming."
+  ],
+  "safety_warning_refs": [
+    "Important: To avoid pump damage DO NOT use this test if the DEF is frozen."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001051\\InfoText\\InfoDEFPumpPriming.html"
+}

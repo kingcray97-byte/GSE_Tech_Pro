@@ -1,0 +1,9 @@
+{
+  "id": "cc000006_infotext_info_chrysler_def_doser_pump_ove_2",
+  "name": "Chrysler DEF Doser Pump Override Test",
+  "description": null,
+  "steps": [],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_Chrysler_DEF_Doser_Pump_Override_Test.html"
+}

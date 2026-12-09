@@ -1,0 +1,13 @@
+{
+  "id": "cc001376_warningscreens_cautiongradesensorcalibration",
+  "name": "GradeSensorCalibration",
+  "description": "WARNING! Apply the parking brake and follow the vehicle manufacturer parking instructions. Failure to follow these instructions could cause unintended vehicle movement, resulting in serious injury.",
+  "steps": [
+    "WARNING! Apply the parking brake and follow the vehicle manufacturer parking instructions. Failure to follow these instructions could cause unintended vehicle movement, resulting in serious injury."
+  ],
+  "safety_warning_refs": [
+    "WARNING! Apply the parking brake and follow the vehicle manufacturer parking instructions. Failure to follow these instructions could cause unintended vehicle movement, resulting in serious injury."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001376\\WarningScreens\\CautionGradeSensorCalibration.html"
+}

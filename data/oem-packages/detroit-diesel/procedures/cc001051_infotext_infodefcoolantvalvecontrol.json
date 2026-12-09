@@ -1,0 +1,16 @@
+{
+  "id": "cc001051_infotext_infodefcoolantvalvecontrol",
+  "name": "DEFCoolantValveControl",
+  "description": "The DEF Coolant Valve Control Test allows control of the DEF Coolant Valve. The DEF Coolant Valve controls the flow of warm engine coolant into the DEF tank \n\t\t\tto warm or thaw the DEF system. This function can be set to operate for a maximum duration of 5 minutes (300 seconds). Note: Diagnostic uses of this test: A coolant valve that stuck open or stuck closed (codes should be present) Routing issues with DEF tank coolant lines DEF tank heating problems",
+  "steps": [
+    "Diagnostic uses of this test: A coolant valve that stuck open or stuck closed (codes should be present) Routing issues with DEF tank coolant lines DEF tank heating problems",
+    "A coolant valve that stuck open or stuck closed (codes should be present)",
+    "Routing issues with DEF tank coolant lines",
+    "DEF tank heating problems",
+    "Mandatory use of this test: To purge air after opening the engine cooling system due to a repair",
+    "To purge air after opening the engine cooling system due to a repair"
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001051\\InfoText\\InfoDEFCoolantValveControl.html"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "cc001450_warningscreens_cautiondpfregenwarning1_3",
+  "name": "DPFRegenWarning1",
+  "description": "WARNING:",
+  "steps": [
+    "Ensure that the vehicle is in a suitable place outdoors.",
+    "The exhaust outlet must not be directed towards anything that could be damaged by high temperature.",
+    "If the exhaust is directed towards the ground, it is recommended to soak the ground below with water to prevent damage \n\t\t\t\t\tto the surface, or position the vehicle on a concrete or gravel surface (if possible).",
+    "Ensure that the exhaust is not near flammable material.",
+    "A fire extinguisher should be accessible in case of fire."
+  ],
+  "safety_warning_refs": [
+    "WARNING:",
+    "The exhaust outlet must not be directed towards anything that could be damaged by high temperature."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001450\\WarningScreens\\CautionDPFRegenWarning1.html"
+}

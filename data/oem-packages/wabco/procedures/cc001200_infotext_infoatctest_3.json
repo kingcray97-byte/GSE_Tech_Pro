@@ -1,0 +1,12 @@
+{
+  "id": "cc001200_infotext_infoatctest_3",
+  "name": "ATCTest",
+  "description": "Disable ATC / Enable ATC Automatic Traction Control (ATC) reduces the potential of jackknifing caused by excessive wheel spin during acceleration or on curves.  ATC works automatically in two different ways: Special Test Overview This special test allows the user to enable or disable the ATC system.",
+  "steps": [
+    "When one drive wheel is spinning at a different speed than the other, ATC momentarily applies the brake until traction is regained.",
+    "When both drive wheels are spinning on a poor-traction surface, ATC automatically reduces engine power to attain optimum tire-to-road traction. ATC will automatically turn on and off. Driver input is not required to turn this feature on. If the vehicle experiences a traction control event, the ATC indicator lamp will come on, indicating ATC is active. The lamp turns Off when the event has ended."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001200\\InfoText\\InfoATCTest.html"
+}

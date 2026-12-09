@@ -1,0 +1,12 @@
+{
+  "id": "cc001450_infotext_infoscrcrystalsublimation_1",
+  "name": "SCRCrystalSublimation",
+  "description": "The SCR Crystal Sublimation function is used to force a regeneration of the SCR Catalyst. Information: The Selective Catalytic Reduction (SCR) catalyst can accumulate high levels of Diesel Exhaust Fluid (DEF) crystals. These deposits develop \n\t\t\t\twhen the DEF is injected in cold duty cycles in which the SCR catalyst does not reach the proper temperature needed for chemical reaction.  \n\t\t\t\tIf the crystal levels become greater than what can be removed during normal engine operation, manual regeneration may be needed. Heating the SCR catalyst is accomplished by heating the DPF. This is similar to DPF regeneration except that the temperatures are higher and \n\t\t\t\tit may take longer to complete.",
+  "steps": [
+    "This operation should only be used when referred by service information, Guided Diagnostics or Technical Support.",
+    "The process can be stopped at any point by selecting the Abort button."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001450\\InfoText\\InfoSCRCrystalSublimation.html"
+}

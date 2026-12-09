@@ -1,0 +1,555 @@
+{
+  "generated_utc": "2026-12-09T22:48:50.932772+00:00",
+  "packages": [
+    {
+      "path": "allison/allison-0.1.0.gseoem",
+      "sha256": "8e67642c3878234e0b3b0fe114726dc78853066bb7abfa1700023ecf8ad5b6c3",
+      "bytes": 25128
+    },
+    {
+      "path": "allison-0.2.0/allison-0.6.0.gseoem",
+      "sha256": "b2a642121ad5bf07fb804f2b99eae91c9c817ae54045e38223073c4879987937",
+      "bytes": 59042
+    },
+    {
+      "path": "bendix/bendix-0.5.0.gseoem",
+      "sha256": "8f00f72be8b3364266ef0aff08699c77cc438c49afaae64ab0c0a208c55010f5",
+      "bytes": 233262
+    },
+    {
+      "path": "caterpillar/caterpillar-0.5.0.gseoem",
+      "sha256": "6ade4b511a8f101e1d08796bea729fae1a2616fbbca207f58848e9619aad7f6a",
+      "bytes": 28248
+    },
+    {
+      "path": "chrysler/chrysler-0.4.0.gseoem",
+      "sha256": "69f659f99f59770b02378e2727fa4af5681ade36568d2239cc8406fa7cd491ac",
+      "bytes": 298114
+    },
+    {
+      "path": "cummins/cummins-0.6.0.gseoem",
+      "sha256": "1d90a2445194ae2da9132b676407c8ab5513de99ccd83adf697c9735770bdb91",
+      "bytes": 1981644
+    },
+    {
+      "path": "detroit-diesel/detroit-diesel-0.4.0.gseoem",
+      "sha256": "68f57da6383ca40f516ce041813134f77145fc6530c3568d3a41d746344937ef",
+      "bytes": 443211
+    },
+    {
+      "path": "eaton/eaton-0.5.0.gseoem",
+      "sha256": "d39ad1781ca17f7e1f9125453dcc2c2053f12ed7138fe19cfb92fa3bc305ec20",
+      "bytes": 27411
+    },
+    {
+      "path": "ford/ford-0.4.0.gseoem",
+      "sha256": "b6bca9d42a1fb667dd7c5e58bcc8a44e2ac9eabc57eb9b199299b67bd3f75730",
+      "bytes": 1874625
+    },
+    {
+      "path": "gm/gm-0.4.0.gseoem",
+      "sha256": "0508536dd4bf1f56ed0d9de451a6df62d065bfac563e2a04272d77266d1f7fba",
+      "bytes": 2813045
+    },
+    {
+      "path": "haldex/haldex-0.4.0.gseoem",
+      "sha256": "1b408420a0fd334c437069e4e954e3a482ec0b42d62211d0f1dc01d97483675a",
+      "bytes": 3603
+    },
+    {
+      "path": "hino/hino-0.5.0.gseoem",
+      "sha256": "9b4cded3dbf3623192c44231a2e63fa7bc0e92a1bfcb4511a2e8fee8b730d28a",
+      "bytes": 478306
+    },
+    {
+      "path": "international/international-0.5.0.gseoem",
+      "sha256": "c75633a31c4f39beea5d2c6fd90ee403181849eccbcae57f4ac1c4476847bb48",
+      "bytes": 263058
+    },
+    {
+      "path": "isuzu/isuzu-0.5.0.gseoem",
+      "sha256": "afe9c7deb78b272cf75c752f874dd54de22d94da07a6624b50eeb94eef503051",
+      "bytes": 616457
+    },
+    {
+      "path": "mbe-engine/mbe-engine-0.4.0.gseoem",
+      "sha256": "1f63c07d8f5ecce47b99c24505ae58bf3e5960ac65951bc1e3cb538f097c58ad",
+      "bytes": 9286
+    },
+    {
+      "path": "paccar/paccar-0.5.0.gseoem",
+      "sha256": "bc9f9a112e5a6e8d81786e646298829d529fe118445f40c34a30b82b416c13a8",
+      "bytes": 327145
+    },
+    {
+      "path": "psi-engine/psi-engine-0.4.0.gseoem",
+      "sha256": "aa124a23d59180baf6528cbbf13c5c06cce58e63c5cb998ab1864f87f09aa672",
+      "bytes": 28890
+    },
+    {
+      "path": "trw-355/trw-355-0.4.0.gseoem",
+      "sha256": "dcc294a9eaafbe92fce875ee26f1ed88c6222c7b6103e162599d9f403f3ebd5e",
+      "bytes": 4723
+    },
+    {
+      "path": "volvo-mack/volvo-mack-0.5.0.gseoem",
+      "sha256": "cee71708a41dc8fb8ef00f83c8af387e7693fcff35356ce862910bb949169795",
+      "bytes": 1167262
+    },
+    {
+      "path": "wabash-abs/wabash-abs-0.4.0.gseoem",
+      "sha256": "38de8dfb1033c2595b63f485062f01ae44aac03597b76bc3ecbc5165f943f16b",
+      "bytes": 3280
+    },
+    {
+      "path": "wabco/wabco-0.4.0.gseoem",
+      "sha256": "10f82b6021560c2c21f898b861e3a07e74865d9c71472041f70cd4740f1a65d4",
+      "bytes": 148443
+    }
+  ],
+  "families": [
+    {
+      "family": "allison",
+      "old_version": "0.4.0",
+      "new_version": "0.5.0",
+      "added_dtcs": 0,
+      "added_pids": 0,
+      "added_ecus": 0,
+      "skipped_pids": 0,
+      "counts": {
+        "dtcs": 500,
+        "pids": 1080,
+        "ecus": 4
+      },
+      "bytes": 37924,
+      "validation_ok": true
+    },
+    {
+      "family": "ford",
+      "old_version": "0.3.0",
+      "new_version": "0.4.0",
+      "added_dtcs": 10560,
+      "added_pids": 22947,
+      "added_ecus": 0,
+      "skipped_pids": 0,
+      "counts": {
+        "dtcs": 18208,
+        "pids": 24106,
+        "ecus": 4
+      },
+      "bytes": 1874625,
+      "validation_ok": true
+    },
+    {
+      "family": "gm",
+      "old_version": "0.3.0",
+      "new_version": "0.4.0",
+      "added_dtcs": 9123,
+      "added_pids": 9323,
+      "added_ecus": 1,
+      "skipped_pids": 0,
+      "counts": {
+        "dtcs": 15197,
+        "pids": 16894,
+        "ecus": 10
+      },
+      "bytes": 2813045,
+      "validation_ok": true
+    },
+    {
+      "family": "chrysler",
+      "old_version": "0.3.0",
+      "new_version": "0.4.0",
+      "added_dtcs": 1353,
+      "added_pids": 4896,
+      "added_ecus": 0,
+      "skipped_pids": 0,
+      "counts": {
+        "dtcs": 2934,
+        "pids": 7827,
+        "ecus": 1
+      },
+      "bytes": 298114,
+      "validation_ok": true
+    },
+    {
+      "family": "paccar",
+      "old_version": "0.3.0",
+      "new_version": "0.4.0",
+      "added_dtcs": 610,
+      "added_pids": 4659,
+      "added_ecus": 1,
+      "skipped_pids": 0,
+      "counts": {
+        "dtcs": 2076,
+        "pids": 5889,
+        "ecus": 4
+      },
+      "bytes": 295869,
+      "validation_ok": true
+    },
+    {
+      "family": "volvo-mack",
+      "old_version": "0.4.0",
+      "new_version": "0.5.0",
+      "added_dtcs": 1191,
+      "added_pids": 14123,
+      "added_ecus": 0,
+      "skipped_pids": 0,
+      "counts": {
+        "dtcs": 2220,
+        "pids": 28548,
+        "ecus": 4
+      },
+      "bytes": 1167262,
+      "validation_ok": true
+    },
+    {
+      "family": "hino",
+      "old_version": "0.3.0",
+      "new_version": "0.4.0",
+      "added_dtcs": 310,
+      "added_pids": 739,
+      "added_ecus": 0,
+      "skipped_pids": 0,
+      "counts": {
+        "dtcs": 813,
+        "pids": 3105,
+        "ecus": 1
+      },
+      "bytes": 178401,
+      "validation_ok": true
+    },
+    {
+      "family": "isuzu",
+      "old_version": "0.3.0",
+      "new_version": "0.4.0",
+      "added_dtcs": 0,
+      "added_pids": 0,
+      "added_ecus": 1,
+      "skipped_pids": 0,
+      "counts": {
+        "dtcs": 36,
+        "pids": 21,
+        "ecus": 2
+      },
+      "bytes": 248262,
+      "validation_ok": true
+    },
+    {
+      "family": "international",
+      "old_version": "0.3.0",
+      "new_version": "0.4.0",
+      "added_dtcs": 0,
+      "added_pids": 1994,
+      "added_ecus": 2,
+      "skipped_pids": 0,
+      "counts": {
+        "dtcs": 0,
+        "pids": 2228,
+        "ecus": 5
+      },
+      "bytes": 102456,
+      "validation_ok": true
+    },
+    {
+      "family": "cummins",
+      "old_version": "0.3.0",
+      "new_version": "0.4.0",
+      "added_dtcs": 0,
+      "added_pids": 7008,
+      "added_ecus": 0,
+      "skipped_pids": 0,
+      "counts": {
+        "dtcs": 0,
+        "pids": 10685,
+        "ecus": 1
+      },
+      "bytes": 385640,
+      "validation_ok": true
+    },
+    {
+      "family": "caterpillar",
+      "old_version": "0.3.0",
+      "new_version": "0.4.0",
+      "added_dtcs": 0,
+      "added_pids": 438,
+      "added_ecus": 1,
+      "skipped_pids": 0,
+      "counts": {
+        "dtcs": 0,
+        "pids": 505,
+        "ecus": 2
+      },
+      "bytes": 15240,
+      "validation_ok": true
+    },
+    {
+      "family": "detroit-diesel",
+      "old_version": "0.3.0",
+      "new_version": "0.4.0",
+      "added_dtcs": 0,
+      "added_pids": 13195,
+      "added_ecus": 0,
+      "skipped_pids": 0,
+      "counts": {
+        "dtcs": 0,
+        "pids": 13278,
+        "ecus": 3
+      },
+      "bytes": 443211,
+      "validation_ok": true
+    },
+    {
+      "family": "mbe-engine",
+      "old_version": "0.3.0",
+      "new_version": "0.4.0",
+      "added_dtcs": 0,
+      "added_pids": 362,
+      "added_ecus": 0,
+      "skipped_pids": 0,
+      "counts": {
+        "dtcs": 0,
+        "pids": 401,
+        "ecus": 1
+      },
+      "bytes": 9286,
+      "validation_ok": true
+    },
+    {
+      "family": "psi-engine",
+      "old_version": "0.3.0",
+      "new_version": "0.4.0",
+      "added_dtcs": 0,
+      "added_pids": 630,
+      "added_ecus": 0,
+      "skipped_pids": 0,
+      "counts": {
+        "dtcs": 0,
+        "pids": 709,
+        "ecus": 1
+      },
+      "bytes": 28890,
+      "validation_ok": true
+    },
+    {
+      "family": "bendix",
+      "old_version": "0.3.0",
+      "new_version": "0.4.0",
+      "added_dtcs": 0,
+      "added_pids": 867,
+      "added_ecus": 0,
+      "skipped_pids": 0,
+      "counts": {
+        "dtcs": 0,
+        "pids": 1133,
+        "ecus": 10
+      },
+      "bytes": 217484,
+      "validation_ok": true
+    },
+    {
+      "family": "wabco",
+      "old_version": "0.3.0",
+      "new_version": "0.4.0",
+      "added_dtcs": 988,
+      "added_pids": 918,
+      "added_ecus": 0,
+      "skipped_pids": 0,
+      "counts": {
+        "dtcs": 2749,
+        "pids": 1247,
+        "ecus": 5
+      },
+      "bytes": 148443,
+      "validation_ok": true
+    },
+    {
+      "family": "eaton",
+      "old_version": "0.3.0",
+      "new_version": "0.4.0",
+      "added_dtcs": 0,
+      "added_pids": 27,
+      "added_ecus": 0,
+      "skipped_pids": 0,
+      "counts": {
+        "dtcs": 0,
+        "pids": 45,
+        "ecus": 2
+      },
+      "bytes": 3360,
+      "validation_ok": true
+    },
+    {
+      "family": "haldex",
+      "old_version": "0.3.0",
+      "new_version": "0.4.0",
+      "added_dtcs": 0,
+      "added_pids": 39,
+      "added_ecus": 0,
+      "skipped_pids": 0,
+      "counts": {
+        "dtcs": 0,
+        "pids": 54,
+        "ecus": 1
+      },
+      "bytes": 3603,
+      "validation_ok": true
+    },
+    {
+      "family": "trw-355",
+      "old_version": "0.3.0",
+      "new_version": "0.4.0",
+      "added_dtcs": 0,
+      "added_pids": 58,
+      "added_ecus": 0,
+      "skipped_pids": 0,
+      "counts": {
+        "dtcs": 0,
+        "pids": 86,
+        "ecus": 1
+      },
+      "bytes": 4723,
+      "validation_ok": true
+    },
+    {
+      "family": "wabash-abs",
+      "old_version": "0.3.0",
+      "new_version": "0.4.0",
+      "added_dtcs": 0,
+      "added_pids": 29,
+      "added_ecus": 0,
+      "skipped_pids": 0,
+      "counts": {
+        "dtcs": 0,
+        "pids": 34,
+        "ecus": 1
+      },
+      "bytes": 3280,
+      "validation_ok": true
+    }
+  ],
+  "follow_up_merges": [
+    {
+      "family": "cummins",
+      "old_version": "0.4.0",
+      "new_version": "0.5.0",
+      "source": "Cummins INSITE 8.8 extraction",
+      "counts": {
+        "dtcs": 3003,
+        "pids": 22126,
+        "ecus": 53,
+        "vehicles": 365
+      }
+    },
+    {
+      "family": "isuzu",
+      "old_version": "0.4.0",
+      "new_version": "0.5.0",
+      "source": "Isuzu IDSS II extraction",
+      "counts": {
+        "dtcs": 6108,
+        "pids": 6906,
+        "ecus": 378,
+        "vehicles": 95
+      }
+    },
+    {
+      "family": "hino",
+      "old_version": "0.4.0",
+      "new_version": "0.5.0",
+      "source": "HinoDX2 extraction",
+      "counts": {
+        "dtcs": 5058,
+        "pids": 9775,
+        "ecus": 1,
+        "vehicles": 0
+      }
+    },
+    {
+      "family": "international",
+      "old_version": "0.4.0",
+      "new_version": "0.5.0",
+      "source": "Navistar ServiceMaxx, Navistar MasterDiagnostics 32 extraction",
+      "counts": {
+        "dtcs": 4062,
+        "pids": 3923,
+        "ecus": 5,
+        "vehicles": 56
+      }
+    },
+    {
+      "family": "eaton",
+      "old_version": "0.4.0",
+      "new_version": "0.5.0",
+      "source": "Eaton ServiceRanger 3 extraction",
+      "counts": {
+        "dtcs": 643,
+        "pids": 231,
+        "ecus": 2,
+        "vehicles": 2
+      }
+    },
+    {
+      "family": "paccar",
+      "old_version": "0.4.0",
+      "new_version": "0.5.0",
+      "source": "PACCAR VPD extraction",
+      "counts": {
+        "dtcs": 2242,
+        "pids": 6307,
+        "ecus": 88,
+        "vehicles": 0
+      }
+    },
+    {
+      "family": "bendix",
+      "old_version": "0.4.0",
+      "new_version": "0.5.0",
+      "source": "Bendix ACom extraction",
+      "counts": {
+        "dtcs": 315,
+        "pids": 1133,
+        "ecus": 10,
+        "vehicles": 10
+      }
+    },
+    {
+      "family": "allison",
+      "old_version": "0.5.0",
+      "new_version": "0.6.0",
+      "source": "Allison DOC extraction",
+      "counts": {
+        "dtcs": 687,
+        "pids": 1340,
+        "ecus": 4,
+        "vehicles": 5
+      }
+    },
+    {
+      "family": "caterpillar",
+      "old_version": "0.4.0",
+      "new_version": "0.5.0",
+      "source": "Cat ET extraction (catengine.info cross-reference)",
+      "counts": {
+        "dtcs": 379,
+        "pids": 505,
+        "ecus": 2,
+        "vehicles": 1
+      }
+    },
+    {
+      "family": "cummins",
+      "old_version": "0.5.0",
+      "new_version": "0.6.0",
+      "source": "Cummins INSITE 8.8 extraction (J:/update/insite-odx): coding/actuator/reset records, documentation only",
+      "counts": {
+        "coding": 992,
+        "actuators": 235,
+        "resets": 136,
+        "emissions_related": 147,
+        "procedures_given_safety_warnings": 76
+      }
+    }
+  ]
+}

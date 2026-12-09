@@ -1,0 +1,18 @@
+{
+  "id": "cc001350_warningscreens_cautioncylindercutout",
+  "name": "CylinderCutout",
+  "description": "Before Running Test: Start the Engine. Make sure that the Air Conditioning is turned Off. Make sure that the Engine Fan is locked in the On position.",
+  "steps": [
+    "Start the Engine.",
+    "Make sure that the Air Conditioning is turned Off.",
+    "Make sure that the Engine Fan is locked in the On position.",
+    "Make sure that the Engine Coolant Temperature is greater than 140 &degF (60 &degC) for the most consistent and accurate test results."
+  ],
+  "safety_warning_refs": [
+    "sw-engine-state-change",
+    "sw-lockout-tagout",
+    "sw-wheel-chocks"
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001350\\WarningScreens\\CautionCylinderCutout.html"
+}

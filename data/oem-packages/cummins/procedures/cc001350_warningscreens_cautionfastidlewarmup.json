@@ -1,0 +1,16 @@
+{
+  "id": "cc001350_warningscreens_cautionfastidlewarmup",
+  "name": "FastIdleWarmup",
+  "description": "Before  running the test:",
+  "steps": [
+    "Use wheel chocks.",
+    "Start the engine and run at idle."
+  ],
+  "safety_warning_refs": [
+    "sw-engine-state-change",
+    "sw-lockout-tagout",
+    "sw-wheel-chocks"
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001350\\WarningScreens\\CautionFastIdleWarmup.html"
+}

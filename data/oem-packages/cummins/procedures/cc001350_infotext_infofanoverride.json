@@ -1,0 +1,21 @@
+{
+  "id": "cc001350_infotext_infofanoverride",
+  "name": "FanOverride",
+  "description": "The Fan Override Test is used to engage the fan at full speed for an adjustable amount of time to aid with troubleshooting. Steps: Test Tips: The default Fan Tool Request Time is set to 60 seconds.  The minimum and maximum values that can be selected are \n\t\t\tdetermined from the Engine Calibration and are displayed on the screen.",
+  "steps": [
+    "Enter the desired Fan Tool Request Time in the text entry box by touching anywhere inside \n\t\tthe box and then typing the new value using the on-screen keyboard. Note: The value entered must be within the Min / Max range indicated on the screen.  If you enter a value \n\t\tthat is not within the range indicated, an error dialog window will be displayed.",
+    "Select Start. The fan runs for the specified number of seconds, then shuts off.",
+    "The maximum amount of time that the fan can be engaged is determined by the engine calibration.  \n\t\t\tThe Time Remaining value will be displayed in a countdown format on the screen.",
+    "The default Fan Tool Request Time is set to 60 seconds.  The minimum and maximum values that can be selected are \n\t\t\tdetermined from the Engine Calibration and are displayed on the screen.",
+    "If you would like to end the test early, select Stop.",
+    "If you would like to enter a different Fan Tool Request Time value, select Stop and then enter the new value \n\t\t\tby selecting the text entry box and typing the desired new value using the on screen keyboard.",
+    "Select Quit to exit the test.  Note:  You must Stop the test before you will be able to Quit the test."
+  ],
+  "safety_warning_refs": [
+    "sw-engine-state-change",
+    "sw-lockout-tagout",
+    "sw-wheel-chocks"
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001350\\InfoText\\InfoFanOverride.html"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "cc001475_warningscreens_warningtargetrpm",
+  "name": "TargetRPM",
+  "description": "IMPORTANT: Do NOT leave the vehicle unattended. Before Running:",
+  "steps": [
+    "Apply parking brake and chock wheels.",
+    "Start the engine.",
+    "Leave transmission in Park/Neutral."
+  ],
+  "safety_warning_refs": [
+    "IMPORTANT: Do NOT leave the vehicle unattended."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001475\\WarningScreens\\WarningTargetRPM.html"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "cc001450_infotext_infodefheatingvalve_3",
+  "name": "DefHeatingValve",
+  "description": "The SCR-DEF Tank Heating Valve test is used to check the function of the Diesel Exhaust Fluid(DEF) tank heating valve. Information: The DEF tank is equipped with passages that allow warm coolant from the engine to heat the DEF.  This supply of engine coolant is controlled \n\t\t\t\tby the DEF tank heating valve. DEF can freeze in low temperatures.  If the DEF is frozen or the Aftertreatment Control Module (ACM) senses that the temperature is too low, \n\t\t\t\tthe ACM will activate the valve and allow coolant into the tank.",
+  "steps": [
+    "There are no specifications on temperature range.",
+    "The ACM decides when the temperature of the DEF is sufficient."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001450\\InfoText\\InfoDefHeatingValve.html"
+}

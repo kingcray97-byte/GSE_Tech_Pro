@@ -1,0 +1,15 @@
+{
+  "id": "cc000006_warningscreens_cautionfordkoer_6",
+  "name": "FordKoer",
+  "description": "Key On Engine Running When prompted during the test you MUST do the following: Press and release the brake pedal and the parking brake. Turn the steering wheel. Cycle the Over Drive Switch. Cycle the 4X4 Switch, and all Speed Control switches. Depress the clutch if present. Check to make sure air conditioning is off before continuing. Failure to follow the above procedures may result in incorrect fault codes. Check to make sure air conditioning is off before continuing. Failure to follow the above procedures may result in incorrect fault codes.",
+  "steps": [
+    "Press and release the brake pedal and the parking brake.",
+    "Turn the steering wheel.",
+    "Cycle the Over Drive Switch.",
+    "Cycle the 4X4 Switch, and all Speed Control switches.",
+    "Depress the clutch if present."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\WarningScreens\\CautionFordKoer.html"
+}

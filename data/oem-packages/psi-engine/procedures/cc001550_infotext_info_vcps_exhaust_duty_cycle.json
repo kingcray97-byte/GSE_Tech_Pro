@@ -1,0 +1,11 @@
+{
+  "id": "cc001550_infotext_info_vcps_exhaust_duty_cycle",
+  "name": "VCPS Exhaust Duty Cycle",
+  "description": "The VCPS (CAM Phaser) Exhaust Duty Cycle test is used to temporarily override the current duty cycle value for the camshaft phaser oil control valve commanding the valve to open or close.",
+  "steps": [
+    "The VCPS (CAM Phaser) Exhaust Duty Cycle test is used to temporarily override the current duty cycle value for the camshaft phaser oil control valve commanding the valve to open or close."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001550\\InfoText\\Info_VCPS_Exhaust_Duty_Cycle.html"
+}

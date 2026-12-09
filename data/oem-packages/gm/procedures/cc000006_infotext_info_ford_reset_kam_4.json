@@ -1,0 +1,15 @@
+{
+  "id": "cc000006_infotext_info_ford_reset_kam_4",
+  "name": "Ford Reset KAM",
+  "description": "Keep Alive Memory Reset The vehicle operating conditions information is stored in Keep Alive Memory (KAM). Resetting KAM returns the adaptive learning settings to their default values. Adaptive learning tables store information such as adaptive airflow, idle speed, refueling event, and fuel trim. KAM also clears the continuous codes and resets the emission monitors information. After the KAM has been reset, the vehicle may exhibit certain drivability concerns. It is necessary to allow the engine to idle at normal operating temperature with the A/C off for two minutes. Then drive the vehicle to allow the module to learn the values for optimum drivability and performance. Test Tip:",
+  "steps": [
+    "Keep Alive Memory Reset",
+    "The vehicle operating conditions information is stored in Keep Alive Memory (KAM). Resetting KAM returns the adaptive learning settings to their default values. Adaptive learning tables store information such as adaptive airflow, idle speed, refueling event, and fuel trim. KAM also clears the continuous codes and resets the emission monitors information.",
+    "After the KAM has been reset, the vehicle may exhibit certain drivability concerns. It is necessary to allow the engine to idle at normal operating temperature with the A/C off for two minutes. Then drive the vehicle to allow the module to learn the values for optimum drivability and performance.",
+    "Test Tip:",
+    "If the vehicle battery is disconnected during vehicle service, the KAM will be reset."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_Ford_Reset_KAM.html"
+}

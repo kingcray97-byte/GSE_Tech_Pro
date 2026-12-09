@@ -1,0 +1,12 @@
+{
+  "id": "cc001333_infotext_airepa21",
+  "name": "AirEPA21",
+  "description": "The Air Management Test is used to check Exhaust Gas Recirculation (EGR) Valve performance by monitoring Mass Air Flow (MAF) sensor values. This test will only run every other time. Information:",
+  "steps": [
+    "The ECM raises engine speed and measures mass airflow. With the airflow calculated, the ECM commands the EGR valve through a series of positions and monitors for a change \n\t\t\t\t\t\tin mass airflow.",
+    "The test is successful if no fault codes are set during operation."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001333\\InfoText\\AirEPA21.html"
+}

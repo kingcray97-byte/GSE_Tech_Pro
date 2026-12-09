@@ -1,0 +1,14 @@
+{
+  "id": "cc001475_infotext_infopreheatsystemforcedactuation",
+  "name": "PreheatSystemForcedActuation",
+  "description": "This test is used to activate the glow plugs circuit and warm up the glow plugs.  Pressing Start will activate the circuit and battery voltage should drop as the glow plugs draw power.  \n\t\t\t\tIf the glow plugs are removed from their ports, keep them away from materials that aren't capable of withstanding high temperatures. Voltage at the glow plug connectors should be equal to battery voltage. Plugs initially draw between 20 and 25 amps and then drop down between 15 and 20 amps. Test Tips:",
+  "steps": [
+    "Checking voltage to the glow plugs does not guarantee that a glow plug is working correctly.  Amperage draw should also be checked.",
+    "When bench tested properly, most failed glow plugs warm up slightly or not at all.  Use proper safety precautions as healthy plugs will reach high temperatures quickly."
+  ],
+  "safety_warning_refs": [
+    "When bench tested properly, most failed glow plugs warm up slightly or not at all.  Use proper safety precautions as healthy plugs will reach high temperatures quickly."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001475\\InfoText\\InfoPreheatSystemForcedActuation.html"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "cc001325_infotext_deflineheater4relaytest",
+  "name": "KOEO Aftertreatment Test",
+  "description": "KOEO Aftertreatment Test Actuator  DEF Line Heater Test The test is designed to allow the technician to override the\n\t\t\trelay, to measure the relay's voltage output and confirm the relay is working. Entry Conditions:",
+  "steps": [
+    "Key On, Engine Off.",
+    "DEF Line Heater Test Counts (No greater than 3 times per key cycle)",
+    "Engine Running",
+    "Engine Coolant Temperature above threshold",
+    "DEF Tank level above threshold",
+    "DEF Temperature below 40 F",
+    "Adjust the Delay time, if test start delay is desired.",
+    "Press the Begin Test button."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001325\\InfoText\\DEFLineHeater4RelayTest.html"
+}

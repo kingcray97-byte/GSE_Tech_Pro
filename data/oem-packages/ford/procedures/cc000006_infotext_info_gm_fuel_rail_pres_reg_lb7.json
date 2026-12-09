@@ -1,0 +1,13 @@
+{
+  "id": "cc000006_infotext_info_gm_fuel_rail_pres_reg_lb7",
+  "name": "GM Fuel Rail Pres Reg LB7",
+  "description": "Fuel Rail Pressure Regulator The fuel junction box consists of the fuel pressure sensor and the fuel pressure relief valve. The junction box is located between the left and right fuel rail assemblies. The fuel rail pressure sensor gives the module an indication of fuel pressure. The module uses this information to regulate fuel pressure by commanding the fuel pressure regulator open or closed on the inlet of the fuel injection pump. The fuel pressure relief valve opens only to prevent excessive pressure in the event of a malfunction. Fuel from the fuel pressure relief valve is returned to the fuel tank. Fuel Rail Pressure Regulator command indicated the commanded duty cycle from 0-100%. Fuel Rail Pressure Regulator indicates the current supply from 1200-1400 mA. Fuel pressure indicates the current pressure supply from 5200-5800 psi (37-40 MPa).",
+  "steps": [
+    "Fuel Rail Pressure Regulator",
+    "The fuel junction box consists of the fuel pressure sensor and the fuel pressure relief valve. The junction box is located between the left and right fuel rail assemblies. The fuel rail pressure sensor gives the module an indication of fuel pressure. The module uses this information to regulate fuel pressure by commanding the fuel pressure regulator open or closed on the inlet of the fuel injection pump. The fuel pressure relief valve opens only to prevent excessive pressure in the event of a malfunction. Fuel from the fuel pressure relief valve is returned to the fuel tank.",
+    "Fuel Rail Pressure Regulator command indicated the commanded duty cycle from 0-100%. Fuel Rail Pressure Regulator indicates the current supply from 1200-1400 mA. Fuel pressure indicates the current pressure supply from 5200-5800 psi (37-40 MPa)."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_GM_Fuel_Rail_Pres_Reg_LB7.html"
+}

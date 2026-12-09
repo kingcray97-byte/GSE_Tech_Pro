@@ -1,0 +1,16 @@
+{
+  "id": "cc001500_warningscreens_cautionevataf",
+  "name": "EvaTAF",
+  "description": "WARNING: Performing this test procedure carelessly can cause injury and damage to the vehicle. Make sure that the entry conditions are fulfilled. Before Running the Test: Make sure the Engine Operating State is Stationary.",
+  "steps": [
+    "Make sure the Engine Operating State is Stationary.",
+    "Make sure the Vehicle Speed is 0 mph.",
+    "Make sure the Park Brake is Engaged.",
+    "Make sure the Coolant Temperature is above 41 °F."
+  ],
+  "safety_warning_refs": [
+    "WARNING:"
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001500\\WarningScreens\\CautionEvaTAF.html"
+}

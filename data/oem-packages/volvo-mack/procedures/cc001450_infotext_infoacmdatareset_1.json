@@ -1,0 +1,18 @@
+{
+  "id": "cc001450_infotext_infoacmdatareset_1",
+  "name": "ACMDataReset",
+  "description": "The ACM (Aftertreatment Control Module) Learned Data Reset is used only after the ACM has been serviced or replaced. This will \n\t\t\treset adaptation factors stored in the ACM. Caution: This function should be used only when the service information dictates its use. Information:",
+  "steps": [
+    "The ACM (Aftertreatment Control Module) Learned Data Reset is used only after the ACM has been serviced or replaced. This will \n\t\t\treset adaptation factors stored in the ACM.",
+    "Caution:",
+    "This function should be used only when the service information dictates its use.",
+    "Information:",
+    "During normal operation, the ACM learns the performance characteristics of system components.  These performance characteristics can change \n\t\t\t\tover time. The learned data enables the ACM to adapt to variable conditions within the Aftertreatment System for optimal performance.",
+    "When components certain components are replaced, the ACM�s learned data should be reset so that the previous learned value \n\t\t\t\tis no longer used and adaptation begins again from a default value."
+  ],
+  "safety_warning_refs": [
+    "Caution:"
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001450\\InfoText\\InfoACMDataReset.html"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "cc001475_infotext_infoturbochargertest",
+  "name": "TurbochargerTest",
+  "description": "The Turbocharger test is an inspection function to check that Intake Air Pressure is rising proportionally to engine speed and turbocharger demand. When the Start button is selected, engine revolutions are increased to around 2200 RPM. It is considered 'normal' when the Intake Air Pressure attains 110 kPa (15.95 psi) \n\t\t\t\tor more after the engine stabilizes.  Selecting Stop at this moment freezes the data and the engine returns to idle speed. The data is locked so it can be recorded without \n\t\t\t\tkeeping the engine at maximum RPM. Select Quit to end the test and return to the list of available tests.",
+  "steps": [
+    "The Turbocharger test is an inspection function to check that Intake Air Pressure is rising proportionally to engine speed and turbocharger demand.",
+    "When the Start button is selected, engine revolutions are increased to around 2200 RPM. It is considered 'normal' when the Intake Air Pressure attains 110 kPa (15.95 psi) \n\t\t\t\tor more after the engine stabilizes.  Selecting Stop at this moment freezes the data and the engine returns to idle speed. The data is locked so it can be recorded without \n\t\t\t\tkeeping the engine at maximum RPM.",
+    "Select Quit to end the test and return to the list of available tests."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001475\\InfoText\\InfoTurbochargerTest.html"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "cc001333_warningscreens_coldstart_1",
+  "name": "ColdStart",
+  "description": "Overview: Allow Cold Start System to run in warm ambient temperature. Entry Condition: Procedure:",
+  "steps": [
+    "Glow Plug / Inlet Air Heater Mode (Enabled)",
+    "Key On, Engine Off",
+    "Accelerator Pedal (0%)",
+    "Brake Pedal (Released)",
+    "Parking Brake Switch (Set)",
+    "Verify Entry Conditions are met",
+    "Press Start",
+    "Wait for \"Lamp: Wait to Start\" to change from On to Off",
+    "Start Engine",
+    "Wait for Test to Complete"
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001333\\WarningScreens\\ColdStart.html"
+}

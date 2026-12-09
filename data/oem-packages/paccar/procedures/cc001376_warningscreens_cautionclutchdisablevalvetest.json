@@ -1,0 +1,18 @@
+{
+  "id": "cc001376_warningscreens_cautionclutchdisablevalvetest",
+  "name": "ClutchDisableValveTest",
+  "description": "The Clutch Disable Valve (CDT) Test verifies the ability of the control system to control the oil flow to the Primary and Secondary Clutches. User Instructions: Notice: During this test, live datapoint updates in the tool may be temporarily paused until the test completes.",
+  "steps": [
+    "Set the parking brake and chock the wheels.",
+    "Verify the transmission driver interface device is in Neutral or Park.",
+    "Select Park if equipped with Shift Lever.",
+    "Select Neutral if equipped with Push Button.",
+    "Start the engine and allow it to run at idle speed (>525 rpm).",
+    "Ensure the vehicle is stationary.",
+    "Ensure the transmission oil temperature is higher than 70 degrees F (20 C).",
+    "Ensure proper transmission oil level per the Service Manual."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001376\\WarningScreens\\CautionClutchDisableValveTest.html"
+}

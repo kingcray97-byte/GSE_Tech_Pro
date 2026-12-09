@@ -8,11 +8,11 @@ using Xunit;
 namespace GseTechPro.Oem.Tests;
 
 /// <summary>
-/// Loads all 21 generated .gseoem artifacts through the real OemPackageLoader and verifies:
+/// Loads all 21 bundled .gseoem artifacts through the real OemPackageLoader and verifies:
 /// - Loader parity (every package validates and opens)
 /// - Zero-DTC packages load cleanly with no errors
 /// - Match selection against vehicle profiles
-/// - Version precedence (allison 0.1.0 vs 0.2.0)
+/// - Version precedence (allison 0.1.0 vs 0.6.0)
 /// - DTC text fallback via OemPackageStore query API
 /// - Tier honesty (tier matches manifest declaration)
 /// </summary>
@@ -32,31 +32,31 @@ public class GeneratedPackagesTests
 
     private static readonly string PackagesRoot = Path.GetFullPath(Path.Combine(FindRepoRoot(), "data", "oem-packages"));
 
-    /// <summary>All 21 generated .gseoem files with their expected DTC/PID counts.</summary>
+    /// <summary>All 21 bundled .gseoem files with their expected DTC/PID counts.</summary>
     private static readonly (string Id, string Version, int ExpectedDtcs, int ExpectedPids)[] PackageSpecsRaw = new[]
     {
-        // Tier-0 heavy/medium-duty OEM packages from generate-families batch
-        ("allison", "0.1.0", 257, 682),
-        ("allison", "0.2.0", 500, 682),   // WTEC II/III merge adds 243 DTCs
-        ("bendix", "0.1.0", 0, 266),      // Zero-DTC: PIDs only (braking/TPMS)
-        ("caterpillar", "0.1.0", 0, 67),  // Zero-DTC: PIDs only
-        ("chrysler", "0.1.0", 1581, 2931),
-        ("cummins", "0.1.0", 0, 3677),    // Zero-DTC: PIDs only (engine)
-        ("detroit-diesel", "0.1.0", 0, 83), // Zero-DTC: PIDs only
-        ("eaton", "0.1.0", 0, 18),        // Zero-DTC: PIDs only (transmission)
-        ("ford", "0.1.0", 7648, 1159),
-        ("gm", "0.1.0", 6074, 7571),
-        ("haldex", "0.1.0", 0, 15),       // Zero-DTC: PIDs only (AWD)
-        ("hino", "0.1.0", 503, 2366),
-        ("international", "0.1.0", 0, 234), // Zero-DTC: PIDs only
-        ("isuzu", "0.1.0", 36, 21),       // Has DTCs (not zero-DTC)
-        ("mbe-engine", "0.1.0", 0, 39),   // Zero-DTC: PIDs only (engine)
-        ("paccar", "0.1.0", 1466, 1230),
-        ("psi-engine", "0.1.0", 0, 79),   // Zero-DTC: PIDs only
-        ("trw-355", "0.1.0", 0, 28),      // Zero-DTC: PIDs only (braking)
-        ("volvo-mack", "0.1.0", 1029, 14425),
-        ("wabash-abs", "0.1.0", 0, 5),    // Zero-DTC: PIDs only (ABS)
-        ("wabco", "0.1.0", 0, 329),       // Zero-DTC: PIDs only
+        // Heavy/medium-duty OEM packages: NEXIQ 26.1.1 extraction merged (2026-12-09 rebuild)
+        ("allison", "0.1.0", 257, 682),   // Immutable rollback base
+        ("allison", "0.6.0", 687, 1340),  // Base + WTEC II/III (format 2) + Allison DOC manual text
+        ("bendix", "0.5.0", 315, 1133),    // + Bendix ACom SID/FMI fault text
+        ("caterpillar", "0.5.0", 379, 505),  // + Cat ET (catengine.info cross-reference)
+        ("chrysler", "0.4.0", 2934, 7827),
+        ("cummins", "0.6.0", 3003, 22126),  // + Cummins INSITE 8.8 (FIS fault text, DIDs, doc-only write records)
+        ("detroit-diesel", "0.4.0", 0, 13278),      // Zero-DTC: PIDs only
+        ("eaton", "0.5.0", 643, 231),     // + Eaton ServiceRanger 3 fault codes and live data
+        ("ford", "0.4.0", 18208, 24106),
+        ("gm", "0.4.0", 15197, 16894),
+        ("haldex", "0.4.0", 0, 54),      // Zero-DTC: PIDs only
+        ("hino", "0.5.0", 5058, 9775),    // + HinoDX2 DTC list and PID signals
+        ("international", "0.5.0", 4062, 3923),  // + ServiceMaxx and MasterDiagnostics 32
+        ("isuzu", "0.5.0", 6108, 6906),   // + Isuzu IDSS II module databases
+        ("mbe-engine", "0.4.0", 0, 401),      // Zero-DTC: PIDs only
+        ("paccar", "0.5.0", 2242, 6307),  // + PACCAR VPD DTC text and ECU addressing
+        ("psi-engine", "0.4.0", 0, 709),      // Zero-DTC: PIDs only
+        ("trw-355", "0.4.0", 0, 86),      // Zero-DTC: PIDs only
+        ("volvo-mack", "0.5.0", 2220, 28548),
+        ("wabash-abs", "0.4.0", 0, 34),      // Zero-DTC: PIDs only
+        ("wabco", "0.4.0", 2749, 1247),
     };
 
     /// <summary>MemberData source: converts tuple array to object[] rows for xUnit Theory.</summary>
@@ -65,9 +65,9 @@ public class GeneratedPackagesTests
 
     private static string PackagePath(string id, string version)
     {
-        // allison-0.2.0 has its own directory (not inside allison/)
-        if (id == "allison" && version == "0.2.0")
-            return Path.Combine(PackagesRoot, "allison-0.2.0", "allison-0.2.0.gseoem");
+        // the newer Allison package lives in allison-0.2.0/ (not inside allison/)
+        if (id == "allison" && version == "0.6.0")
+            return Path.Combine(PackagesRoot, "allison-0.2.0", "allison-0.6.0.gseoem");
         return Path.Combine(PackagesRoot, id, $"{id}-{version}.gseoem");
     }
 
@@ -98,18 +98,12 @@ public class GeneratedPackagesTests
     }
 
     [Theory]
-    [InlineData("bendix", "0.1.0")]
-    [InlineData("caterpillar", "0.1.0")]
-    [InlineData("cummins", "0.1.0")]
-    [InlineData("detroit-diesel", "0.1.0")]
-    [InlineData("eaton", "0.1.0")]
-    [InlineData("haldex", "0.1.0")]
-    [InlineData("international", "0.1.0")]
-    [InlineData("mbe-engine", "0.1.0")]
-    [InlineData("psi-engine", "0.1.0")]
-    [InlineData("trw-355", "0.1.0")]
-    [InlineData("wabash-abs", "0.1.0")]
-    [InlineData("wabco", "0.1.0")]
+    [InlineData("detroit-diesel", "0.4.0")]
+    [InlineData("haldex", "0.4.0")]
+    [InlineData("mbe-engine", "0.4.0")]
+    [InlineData("psi-engine", "0.4.0")]
+    [InlineData("trw-355", "0.4.0")]
+    [InlineData("wabash-abs", "0.4.0")]
     public void ZeroDtcPackages_LoadCleanly(string id, string version)
     {
         var path = PackagePath(id, version);
@@ -187,7 +181,7 @@ public class GeneratedPackagesTests
         Assert.NotNull(selected);
         Assert.Equal(expectedPackageId, selected.Id);
 
-        // Multiple versions may match (e.g. allison 0.1.0 and 0.2.0), but Select picks the best one
+        // Multiple versions may match (e.g. allison 0.1.0 and 0.6.0), but Select picks the best one
     }
 
     [Fact]
@@ -228,7 +222,7 @@ public class GeneratedPackagesTests
     }
 
     [Fact]
-    public async Task VersionPrecedence_Allison020WinsOver010()
+    public async Task VersionPrecedence_Allison060WinsOver010()
     {
         using var dir = new TempDir();
         var store = new OemPackageStore(dir.File("root"), new OemPackageLoader());
@@ -238,13 +232,13 @@ public class GeneratedPackagesTests
         Assert.Equal("0.1.0", info010.Version.ToString());
         Assert.True(info010.IsActive);
 
-        // Install allison 0.2.0 - should become active, 0.1.0 becomes previous
+        // Install allison 0.6.0 - should become active, 0.1.0 becomes previous
         // Note: allison-0.2.0 has its own directory (not inside allison/)
-        var path020 = Path.Combine(PackagesRoot, "allison-0.2.0", "allison-0.2.0.gseoem");
-        Assert.True(File.Exists(path020), $"Missing package: {path020}");
-        var info020 = await store.InstallAsync(path020);
-        Assert.Equal("0.2.0", info020.Version.ToString());
-        Assert.True(info020.IsActive);
+        var path060 = PackagePath("allison", "0.6.0");
+        Assert.True(File.Exists(path060), $"Missing package: {path060}");
+        var info060 = await store.InstallAsync(path060);
+        Assert.Equal("0.6.0", info060.Version.ToString());
+        Assert.True(info060.IsActive);
 
         // Verify 0.1.0 is now the previous version (not active)
         var allAllison = store.List().Where(p => p.Id == "allison").ToList();
@@ -252,14 +246,14 @@ public class GeneratedPackagesTests
         var previous = allAllison.FirstOrDefault(p => !p.IsActive);
 
         Assert.NotNull(active);
-        Assert.Equal("0.2.0", active.Version.ToString());
+        Assert.Equal("0.6.0", active.Version.ToString());
         Assert.NotNull(previous);
         Assert.Equal("0.1.0", previous.Version.ToString());
 
-        // OpenActive should return 0.2.0 content (500 DTCs, not 257)
+        // OpenActive should return 0.6.0 content (687 DTCs, not 257)
         var opened = store.OpenActive("allison");
         Assert.NotNull(opened);
-        Assert.Equal(500, opened.Dtcs.Count);
+        Assert.Equal(687, opened.Dtcs.Count);
 
         // Rollback should restore 0.1.0 as active
         await store.RollbackAsync("allison");
@@ -274,14 +268,16 @@ public class GeneratedPackagesTests
         using var dir = new TempDir();
         var store = new OemPackageStore(dir.File("root"), new OemPackageLoader());
 
-        // Install a tier-0 package and verify the store reports it correctly
-        var info = await store.InstallAsync(PackagePath("paccar", "0.1.0"));
-        Assert.Equal(0, info.Tier);
+        // Install a package and verify the store reports the tier its manifest declares
+        var path = PackagePath("paccar", "0.5.0");
+        var declared = new OemPackageLoader().Open(path).Manifest.Tier;
+        var info = await store.InstallAsync(path);
+        Assert.Equal(declared, info.Tier);
 
         // Verify via OpenActive as well
         var opened = store.OpenActive("paccar");
         Assert.NotNull(opened);
-        Assert.Equal(0, opened.Manifest.Tier);
+        Assert.Equal(declared, opened.Manifest.Tier);
     }
 
     [Fact]
@@ -290,24 +286,46 @@ public class GeneratedPackagesTests
         // Verify specific high-value packages match packager's reported counts exactly
         var loader = new OemPackageLoader();
 
-        // PACCAR: 1466 DTCs, 1230 PIDs (from three sources)
-        var paccar = loader.Open(PackagePath("paccar", "0.1.0"));
-        Assert.Equal(1466, paccar.Dtcs.Count);
-        Assert.Equal(1230, paccar.Pids.Count);
+        var paccar = loader.Open(PackagePath("paccar", "0.5.0"));
+        Assert.Equal(2242, paccar.Dtcs.Count);
+        Assert.Equal(6307, paccar.Pids.Count);
 
-        // Ford: 7648 DTCs, 1159 PIDs (largest package)
-        var ford = loader.Open(PackagePath("ford", "0.1.0"));
-        Assert.Equal(7648, ford.Dtcs.Count);
-        Assert.Equal(1159, ford.Pids.Count);
+        var ford = loader.Open(PackagePath("ford", "0.4.0"));
+        Assert.Equal(18208, ford.Dtcs.Count);
+        Assert.Equal(24106, ford.Pids.Count);
 
-        // Allison 0.2.0: 500 DTCs (base 257 + WTEC 243), 682 PIDs
-        var allison = loader.Open(PackagePath("allison", "0.2.0"));
-        Assert.Equal(500, allison.Dtcs.Count);
-        Assert.Equal(682, allison.Pids.Count);
+        // Allison 0.6.0: 687 DTCs (base 257 + WTEC 243 + Allison DOC 187), 1340 PIDs
+        var allison = loader.Open(PackagePath("allison", "0.6.0"));
+        Assert.Equal(687, allison.Dtcs.Count);
+        Assert.Equal(1340, allison.Pids.Count);
 
-        // Volvo-mack: 1029 DTCs (actual count from generated package)
-        var volvo = loader.Open(PackagePath("volvo-mack", "0.1.0"));
-        Assert.Equal(1029, volvo.Dtcs.Count);
+        var volvo = loader.Open(PackagePath("volvo-mack", "0.5.0"));
+        Assert.Equal(2220, volvo.Dtcs.Count);
+
+        // GM carries about 2,900 procedure files: it needs the 5,000-entry loader limit
+        Assert.True(loader.Validate(PackagePath("gm", "0.4.0")).IsValid);
+    }
+
+    [Fact]
+    public void Cummins060_WriteRecordsAreDocumentationOnlyAndCarrySafetyWarnings()
+    {
+        // ADR-017: until real-hardware writes exist, no INSITE coding/actuator/reset record may carry the
+        // identifier (coding fields, actuator DID/routine, reset type/DID/routine) that would make it executable.
+        var loaded = new OemPackageLoader().Open(PackagePath("cummins", "0.6.0"));
+        Assert.Equal(992, loaded.Codings.Count);
+        Assert.Equal(235, loaded.Actuators.Count);
+        Assert.Equal(136, loaded.Resets.Count);
+
+        Assert.All(loaded.Codings, c => Assert.Empty(c.Fields));
+        Assert.All(loaded.Actuators, a => Assert.True(a.Did is null && a.RoutineId is null, a.Id));
+        Assert.All(loaded.Resets, r => Assert.True(
+            r.ResetType is null && r.Did is null && r.RoutineId is null && r.ProcedureId is null, r.Id));
+
+        var all = loaded.Codings.Select(c => c.SafetyWarningRefs)
+            .Concat(loaded.Actuators.Select(a => a.SafetyWarningRefs))
+            .Concat(loaded.Resets.Select(r => r.SafetyWarningRefs));
+        Assert.All(all, refs => Assert.Contains("sw-engine-state-change", refs));
+        Assert.All(loaded.Procedures, p => Assert.NotEmpty(p.SafetyWarningRefs));
     }
 
     public static IEnumerable<object[]> AllPackageSpecs() => PackageSpecsRaw.Select(s => new object[] { s.Id, s.Version, s.ExpectedDtcs, s.ExpectedPids });

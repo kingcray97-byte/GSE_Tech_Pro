@@ -1,0 +1,16 @@
+{
+  "id": "cc001051_infotext_infodefquantitytest",
+  "name": "DefQuantityTest",
+  "description": "This test is used to check that the correct amount of Diesel Exhaust Fluid (DEF) is delivered in a certain period of time. A fault code will \n\t\t\tnormally accompany this procedure. Instructions:",
+  "steps": [
+    "Remove nozzle from Aftertreatment Device.",
+    "Place the nozzle in suitable DEF container.",
+    "Select Start Test and follow the on-screen instructions.",
+    "Note the start time of DEF flowing into the suitable container.",
+    "Measure the collected DEF in mL or calculate the g/h rate.",
+    "DEF Dosing Quantity should be 133mL or 2000 g/h."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001051\\InfoText\\InfoDefQuantityTest.html"
+}

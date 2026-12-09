@@ -1,0 +1,13 @@
+{
+  "id": "cc001450_infotext_inforangecylinder_3",
+  "name": "RangeCylinder",
+  "description": "This is KOEO test. Purpose: Check the Range cylinder functionality. Components to be tested are:",
+  "steps": [
+    "Position sensor",
+    "Solenoid valve",
+    "Air cylinder"
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001450\\InfoText\\InfoRangeCylinder.html"
+}

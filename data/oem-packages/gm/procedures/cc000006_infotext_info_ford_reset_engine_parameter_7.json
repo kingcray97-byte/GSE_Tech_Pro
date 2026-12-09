@@ -1,0 +1,14 @@
+{
+  "id": "cc000006_infotext_info_ford_reset_engine_parameter_7",
+  "name": "Ford Reset Engine Parameters",
+  "description": "All of these systems, or components, have associated learned values that are stored in the Engine controller.  The learned values may include resistance, voltage, current, position, or other similar types of information. Perform the corresponding clear function if the Mass Air Flow sensor, Crankshaft Position sensor, NOx (Oxides of Nitrogen) sensor, the Water-in-Fuel sensor, the Exhaust Gas Recirculation valve assembly, the Throttle Body, the Turbocharger, or the Variable Geometry Turbocharger Actuator has been replaced. Perform the appropriate clear function whenever a Pressure or Volume Control Valve, High Pressure Fuel Pump, NOx (Oxides of Nitrogen) module, or Diesel Oxidation Catalyst is replaced. For further details, refer to the appropriate Service Procedure available in the published Service Information applicable to the specific vehicle.  The list of supported tests within this category will vary depending on the control module calibration.",
+  "steps": [
+    "All of these systems, or components, have associated learned values that are stored in the Engine controller.  The learned values may include resistance, voltage, current, position, or other similar types of information.",
+    "Perform the corresponding clear function if the Mass Air Flow sensor, Crankshaft Position sensor, NOx (Oxides of Nitrogen) sensor, the Water-in-Fuel sensor, the Exhaust Gas Recirculation valve assembly, the Throttle Body, the Turbocharger, or the Variable Geometry Turbocharger Actuator has been replaced.",
+    "Perform the appropriate clear function whenever a Pressure or Volume Control Valve, High Pressure Fuel Pump, NOx (Oxides of Nitrogen) module, or Diesel Oxidation Catalyst is replaced.",
+    "For further details, refer to the appropriate Service Procedure available in the published Service Information applicable to the specific vehicle.  The list of supported tests within this category will vary depending on the control module calibration."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_Ford_Reset_Engine_Parameters.html"
+}

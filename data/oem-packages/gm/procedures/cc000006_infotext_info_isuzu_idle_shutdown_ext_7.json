@@ -1,0 +1,13 @@
+{
+  "id": "cc000006_infotext_info_isuzu_idle_shutdown_ext_7",
+  "name": "Isuzu Idle Shutdown Ext",
+  "description": "The Idle Shutdown Extension function overrides the ECU's programmed idle shutdown timer. Instructions: Press the START button to start the idle extension.  Do not exit the test screen on the Ultra.  Leaving the screen will cancel the extension commands. Test Tip:",
+  "steps": [
+    "The idle shutdown time can be shortened, lengthened or disabled in the CALS section within the ECM calibrations."
+  ],
+  "safety_warning_refs": [
+    "Press the START button to start the idle extension.  Do not exit the test screen on the Ultra.  Leaving the screen will cancel the extension commands."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_Isuzu_Idle_Shutdown_Ext.html"
+}

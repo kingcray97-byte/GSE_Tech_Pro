@@ -1,0 +1,15 @@
+{
+  "id": "cc000006_warningscreens_cautionpowerbalance_5",
+  "name": "PowerBalance",
+  "description": "Power Balance WARNING:  Be certain that the parking brake is engaged and that both the front and rear wheels of the vehicle are chocked. Note: Excessive or rapid RPM changes may cause loss of data. Placing the transmission in gear and maintaining a steady load may assist in identifying suspect cylinders.",
+  "steps": [
+    "Place the vehicle in reverse to ensure that the parking brake is not automatically disengaged.",
+    "Turn the ignition switch to On (KOEO).",
+    "Start the engine and then press the Start button."
+  ],
+  "safety_warning_refs": [
+    "WARNING:  Be certain that the parking brake is engaged and that both the front and rear wheels of the vehicle are chocked."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\WarningScreens\\CautionPowerBalance.html"
+}

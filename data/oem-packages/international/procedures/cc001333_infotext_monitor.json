@@ -1,0 +1,11 @@
+{
+  "id": "cc001333_infotext_monitor",
+  "name": "Monitor",
+  "description": "Overview:",
+  "steps": [
+    "Use this test for diagnosting circuit faults."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001333\\InfoText\\Monitor.html"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "cc000006_infotext_info_gm_genl_terminal_8",
+  "name": "GM GenL Terminal",
+  "description": "The Engine Control Module (ECM) uses the L-Terminal signal circuit to control the load the generator supplies to the engine. The ECM monitors the state of the signal to turn the generator On and Off. The ECM expects to see a low voltage when the ignition is On and the engine is Off, or when the system malfunctions. The ECM expects to see a high voltage with the engine running. The ECM performs the GEN L-Terminal Control test with the engine On and Off. This test allows the user to perform the test, independent of the ECM.",
+  "steps": [
+    "The Engine Control Module (ECM) uses the L-Terminal signal circuit to control the load the generator supplies to the engine. The ECM monitors the state of the signal to turn the generator On and Off. The ECM expects to see a low voltage when the ignition is On and the engine is Off, or when the system malfunctions. The ECM expects to see a high voltage with the engine running. The ECM performs the GEN L-Terminal Control test with the engine On and Off. This test allows the user to perform the test, independent of the ECM."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_GM_GenL_Terminal.html"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "cc000006_infotext_info_gm_egr_cooler_bypass_motor_8",
+  "name": "GM EGR Cooler Bypass Motor",
+  "description": "This test can be used to verify functionality of the EGR Cooler Bypass Motor by allowing the EGR Cooler Bypass Motor output to be commanded to a specific duty cycle. The EGR Cooler Bypass Valve is controlled by the module through the Bypass Valve Motor high control and low circuits. The module will pulse width modulate the low control circuit to ground when EGR cooler bypass is desired. The control module uses the position sensor of the EGR Cooler Bypass Valve to determine its position. The module sends a reference voltage through the 5-volt reference circuit to the position sensor. A variable voltage signal, based on valve position is sent from the sensor to the module through the position sensor signal circuit. The module compares the actual Bypass Valve position to the desired Bypass Valve position when the valve is commanded open or closed.",
+  "steps": [
+    "This test can be used to verify functionality of the EGR Cooler Bypass Motor by allowing the EGR Cooler Bypass Motor output to be commanded to a specific duty cycle. The EGR Cooler Bypass Valve is controlled by the module through the Bypass Valve Motor high control and low circuits. The module will pulse width modulate the low control circuit to ground when EGR cooler bypass is desired.",
+    "The control module uses the position sensor of the EGR Cooler Bypass Valve to determine its position. The module sends a reference voltage through the 5-volt reference circuit to the position sensor. A variable voltage signal, based on valve position is sent from the sensor to the module through the position sensor signal circuit. The module compares the actual Bypass Valve position to the desired Bypass Valve position when the valve is commanded open or closed."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_GM_EGR_Cooler_Bypass_Motor.html"
+}

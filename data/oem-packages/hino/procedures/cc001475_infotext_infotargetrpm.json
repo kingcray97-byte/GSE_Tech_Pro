@@ -1,0 +1,13 @@
+{
+  "id": "cc001475_infotext_infotargetrpm",
+  "name": "TargetRPM",
+  "description": "This test is used to establish and maintain a user selected engine RPM. There is no Pass/Fail message for this test, \n\t\t\tonly user observed verification that the engine meets the selected RPM. Test Tip: This test is normally used to maintain engine RPM for visual inspections, \n\t\t\tchecking operations of engine components, or bringing the engine to operating temperature.",
+  "steps": [
+    "This test is used to establish and maintain a user selected engine RPM. There is no Pass/Fail message for this test, \n\t\t\tonly user observed verification that the engine meets the selected RPM.",
+    "Test Tip:",
+    "This test is normally used to maintain engine RPM for visual inspections, \n\t\t\tchecking operations of engine components, or bringing the engine to operating temperature."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001475\\InfoText\\InfoTargetRPM.html"
+}

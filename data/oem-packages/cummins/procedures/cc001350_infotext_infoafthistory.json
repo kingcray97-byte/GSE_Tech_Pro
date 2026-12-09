@@ -1,0 +1,25 @@
+{
+  "id": "cc001350_infotext_infoafthistory",
+  "name": "AFTHistory",
+  "description": "The AFT History feature displays historical records regarding the Aftertreatment System.  Data associated with last 10 active regeneration events (both complete and incomplete) is provided.  The data captured in the Aftertreatment History Log includes the following:",
+  "steps": [
+    "ECM Time - displays the ECM key - on time the Aftertreatment event occurred.",
+    "Starting DPF Soot Load - records the Diesel Particulate Filter Soot Load at the beginning of the regeneration event. There are 4 possible values that can be displayed:",
+    "Normal",
+    "Above Normal - Least Severe",
+    "Above Normal - Moderately Severe",
+    "Above Normal - Most Severe",
+    "Ending DPF Soot Load - records the Diesel Particulate Filter Soot Load at the end of the regeneration event. There are 4 possible values that can be displayed:",
+    "Starting DOC Inlet Temperature - displays the temperature at the inlet of the Diesel Oxidation Catalyst at the start of the regeneration event. It records the value in degrees (°C /°F).",
+    "Maximum DOC Inlet Temperature - displays the maximum temperature recorded at the inlet of the Diesel Particulate Filter during the regeneration event. It records the value in degrees (°C /°F).",
+    "Maximum DPF Outlet Temperature - displays the maximum temperature recorded at the outlet of the Diesel Particulate Filter during the regeneration event. It records the value in degrees (°C /°F).",
+    "Maximum DPF Diff Pressure - displays the maximum Diesel Particulate Filter Differential Pressure recorded during the regeneration event. It records the value in Pressure units (inHg / kPa)."
+  ],
+  "safety_warning_refs": [
+    "sw-engine-state-change",
+    "sw-lockout-tagout",
+    "sw-wheel-chocks"
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001350\\InfoText\\InfoAFTHistory.html"
+}

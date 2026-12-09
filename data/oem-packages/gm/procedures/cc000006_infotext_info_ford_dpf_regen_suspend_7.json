@@ -1,0 +1,11 @@
+{
+  "id": "cc000006_infotext_info_ford_dpf_regen_suspend_7",
+  "name": "Ford DPF Regen Suspend",
+  "description": "Used to temporarily suspend DPF regeneration, if necessary, while performing service on the vehicle.",
+  "steps": [
+    "Used to temporarily suspend DPF regeneration, if necessary, while performing service on the vehicle."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_Ford_DPF_Regen_Suspend.html"
+}

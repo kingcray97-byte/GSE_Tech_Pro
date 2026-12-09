@@ -1,0 +1,13 @@
+{
+  "id": "cc001450_infotext_infoexhaustaftserviceregeneratio_3",
+  "name": "ExhaustAFTServiceRegeneration",
+  "description": "Exhaust AFT Service Regeneration is used to raise exhaust temperatures to over 1000 degrees F. The test takes approximately 30-60 minutes. This test raises exhaust temperatures to burn off soot. The aftertreatment temperatures are monitored and self-evaluated.",
+  "steps": [
+    "This test raises exhaust temperatures to burn off soot.",
+    "The aftertreatment temperatures are monitored and self-evaluated.",
+    "Failed regeneration often stems from a stuck Exhaust Gas Recirculation valve, failed sensors and low exhaust temperatures."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001450\\InfoText\\InfoExhaustAFTServiceRegeneration.html"
+}

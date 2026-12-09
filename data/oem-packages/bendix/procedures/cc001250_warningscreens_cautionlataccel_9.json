@@ -1,0 +1,15 @@
+{
+  "id": "cc001250_warningscreens_cautionlataccel_9",
+  "name": "LatAccel",
+  "description": "This calibration greatly affects the operation of the Electronic Stability Program (ESP). It is recommended that you use \n\t\t\t the associated Info Text together with the sensor's value in the Data List Tab to confirm calibration is necessary. DO NOT start the calibration if following guidelines haven't been followed. Before starting:",
+  "steps": [
+    "Place vehicle on a flat and level surface.",
+    "Secure vehicle with wheel chocks.",
+    "Resolve any DTCs other than calibration DTCs before proceeding. Some DTCs may result in calibration failure."
+  ],
+  "safety_warning_refs": [
+    "DO NOT start the calibration if following guidelines haven't been followed."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001250\\WarningScreens\\CautionLatAccel.html"
+}

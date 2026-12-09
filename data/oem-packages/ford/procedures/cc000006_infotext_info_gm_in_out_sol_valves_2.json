@@ -1,0 +1,15 @@
+{
+  "id": "cc000006_infotext_info_gm_in_out_sol_valves_2",
+  "name": "GM In Out Sol Valves",
+  "description": "The inlet and outlet solenoid valves are commanded On and Off by the Electronic Brake Control Module (EBCM). The solenoid valves receive battery voltage from the system relay internal to the EBCM. The system relay is energized when the ignition is On. The EBCM uses brake pressure application to control traction by transferring torque through the driveline. Brake pressure application is used in an attempt to maintain equal wheel speed signals. This purpose of this test is to check whether the EBCM operates the inlet and outlet valve solenoids correctly when commanded. Test Tip: - Pressure decreases when the EBCM commands a pressure drop to the slipping wheel during deceleration. The isolation valve is closed and the dump valve is opened. - Pressure increases when the EBCM commands a pressure increase to the individual wheel during deceleration, in order to reduce the speed of the wheel. The isolation valve is opened and the dump valve is closed.",
+  "steps": [
+    "The inlet and outlet solenoid valves are commanded On and Off by the Electronic Brake Control Module (EBCM). The solenoid valves receive battery voltage from the system relay internal to the EBCM. The system relay is energized when the ignition is On. The EBCM uses brake pressure application to control traction by transferring torque through the driveline. Brake pressure application is used in an attempt to maintain equal wheel speed signals. This purpose of this test is to check whether the EBCM operates the inlet and outlet valve solenoids correctly when commanded.",
+    "Test Tip:",
+    "- Pressure decreases when the EBCM commands a pressure drop to the slipping wheel during deceleration. The isolation valve is closed and the dump valve is opened.",
+    "- Pressure increases when the EBCM commands a pressure increase to the individual wheel during deceleration, in order to reduce the speed of the wheel. The isolation valve is opened and the dump valve is closed.",
+    "- Pressure hold occurs when the EBCM closes the isolation valve and keeps the dump valve closed in order to isolate a slipping wheel."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_GM_In_Out_Sol_Valves.html"
+}

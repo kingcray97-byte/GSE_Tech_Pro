@@ -1,0 +1,16 @@
+{
+  "id": "cc001450_warningscreens_cautionegrvalvecontrol",
+  "name": "EGRValveControl",
+  "description": "EGR Valve activation can be made only a limited number of times. Once the Start button has been disabled, the operation \n\t\t\tmust be restarted. Before Running:",
+  "steps": [
+    "Apply the Parking Brake",
+    "Turn the Ignition On with the Engine Off",
+    "Start the Exhaust Gas Recirculation (EGR) Function.",
+    "Start the engine.",
+    "Activate the EGR valve.",
+    "Check that the EGR value changes when the EGR valve is activated."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001450\\WarningScreens\\CautionEGRValveControl.html"
+}

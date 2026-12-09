@@ -17,9 +17,11 @@
     "request_id": null,
     "response_id": null,
     "target_address": null,
-    "source_address": null,
-    "protocols": [],
-    "source": "ODX InternationalEx / InternationalEx.odx-d: DIAG-LAYER-CONTAINER InternationalEx; addressing TODO: needs spec from manual; ODX SDG protocol J1939 (recorded, not mapped)"
+    "source_address": 0,
+    "protocols": [
+      "j1939"
+    ],
+    "source": "ODX InternationalEx / InternationalEx.odx-d: DIAG-LAYER-CONTAINER InternationalEx; addressing TODO: needs spec from manual; ODX SDG protocol J1939 (recorded, not mapped) || NEXIQ 26.1.1 extraction: InternationalEx"
   },
   {
     "id": "InternationalExA26.International",
@@ -31,5 +33,31 @@
     "source_address": null,
     "protocols": [],
     "source": "ODX InternationalExA26 / International.odx-d: DIAG-LAYER-CONTAINER International; addressing TODO: needs spec from manual; container id shared by several modules, so the id is qualified with InternationalExA26; ODX SDG protocol J1939 (recorded, not mapped)"
+  },
+  {
+    "id": "international",
+    "name": "International Engines (1, 2, 3 Box Systems)",
+    "description": null,
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": 128,
+    "protocols": [
+      "j1708"
+    ],
+    "source": "NEXIQ 26.1.1 extraction: International; addressing from OEM maps/LMTCFG"
+  },
+  {
+    "id": "internationalexa26",
+    "name": "International",
+    "description": null,
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": 0,
+    "protocols": [
+      "j1939"
+    ],
+    "source": "NEXIQ 26.1.1 extraction: InternationalExA26; addressing from OEM maps/LMTCFG"
   }
 ]

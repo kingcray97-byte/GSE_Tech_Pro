@@ -1,0 +1,12 @@
+{
+  "id": "cc001051_infotext_infoerasebank_1",
+  "name": "EraseBank",
+  "description": "The Erase Bank routine resets the current values within the actuator banks for the EGR Valve. This routine should be run whenever the \n\t\t\tEGR Valve is replaced. GHG14, GHG17, and MDEG engines only.",
+  "steps": [
+    "The Erase Bank routine resets the current values within the actuator banks for the EGR Valve. This routine should be run whenever the \n\t\t\tEGR Valve is replaced.",
+    "GHG14, GHG17, and MDEG engines only."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001051\\InfoText\\InfoEraseBank.html"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "cc000006_infotext_info_isuzu_shift_timing_sol_2",
+  "name": "Isuzu Shift Timing Sol",
+  "description": "Enable the shift timing solenoid The shift timing solenoid is fitted in the lower part of the valve body. It is turned On or Off by a signal from the Transmission Control Module (TCM) to control the timing during second and third gear shifting. This test allows the user to enable the shift timing solenoid.",
+  "steps": [
+    "Enable the shift timing solenoid",
+    "The shift timing solenoid is fitted in the lower part of the valve body. It is turned On or Off by a signal from the Transmission Control Module (TCM) to control the timing during second and third gear shifting. This test allows the user to enable the shift timing solenoid."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_Isuzu_Shift_Timing_Sol.html"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "cc000006_infotext_info_ford_reset_wif_lmp_3",
+  "name": "Ford Reset WiF Lmp",
+  "description": "Water In Fuel Indicator This test is used to reset the Water In Fuel Indicator on the Instrument Panel, which is displayed due to the semi-permanent fault that is set on some vehicles when water has been detected in the Fuel. Note:",
+  "steps": [
+    "Water In Fuel Indicator",
+    "This test is used to reset the Water In Fuel Indicator on the Instrument Panel, which is displayed due to the semi-permanent fault that is set on some vehicles when water has been detected in the Fuel.",
+    "Note:"
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_Ford_Reset_WiF_Lmp.html"
+}

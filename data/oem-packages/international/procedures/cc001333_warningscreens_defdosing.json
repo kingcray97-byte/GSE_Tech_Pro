@@ -1,0 +1,19 @@
+{
+  "id": "cc001333_warningscreens_defdosing",
+  "name": "DEFDosing",
+  "description": "Entry Condition: Requires a Key Cycle, between Tests. Procedure: (Pre-Test) Remove DEF Dosing Nozzle, (between DPF and SCR) place into a suitable container to measure volume of spray.",
+  "steps": [
+    "Key On, Engine Off",
+    "DEF Tank Volume (Above 30%)",
+    "DEF Tank Temperature (Above 32F)",
+    "Accelerator Pedal Position 1 (0%)",
+    "Brake Pedal (Released)",
+    "Parking Brake (Set)",
+    "Verify Entry Conditions are met.",
+    "Press Start.",
+    "Test will start after a short initialization delay."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001333\\WarningScreens\\DEFDosing.html"
+}

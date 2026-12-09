@@ -1,0 +1,12 @@
+{
+  "id": "cc000006_infotext_info_isuzu_intake_air_valve_8",
+  "name": "Isuzu Intake Air Valve",
+  "description": "The Intake Airflow Valve (IAV) Test controls the airflow valve in the Intake System. Instructions: The IAV can be commanded open or closed in percentages starting from 20% and ending at 80%.  The higher the percentage the more open the valve.\n\t\t\tThe user can select the desired percentage in increments of 10% by using the +/- buttons.  Pressing START will send the command to the valve. Once started, \n\t\t\tthe +/- buttons can be used to actively change the percentage. Test Tips:",
+  "steps": [
+    "Air duct removal to view the valve during the test is possible.",
+    "Probable (but not limited to) causes of restricted movement are foreign objects, excessive deposits, a faulty valve, a faulty motor, or a faulty position sensor."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_Isuzu_Intake_Air_Valve.html"
+}

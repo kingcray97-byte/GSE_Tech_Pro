@@ -1,0 +1,18 @@
+{
+  "id": "cc000006_infotext_info_gm_gear_cmd_4l60_4l80_1",
+  "name": "GM Gear Cmd 4L60 4L80",
+  "description": "The Commanded Gear test sends commands to the Powertrain Control Module (PCM)  to control upshifts and downshifts. The scan tool Commanded Gear parameter should correspond with theshift solenoid combination. Refer to the Shift Solenoid Valve State and Gear Ratio table below. When the ignition is ON and the engine is OFF, there are no limits to this control. The scan tool shift solenoid states change to match the Commanded Gear selected. When the engine is running, the following control limits apply: -  The PCM does not allow a shift if it causes the engine RPM to exceed a calibrated limit. If a gear is requested and the engine speed is too high, the message \"Engine speed too high\" appears on the scan tool display.",
+  "steps": [
+    "The Commanded Gear test sends commands to the Powertrain Control Module (PCM)  to control upshifts and downshifts. The scan tool Commanded Gear parameter should correspond with theshift solenoid combination. Refer to the Shift Solenoid Valve State and Gear Ratio table below.",
+    "When the ignition is ON and the engine is OFF, there are no limits to this control. The scan tool shift solenoid states change to match the Commanded Gear selected.",
+    "When the engine is running, the following control limits apply:",
+    "-  The PCM does not allow a shift if it causes the engine RPM to exceed a calibrated limit. If a gear is requested and the engine speed is too high, the message \"Engine speed too high\" appears on the scan tool display.",
+    "- The PCM does not allow a 3-2 or 2-1 downshift if the vehicle speed exceeds a calibrated limit. If either downshift is requested and the vehicle speed is too high, the message \"Engine is on and vehicle speed too high for 3-2 or 2-1 downshift\" appears on the scan tool display.",
+    "- The PCM does not allow a 4-3 downshift if the vehicle speed exceeds a calibrated limit. If a 4-3 downshift is requested and the vehicle speed is too high, the message \"Vehicle speed too high\" appears on the scan tool display.",
+    "- The PCM does not allow an upshift if the vehicle speed exceeds a calibrated limit. If an upshift is requested and the vehicle speed is too high, the message \"Vehicle speed too high\" appears on the scan tool display.",
+    "- The PCM does not allow an upshift that is greater than the current selected transmission range (PRNDL). For example 3rd gear is not allowed if the transmission range is D2. If an upshift is requested that is greater than the current selected transmission range, the message \"Eng. running and gear request is greater than the current TR\" appears on the scan tool display."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_GM_Gear_Cmd_4L60_4L80.html"
+}

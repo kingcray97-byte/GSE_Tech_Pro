@@ -1,0 +1,13 @@
+{
+  "id": "cc001475_infotext_infodprrelatedmemreset",
+  "name": "DprRelatedMemReset",
+  "description": "The DPR Related Memory Reset function clears a number of different DPR warning flags from the ECU memory.  This function also clears the Soot Load from the \n\t\t\tECU memory. Therefore, it is necessary to force a manual regeneration following this reset.",
+  "steps": [
+    "The DPR Related Memory Reset function clears a number of different DPR warning flags from the ECU memory.  This function also clears the Soot Load from the \n\t\t\tECU memory. Therefore, it is necessary to force a manual regeneration following this reset."
+  ],
+  "safety_warning_refs": [
+    "The DPR Related Memory Reset function clears a number of different DPR warning flags from the ECU memory.  This function also clears the Soot Load from the \n\t\t\tECU memory. Therefore, it is necessary to force a manual regeneration following this reset."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001475\\InfoText\\InfoDprRelatedMemReset.html"
+}

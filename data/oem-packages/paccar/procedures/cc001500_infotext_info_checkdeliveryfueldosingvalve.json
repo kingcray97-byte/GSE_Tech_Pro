@@ -1,0 +1,12 @@
+{
+  "id": "cc001500_infotext_info_checkdeliveryfueldosingvalve",
+  "name": "CheckDeliveryFuelDosingValve",
+  "description": "Carry out this procedure according to the job on RMI. Check delivery fuel dosing valve. At the end of the test, check the amount of fuel dispensed from the dosing module. The amount should be in the range of more than 7.24 fl 0z and less than 13.46 fl oz.",
+  "steps": [
+    "Carry out this procedure according to the job on RMI. Check delivery fuel dosing valve.",
+    "At the end of the test, check the amount of fuel dispensed from the dosing module. The amount should be in the range of more than 7.24 fl 0z and less than 13.46 fl oz."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001500\\InfoText\\Info_CheckDeliveryFuelDosingValve.html"
+}

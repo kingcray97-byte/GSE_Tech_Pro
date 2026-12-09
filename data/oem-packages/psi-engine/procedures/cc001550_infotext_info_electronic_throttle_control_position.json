@@ -1,0 +1,12 @@
+{
+  "id": "cc001550_infotext_info_electronic_throttle_control_position",
+  "name": "Electronic Throttle Control Position",
+  "description": "The Electronic Throttle Control (ETC) Position Test is used to command the ETC position in absolute position mode. The acceptable command values range from 0% (which disables the ETC) to 99%.",
+  "steps": [
+    "The Electronic Throttle Control (ETC) Position Test is used to command the ETC position in absolute position mode.",
+    "The acceptable command values range from 0% (which disables the ETC) to 99%."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001550\\InfoText\\Info_Electronic_Throttle_Control_Position.html"
+}

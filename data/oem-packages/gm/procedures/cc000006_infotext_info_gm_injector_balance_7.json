@@ -1,0 +1,13 @@
+{
+  "id": "cc000006_infotext_info_gm_injector_balance_7",
+  "name": "GM Injector Balance",
+  "description": "This test is used to measure and compare fuel injector flow rates. It does this by measuring fuel pressure drop using a Mechanical Fuel Pressure Gauge.  Follow the on-screen instructions while pulsing all of the fuel injectors individually using the scan tool.  Record and compare all of the fuel pressure values to help determine which injector, or injectors, have an abnormal flow rate. Test Tip: A low pressure drop would typically indicate an insufficient flow rate. A high pressure drop would typically indicate an excessive flow rate.",
+  "steps": [
+    "This test is used to measure and compare fuel injector flow rates. It does this by measuring fuel pressure drop using a Mechanical Fuel Pressure Gauge.  Follow the on-screen instructions while pulsing all of the fuel injectors individually using the scan tool.  Record and compare all of the fuel pressure values to help determine which injector, or injectors, have an abnormal flow rate.",
+    "Test Tip:",
+    "A low pressure drop would typically indicate an insufficient flow rate. A high pressure drop would typically indicate an excessive flow rate."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_GM_Injector_Balance.html"
+}

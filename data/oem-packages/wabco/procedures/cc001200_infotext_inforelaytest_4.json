@@ -1,0 +1,12 @@
+{
+  "id": "cc001200_infotext_inforelaytest_4",
+  "name": "RelayTest",
+  "description": "Retarder Relay This screen enables the user to turn the Retarder Relay On or Off. This is helpful in verifying correct operation, installation, and wiring of the unit under test.  When configured to use this output, the ECU will energize the retarder disable relay and inhibit the use of the retarder as needed.  Following is a typical wiring diagram for a retarder relay. Please refer to the engine manufacturer's wiring diagram for relay output wiring.",
+  "steps": [
+    "Retarder Relay",
+    "This screen enables the user to turn the Retarder Relay On or Off. This is helpful in verifying correct operation, installation, and wiring of the unit under test.  When configured to use this output, the ECU will energize the retarder disable relay and inhibit the use of the retarder as needed.  Following is a typical wiring diagram for a retarder relay. Please refer to the engine manufacturer's wiring diagram for relay output wiring."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001200\\InfoText\\InfoRelayTest.html"
+}

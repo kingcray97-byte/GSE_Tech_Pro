@@ -1,0 +1,14 @@
+{
+  "id": "cc001051_warningscreens_cautiontranslearn",
+  "name": "TransLearn",
+  "description": "Warning: This procedure will cause the vehicle to jerk. This is normal.",
+  "steps": [
+    "Warning:",
+    "This procedure will cause the vehicle to jerk. This is normal."
+  ],
+  "safety_warning_refs": [
+    "Warning:"
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001051\\WarningScreens\\CautionTransLearn.html"
+}

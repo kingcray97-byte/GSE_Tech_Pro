@@ -1,0 +1,12 @@
+{
+  "id": "cc001500_warningscreens_cautiondpfmaintenance",
+  "name": "DpfMaintenance",
+  "description": "NOTE: This operation should be performed only if the Diesel Particulate Filter (DPF) has reached the highest soot level, activation of a stationary regeneration has been inhibited, and the DPF has been removed and reinstalled after servicing.",
+  "steps": [
+    "NOTE:",
+    "This operation should be performed only if the Diesel Particulate Filter (DPF) has reached the highest soot level, activation of a stationary regeneration has been inhibited, and the DPF has been removed and reinstalled after servicing."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001500\\WarningScreens\\CautionDpfMaintenance.html"
+}

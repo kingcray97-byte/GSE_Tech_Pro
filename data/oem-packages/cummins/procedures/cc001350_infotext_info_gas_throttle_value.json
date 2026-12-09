@@ -1,0 +1,18 @@
+{
+  "id": "cc001350_infotext_info_gas_throttle_value",
+  "name": "Gas Throttle Value",
+  "description": "The Gas Throttle Control Test is used to command the gas throttle plate open and closed several times while monitoring the throttle plate position sensors in order to verify proper system\n\t\t\t\t function. Steps: Note: Touch the Stop button to abort the test if necessary.",
+  "steps": [
+    "Verify key on, engine off (KOEO) before starting the test.",
+    "Touch the Start button. The test will run automatically for up to 3 minutes.",
+    "Test Passed",
+    "Test Failed"
+  ],
+  "safety_warning_refs": [
+    "sw-engine-state-change",
+    "sw-lockout-tagout",
+    "sw-wheel-chocks"
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001350\\InfoText\\Info_Gas_Throttle_Value.html"
+}

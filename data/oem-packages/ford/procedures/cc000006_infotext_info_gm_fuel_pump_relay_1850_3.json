@@ -1,0 +1,12 @@
+{
+  "id": "cc000006_infotext_info_gm_fuel_pump_relay_1850_3",
+  "name": "GM Fuel Pump Relay 1850",
+  "description": "This special test controls the fuel pump relay. When commanded On/Off the module turns the fuel pump On/Off. If the engine is running, and the fuel pump is commanded Off, the engine will stall. The control module provides ignition positive voltage to the coil side of the fuel pump relay. When the ignition switch is turned to the On position, the module energizes the fuel pump relay, which applies power to the fuel pump. The module enables the fuel pump relay as long as the engine is cranking or running and crankshaft pulses are received. If the module does not receive crankshaft reference pulses then it de-energizes the fuel pump relay after 2 seconds.",
+  "steps": [
+    "This special test controls the fuel pump relay. When commanded On/Off the module turns the fuel pump On/Off. If the engine is running, and the fuel pump is commanded Off, the engine will stall.",
+    "The control module provides ignition positive voltage to the coil side of the fuel pump relay. When the ignition switch is turned to the On position, the module energizes the fuel pump relay, which applies power to the fuel pump. The module enables the fuel pump relay as long as the engine is cranking or running and crankshaft pulses are received. If the module does not receive crankshaft reference pulses then it de-energizes the fuel pump relay after 2 seconds."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_GM_Fuel_Pump_Relay_1850.html"
+}

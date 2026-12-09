@@ -1,0 +1,11 @@
+{
+  "id": "cc001550_infotext_info_evap_service_bay_diagnostic",
+  "name": "Evap Service Bay Diagnostic",
+  "description": "The EVAP Service Bay Diagnostic Test is a self-test that checks the EVAP system for proper operation.",
+  "steps": [
+    "The EVAP Service Bay Diagnostic Test is a self-test that checks the EVAP system for proper operation."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001550\\InfoText\\Info_Evap_Service_Bay_Diagnostic.html"
+}

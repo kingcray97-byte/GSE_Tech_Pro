@@ -1,0 +1,35 @@
+{
+  "id": "cc001350_infotext_info_particulate_matter_sensor_regeneration",
+  "name": "Particulate Matter Sensor Regeneration",
+  "description": "The Current Based Particulate Matter Sensor Regeneration function is used to initiate a parked regeneration of the PM Sensor. The PM Sensor is used to monitor how much particulate is currently moving through the DPF system.  Just like a DPF filter, over time this \n\t\t\tsensor has soot and ash accumulate on its surface and must be cleaned.  This function is very similar to DPF Regeneration. Warning: Tailpipe exhaust temperatures can reach 1500°F (816°C). Exercise extreme caution around the exhaust system and use protective gear \n\t\t\t\tif working nearby. It is recommended to restrict the area around the vehicle to a minimum 6 ft. (1.8m) safe distance.",
+  "steps": [
+    "Regeneration is prohibited if engine coolant is above 248°F (120°C).",
+    "The turbocharger can emit a slight \"whining\" noise during the test. This is normal.",
+    "The Regen will stop early if: A fault becomes active. Accelerator, Clutch, or Brake pedals are depressed. DPF outlet temperature is gets too high.",
+    "A fault becomes active.",
+    "Accelerator, Clutch, or Brake pedals are depressed.",
+    "DPF outlet temperature is gets too high.",
+    "Typically during regeneration, DOC Inlet temperatures range between 350°F and 600°F (177°C - 315°C) for proper \n\t\t\t\t\t\tregeneration.",
+    "During regeneration, the DOC should raise exhaust temperature by 300°F (149°C). Typical DOC outlet temperatures will range \n\t\t\t\t\t\tbetween 650°F and 900°F (343°C - 482°C).",
+    "DPF inlet and outlet temperatures should not vary more than 100°F (38°C) during regeneration.",
+    "Excessive differential pressure across DPF. Check for a restriction in the system. Is the Differential Pressure Sensor working correctly?",
+    "Check for a restriction in the system.",
+    "Is the Differential Pressure Sensor working correctly?",
+    "Excessive overall exhaust system back pressure. Check for a restriction in the system. Is the Exhaust Pressure Sensor working correctly?",
+    "Is the Exhaust Pressure Sensor working correctly?",
+    "Aftertreatment System temperatures are out of range. Inlet temperature of the DOC not within guidelines. Is the correct amount of fuel being injected? Are the temperature senders working correctly? Less than 300°F (148.89°C) increase across DOC. Is the DOC catalyst dirty, plugged, or at the end of its life expectancy? Are the temperature senders working correctly? Inlet and outlet temperature of DPF are not within a 100°F (37.78°C) window. DPF plugged or soot load close to maximum? Are the temperature senders working correctly?",
+    "Inlet temperature of the DOC not within guidelines. Is the correct amount of fuel being injected? Are the temperature senders working correctly?",
+    "Is the correct amount of fuel being injected?",
+    "Are the temperature senders working correctly?",
+    "Less than 300°F (148.89°C) increase across DOC. Is the DOC catalyst dirty, plugged, or at the end of its life expectancy? Are the temperature senders working correctly?",
+    "Is the DOC catalyst dirty, plugged, or at the end of its life expectancy?",
+    "Inlet and outlet temperature of DPF are not within a 100°F (37.78°C) window. DPF plugged or soot load close to maximum? Are the temperature senders working correctly?",
+    "DPF plugged or soot load close to maximum?"
+  ],
+  "safety_warning_refs": [
+    "Warning:",
+    "Tailpipe exhaust temperatures can reach 1500°F (816°C). Exercise extreme caution around the exhaust system and use protective gear \n\t\t\t\tif working nearby. It is recommended to restrict the area around the vehicle to a minimum 6 ft. (1.8m) safe distance."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001350\\InfoText\\Info_Particulate_Matter_Sensor_Regeneration.html"
+}

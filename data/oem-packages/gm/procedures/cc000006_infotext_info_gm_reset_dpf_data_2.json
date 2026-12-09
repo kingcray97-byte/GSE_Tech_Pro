@@ -1,0 +1,11 @@
+{
+  "id": "cc000006_infotext_info_gm_reset_dpf_data_2",
+  "name": "GM Reset DPF Data",
+  "description": "This process is used to reset learned values in case of a diesel oxidation catalyst (DOC) replacement. The engine must be OFF and Ignition ON.",
+  "steps": [
+    "This process is used to reset learned values in case of a diesel oxidation catalyst (DOC) replacement. The engine must be OFF and Ignition ON."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_GM_Reset_DPF_Data.html"
+}

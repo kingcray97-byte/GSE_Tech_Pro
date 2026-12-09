@@ -1,0 +1,15 @@
+{
+  "id": "cc000006_warningscreens_cautionscrcatalystefficien_7",
+  "name": "ScrCatalystEfficiencyTest",
+  "description": "The following conditions must be met for the SCR Catalyst Efficiency Test procedure to begin: – Vehicle in Park / Neutral – Parking Brake set – Vehicle at operating temperature – Vehicle speed zero – Fuel level greater than four gallons Correct any active DTCs that are not related to Desoot. SCR Catalyst Efficiency Test will be aborted if any of the above mentioned conditions are no longer met,\n    including fuel level, or if any DTCs are set, which can disable Desoot. The vehicle must be parked on a non-flammable surface, the spare tire must be lowered, and a 12-ft perimeter must be established around the rear of the\n    vehicle. After the test is initiated, if it is stopped or aborted before it is complete, then shut off the ignition and let the vehicle go to sleep before retrying the test (around 15 mins).",
+  "steps": [
+    "– Vehicle in Park / Neutral",
+    "– Parking Brake set",
+    "– Vehicle at operating temperature",
+    "– Vehicle speed zero",
+    "– Fuel level greater than four gallons"
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\WarningScreens\\CautionScrCatalystEfficiencyTest.html"
+}

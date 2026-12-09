@@ -1,0 +1,11 @@
+{
+  "id": "cc000006_infotext_info_gm_allison_pc_sol_1_1",
+  "name": "GM Allison PC Sol 1",
+  "description": "The transmission has two pressure control solenoids that control the flow of fluid to engage the clutches. The transmission fluid pressure from PC Solenoid 1 is directed to another valve which regulates the fluid flow and pressure through the shift valves. This allows it to engage different clutches. The module provides voltage to PC Solenoid 1 through High Side Driver 1.",
+  "steps": [
+    "The transmission has two pressure control solenoids that control the flow of fluid to engage the clutches. The transmission fluid pressure from PC Solenoid 1 is directed to another valve which regulates the fluid flow and pressure through the shift valves. This allows it to engage different clutches. The module provides voltage to PC Solenoid 1 through High Side Driver 1."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_GM_Allison_PC_Sol_1.html"
+}

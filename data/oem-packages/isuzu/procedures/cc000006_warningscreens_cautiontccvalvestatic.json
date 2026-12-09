@@ -1,0 +1,14 @@
+{
+  "id": "cc000006_warningscreens_cautiontccvalvestatic",
+  "name": "TCCValveStatic",
+  "description": null,
+  "steps": [
+    "WARNING: Failure to firmly hold the brake pedal for the duration of this test may allow the vehicle to lurch forward resulting in personal injury, damage to the vehicle, or both.",
+    "Before starting this test, press and hold the brake pedal."
+  ],
+  "safety_warning_refs": [
+    "WARNING: Failure to firmly hold the brake pedal for the duration of this test may allow the vehicle to lurch forward resulting in personal injury, damage to the vehicle, or both."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\WarningScreens\\CautionTCCValveStatic.html"
+}

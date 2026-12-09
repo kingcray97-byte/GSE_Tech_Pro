@@ -1,0 +1,17 @@
+{
+  "id": "cc001325_infotext_deftankheatertest",
+  "name": "KOEO Aftertreatment Test",
+  "description": "KOEO Aftertreatment Test Actuator  DEF Tank Heater Test The test is designed to allow the service technician to override the DEF Tank Heater Valve. This allows the technician to measure voltage output and confirm the coolant valve is being activated. Entry Conditions:",
+  "steps": [
+    "Key On, Engine Off.",
+    "Engine Running",
+    "Engine Coolant Temperature above threshold",
+    "DEF Tank level above threshold",
+    "DEF Temperature below 40 F",
+    "Adjust the Delay time, if test start delay is desired.",
+    "Press the Begin Test button."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001325\\InfoText\\DEFTankHeaterTest.html"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "cc001450_infotext_infofuelpressure_3",
+  "name": "FuelPressure",
+  "description": "This test differs depending on the control unit software.  The test is used to check low pressure fuel at a certain RPM or high \n\t\t\tpressure fuel from the common rail. Low Pressure Check: The Fuel Pressure test is a parameter viewing test with a supplemental graph for monitoring fuel pressure at defined engine speeds. This test can be performed stationary or as part of a test drive with two people.",
+  "steps": [
+    "Start the test with the ignition on and the engine not running.",
+    "Run the engine at idle.",
+    "Check the engine fuel pressure at idle.",
+    "Run the engine at 1200 rpm stationary or as part of a test drive.",
+    "Check the engine fuel pressure at 1200 rpm.",
+    "You can freeze the graph by pressing STOP.",
+    "Minimum 14.5 psi (100kPa) @ Idle",
+    "Minimum 43.4 psi (300kPa) @ 1200rpm"
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001450\\InfoText\\InfoFuelPressure.html"
+}

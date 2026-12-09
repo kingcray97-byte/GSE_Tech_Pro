@@ -1,0 +1,14 @@
+{
+  "id": "cc001500_warningscreens_cautioninscalvtg_1",
+  "name": "InsCalVTG",
+  "description": "WARNING: The actuator gear is alligned automatically during the installation procedure. During this test procedure, the actuator gear moves, which can cause injury. Keep hands and tools away from the actuator gear during the procedure.",
+  "steps": [
+    "Make sure Park Brake is Engaged.",
+    "Make sure Engine Operating State is Stationary."
+  ],
+  "safety_warning_refs": [
+    "WARNING:"
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001500\\WarningScreens\\CautionInsCalVTG.html"
+}

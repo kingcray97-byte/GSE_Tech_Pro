@@ -1,0 +1,15 @@
+{
+  "id": "cc000006_warningscreens_cautiondefdoserprimeoverri_10",
+  "name": "DefDoserPrimeOverrideTest",
+  "description": "Once the test is completed, turn the ignition to the OFF position for at least one minute.  DO NOT disconnect power to vehicle at this time. The vehicle engine MUST NOT be running during this test and the DEF tank temperature must be above 20 F / -6 C.",
+  "steps": [
+    "Once the test is completed, turn the ignition to the OFF position for at least one minute.  DO NOT disconnect power to vehicle at this time.",
+    "The vehicle engine MUST NOT be running during this test and the DEF tank temperature must be above 20 F / -6 C."
+  ],
+  "safety_warning_refs": [
+    "Once the test is completed, turn the ignition to the OFF position for at least one minute.  DO NOT disconnect power to vehicle at this time.",
+    "The vehicle engine MUST NOT be running during this test and the DEF tank temperature must be above 20 F / -6 C."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\WarningScreens\\CautionDefDoserPrimeOverrideTest.html"
+}

@@ -1,11 +1,11 @@
 {
-  "format_version": 1,
+  "format_version": 2,
   "id": "allison",
   "name": "Allison Transmission (Gen 3, Gen 4, WTEC II/III)",
-  "version": "0.2.0",
+  "version": "0.6.0",
   "engine_api_min": "1.0.0",
   "engine_api_max": "1.9.0",
-  "tier": 0,
+  "tier": 1,
   "match": {
     "makes": [
       "Allison"
@@ -22,9 +22,11 @@
   },
   "priority": 10,
   "capabilities": [
-    "read_dtc"
+    "read_dtc",
+    "live_data",
+    "procedures"
   ],
   "files": [],
-  "source": "NEXIQ eTechnician VehicleData (developer-side import): Allison_Gen_3.BIN + .EN; Allison_Gen_4_1K2K.BIN, Allison_Gen_4_3K4K.BIN, Allison_Gen_4.EN (shared DTC table). No vendor binaries are bundled; only derived JSON is stored; ODX AllisonWTEC.odx-d (labels WTECII, WTECIII) imported into 0.2.0 (developer-side import from Reference/Heavy duty OEM/output/coverage); vendor pipeline output; no vendor binaries bundled; Reference/ not copied",
-  "coverage_note": "Folds WTEC into allison 0.2.0 while retaining every Gen 3/4 row and non-null description from allison 0.1.0. WTECII and WTECIII contain byte-identical AllisonWTEC.odx-d documents with identical SHA-256; they are two labels for the same document. Import it once with both labels retained for provenance: it contributes 243 unique DTC codes once, not 486, and provides no WTEC II-versus-WTEC III distinction. The preserved j1939 rule means a known j1708 profile does not match; WTEC protocol coverage is unverified. Tier 0 only: new WTEC rows have no descriptions, PID names lack units and scaling, and there are no verified addresses, request templates, or procedures. TODO: needs spec from manual: WTEC DTC descriptions, family-specific numeric-code reconciliation, SPN/FMI where applicable, PID units/scaling, ECU addressing, request templates, procedures, safety warnings, WTEC bus protocols including any j1708 support, WTEC II/III applicability distinctions, and verified model/year/application coverage."
+  "source": "NEXIQ eTechnician VehicleData (developer-side import): Allison_Gen_3.BIN + .EN; Allison_Gen_4_1K2K.BIN, Allison_Gen_4_3K4K.BIN, Allison_Gen_4.EN (shared DTC table). No vendor binaries are bundled; only derived JSON is stored; ODX AllisonWTEC.odx-d (labels WTECII, WTECIII) imported into 0.2.0 (developer-side import from Reference/Heavy duty OEM/output/coverage); vendor pipeline output; no vendor binaries bundled; Reference/ not copied; merged NEXIQ 26.1.1 extraction (2026-12-06): +0 DTC, +398 PID, +2 ECU; topology/procedures added from 26.1.1 extraction 2026-12-06; merged NEXIQ 26.1.1 extraction (2026-12-09): +0 DTC, +0 PID, +0 ECU; merged vendor tool extraction(s) (2026-12-09): Allison DOC; developer-side, no vendor binaries, calibrations or manuals bundled.",
+  "coverage_note": "Folds WTEC into allison 0.2.0 while retaining every Gen 3/4 row and non-null description from allison 0.1.0. WTECII and WTECIII contain byte-identical AllisonWTEC.odx-d documents with identical SHA-256; they are two labels for the same document. Import it once with both labels retained for provenance: it contributes 243 unique DTC codes once, not 486, and provides no WTEC II-versus-WTEC III distinction. The preserved j1939 rule means a known j1708 profile does not match; WTEC protocol coverage is unverified. Tier 0 only: new WTEC rows have no descriptions, PID names lack units and scaling, and there are no verified addresses, request templates, or procedures. TODO: needs spec from manual: WTEC DTC descriptions, family-specific numeric-code reconciliation, SPN/FMI where applicable, PID units/scaling, ECU addressing, request templates, procedures, safety warnings, WTEC bus protocols including any j1708 support, WTEC II/III applicability distinctions, and verified model/year/application coverage. Merged 26.1.1 extraction rows retain source-labelled DTC text and measured layout but do not add verified vehicle fitment; PID scaling/units are only those supported by the source name. Merged 26.1.1 extraction rows retain source-labelled DTC text and measured layout but do not add verified vehicle fitment; PID scaling/units are only those supported by the source name. Allison DOC rows added 2026-12-09: DTC text is the tool's own catalogue/manual text with its source on each row (existing text kept where present); a code with different meanings in different modules lists each one. PID scale/offset only where the tool states them. Coding, actuator, reset and write content is not included, and no vehicle fitment beyond the tool's own catalogue is claimed."
 }

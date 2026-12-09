@@ -1,0 +1,18 @@
+{
+  "id": "cc001500_warningscreens_cautionevaafttemp",
+  "name": "EvaAftTemp",
+  "description": "WARNING: Hot exhaust gases produced during regeneration can cause an explosion, ignite a fire, or harm bystanders, resulting in serious injuries. Make sure that the vehicle has adequate (at least 5 feet) clearance from the sides and top of the vehicle to any combustibles. Never starts a regeneration while the vehicle is inside a building (a service bay or shop, for example). The illumination of the HEST lamp indicates that the exhaust outlet temperature is very hot (at least 450 °C (842 °F)). If the HEST lamp is on, park the vehicle outside all buildings and away from all combustibles and people until the HEST lamp goes off. Before Running the Test:",
+  "steps": [
+    "Make sure that the Engine Brake is Not Applied.",
+    "Make sure that the Park Brake is Engaged.",
+    "Make sure that the DPF Regeneration Inhibit Switch Position is Not Active.",
+    "Make sure that the Engine Operation State is Idling.",
+    "Make sure that the Vehicle Speed is 0.",
+    "Make sure that the Coolant Temperature is greater than 140 °F and less than 248 °F."
+  ],
+  "safety_warning_refs": [
+    "WARNING:"
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001500\\WarningScreens\\CautionEvaAftTemp.html"
+}

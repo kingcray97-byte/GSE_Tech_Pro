@@ -1,0 +1,18 @@
+{
+  "id": "cc001450_infotext_infoinjectorcutout_3",
+  "name": "InjectorCutout",
+  "description": "The Injector Cutout is used to disable injectors for troubleshooting cylinder-specific concerns. This test can be run automatically with adjustable disabling times. The test monitors engine rpm, fuel rate, and engine load or torque, whichever applies. Minimum, average, and maximum values are available at \n\t\t\tthe end of the test. When an injector is cutout the Engine Control Module (ECM) will try to compensate for the injector that is cutout. The engine speed and fuel \n\t\t\tconsumption values in the test will change when the injector is cutout. If there is no change when the injector is cutout, it is probable that the \n\t\t\tinjector or one of the cylinder components is faulty.",
+  "steps": [
+    "The Injector Cutout is used to disable injectors for troubleshooting cylinder-specific concerns.",
+    "This test can be run automatically with adjustable disabling times.",
+    "The test monitors engine rpm, fuel rate, and engine load or torque, whichever applies. Minimum, average, and maximum values are available at \n\t\t\tthe end of the test.",
+    "When an injector is cutout the Engine Control Module (ECM) will try to compensate for the injector that is cutout. The engine speed and fuel \n\t\t\tconsumption values in the test will change when the injector is cutout. If there is no change when the injector is cutout, it is probable that the \n\t\t\tinjector or one of the cylinder components is faulty.",
+    "This test can also be run manually, allowing the user to disable or enable each injector.",
+    "Select which injector to shut off by pressing the appropriate injector.  Select the injector again to turn it back on.",
+    "This test can also cut out multiple cylinders at once if desired.",
+    "Test Tip:"
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001450\\InfoText\\InfoInjectorCutout.html"
+}

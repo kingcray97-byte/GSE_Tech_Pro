@@ -1,0 +1,18 @@
+{
+  "id": "cc000006_infotext_info_gm_allison_6_5_clear_adapts_2",
+  "name": "GM Allison 6 5 Clear Adapts",
+  "description": "After the transmission adaptive values have been reset, the vehicle should be driven under various conditions for the Transmission Control Module (TCM)  to relearn shift pressure values for the best possible shift feel in all gears. The 6-5 Clear Adapts to Fast + Base Test should be performed when one of the following repairs has been made to the transmission. - Transmission internal service, repair or overhaul - Valve body repair or replacement - Control solenoid valve assembly replacement - Any service/repair in response to a shift quality concern Note:",
+  "steps": [
+    "After the transmission adaptive values have been reset, the vehicle should be driven under various conditions for the Transmission Control Module (TCM)  to relearn shift pressure values for the best possible shift feel in all gears.",
+    "The 6-5 Clear Adapts to Fast + Base Test should be performed when one of the following repairs has been made to the transmission.",
+    "- Transmission internal service, repair or overhaul - Valve body repair or replacement - Control solenoid valve assembly replacement - Any service/repair in response to a shift quality concern",
+    "Note:",
+    "Not all vehicles will be equipped with a six-speed transmission.",
+    "There are different upshift and downshifts to and from each range, as well as unique adaptive values for several different throttle regions for each upshift and downshift. The 6-5 Clear Adapts to Fast + Base Test allows the user to clear the adaptive values to Fast Adaptive plus Base Adaptive value for the downshift from 6th to 5th gear.",
+    "The TCM produces excellent shift quality with Adaptive Shifting by applying closed loop control that constantly adjusts shift characteristics for changes in operating conditions. These adjustments are based on vehicle conditions, such as grade, load and engine power.",
+    "With a new transmission and TCM calibration, the adaptive values are set to base calibration level. The transmission uses the base calibration to perform the first of each type of shift. Once the transmission has performed a shift, the TCM evaluated the actual shift and compared it to an ideal shift in the TCM memory. Based on that comparison the TCM changes the settings of the adaptive values to a level that it believes will result in a shift closer to the ideal shift the next time it makes that type of shift."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_GM_Allison_6_5_Clear_Adapts.html"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "cc001325_infotext_koerinjectortest",
+  "name": "KOEO Aftertreatment Test",
+  "description": "KOEO Aftertreatment Test DSI System Test (Down Stream Injection) System Test will check the integrity the Down Stream Injection system, cycling the AFT Fuel Supply Valve \n\t\t\tand AFT Fuel Injector, while monitoring the effects on the AFT Fuel Pressure 1 and 2 sensors. Entry Conditions:",
+  "steps": [
+    "Engine Speed (Low Idle Speed)",
+    "Accelerator Pedal Position (0%)",
+    "Brake Switch (Released)",
+    "Parking Brake (Set)"
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001325\\InfoText\\KOERInjectorTest.html"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "cc001450_infotext_infohydrodosingfuntest",
+  "name": "HydroDosingFunTest",
+  "description": "The Hydrocarbon Doser Functionality test is used to actuate the Doser Control Valve, the Shut Off Valve and the Purge Air Valve.",
+  "steps": [
+    "There should be an audible sound for each component.",
+    "To check full functionality, remove and view the component during operation."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001450\\InfoText\\InfoHydroDosingFunTest.html"
+}

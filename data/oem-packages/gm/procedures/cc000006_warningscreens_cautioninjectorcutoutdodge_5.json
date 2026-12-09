@@ -1,0 +1,15 @@
+{
+  "id": "cc000006_warningscreens_cautioninjectorcutoutdodge_5",
+  "name": "InjectorCutoutDodge",
+  "description": "IMPORTANT: Do not leave the vehicle unattended. NOTE: During the Cylinder Cutout test, prolonged periods of shutting off an injector will set a cylinder misfire fault code. This is normal vehicle ECU operation, and should not be interpreted as an engine problem.  If this occurs, select the Clear All Faults option, and continue with your diagnostic session.",
+  "steps": [
+    "Apply the Parking Brake.",
+    "Start the engine.",
+    "Make sure the transmission is in Park/Neutral."
+  ],
+  "safety_warning_refs": [
+    "IMPORTANT: Do not leave the vehicle unattended."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\WarningScreens\\CautionInjectorCutoutDodge.html"
+}

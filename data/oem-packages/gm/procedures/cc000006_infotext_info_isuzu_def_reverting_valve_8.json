@@ -1,0 +1,11 @@
+{
+  "id": "cc000006_infotext_info_isuzu_def_reverting_valve_8",
+  "name": "Isuzu DEF Reverting Valve",
+  "description": "The DEF Reverting Valve test is used for diagnosing the DEF Pump Reverting Valve system. The DEF Reverting Valve is internal to the DEF Supply Pump and changes the DEF flow direction. When the valve is off, pressurized DEF from the pump flows through the system \n\t\t\t\tto the DEF Injector via the Pressure Line.  When the valve is on, the DEF flow is reversed and the pump returns DEF from the lines to the tank. Instructions: Use the ON and OFF buttons to control the valve command.",
+  "steps": [
+    "Audible verification does not guarantee the reverting valve is operating correctly.  \n\t\t\t\t\t\tIt only verifies that supply voltage is reaching the valve motor and the valve is attempting to move."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_Isuzu_DEF_Reverting_Valve.html"
+}

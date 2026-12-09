@@ -1,0 +1,11 @@
+{
+  "id": "cc000006_infotext_info_gm_allison_shift_sol_1_6",
+  "name": "GM Allison Shift Sol 1",
+  "description": "Shift solenoids provide the necessary logic to distribute fluid to the correct clutches. Shift Solenoid 1 is a normally closed solenoid. This type of solenoid remains closed until the Transmission Control Module (TCM) energizes the solenoid. When a solenoid is in the closed position the valve blocks fluid flow. When a solenoid is in the open position, flow is permitted through the valve. Shift Solenoid 1 has an orifice, electrical windings, an iron core, and a steel check ball.",
+  "steps": [
+    "Shift solenoids provide the necessary logic to distribute fluid to the correct clutches. Shift Solenoid 1 is a normally closed solenoid. This type of solenoid remains closed until the Transmission Control Module (TCM) energizes the solenoid. When a solenoid is in the closed position the valve blocks fluid flow. When a solenoid is in the open position, flow is permitted through the valve. Shift Solenoid 1 has an orifice, electrical windings, an iron core, and a steel check ball."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_GM_Allison_Shift_Sol_1.html"
+}

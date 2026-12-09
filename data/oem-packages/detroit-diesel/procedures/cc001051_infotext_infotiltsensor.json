@@ -1,0 +1,13 @@
+{
+  "id": "cc001051_infotext_infotiltsensor",
+  "name": "TiltSensor",
+  "description": "Information: The DT12 transmission utilizes a tilt level sensor located in the TCM (transmission control module). The powertrain software uses information from the tilt level sensor to authorize such features as Hill Start Aid and eCoast. \n\t\t\t\tThe accuracy of the tilt level sensor will affect the operation of the transmission. The Calibrate Tilt Sensor Routine needs to be run when any of the following procedures have been run: TCM Reprogram",
+  "steps": [
+    "TCM Reprogram",
+    "TCM Replacement",
+    "Initial setup of DT12 Transmission"
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001051\\InfoText\\InfoTiltSensor.html"
+}

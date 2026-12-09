@@ -1,0 +1,12 @@
+{
+  "id": "cc001450_infotext_infoaftertreatmentsystemloggeddata",
+  "name": "AftertreatmentSystemLoggedData",
+  "description": "Retrieves stored aftertreatment system data from the Engine Control Module. Shows collected data records and events that have been captured over time.",
+  "steps": [
+    "Retrieves stored aftertreatment system data from the Engine Control Module.",
+    "Shows collected data records and events that have been captured over time."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001450\\InfoText\\InfoAftertreatmentSystemLoggedData.html"
+}

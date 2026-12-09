@@ -1,0 +1,20 @@
+{
+  "id": "cc001350_infotext_infodpfregeninfo",
+  "name": "DPFRegenInfo",
+  "description": "The DPF Regeneration test is used to initiate a parked regeneration of the Diesel Particulate Filter (DPF). The vehicle uses a hydrocarbon (diesel) injector, a diesel oxidation catalyst (DOC), and the DPF to limit the soot coming out of the tailpipe. These \n\t\t\tare the main components of the DPF System and are upstream of the Selective Catalytic Reduction (SCR) System. As soot-heavy exhaust leaves the engine via the Turbocharger outlet, the hydrocarbon injector sprays limited amounts of diesel fuel to help heat up the \n\t\t\texhaust. WARNING: Tailpipe exhaust temperatures can reach 1500°F (816°C). Exercise extreme caution around the exhaust system and use protective gear if \n\t\t\t\tworking nearby. It is recommended to restrict the area around the vehicle to a 5ft minimum safe distance. Test Tips: If tailpipe exhaust temperatures never exceed 500°F, the regeneration may not have taken place. Test will also Stop if: A fault becomes active. Accelerator pedal is depressed. Clutch pedal is depressed. Brake pedal is depressed. WARNING:",
+  "steps": [
+    "If tailpipe exhaust temperatures never exceed 500°F, the regeneration may not have taken place.",
+    "Test will also Stop if: A fault becomes active. Accelerator pedal is depressed. Clutch pedal is depressed. Brake pedal is depressed.",
+    "A fault becomes active.",
+    "Accelerator pedal is depressed.",
+    "Clutch pedal is depressed.",
+    "Brake pedal is depressed."
+  ],
+  "safety_warning_refs": [
+    "As soot-heavy exhaust leaves the engine via the Turbocharger outlet, the hydrocarbon injector sprays limited amounts of diesel fuel to help heat up the \n\t\t\texhaust. WARNING: Tailpipe exhaust temperatures can reach 1500°F (816°C). Exercise extreme caution around the exhaust system and use protective gear if \n\t\t\t\tworking nearby. It is recommended to restrict the area around the vehicle to a 5ft minimum safe distance. Test Tips: If tailpipe exhaust temperatures never exceed 500°F, the regeneration may not have taken place. Test will also Stop if: A fault becomes active. Accelerator pedal is depressed. Clutch pedal is depressed. Brake pedal is depressed.",
+    "WARNING:",
+    "Tailpipe exhaust temperatures can reach 1500°F (816°C). Exercise extreme caution around the exhaust system and use protective gear if \n\t\t\t\tworking nearby. It is recommended to restrict the area around the vehicle to a 5ft minimum safe distance."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001350\\InfoText\\InfoDPFRegenInfo.html"
+}

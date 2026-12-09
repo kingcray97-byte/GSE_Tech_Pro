@@ -1,0 +1,12 @@
+{
+  "id": "cc001550_infotext_info_canister_shutoff_valve",
+  "name": "Canister ShutOff Valve",
+  "description": "The Canister Shut-Off Valve (Leak Test) is used to open and close the Canister Shut Off Valve. Note: The Canister Shut-Off Valve will not work correctly if the Tank Pressure is unsafe.",
+  "steps": [
+    "The Canister Shut-Off Valve (Leak Test) is used to open and close the Canister Shut Off Valve.",
+    "Note: The Canister Shut-Off Valve will not work correctly if the Tank Pressure is unsafe."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001550\\InfoText\\Info_Canister_ShutOff_Valve.html"
+}

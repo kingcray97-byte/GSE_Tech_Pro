@@ -1,0 +1,19 @@
+{
+  "id": "cc001450_infotext_infofunctionparameterreset_2",
+  "name": "FunctionParameterReset",
+  "description": "Aftertreatment Hydrocarbon Doser With an Adaptive Hydrocarbon Injector (AHI) diameter being reduced by a clog or age, the AHI factor is used to correct the quantity of fuel injected during regeneration. After the Aftertreatment Hydrocarbon Injector (AHI) has been cleaned or replaced, reset the AHI adaptive control. Aftertreatment Diesel Particulate Filter (DPF)",
+  "steps": [
+    "EGR Differential Pressure Sensor",
+    "EGR Cooler",
+    "EGR temperature sensor",
+    "Fuel Injectors",
+    "NOx sensors",
+    "Venturi Pipe",
+    "Variable Geometry Turbo"
+  ],
+  "safety_warning_refs": [
+    "Caution:"
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001450\\InfoText\\InfoFunctionParameterReset.html"
+}

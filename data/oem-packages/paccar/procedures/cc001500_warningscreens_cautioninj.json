@@ -1,0 +1,17 @@
+{
+  "id": "cc001500_warningscreens_cautioninj",
+  "name": "Inj",
+  "description": "Before Running the Test: Make sure that Vehicle Speed is 0. Make sure that Park Brake is Engaged. Make sure that Transmission is Neutral.",
+  "steps": [
+    "Make sure that Vehicle Speed is 0.",
+    "Make sure that Park Brake is Engaged.",
+    "Make sure that Transmission is Neutral.",
+    "Make sure that Acceleration Pedal Position is Released.",
+    "Make sure that Engine Speed is greater than 500 rpm and less than 2000 rpm.",
+    "Make sure that Air Pressure Circuit 1 is above 116.03 psi.",
+    "Make sure that Air Pressure Circuit 2 is above 116.03 psi."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001500\\WarningScreens\\CautionInj.html"
+}

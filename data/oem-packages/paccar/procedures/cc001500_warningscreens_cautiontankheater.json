@@ -1,0 +1,14 @@
+{
+  "id": "cc001500_warningscreens_cautiontankheater",
+  "name": "TankHeater",
+  "description": "WARNING: Hot exhaust gases produced during regeneration can cause an explosion, ignite a fire, or harm bystanders, resulting in serious injuries. Make sure that the vehicle has adequate (at least 5 feet) clearance from the sides and top of the vehicle to any combustibles. Never start a regeneration while the vehicle is inside a building (a service bay or shop, for example). The illumination of the HEST lamp indicates that the exhaust outlet temperature is very hot (at least 450 °C (842 °F)). If the HEST lamp is on, park the vehicle outside all buildings and away from all combustibles and people until the HEST lamp goes off. Before Running the Test:",
+  "steps": [
+    "Make sure that Vehicle Speed is 0 mph.",
+    "Make sure that Engine Speed is 0 rpm."
+  ],
+  "safety_warning_refs": [
+    "WARNING:"
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001500\\WarningScreens\\CautionTankHeater.html"
+}

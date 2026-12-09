@@ -1,0 +1,12 @@
+{
+  "id": "cc001450_infotext_infopistoncoolingvalve_2",
+  "name": "PistonCoolingValve",
+  "description": "The Piston Cooling Jet Valve Control test is used to activate the Piston Cooling Valve and to monitor the related oil pressure. Components to be tested are: Information: The Piston Cooling Valve is normally open when it is not activated. When the valve is open, engine oil is allowed to pass through the \n\t\t\t\tvalve to cool the engine pistons. When the valve is activated, it closes and stops the oil flow to the pistions.",
+  "steps": [
+    "Piston Cooling Valve (Y111)",
+    "Engine control module (ECM)"
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001450\\InfoText\\InfoPistonCoolingValve.html"
+}

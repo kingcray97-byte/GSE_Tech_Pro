@@ -1,0 +1,12 @@
+{
+  "id": "cc000006_infotext_info_ford_egr_throttle_cmd_can_4",
+  "name": "Ford EGR Throttle Cmd CAN",
+  "description": "The Exhaust Gas Recirculation (EGR) system is designed to reduce oxides of nitrogen (NOx) emissions by lowering combustion temperatures. A metered amount of exhaust gas is recirculated into the intake manifold and mixes with the air/fuel mixture. A linear valve is used on all engines. The EGR Throttle Command test commands the PCM to control the EGR Throttle Position Actuator, which will modify the intake airflow from the charge air cooler into the intake manifold. The control of intake airflow provides increased EGR system efficiency with the throttle plate position determined by a signal from the EGR Throttle Position sensor. The EGR Throttle Valve is used for regeneration control as well as to optimize the boost pressure vs. back pressure levels. Flows are determined by valve position and the amount that back pressure exceeds boost pressure, in relation to throttle position. The EGR Throttle Command Test allows the user to control the EGR Throttle Valve by turning it On or Off.",
+  "steps": [
+    "The Exhaust Gas Recirculation (EGR) system is designed to reduce oxides of nitrogen (NOx) emissions by lowering combustion temperatures. A metered amount of exhaust gas is recirculated into the intake manifold and mixes with the air/fuel mixture. A linear valve is used on all engines.",
+    "The EGR Throttle Command test commands the PCM to control the EGR Throttle Position Actuator, which will modify the intake airflow from the charge air cooler into the intake manifold. The control of intake airflow provides increased EGR system efficiency with the throttle plate position determined by a signal from the EGR Throttle Position sensor. The EGR Throttle Valve is used for regeneration control as well as to optimize the boost pressure vs. back pressure levels. Flows are determined by valve position and the amount that back pressure exceeds boost pressure, in relation to throttle position. The EGR Throttle Command Test allows the user to control the EGR Throttle Valve by turning it On or Off."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_Ford_EGR_Throttle_Cmd_CAN.html"
+}

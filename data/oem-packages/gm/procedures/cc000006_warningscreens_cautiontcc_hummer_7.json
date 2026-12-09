@@ -1,0 +1,12 @@
+{
+  "id": "cc000006_warningscreens_cautiontcc_hummer_7",
+  "name": "TCC Hummer",
+  "description": "Before Running the Test:",
+  "steps": [
+    "– Release the Brake Pedal.",
+    "– Shift Transmission in 3rd or 4th Gear."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\WarningScreens\\CautionTCC_Hummer.html"
+}

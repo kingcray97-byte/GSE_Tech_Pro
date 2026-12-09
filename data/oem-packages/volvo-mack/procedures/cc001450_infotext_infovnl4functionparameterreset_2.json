@@ -1,0 +1,20 @@
+{
+  "id": "cc001450_infotext_infovnl4functionparameterreset_2",
+  "name": "VNL4FunctionParameterReset",
+  "description": "Important: The following parameter resets require a VMCU (Vehicle Management Control Unit) connection. If the VMCU is not connected, these resets will not be available: Aftertreatment Hydrocarbon Doser With an Adaptive Hydrocarbon Injector (AHI) diameter being reduced by a clog or age, the AHI factor is used to correct the quantity of fuel injected during regeneration.",
+  "steps": [
+    "Battery",
+    "Battery Sensor Module",
+    "Engine Oil",
+    "Fuel Injectors",
+    "Intake Manifold Pressure/Temperature Sensor",
+    "NOx Sensor",
+    "Venturi Pipe",
+    "NOx Sensors"
+  ],
+  "safety_warning_refs": [
+    "Caution:"
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001450\\InfoText\\InfoVNL4FunctionParameterReset.html"
+}

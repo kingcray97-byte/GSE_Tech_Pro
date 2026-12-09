@@ -1,0 +1,17 @@
+{
+  "id": "cc000006_warningscreens_cautionfuelpressuretestisu_8",
+  "name": "FuelPressureTestIsuzu",
+  "description": "Pressures will reach or exceed 13,000 PSI (89,632 kPa). Directed high pressure fuel can cause severe bodily injury or death. \n\t\t\t\tUse extreme caution and wear appropriate protective gear when inspecting fuel system for leaks during test.  Stop test immediately if dangerous leaks are present. Before performing the test:",
+  "steps": [
+    "Apply the parking brake.",
+    "Chock vehicle wheels.",
+    "Start the engine.",
+    "Perform a visual inspection of the fuel system to ensure there are no obvious leaks.",
+    "Start the test only after fuel system has been evaluated for integrity."
+  ],
+  "safety_warning_refs": [
+    "Pressures will reach or exceed 13,000 PSI (89,632 kPa). Directed high pressure fuel can cause severe bodily injury or death. \n\t\t\t\tUse extreme caution and wear appropriate protective gear when inspecting fuel system for leaks during test.  Stop test immediately if dangerous leaks are present."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\WarningScreens\\CautionFuelPressureTestIsuzu.html"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "cc000006_infotext_info_gm_evap_vent_solenoid",
+  "name": "GM EVAP Vent Solenoid",
+  "description": "This special test activates the EVAP vent solenoid. When commanded On, the vent valve switches to non-venting. Test Tip: The system remains in the commanded state until cancelled by the user or the purge is greater than 0%, and the fuel tank pressure exceeds 32 mmHg (17 in H2O)",
+  "steps": [
+    "This special test activates the EVAP vent solenoid. When commanded On, the vent valve switches to non-venting.",
+    "Test Tip:",
+    "The system remains in the commanded state until cancelled by the user or the purge is greater than 0%, and the fuel tank pressure exceeds 32 mmHg (17 in H2O)"
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_GM_EVAP_Vent_Solenoid.html"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "cc000006_infotext_info_isuzu_nox_sensor_1_reset_4",
+  "name": "Isuzu NOx Sensor 1 Reset",
+  "description": "The NOx Sensor 1 Data Reset function is used to reset stored NOx data. Instructions: Press the START button to clear the NOx Sensor data.  The test screen will display a 'pass' or 'fail' message depending on the DEF Control Module response to the \n\t\t\t\tclear command. Test Tip:",
+  "steps": [
+    "This function should be used after NOx sensor cleaning or replacement and after SCR Catalyst replacement."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_Isuzu_NOx_Sensor_1_Reset.html"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "cc001350_infotext_infofuelinjectorperformance",
+  "name": "FuelInjectorPerformance",
+  "description": "The Fuel Injector Performance Test is used to test all fuel injectors at multiple\n            predetermined fuel rail pressures. Steps: Select Start. Allow system to run on each test point.",
+  "steps": [
+    "Select Start.",
+    "Allow system to run on each test point.",
+    "Monitor results.",
+    "The test will abort if the throttle, service brake, or clutch is depressed at any\n                    time during the test.",
+    "The test will take up to 30 minutes to complete.",
+    "The user will be required to exit and re-enter the test to restart if the test aborts\n                    for any reason.",
+    "The user will be able to restart the test from the test window if the test was manually\n                    stopped or is completed. The test will start from the beginning."
+  ],
+  "safety_warning_refs": [
+    "sw-engine-state-change",
+    "sw-lockout-tagout",
+    "sw-wheel-chocks"
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001350\\InfoText\\InfoFuelInjectorPerformance.html"
+}

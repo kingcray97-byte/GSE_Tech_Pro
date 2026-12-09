@@ -1,0 +1,20 @@
+{
+  "id": "cc001500_warningscreens_cautioncheckcom_1",
+  "name": "CheckCom",
+  "description": "Before Running the Test: Make sure that the Vehicle Speed is 0. Make sure that the Park Brake is Engaged. Make sure that the Transmission is Neutral.",
+  "steps": [
+    "Make sure that the Vehicle Speed is 0.",
+    "Make sure that the Park Brake is Engaged.",
+    "Make sure that the Transmission is Neutral.",
+    "Make sure that the Acceleration Pedal Position is Released.",
+    "Make sure that the Coolant Temperature is greater than 68 °F and less than 248 °F.",
+    "Make sure that the Oil Temperature is greater than 36 °F.",
+    "Make sure that the Engine Operation State is Idling.",
+    "Make sure that the Fuel Temperature is greater than 68 °F.",
+    "Make sure that the Air Pressure Circuit 1 is above 14.5 psi.",
+    "Make sure that the Air Pressure Circuit 2 is above 14.5 psi."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001500\\WarningScreens\\CautionCheckCom.html"
+}

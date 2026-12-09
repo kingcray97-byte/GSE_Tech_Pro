@@ -1,0 +1,12 @@
+{
+  "id": "cc000006_infotext_info_gm_egr_solenoid_1850_7",
+  "name": "GM EGR Solenoid 1850",
+  "description": "Exhaust Gas Recirculation System The Exhaust Gas Recirculation (EGR) system controls the oxides of nitrogen (NOx) emissions. Small amounts of exhaust gases are recirculated back into the combustion chamber to mix with the air/fuel charge. The combustion chamber temperature is reduced, lowering NOx emissions. The EGR Valve is used to control the amount of cooled exhaust gases that are introduced into the clean air stream.",
+  "steps": [
+    "Exhaust Gas Recirculation System",
+    "The Exhaust Gas Recirculation (EGR) system controls the oxides of nitrogen (NOx) emissions. Small amounts of exhaust gases are recirculated back into the combustion chamber to mix with the air/fuel charge. The combustion chamber temperature is reduced, lowering NOx emissions. The EGR Valve is used to control the amount of cooled exhaust gases that are introduced into the clean air stream."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_GM_EGR_Solenoid_1850.html"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "cc001250_infotext_info_bendix_atc_valve_7",
+  "name": "Bendix ATC Valve",
+  "description": "The ATC Valve test verifies the operation of the ATC Valve.  Systems with the Electronic Stability Program (ESP) have two (2) ATC valves. One is \n\t\t\tlocated on the drive axle (typical) and the other is located on steer axle (used with ESP).  This test only checks the function of the drive axle \n\t\t\tATC Valve. The valve is energized for 3.5 seconds, turns off for three (3) seconds, and then re-energizes for another 3.5 seconds before the test is finalized. The ABS module will activate the drive axle valve during differential braking ATC events.  During stability interventions, the ABS module will \n\t\t\tactivate both the steer axle and drive axle ATC valves as required.",
+  "steps": [
+    "The ATC Valve test verifies the operation of the ATC Valve.  Systems with the Electronic Stability Program (ESP) have two (2) ATC valves. One is \n\t\t\tlocated on the drive axle (typical) and the other is located on steer axle (used with ESP).  This test only checks the function of the drive axle \n\t\t\tATC Valve.",
+    "The valve is energized for 3.5 seconds, turns off for three (3) seconds, and then re-energizes for another 3.5 seconds before the test is finalized.",
+    "The ABS module will activate the drive axle valve during differential braking ATC events.  During stability interventions, the ABS module will \n\t\t\tactivate both the steer axle and drive axle ATC valves as required."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001250\\InfoText\\Info_Bendix_ATC_Valve.html"
+}

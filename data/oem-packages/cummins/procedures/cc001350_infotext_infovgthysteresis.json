@@ -1,0 +1,21 @@
+{
+  "id": "cc001350_infotext_infovgthysteresis",
+  "name": "VgtHysteresis",
+  "description": "The VGT Hysteresis Test requests the VGT to exercise the actuator and measure the range of the \n\tactuator and the motor effort. The ECM then determines the VGT state and returns a passed or failed message. Steps: Test Tips:",
+  "steps": [
+    "Select Start. Once the test starts running the Test Status will display Active. The test will stop automatically when it completes.  If the test was successful, the Test Status \n\t\twill display Passed.  If the test was not successful, the Test Status will display Failed.",
+    "Select Stop to end the test early. When the test stops, the Test State will only display Inactive.  \n\t\tNo other Test Results will be displayed if the test is stopped early.",
+    "Select Quit to exit the test. Note: You cannot Quit the test while the test is running. \n\t\tYou must Stop the test to enable the Quit button.",
+    "If required, select Stop to end the test early",
+    "The test will not start if the ECM detects a condition that would prevent the test from running, \n\t\tsuch as the vehicle battery voltage being too low",
+    "If an error is encountered during the test, this can be due to an internal turbocharger \n\t\terror preventing the test from completing",
+    "If the test fails, this means the test has completed and it has been determined that the VGT \n\t\tdoes not meet the required specifications"
+  ],
+  "safety_warning_refs": [
+    "sw-engine-state-change",
+    "sw-lockout-tagout",
+    "sw-wheel-chocks"
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001350\\InfoText\\InfoVgtHysteresis.html"
+}

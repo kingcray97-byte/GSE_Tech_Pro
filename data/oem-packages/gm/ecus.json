@@ -14,88 +14,135 @@
     "id": "GMLAN",
     "name": "GMLAN",
     "description": null,
-    "request_id": null,
-    "response_id": null,
+    "request_id": 2016,
+    "response_id": 2024,
     "target_address": null,
     "source_address": null,
-    "protocols": [],
-    "source": "ODX GMLAN / GMLAN.odx-d: DIAG-LAYER-CONTAINER GMLAN; addressing TODO: needs spec from manual; ODX SDG protocol ISO15765 (recorded, not mapped)"
+    "protocols": [
+      "manufacturer",
+      "uds"
+    ],
+    "source": "ODX GMLAN / GMLAN.odx-d: DIAG-LAYER-CONTAINER GMLAN; addressing TODO: needs spec from manual; ODX SDG protocol ISO15765 (recorded, not mapped) || NEXIQ 26.1.1 extraction: GMLAN",
+    "is_extended": false
   },
   {
     "id": "GMLAN_ABS",
     "name": "GMLAN_ABS",
     "description": null,
-    "request_id": null,
-    "response_id": null,
+    "request_id": 2016,
+    "response_id": 2024,
     "target_address": null,
     "source_address": null,
-    "protocols": [],
-    "source": "ODX GMLAN_ABS / GMLAN_ABS.odx-d: DIAG-LAYER-CONTAINER GMLAN_ABS; addressing TODO: needs spec from manual; ODX SDG protocol ISO15765 (recorded, not mapped)"
+    "protocols": [
+      "manufacturer",
+      "uds"
+    ],
+    "source": "ODX GMLAN_ABS / GMLAN_ABS.odx-d: DIAG-LAYER-CONTAINER GMLAN_ABS; addressing TODO: needs spec from manual; ODX SDG protocol ISO15765 (recorded, not mapped) || NEXIQ 26.1.1 extraction: GMLAN_ABS",
+    "is_extended": false
   },
   {
     "id": "GMLAN_AIRBAG",
     "name": "GMLAN_AIRBAG",
     "description": null,
-    "request_id": null,
-    "response_id": null,
+    "request_id": 2016,
+    "response_id": 2024,
     "target_address": null,
     "source_address": null,
-    "protocols": [],
-    "source": "ODX GMLAN_AIRBAG / GMLAN_AIRBAG.odx-d: DIAG-LAYER-CONTAINER GMLAN_AIRBAG; addressing TODO: needs spec from manual; ODX SDG protocol ISO15765 (recorded, not mapped)"
+    "protocols": [
+      "manufacturer",
+      "uds"
+    ],
+    "source": "ODX GMLAN_AIRBAG / GMLAN_AIRBAG.odx-d: DIAG-LAYER-CONTAINER GMLAN_AIRBAG; addressing TODO: needs spec from manual; ODX SDG protocol ISO15765 (recorded, not mapped) || NEXIQ 26.1.1 extraction: GMLAN_AIRBAG",
+    "is_extended": false
   },
   {
     "id": "GMLAN_BODY",
     "name": "GMLAN_BODY",
     "description": null,
-    "request_id": null,
-    "response_id": null,
+    "request_id": 2016,
+    "response_id": 2024,
     "target_address": null,
     "source_address": null,
-    "protocols": [],
-    "source": "ODX GMLAN_BODY / GMLAN_BODY.odx-d: DIAG-LAYER-CONTAINER GMLAN_BODY; addressing TODO: needs spec from manual; ODX SDG protocol ISO15765 (recorded, not mapped)"
+    "protocols": [
+      "manufacturer",
+      "uds"
+    ],
+    "source": "ODX GMLAN_BODY / GMLAN_BODY.odx-d: DIAG-LAYER-CONTAINER GMLAN_BODY; addressing TODO: needs spec from manual; ODX SDG protocol ISO15765 (recorded, not mapped) || NEXIQ 26.1.1 extraction: GMLAN_BODY",
+    "is_extended": false
   },
   {
     "id": "GMLAN_CHASSIS",
     "name": "GMLAN_CHASSIS",
     "description": null,
-    "request_id": null,
-    "response_id": null,
+    "request_id": 2016,
+    "response_id": 2024,
     "target_address": null,
     "source_address": null,
-    "protocols": [],
-    "source": "ODX GMLAN_CHASSIS / GMLAN_CHASSIS.odx-d: DIAG-LAYER-CONTAINER GMLAN_CHASSIS; addressing TODO: needs spec from manual; ODX SDG protocol ISO15765 (recorded, not mapped)"
+    "protocols": [
+      "manufacturer",
+      "uds"
+    ],
+    "source": "ODX GMLAN_CHASSIS / GMLAN_CHASSIS.odx-d: DIAG-LAYER-CONTAINER GMLAN_CHASSIS; addressing TODO: needs spec from manual; ODX SDG protocol ISO15765 (recorded, not mapped) || NEXIQ 26.1.1 extraction: GMLAN_CHASSIS",
+    "is_extended": false
   },
   {
     "id": "GMLAN_CLUSTER",
     "name": "GMLAN_CLUSTER",
     "description": null,
-    "request_id": null,
-    "response_id": null,
+    "request_id": 2016,
+    "response_id": 2024,
     "target_address": null,
     "source_address": null,
-    "protocols": [],
-    "source": "ODX GMLAN_CLUSTER / GMLAN_CLUSTER.odx-d: DIAG-LAYER-CONTAINER GMLAN_CLUSTER; addressing TODO: needs spec from manual; ODX SDG protocol ISO15765 (recorded, not mapped)"
+    "protocols": [
+      "manufacturer",
+      "uds"
+    ],
+    "source": "ODX GMLAN_CLUSTER / GMLAN_CLUSTER.odx-d: DIAG-LAYER-CONTAINER GMLAN_CLUSTER; addressing TODO: needs spec from manual; ODX SDG protocol ISO15765 (recorded, not mapped) || NEXIQ 26.1.1 extraction: GMLAN_CLUSTER",
+    "is_extended": false
   },
   {
     "id": "GMLAN_HVAC",
     "name": "GMLAN_HVAC",
     "description": null,
-    "request_id": null,
-    "response_id": null,
+    "request_id": 2016,
+    "response_id": 2024,
     "target_address": null,
     "source_address": null,
-    "protocols": [],
-    "source": "ODX GMLAN_HVAC / GMLAN_HVAC.odx-d: DIAG-LAYER-CONTAINER GMLAN_HVAC; addressing TODO: needs spec from manual"
+    "protocols": [
+      "manufacturer",
+      "uds"
+    ],
+    "source": "ODX GMLAN_HVAC / GMLAN_HVAC.odx-d: DIAG-LAYER-CONTAINER GMLAN_HVAC; addressing TODO: needs spec from manual || NEXIQ 26.1.1 extraction: GMLAN_HVAC",
+    "is_extended": false
   },
   {
     "id": "GMLAN_TRANS",
     "name": "GMLAN_TRANS",
     "description": null,
-    "request_id": null,
-    "response_id": null,
+    "request_id": 2016,
+    "response_id": 2024,
     "target_address": null,
     "source_address": null,
-    "protocols": [],
-    "source": "ODX GMLAN_TRANS / GMLAN_TRANS.odx-d: DIAG-LAYER-CONTAINER GMLAN_TRANS; addressing TODO: needs spec from manual; ODX SDG protocol ISO15765 (recorded, not mapped)"
+    "protocols": [
+      "manufacturer",
+      "uds"
+    ],
+    "source": "ODX GMLAN_TRANS / GMLAN_TRANS.odx-d: DIAG-LAYER-CONTAINER GMLAN_TRANS; addressing TODO: needs spec from manual; ODX SDG protocol ISO15765 (recorded, not mapped) || NEXIQ 26.1.1 extraction: GMLAN_TRANS",
+    "is_extended": false
+  },
+  {
+    "id": "gm1850",
+    "name": "GM1850",
+    "description": null,
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer",
+      "obd2"
+    ],
+    "source": "NEXIQ 26.1.1 extraction: GM1850; addressing from OEM maps/LMTCFG",
+    "is_extended": false
   }
 ]

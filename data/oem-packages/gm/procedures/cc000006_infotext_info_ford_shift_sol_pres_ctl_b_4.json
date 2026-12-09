@@ -1,0 +1,12 @@
+{
+  "id": "cc000006_infotext_info_ford_shift_sol_pres_ctl_b_4",
+  "name": "Ford Shift Sol Pres Ctl B",
+  "description": "Pressure Control Solenoid B The shift solenoid pressure control B overdrive clutches are each controlled by the module and a directly proportional Variable Force Solenoid. The pressure output is directly proportional to the applied current supplied to the solenoid from 0 to 1 amp. 1 amp equals maximum pressure.",
+  "steps": [
+    "Pressure Control Solenoid B",
+    "The shift solenoid pressure control B overdrive clutches are each controlled by the module and a directly proportional Variable Force Solenoid. The pressure output is directly proportional to the applied current supplied to the solenoid from 0 to 1 amp. 1 amp equals maximum pressure."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_Ford_Shift_Sol_Pres_Ctl_B.html"
+}

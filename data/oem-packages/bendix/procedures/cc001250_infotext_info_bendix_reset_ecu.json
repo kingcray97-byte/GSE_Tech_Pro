@@ -1,0 +1,16 @@
+{
+  "id": "cc001250_infotext_info_bendix_reset_ecu",
+  "name": "Bendix Reset ECU",
+  "description": "The Reset ECU function is used to clear a corrected fault code. On EC-17 and EC-30 modules, the LED diagnostic display will be reset so that \n\t\t\t\tthe next fault code can be displayed. EC-17 and EC-30 Manual Reset Manual reset is possible only on EC-17 and EC-30 modules. A magnet with strength sufficient to lift a 3-ounce (85 gram) weight is needed to \n\t\t\t\tactivate the magnetic Reset switch. \"Reset\" is engraved in the plastic or aluminum housing of the module.  Hold the magnet against the module \n\t\t\t\twhere it says \"Reset.\" All LEDs will illuminate; remove the magnet.  If there was more than one fault, the LEDs will show the next one. WARNING:",
+  "steps": [
+    "If an LED doesn't turn on when the magnet is held against the Reset, replace the module.",
+    "A fault displayed on the LEDs will always be accompanied by the illumination of the ABS Warning Lamp and/or the ATC Active/Warning Lamp.",
+    "There is a possibility that a reset will clear all faults. Hard faults will reappear.  Intermittent faults may not show up until a drive \n\t\t\t\t\tcycle has been completed."
+  ],
+  "safety_warning_refs": [
+    "WARNING:",
+    "A fault displayed on the LEDs will always be accompanied by the illumination of the ABS Warning Lamp and/or the ATC Active/Warning Lamp."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001250\\InfoText\\Info_Bendix_Reset_ECU.html"
+}

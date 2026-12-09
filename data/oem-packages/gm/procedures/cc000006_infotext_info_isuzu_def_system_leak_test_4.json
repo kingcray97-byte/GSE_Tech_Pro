@@ -1,0 +1,18 @@
+{
+  "id": "cc000006_infotext_info_isuzu_def_system_leak_test_4",
+  "name": "Isuzu DEF System Leak Test",
+  "description": "The DEF System Leak test is an automated test that focuses on pressure building, holding and leak-down of the DEF in the system. Caution: The DEF Injector should be removed from the exhaust and directed towards a catch container if the entire DEF System is being visually inspected. Instructions:",
+  "steps": [
+    "DEF Supply Pump engages.",
+    "Pressure builds to around 130 PSI and the pump deactivates.",
+    "Holding pressure is checked for a short amount of time.",
+    "Supply Pump reactivates and the DEF Reverting Valve opens to draw DEF out of the system (leak-down).",
+    "Results are displayed to the user in the test screen.",
+    "Inspect the system as the automated portion is running."
+  ],
+  "safety_warning_refs": [
+    "Caution:"
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_Isuzu_DEF_System_Leak_Test.html"
+}

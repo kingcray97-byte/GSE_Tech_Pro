@@ -1,0 +1,13 @@
+{
+  "id": "cc000006_infotext_info_ford_cool_fan_cmd_3",
+  "name": "Ford Cool Fan Cmd",
+  "description": "This test is used to control the Cooling Fan speed to aid in the proper diagnosis of Engine operating temperature or Air Conditioning performance problems. Note: This test can be used only in the KOER (Key On Engine Running) state.",
+  "steps": [
+    "This test is used to control the Cooling Fan speed to aid in the proper diagnosis of Engine operating temperature or Air Conditioning performance problems.",
+    "Note:",
+    "This test can be used only in the KOER (Key On Engine Running) state."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_Ford_Cool_Fan_Cmd.html"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "cc000006_infotext_info_gm_egr_offset_learn_4",
+  "name": "GM EGR Offset Learn",
+  "description": "The Exhaust Gas Recirculation (EGR)  Valve is controlled by the Engine Control Module (ECM)  through the EGR motor high and low control circuits. The ECM supplies voltage that is near ignition voltage to the high and low control circuits at all times. This voltage is used by the ECM as a reference voltage during EGR operation in order to detect circuit failures. The module uses the EGR position sensor to determine the position of the EGR valve. When the ignition is turned On, the ECM will drive the EGR motor gear out with just enough force to touch the EGR valve stem. This action determines the minimum closed position of the valve and only happened once per ignition cycle. The EGR motor gear is not connected to the EGR valve stem and can only open the valve. The valve is returned to the closed position by a return spring. The Mass Air Flow sensor signal is used by the ECM to detect the proper amount of EGR flow. The ECM will close the EGR valve for 5 seconds, and then open the EGR valve to 100% for 5 seconds. The ECM will then calculate the MAF difference and determine if the proper EGR flow has been detected. The EGR Offset Learn Test allows the user to command the EGR valve open and closed to determine the range of travel.",
+  "steps": [
+    "The Exhaust Gas Recirculation (EGR)  Valve is controlled by the Engine Control Module (ECM)  through the EGR motor high and low control circuits. The ECM supplies voltage that is near ignition voltage to the high and low control circuits at all times. This voltage is used by the ECM as a reference voltage during EGR operation in order to detect circuit failures. The module uses the EGR position sensor to determine the position of the EGR valve.",
+    "When the ignition is turned On, the ECM will drive the EGR motor gear out with just enough force to touch the EGR valve stem. This action determines the minimum closed position of the valve and only happened once per ignition cycle. The EGR motor gear is not connected to the EGR valve stem and can only open the valve. The valve is returned to the closed position by a return spring.",
+    "The Mass Air Flow sensor signal is used by the ECM to detect the proper amount of EGR flow. The ECM will close the EGR valve for 5 seconds, and then open the EGR valve to 100% for 5 seconds. The ECM will then calculate the MAF difference and determine if the proper EGR flow has been detected.",
+    "The EGR Offset Learn Test allows the user to command the EGR valve open and closed to determine the range of travel."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_GM_EGR_Offset_Learn.html"
+}

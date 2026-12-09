@@ -1,0 +1,12 @@
+{
+  "id": "cc000006_infotext_info_gm_throttle_position_8",
+  "name": "GM Throttle Position",
+  "description": "The throttle body assembly contains two throttle position sensors. The Throttle Position (TP) sensors are mounted to the throttle body assembly and are not serviceable. The TP sensors provide a signal voltage that changes relative to the throttle blade angle. The TP sensors receive a 5V reference circuit from the Engine Control Module (ECM). Each TP sensor has opposite functionality. TP sensor 1 signal voltage decreases and TP sensor 2 signal voltage increases as the accelerator pedal increases to wide open throttle.",
+  "steps": [
+    "The throttle body assembly contains two throttle position sensors.",
+    "The Throttle Position (TP) sensors are mounted to the throttle body assembly and are not serviceable. The TP sensors provide a signal voltage that changes relative to the throttle blade angle. The TP sensors receive a 5V reference circuit from the Engine Control Module (ECM). Each TP sensor has opposite functionality. TP sensor 1 signal voltage decreases and TP sensor 2 signal voltage increases as the accelerator pedal increases to wide open throttle."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_GM_Throttle_Position.html"
+}

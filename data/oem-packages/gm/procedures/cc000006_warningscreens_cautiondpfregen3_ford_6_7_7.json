@@ -1,0 +1,14 @@
+{
+  "id": "cc000006_warningscreens_cautiondpfregen3_ford_6_7_7",
+  "name": "DpfRegen3 Ford 6 7",
+  "description": "This will force a stationary DPF regeneration. This procedure will run for as long as the ECU determines it is necessary.",
+  "steps": [
+    "50-99% = Part Loaded",
+    "100-120% = Loaded",
+    "121-199% = Overloaded",
+    "200% or greater = Clogged"
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\WarningScreens\\CautionDpfRegen3_Ford_6_7.html"
+}

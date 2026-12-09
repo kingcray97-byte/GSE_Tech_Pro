@@ -1,0 +1,27 @@
+{
+  "id": "cc001500_infotext_info_def_dosing_quantity_paccar_1",
+  "name": "DEF Dosing Quantity Paccar",
+  "description": "The DEF Dosing Quantity test is designed to command the Diesel Exhaust Fluid (DEF) Dosing Valve to dispense a specific volume of DEF in a \n\t\t\tset amount of time. The duration of the test is determined by the control unit calibration. The quantity dispensed will fall within a specific \n\t\t\trange. WARNING: The DEF Dosing Valve must be removed from the exhaust prior to running this test. Failure to remove the valve for this test will result \n\t\t\t\t\tin oversaturation of the SCR System and may cause catastrophic damage on the next engine start. DEF causes near instant oxidation to metals; especially copper and aluminum. Make certain all electrical connectors are coupled and \n\t\t\t\t\tprotected from any contact with the DEF.",
+  "steps": [
+    "The DEF Dosing Valve must be removed from the exhaust prior to running this test. Failure to remove the valve for this test will result \n\t\t\t\t\tin oversaturation of the SCR System and may cause catastrophic damage on the next engine start.",
+    "DEF causes near instant oxidation to metals; especially copper and aluminum. Make certain all electrical connectors are coupled and \n\t\t\t\t\tprotected from any contact with the DEF.",
+    "Remove the DEF Dosing Valve from the exhaust and place in a clean, suitable container or graduated cylinder.",
+    "Press the START button.",
+    "Upon initiating the test, the system primes to operating pressure (130 PSI / 896 kPa / 8.96 Bar) and holds.",
+    "Dosing begins and lasts for a few minutes.",
+    "Dosing stops and the system purges the lines.",
+    "Pour contents of container into a measuring device if needed.",
+    "DEF should measure between 2.87 and 3.88 fl. oz. (84.9 - 114.7 mL).",
+    "Reinstall DEF Dosing Valve in the exhaust if the dosed volume is within specification.",
+    "The DEF is dispensed at a fixed rate that is determined by the module calibration and cannot be changed.",
+    "There may be an initialization delay before the test starts.",
+    "If quitting the test early, STOP must be pressed before the QUIT button becomes available.",
+    "A key cycle is required after quitting this test."
+  ],
+  "safety_warning_refs": [
+    "WARNING:",
+    "*Do NOT add dosed DEF back into the DEF Tank."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001500\\InfoText\\Info_DEF_Dosing_Quantity_Paccar.html"
+}

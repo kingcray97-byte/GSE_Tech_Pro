@@ -64,5 +64,11 @@
     "category": "general",
     "text": "Brake linings contain fibres that can harm the lungs. Wear a NIOSH/MSHA-approved respirator from wheel or caliper removal through assembly. Never use compressed air or dry brushing on brake parts or the work area; use a HEPA vacuum and rags wetted and wrung nearly dry, and dispose of them without raising dust. Wash hands before eating, drinking or smoking.",
     "source_citation": "MICO Form 81-950-016 (Rev. 1998-10-14), Burnishing Procedures for MICO Caliper Disc Brakes, p.1, Recommended Brake Service Procedures to Reduce Exposure to Non-Asbestos Fiber"
+  },
+  {
+    "id": "sw-engine-state-change",
+    "category": "general",
+    "text": "Coding, actuator tests and resets change how the engine behaves. They may start the engine, change its speed, energise actuators or alter stored calibration. Never run them on a moving vehicle or with the driveline engaged. Secure the vehicle first: parking brake applied, wheels chocked, transmission in Park or Neutral. Keep hands, clothing and tools clear of fans, belts, injectors, turbochargers and exhaust parts. Keep battery voltage stable and the keyswitch where the procedure requires. Do not run them with an active engine-protection shutdown. Record the original value before coding and restore it if the operation is aborted. For engine-running tests keep a second person at the controls with a clear exit, and do not bypass the OEM procedure for warranty or emissions-related work.",
+    "source_citation": "Cummins INSITE 8.8 engine state-change safety gate (safety.engine.state_change), INSITE extraction 2026-12-09"
   }
 ]

@@ -1,0 +1,18 @@
+{
+  "id": "cc000006_warningscreens_cautionreductantfluidquali_6",
+  "name": "ReductantFluidQuality2",
+  "description": "The following conditions must be met to enable the test: For further instruction and procedures refer to the appropriate Service Information.",
+  "steps": [
+    "– Battery voltage is greater than 10V.",
+    "– Engine speed is at the idle.",
+    "– EGT sensor 1 is between 68-932 °F (20-500°C).",
+    "– EGT sensor 3 is between 68-1355 °F (20-735°C).",
+    "– ECT sensor is greater than 158 °F (70°C).",
+    "– Baro pressure is greater than 11 psi (75 kpa).",
+    "– APP sensor reads less than 1 V.",
+    "– Brake pedal is released."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\WarningScreens\\CautionReductantFluidQuality2.html"
+}

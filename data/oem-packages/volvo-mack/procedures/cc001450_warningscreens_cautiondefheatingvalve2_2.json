@@ -1,0 +1,14 @@
+{
+  "id": "cc001450_warningscreens_cautiondefheatingvalve2_2",
+  "name": "DEFHeatingValve2",
+  "description": "Before Running:",
+  "steps": [
+    "Parking Brake engaged.",
+    "Engine Speed above 400 rpm.",
+    "Coolant temperature above 122°F (50°C).",
+    "Fuel temperature below 86°F (30°C)."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001450\\WarningScreens\\CautionDEFHeatingValve2.html"
+}

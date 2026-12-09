@@ -22,13 +22,13 @@ from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from . import model, nexiq, odx, source, validate
+from . import external_dtc, model, nexiq, odx, source, validate
 from .package import PackageError, build_package, json_bytes, validate_path
 from .reference import REPO_ROOT
 
 TABLE_SCHEMA_VERSION = 1
 OUTPUT_PREFIX = "data/oem-packages/"
-MAX_GENERATED_JSON_BYTES = 16 * 1024 * 1024  # must equal generator_rules.max_generated_json_bytes in the table
+MAX_GENERATED_JSON_BYTES = 64 * 1024 * 1024  # must equal generator_rules.max_generated_json_bytes in the table
 DEFAULT_TABLE = "data/oem-packages/families.json"
 DEFAULT_OUT_ROOT = "data/oem-packages"
 PDX_SUFFIX = ".pdx"
@@ -554,6 +554,17 @@ def build_content(family: dict, table: dict, coverage_root: Path, out_root: Path
 
     ecus = base_ecus + _ecu_records(docs, protocols, base_ecus)
     dtc_new, labels_by_code = _dtc_records(docs, conflicts, non_integer)
+    external_rows = 0
+    external_added = 0
+    external_source = None
+    if family.get("external_dtc"):
+        try:
+            ext_rows, external_source = external_dtc.load_rows(family, table)
+        except external_dtc.ExternalDtcError as exc:
+            raise FamilyError(str(exc)) from None
+        external_rows = len(ext_rows)
+        dtc_new, external_added = external_dtc.merge_into(
+            dtc_new, ext_rows, fid, external_source, conflicts)
     dtcs = (_merge_base_dtcs(base_dtcs, dtc_new, labels_by_code, conflicts, base_notes) if base
             else dtc_new)
     pids = sorted(base_pids + _pid_records(_pid_groups(docs), base_pids, conflicts, base_notes),
@@ -652,6 +663,9 @@ def build_content(family: dict, table: dict, coverage_root: Path, out_root: Path
             "pid_rows": sum(len(m.dops) for m in d.modules),
         } for d in docs],
         "counts": counts,
+        "external_dtc_rows": external_rows,
+        "external_dtc_added": external_added,
+        "external_dtc_source": external_source,
         "dtc_without_display_code": sum(m.dtc_without_display for d in docs for m in d.modules),
         "dop_without_name": sum(m.dop_without_name for d in docs for m in d.modules),
         "conflicts_left_null": conflicts,

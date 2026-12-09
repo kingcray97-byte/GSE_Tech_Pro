@@ -1,0 +1,11 @@
+{
+  "id": "cc001550_infotext_info_o2sensor_heaters_absolute",
+  "name": "O2Sensor Heaters Absolute",
+  "description": "This test is used to temporarily command the O2 sensor heater duty cycle to a specified value within the limits specified in the diagnostic tool.",
+  "steps": [
+    "This test is used to temporarily command the O2 sensor heater duty cycle to a specified value within the limits specified in the diagnostic tool."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001550\\InfoText\\Info_O2Sensor_Heaters_Absolute.html"
+}

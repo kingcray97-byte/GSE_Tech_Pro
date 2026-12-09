@@ -1,0 +1,11 @@
+{
+  "id": "cc000006_infotext_infohmmwvpcsolenoid_3",
+  "name": "HMMWVPCSolenoid",
+  "description": "This test allows the user to enable the PC Solenoid while monitoring the amperage values. The Transmission Control Module (TCM) varies line pressure based on engine load. Line pressure is varied by changing the amperage applied to the PC solenoid valve. 0.1 amps indicates high pressure and 0.9 amps indicates low pressure.",
+  "steps": [
+    "This test allows the user to enable the PC Solenoid while monitoring the amperage values. The Transmission Control Module (TCM) varies line pressure based on engine load. Line pressure is varied by changing the amperage applied to the PC solenoid valve. 0.1 amps indicates high pressure and 0.9 amps indicates low pressure."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\InfoHMMWVPCSolenoid.html"
+}

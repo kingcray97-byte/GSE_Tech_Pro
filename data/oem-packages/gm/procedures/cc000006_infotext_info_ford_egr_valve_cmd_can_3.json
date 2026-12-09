@@ -1,0 +1,13 @@
+{
+  "id": "cc000006_infotext_info_ford_egr_valve_cmd_can_3",
+  "name": "Ford EGR Valve Cmd CAN",
+  "description": "The EGR system controls the oxides of nitrogen (NOx) emissions. Small amounts of exhaust gases are recirculated back into the combustion chamber to mix with the air/fuel charge. The combustion chamber temperature is reduced, lowering NOx emissions. The EGR Valve is used to control the amount of cooled exhaust gases that are introduced into the clean air stream. Test Tip: Commanded EGR is displayed as a percentage. EGR valve commanded to 0% should move to a fully closed position, and EGR valve commanded to 100% should move to the fully open position. Keep in mind this parameter does not reflect the quantity of EGR flow, only what the PCM is commanding.",
+  "steps": [
+    "The EGR system controls the oxides of nitrogen (NOx) emissions. Small amounts of exhaust gases are recirculated back into the combustion chamber to mix with the air/fuel charge. The combustion chamber temperature is reduced, lowering NOx emissions. The EGR Valve is used to control the amount of cooled exhaust gases that are introduced into the clean air stream.",
+    "Test Tip:",
+    "Commanded EGR is displayed as a percentage. EGR valve commanded to 0% should move to a fully closed position, and EGR valve commanded to 100% should move to the fully open position. Keep in mind this parameter does not reflect the quantity of EGR flow, only what the PCM is commanding."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_Ford_EGR_Valve_Cmd_CAN.html"
+}

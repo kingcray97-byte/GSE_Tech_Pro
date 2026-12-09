@@ -1,0 +1,11 @@
+{
+  "id": "cc000006_infotext_info_isuzu_def_injector_control_7",
+  "name": "Isuzu DEF Injector Control",
+  "description": "The DEF Injector Control test energizes the DEF Injector. The DEF Injector is mounted on the outside of the mixing chamber between the DPF and the SCR. This test does not inject any DEF to the system. Instructions:",
+  "steps": [
+    "The injecter is audible while it's cycling and changing the PWM will change the resulting sound."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_Isuzu_DEF_Injector_Control.html"
+}

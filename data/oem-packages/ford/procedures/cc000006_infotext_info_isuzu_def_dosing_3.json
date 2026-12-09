@@ -1,0 +1,22 @@
+{
+  "id": "cc000006_infotext_info_isuzu_def_dosing_3",
+  "name": "Isuzu DEF Dosing",
+  "description": "The DEF Dosing test is an automated diagnostic procedure that focuses on the pressure building, dosing and leak down of the Diesel Exhaust Fluid (DEF). WARNING: Instructions: After pressing START, the whole procedure is automatic and runs for a few minutes.",
+  "steps": [
+    "The DEF Dosing Valve must be removed prior to starting the test. Failure to do so can damage the exhaust system on the next engine start.",
+    "Removing the dosing injector involves direct contact with the exhaust. Wear the necessary protective gear while handling exhaust components.",
+    "Keep electrical connectors plugged in and away from the exhaust fluid. DEF is very corrosive to metal and oxidizes almost instantly upon contact. It is recommended \n\t\t\t\t\t\tto avoid DEF contact with any surfaces besides the catch container.",
+    "Remove the DEF Dosing Valve from the exhaust system and place into a bucket or measuring container.",
+    "With the engine not running, press the START button.",
+    "Once the dosing portion is finished, inspect the dosing valve for small leaks during the system leak down.",
+    "The DEF in the measuring container should be around 2-3oz (59-89mL).",
+    "The spray pattern while the DEF is dosing should be like a spray-bottle. Direct, squirtgun-like spray patterns may indicate a blockage in (or \n\t\t\t\t\tfailure of) the valve.",
+    "DO NOT take the DEF in the catch container and put it back into the DEF Tank."
+  ],
+  "safety_warning_refs": [
+    "WARNING:",
+    "DO NOT take the DEF in the catch container and put it back into the DEF Tank."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_Isuzu_DEF_Dosing.html"
+}

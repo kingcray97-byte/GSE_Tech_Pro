@@ -1,0 +1,18 @@
+{
+  "id": "cc001250_infotext_info_bendix_sensor_sequence_7",
+  "name": "Bendix Sensor Sequence",
+  "description": "The Sensor Sequence Test is used to check the orientation and operation of the ABS sensors. Prior to the test: During the test: Test Tip:",
+  "steps": [
+    "Supply shop air to vehicle tanks.",
+    "Lift vehicle and support on jack stands.",
+    "Release the brakes.",
+    "Pick a wheel and rotate it by hand. The rotation must reach at least 1 mph for the ABS sensor to read correctly.",
+    "Verify that the wheel position on the tool corresponds to the wheel position of the wheel being rotated.",
+    "Repeat Steps 1 and 2 for the remaining wheels.",
+    "Verify that Max Speed readings on the tool are reasonable for the speed that the wheels were rotated.",
+    "If the wheel being rotated does not correlate to the same wheel position on the tool, verify that the ABS module is wired properly."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001250\\InfoText\\Info_Bendix_Sensor_Sequence.html"
+}

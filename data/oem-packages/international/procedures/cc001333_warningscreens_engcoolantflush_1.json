@@ -1,0 +1,16 @@
+{
+  "id": "cc001333_warningscreens_engcoolantflush_1",
+  "name": "EngCoolantFlush",
+  "description": "Overview: This procedure will hold the DEF tank heater valve open for 14 minutes 50 seconds. Entry Condition: Procedure:",
+  "steps": [
+    "Key On, Engine Off",
+    "Accelerator Pedal (0%)",
+    "Brake Pedal (Released)",
+    "Parking Brake (Set)",
+    "Verify Entry Conditions are met.",
+    "Press Start."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001333\\WarningScreens\\EngCoolantFlush.html"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "cc001051_infotext_infoplvchange",
+  "name": "PlvChange",
+  "description": "This process is used to recalibrate the Pressure Limiting Valve (PLV) after istallation of a new valve. Instructions: With the ignition On follow the on-screen instructions.  The on-screen instructions will display when this function is completed.",
+  "steps": [
+    "This process is used to recalibrate the Pressure Limiting Valve (PLV) after istallation of a new valve.",
+    "Instructions:",
+    "With the ignition On follow the on-screen instructions.  The on-screen instructions will display when this function is completed."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001051\\InfoText\\InfoPlvChange.html"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "cc001350_infotext_info_scr_maintenance",
+  "name": "SCR Maintenance",
+  "description": "This feature allows the adaptive learning table values to be reset when Aftertreatment SCR components have been replaced.",
+  "steps": [
+    "This feature allows the adaptive learning table values to be reset when Aftertreatment SCR components have been replaced."
+  ],
+  "safety_warning_refs": [
+    "sw-engine-state-change",
+    "sw-lockout-tagout",
+    "sw-wheel-chocks"
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001350\\InfoText\\Info_SCR_Maintenance.html"
+}

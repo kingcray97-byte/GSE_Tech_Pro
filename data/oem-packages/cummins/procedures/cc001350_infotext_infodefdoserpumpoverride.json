@@ -1,0 +1,23 @@
+{
+  "id": "cc001350_infotext_infodefdoserpumpoverride",
+  "name": "DefDoserPumpOverride",
+  "description": "The DEF Dosing Pump Override test is designed to command the dosing pump to dispense diesel exhaust fluid (DEF) at a specified rate for a specified \n\t\t\tamount of time. Warning: DEF is highly corrosive to metal, especially copper and brass, and creeps into wiring. Keep nearby electrical connectors coupled and shielded \n\t\t\t\tfrom contact with the DEF. If exposure occurs, replace affected connector and wiring. Instructions:",
+  "steps": [
+    "Clean, empty catch pan or bucket",
+    "Measuring container (graduated cylinder or beaker)",
+    "Remove the DEF Dosing Valve from the SCR housing.",
+    "Position the DEF Dosing Valve to dispense into the catch pan.",
+    "Press the START button and follow any special instructions that are presented on the test screen.",
+    "When the dosing ends, dump the DEF from the container into the measuring container.",
+    "Verify that the correct volume of fluid has been dispensed.",
+    "The test will command the system to dispense the fluid at a fixed rate and duration that has been determined by the vehicle calibration.",
+    "Refer to the Service/Repair Manual for this engine for the exact specifications.",
+    "If the test is stopped early, cycling the Ignition Switch may be required to restart the test."
+  ],
+  "safety_warning_refs": [
+    "Warning:",
+    "*Discard of dispensed fluid after measurement has been recorded. DO NOT pour it back into the system."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001350\\InfoText\\InfoDefDoserPumpOverride.html"
+}

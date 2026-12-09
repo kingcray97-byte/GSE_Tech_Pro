@@ -1,0 +1,11 @@
+{
+  "id": "cc000006_infotext_info_gm_cmp_actuator_sol",
+  "name": "GM CMP Actuator Sol",
+  "description": "This test controls the camshaft actuator.  The test will enable and disable the solenoid.  The engine must be OFF (not running).  The system remains in the commanded state until cancelled by the scan tool.",
+  "steps": [
+    "This test controls the camshaft actuator.  The test will enable and disable the solenoid.  The engine must be OFF (not running).  The system remains in the commanded state until cancelled by the scan tool."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_GM_CMP_Actuator_Sol.html"
+}

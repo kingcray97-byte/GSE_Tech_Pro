@@ -1,0 +1,18 @@
+{
+  "id": "cc000006_warningscreens_cautiontcvanepositionsenso_3",
+  "name": "TCVanePositionSensor",
+  "description": "TC Vane Position Sensor test will not function correctly if the following conditions are not met:",
+  "steps": [
+    "– Active fault codes should not be present.",
+    "– Engine Coolant Temperature must be greater than 122 DegF (50 DegC).",
+    "– Turbocharger Boost Pressure must be less than 22 psi (150 kPa).",
+    "– PTO Enable must NOT be Enabled.",
+    "– Engine speed must be between idle and 1000 rpm.",
+    "– Vehicle speed must be 0 mph."
+  ],
+  "safety_warning_refs": [
+    "– PTO Enable must NOT be Enabled."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\WarningScreens\\CautionTCVanePositionSensor.html"
+}

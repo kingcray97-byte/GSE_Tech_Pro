@@ -1,0 +1,16 @@
+{
+  "id": "cc001350_infotext_infoenabledisablecruisecontrol",
+  "name": "EnableDisableCruiseControl",
+  "description": "The Enable/Disable Cruise Control parameter is used to enable or disable the Cruise Control option. The Cruise Control on your engine operates like Cruise Control on an automobile.  The operator sets a vehicle speed and the engines Electronic Control Unit (ECU) will control vehicle speed, keeping it at the desired set point.  This can have a positive effect on fuel consumption.  Several cab accessory switches are used to set, resume, coast, and accelerate.",
+  "steps": [
+    "The Enable/Disable Cruise Control parameter is used to enable or disable the Cruise Control option.",
+    "The Cruise Control on your engine operates like Cruise Control on an automobile.  The operator sets a vehicle speed and the engines Electronic Control Unit (ECU) will control vehicle speed, keeping it at the desired set point.  This can have a positive effect on fuel consumption.  Several cab accessory switches are used to set, resume, coast, and accelerate."
+  ],
+  "safety_warning_refs": [
+    "sw-engine-state-change",
+    "sw-lockout-tagout",
+    "sw-wheel-chocks"
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001350\\InfoText\\InfoEnableDisableCruiseControl.html"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "cc000006_warningscreens_cautionreductantfluidquality1",
+  "name": "ReductantFluidQuality1",
+  "description": "**Important**",
+  "steps": [
+    "– Do not leave the vehicle unattended.",
+    "– Apply the parking brake and start the engine with transmission in Park/Neutral.",
+    "– Fuel level should be greater than 15%.",
+    "– The test could take up to 30 minutes to complete.",
+    "– Test is completed when engine returns to idle.",
+    "– DEF Fluid Quality Test Status parameter should display PASSED."
+  ],
+  "safety_warning_refs": [
+    "– Do not leave the vehicle unattended."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\WarningScreens\\CautionReductantFluidQuality1.html"
+}

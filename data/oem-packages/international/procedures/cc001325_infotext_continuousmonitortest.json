@@ -1,0 +1,18 @@
+{
+  "id": "cc001325_infotext_continuousmonitortest",
+  "name": "Instructions:",
+  "description": "Continuous Monitor test is used to detect sensor intermittent faults. During this test, sensor voltages are continuously monitored allowing a technician to locate \n\t\t\t\tan intermittent circuit fault (wiggle connectors, wiring and harnesses). Sensor circuit faults will cause the signal to display Error This test will enable the signal to display actual voltage of the faulted sensor. Instructions: This Test does not have a time limit; the test must be stopped by pressing the Stop Test button.",
+  "steps": [
+    "Continuous Monitor test is used to detect sensor intermittent faults. During this test, sensor voltages are continuously monitored allowing a technician to locate \n\t\t\t\tan intermittent circuit fault (wiggle connectors, wiring and harnesses).",
+    "Sensor circuit faults will cause the signal to display Error This test will enable the signal to display actual voltage of the faulted sensor.",
+    "Instructions:",
+    "This Test does not have a time limit; the test must be stopped by pressing the Stop Test button.",
+    "Note:",
+    "Many Pre-2014 Medium Duty Engines do not display sensor voltages during this test. On those engines, it is helpful to press the Clear DTC button to see faulted \n\t\t\t\t\tsensor signals before the fault returns active."
+  ],
+  "safety_warning_refs": [
+    "Many Pre-2014 Medium Duty Engines do not display sensor voltages during this test. On those engines, it is helpful to press the Clear DTC button to see faulted \n\t\t\t\t\tsensor signals before the fault returns active."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001325\\InfoText\\ContinuousMonitorTest.html"
+}

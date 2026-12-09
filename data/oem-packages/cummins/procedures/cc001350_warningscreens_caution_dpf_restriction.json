@@ -1,0 +1,17 @@
+{
+  "id": "cc001350_warningscreens_caution_dpf_restriction",
+  "name": "DPF Restriction",
+  "description": "This test will not run if it has been longer than 1 hour (via ECU run-time) since the last DPF Regeneration.  If the test will not \n\t\t\tactivate, leave this test and navigate to the AFT DPF Regeneration service routine in the test list.  Once a successful regeneration \n\t\t\thas completed, return to this test. Running this test consecutively will result in soot build up and will affect test results.  If this test must be run more than 3 \n\t\t\ttimes, perform a DPF Regeneration before starting a fourth. Before running this test:",
+  "steps": [
+    "Chock the vehicle wheels.",
+    "When indoors, attach a vent hose to the tailpipe.",
+    "Start the engine."
+  ],
+  "safety_warning_refs": [
+    "sw-engine-state-change",
+    "sw-lockout-tagout",
+    "sw-wheel-chocks"
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001350\\WarningScreens\\Caution_DPF_Restriction.html"
+}

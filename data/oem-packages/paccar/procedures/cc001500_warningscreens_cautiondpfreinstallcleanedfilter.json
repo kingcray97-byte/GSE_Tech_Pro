@@ -1,0 +1,12 @@
+{
+  "id": "cc001500_warningscreens_cautiondpfreinstallcleanedfilter",
+  "name": "DPFReinstallCleanedFilter",
+  "description": "NOTE: This operation should only be performed if the Diesel Particulate Filter (DPF) has been removed and reinstalled after servicing.  Once the reset is completed, a regeneration cycle may be required to clear Aftertreatment (AFT) fault codes.",
+  "steps": [
+    "NOTE:",
+    "This operation should only be performed if the Diesel Particulate Filter (DPF) has been removed and reinstalled after servicing.  Once the reset is completed, a regeneration cycle may be required to clear Aftertreatment (AFT) fault codes."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001500\\WarningScreens\\CautionDPFReinstallCleanedFilter.html"
+}

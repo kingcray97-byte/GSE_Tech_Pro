@@ -1,0 +1,13 @@
+{
+  "id": "cc000006_infotext_info_ford_vgt_percent_cmd_7",
+  "name": "Ford VGT Percent Cmd",
+  "description": "This test allows the user to command the variable geometry turbocharger vanes independent of the module The turbocharger assembly is an exhaust driven compressor. Expanding exhaust gases drive the turbine shaft assembly to speeds over 100,000 RPM. The two stage variable geometry is controlled by the turbocharger actuator. The module monitors and controls the turbocharger geometry using an external mechanical linkage arm from the actuator to the turbocharger. The turbocharger actuator is used to continually adjust the turbo vanes so that exhaust flow can be routed to the turbine wheel at optimal efficiency. The turbocharger actuator is cooled using the fuel cooling system to maintain a temperature below 145 (293 F). The turbocharger actuator will not respond to commands from the module when the internal temperature is greater than 145 DegC (293 DegF) and a DTC is set. When the internal temperature falls below 135 DegC (275 DegF) the turbocharger actuator resumes normal operation. The module reduces engine torque when the actuator internal temperature or engine coolant temperatures are too high.",
+  "steps": [
+    "This test allows the user to command the variable geometry turbocharger vanes independent of the module",
+    "The turbocharger assembly is an exhaust driven compressor. Expanding exhaust gases drive the turbine shaft assembly to speeds over 100,000 RPM. The two stage variable geometry is controlled by the turbocharger actuator. The module monitors and controls the turbocharger geometry using an external mechanical linkage arm from the actuator to the turbocharger. The turbocharger actuator is used to continually adjust the turbo vanes so that exhaust flow can be routed to the turbine wheel at optimal efficiency.",
+    "The turbocharger actuator is cooled using the fuel cooling system to maintain a temperature below 145 (293 F). The turbocharger actuator will not respond to commands from the module when the internal temperature is greater than 145 DegC (293 DegF) and a DTC is set. When the internal temperature falls below 135 DegC (275 DegF) the turbocharger actuator resumes normal operation. The module reduces engine torque when the actuator internal temperature or engine coolant temperatures are too high."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_Ford_VGT_Percent_Cmd.html"
+}

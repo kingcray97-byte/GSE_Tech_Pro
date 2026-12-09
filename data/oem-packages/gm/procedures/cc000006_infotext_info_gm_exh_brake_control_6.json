@@ -1,0 +1,13 @@
+{
+  "id": "cc000006_infotext_info_gm_exh_brake_control_6",
+  "name": "GM Exh Brake Control",
+  "description": "The Exhaust Brake Control test allows the user to activate the exhaust brake to verify proper operation. Instructions: There are two items to test in this function: Test Tip:",
+  "steps": [
+    "The ON and OFF buttons directly control the Ex. Brake. The valve can be heard engaging/disengaging.",
+    "The Associated Parameters are controlled by the Exhaust Brake switch (stalk on steering column). This function confirms proper operation of the switch.",
+    "Possible causes of an Exhaust Brake failing to be commanded ON are a faulty brake, a faulty vacuum line or a fault in the circuit."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_GM_Exh_Brake_Control.html"
+}

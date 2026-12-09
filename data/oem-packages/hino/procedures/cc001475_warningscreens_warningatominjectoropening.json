@@ -1,0 +1,13 @@
+{
+  "id": "cc001475_warningscreens_warningatominjectoropening",
+  "name": "AtomInjectorOpening",
+  "description": "The fuel line (thin steel-braided line) to the Burner Chamber must be removed before running this test.  \n\t\t\tThe line should be disconnected from the injection tip, the tip removed from the Burner, and the line reattached to the injection tip. Failure to remove the line will cause fuel to be pumped into the Burner Chamber.  \n\t\t\tThis will cause fuel to accumulate in the bottom of the chamber and could detonate the next time the exhaust reaches a sufficient temperature. The line should be directed into a diesel-safe container.",
+  "steps": [
+    "The fuel line (thin steel-braided line) to the Burner Chamber must be removed before running this test.  \n\t\t\tThe line should be disconnected from the injection tip, the tip removed from the Burner, and the line reattached to the injection tip.",
+    "Failure to remove the line will cause fuel to be pumped into the Burner Chamber.  \n\t\t\tThis will cause fuel to accumulate in the bottom of the chamber and could detonate the next time the exhaust reaches a sufficient temperature.",
+    "The line should be directed into a diesel-safe container."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001475\\WarningScreens\\WarningAtomInjectorOpening.html"
+}

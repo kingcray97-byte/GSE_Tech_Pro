@@ -1,0 +1,11 @@
+{
+  "id": "cc000006_infotext_info_isuzu_dpf_data_reset_8",
+  "name": "Isuzu DPF Data Reset",
+  "description": "The DPF Data Reset function clears the DPF status parameters. Instructions: Press the START button to clear the parameters. Test Tip:",
+  "steps": [
+    "This function should be used before a DPF Regeneration is initiated with the scan tool."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_Isuzu_DPF_Data_Reset.html"
+}

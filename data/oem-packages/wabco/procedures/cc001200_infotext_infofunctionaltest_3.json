@@ -1,0 +1,11 @@
+{
+  "id": "cc001200_infotext_infofunctionaltest_3",
+  "name": "FunctionalTest",
+  "description": "This feature is in progress.",
+  "steps": [
+    "This feature is in progress."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001200\\InfoText\\InfoFunctionalTest.html"
+}

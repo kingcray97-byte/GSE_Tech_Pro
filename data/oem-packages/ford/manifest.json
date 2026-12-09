@@ -2,10 +2,10 @@
   "format_version": 1,
   "id": "ford",
   "name": "Ford (HCAN / ISO / SCP / MDX)",
-  "version": "0.1.0",
+  "version": "0.4.0",
   "engine_api_min": "1.0.0",
   "engine_api_max": "1.9.0",
-  "tier": 0,
+  "tier": 2,
   "match": {
     "makes": [
       "Ford"
@@ -20,9 +20,10 @@
   },
   "priority": 10,
   "capabilities": [
-    "read_dtc"
+    "read_dtc",
+    "live_data"
   ],
   "files": [],
-  "source": "ODX 2.2 PDX/ODX-D modules (developer-side import from Reference/Heavy duty OEM/output/coverage; Ford_HCAN, Ford_ISO, Ford_SCP, FORD_MDX); vendor pipeline output; no vendor binaries bundled; Reference/ not copied",
-  "coverage_note": "Four protocol-labelled sources are merged for reference lookup; no row is represented as applying to every Ford or every bus. An F-150, car, Transit and Super Duty all receive the same make-level match. Tier 0 only: surviving ODX provides DTC display/numeric codes where present and PID names, with no descriptions, units, scaling, CAN addressing, request templates, or procedures; it does not establish live diagnostic capability or vehicle applicability. TODO: needs spec from manual: DTC descriptions, numeric-code conflicts, SPN/FMI where applicable, PID units/scaling, ECU addressing, request templates, procedures, safety warnings, protocol mapping, and verified model/year/application coverage."
+  "source": "ODX 2.2 PDX/ODX-D modules (developer-side import from Reference/Heavy duty OEM/output/coverage; Ford_HCAN, Ford_ISO, Ford_SCP, FORD_MDX); vendor pipeline output; no vendor binaries bundled; Reference/ not copied; merged NEXIQ 26.1.1 extraction (2026-12-09): +10560 DTC, +22947 PID, +0 ECU.",
+  "coverage_note": "Four protocol-labelled sources are merged for reference lookup; no row is represented as applying to every Ford or every bus. An F-150, car, Transit and Super Duty all receive the same make-level match. Tier 0 only: surviving ODX provides DTC display/numeric codes where present and PID names, with no descriptions, units, scaling, CAN addressing, request templates, or procedures; it does not establish live diagnostic capability or vehicle applicability. TODO: needs spec from manual: DTC descriptions, numeric-code conflicts, SPN/FMI where applicable, PID units/scaling, ECU addressing, request templates, procedures, safety warnings, protocol mapping, and verified model/year/application coverage. Merged 26.1.1 extraction rows retain source-labelled DTC text and measured layout but do not add verified vehicle fitment; PID scaling/units are only those supported by the source name."
 }

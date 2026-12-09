@@ -1,0 +1,12 @@
+{
+  "id": "cc001051_infotext_infotcmrelease_1",
+  "name": "TCMRelease",
+  "description": "Information: After the TCM is replaced, the security lock may be enabled. When this happens, it will prevent the transmission from correctly teaching the CPC the transmission learn values.",
+  "steps": [
+    "Information:",
+    "After the TCM is replaced, the security lock may be enabled. When this happens, it will prevent the transmission from correctly teaching the CPC the transmission learn values."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001051\\InfoText\\InfoTCMRelease.html"
+}

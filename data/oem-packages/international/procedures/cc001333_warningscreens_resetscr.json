@@ -1,0 +1,17 @@
+{
+  "id": "cc001333_warningscreens_resetscr",
+  "name": "ResetSCR",
+  "description": "Overview Entry Condition: Procedure:",
+  "steps": [
+    "Reset is needed after repairing the cause of the SCR Tamper Fault.",
+    "Key On, Engine Off",
+    "Accelerator Pedal Position (0%)",
+    "Brake Pedal (Released)",
+    "Parking Brake (Set)",
+    "Repair cause of SCR Tamper fault.",
+    "Press Start button."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001333\\WarningScreens\\ResetSCR.html"
+}

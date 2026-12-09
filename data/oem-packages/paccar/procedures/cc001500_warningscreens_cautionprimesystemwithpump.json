@@ -1,0 +1,16 @@
+{
+  "id": "cc001500_warningscreens_cautionprimesystemwithpump",
+  "name": "PrimeSystemWithPump",
+  "description": "WARNING: Performing this test procedure carelessly can cause injury and damage to the vehicle. Before Running the Test: Make sure that the Pump Module Status is Initializing.",
+  "steps": [
+    "Make sure that the Pump Module Status is Initializing.",
+    "Make sure that the Vehicle Speed is 0.",
+    "Make sure that the Tank Level for DEF is greater than 10%.",
+    "Make sure that the Engine Operating State is Stationary."
+  ],
+  "safety_warning_refs": [
+    "WARNING:"
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001500\\WarningScreens\\CautionPrimeSystemWithPump.html"
+}

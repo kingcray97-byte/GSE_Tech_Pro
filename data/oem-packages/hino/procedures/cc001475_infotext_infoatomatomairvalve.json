@@ -1,0 +1,13 @@
+{
+  "id": "cc001475_infotext_infoatomatomairvalve",
+  "name": "AtomAtomAirValve",
+  "description": "This test is used to activate the Atomizer Air Pressure Valve (AAPV). The AAPV is internal to the Burner Control Unit (BCU) and \n\t\t\tsupplies air to the atomization chamber to be mixed with fuel.  Once atomization occurs, \n\t\t\tthe Atomizer Injector will regulate when the atomized mixture is sent to the Burner. There is an audible click when the AAPV is activated.",
+  "steps": [
+    "This test is used to activate the Atomizer Air Pressure Valve (AAPV).",
+    "The AAPV is internal to the Burner Control Unit (BCU) and \n\t\t\tsupplies air to the atomization chamber to be mixed with fuel.  Once atomization occurs, \n\t\t\tthe Atomizer Injector will regulate when the atomized mixture is sent to the Burner.",
+    "There is an audible click when the AAPV is activated."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001475\\InfoText\\InfoAtomAtomAirValve.html"
+}

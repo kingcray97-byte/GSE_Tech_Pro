@@ -1,0 +1,13 @@
+{
+  "id": "cc001550_infotext_info_smrc_start_relay",
+  "name": "SMRC Start Relay",
+  "description": "The Starter Motor Relay Control (SMRC) test is used to momentarily override the starter relay provided the other higher priority override criteria is false. When the SMRC is switched On/Off, the Main Relay will also be switched Off/On respectively. Note: On some vehicles the Starter Motor Relay test may not function as desired due to OEM wiring configurations or OEM starter motor engagement controls.",
+  "steps": [
+    "The Starter Motor Relay Control (SMRC) test is used to momentarily override the starter relay provided the other higher priority override criteria is false.",
+    "When the SMRC is switched On/Off, the Main Relay will also be switched Off/On respectively.",
+    "Note: On some vehicles the Starter Motor Relay test may not function as desired due to OEM wiring configurations or OEM starter motor engagement controls."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001550\\InfoText\\Info_SMRC_Start_Relay.html"
+}

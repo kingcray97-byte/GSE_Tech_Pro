@@ -1,0 +1,15 @@
+{
+  "id": "cc001350_infotext_infoaftoutletnox",
+  "name": "AFTOutletNOx",
+  "description": "Check the functionality of Aftertreatment Outlet NOx Sensor. Test should occur in ambient conditions and will need a key cycle after completion.",
+  "steps": [
+    "Check the functionality of Aftertreatment Outlet NOx Sensor. Test should occur in ambient conditions and will need a key cycle after completion."
+  ],
+  "safety_warning_refs": [
+    "sw-engine-state-change",
+    "sw-lockout-tagout",
+    "sw-wheel-chocks"
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001350\\InfoText\\InfoAFTOutletNOx.html"
+}

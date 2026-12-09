@@ -1,0 +1,19 @@
+{
+  "id": "cc001450_infotext_infocontrolhousinggearactivation",
+  "name": "ControlHousingGearActivation",
+  "description": "Information: The purpose of this procedure is to arrange the gears in a certain position to allow for the proper removal/replacement of the Transmission Control Module (TCM) on the transmission. When the test is complete, removal/replacement of the Transmission Control Module (TCM) can be performed. Warning:",
+  "steps": [
+    "Information:",
+    "The purpose of this procedure is to arrange the gears in a certain position to allow for the proper removal/replacement of the Transmission Control Module (TCM) on the transmission.",
+    "When the test is complete, removal/replacement of the Transmission Control Module (TCM) can be performed.",
+    "Warning:",
+    "While performing this test, the acutator moves with considerable force. The actuator can crush fingers or pinch hands if not kept away. To avoid injury, keep body parts clear of the actuator.",
+    "Note:",
+    "Disconnect the Transmission Control Module (TCM) connector before turning off the key or exiting the test, otherwise the transmission will be shifted back to neutral position."
+  ],
+  "safety_warning_refs": [
+    "Warning:"
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001450\\InfoText\\InfoControlHousingGearActivation.html"
+}

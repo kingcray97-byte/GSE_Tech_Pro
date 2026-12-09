@@ -1,0 +1,15 @@
+{
+  "id": "cc000006_warningscreens_cautionscrrefillactivation_6",
+  "name": "ScrRefillActivation",
+  "description": "NOTE: This procedure should only be used only after refilling or replacing the reductant tank. Refilling or replacing the reductant tank will activate the SCR system refill strategy. The following entry conditions must be met: Reductant tank level greater than 15% Reductant tank temperature between -0.4 and 49.96 Degrees Celsius. Engine speed below 100 RPM Vehicle Speed below 1.0 MPH Battery voltage above 10 Volts",
+  "steps": [
+    "Reductant tank level greater than 15%",
+    "Reductant tank temperature between -0.4 and 49.96 Degrees Celsius.",
+    "Engine speed below 100 RPM",
+    "Vehicle Speed below 1.0 MPH",
+    "Battery voltage above 10 Volts"
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\WarningScreens\\CautionScrRefillActivation.html"
+}

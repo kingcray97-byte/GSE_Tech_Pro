@@ -1,0 +1,12 @@
+{
+  "id": "cc001200_infotext_infotrailerbrakevalvetest_4",
+  "name": "TrailerBrakeValveTest",
+  "description": "Trailer Brake Valve An ABS modulator valve controls air pressure to each affected brake during ABS event function. During normal braking, compressed air flows through the ABS valve to the brake chambers unimpeded.",
+  "steps": [
+    "Trailer Brake Valve",
+    "An ABS modulator valve controls air pressure to each affected brake during ABS event function. During normal braking, compressed air flows through the ABS valve to the brake chambers unimpeded."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001200\\InfoText\\InfoTrailerBrakeValveTest.html"
+}

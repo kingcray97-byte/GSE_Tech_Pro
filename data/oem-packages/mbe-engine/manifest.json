@@ -2,10 +2,10 @@
   "format_version": 1,
   "id": "mbe-engine",
   "name": "MBE Engine (manufacturer unverified)",
-  "version": "0.1.0",
+  "version": "0.4.0",
   "engine_api_min": "1.0.0",
   "engine_api_max": "1.9.0",
-  "tier": 0,
+  "tier": 1,
   "match": {
     "makes": [
       "MBE"
@@ -19,8 +19,10 @@
     "ecu_ids": []
   },
   "priority": 10,
-  "capabilities": [],
+  "capabilities": [
+    "live_data"
+  ],
   "files": [],
-  "source": "ODX 2.2 PDX/ODX-D modules (developer-side import from Reference/Heavy duty OEM/output/coverage; MBE); vendor pipeline output; no vendor binaries bundled; Reference/ not copied",
-  "coverage_note": "The source has zero DTC rows. MBE remains a synthetic source-labelled component make; its manufacturer expansion is unverified, and it does not match Mercedes-Benz or any heavy-duty host truck. Tier 0 only: this is a PID-name reference with no package DTC descriptions; PID names have no units or scaling, and there are no verified addresses, request templates, procedures, or live diagnostic capability. TODO: needs spec from manual: applicable DTC reference/descriptions, SPN/FMI, PID units/scaling, ECU addressing, request templates, procedures, safety warnings, protocol mapping, and verified model/year/application coverage."
+  "source": "ODX 2.2 PDX/ODX-D modules (developer-side import from Reference/Heavy duty OEM/output/coverage; MBE); vendor pipeline output; no vendor binaries bundled; Reference/ not copied; merged NEXIQ 26.1.1 extraction (2026-12-09): +0 DTC, +362 PID, +0 ECU.",
+  "coverage_note": "The source has zero DTC rows. MBE remains a synthetic source-labelled component make; its manufacturer expansion is unverified, and it does not match Mercedes-Benz or any heavy-duty host truck. Tier 0 only: this is a PID-name reference with no package DTC descriptions; PID names have no units or scaling, and there are no verified addresses, request templates, procedures, or live diagnostic capability. TODO: needs spec from manual: applicable DTC reference/descriptions, SPN/FMI, PID units/scaling, ECU addressing, request templates, procedures, safety warnings, protocol mapping, and verified model/year/application coverage. Merged 26.1.1 extraction rows retain source-labelled DTC text and measured layout but do not add verified vehicle fitment; PID scaling/units are only those supported by the source name."
 }

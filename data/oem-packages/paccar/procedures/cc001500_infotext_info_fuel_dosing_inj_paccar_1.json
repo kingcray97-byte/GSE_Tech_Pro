@@ -1,0 +1,15 @@
+{
+  "id": "cc001500_infotext_info_fuel_dosing_inj_paccar_1",
+  "name": "Fuel Dosing Inj Paccar",
+  "description": "The Dosing Injector Tests are 3 tests used to check the Dosing Fuel Shutoff Valve and the Dosing Fuel Injector. WARNING: The Fuel Dosing Valve must be removed and directed into a catch container prior to running ANY of the 3 following test modes. Failure to do \n\t\t\t\t\tso will saturate the DOC with fuel and increase temperature within the exhaust enough to ignite the fuel. This could cause severe damage/injury \n\t\t\t\t\tto the exhaust system, vehicle, or bystanders. Test Modes:",
+  "steps": [
+    "Dosing Quantity Test",
+    "Fuel Shutoff Valve Test",
+    "Dosing Injector Leak Test"
+  ],
+  "safety_warning_refs": [
+    "WARNING:"
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001500\\InfoText\\Info_Fuel_Dosing_Inj_Paccar.html"
+}

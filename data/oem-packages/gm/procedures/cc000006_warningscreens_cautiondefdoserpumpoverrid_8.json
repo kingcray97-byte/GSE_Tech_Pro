@@ -1,0 +1,15 @@
+{
+  "id": "cc000006_warningscreens_cautiondefdoserpumpoverrid_8",
+  "name": "DefDoserPumpOverrideTest",
+  "description": "The DEF (Reductant) injector should be removed and place into a graduated cylinder before starting this test.  Refer to the service documentation for removal instructions and expected results. A buzzing sound should be heard from the injector during the test. If no buzzing sound/spray, then stop the test, end the diagnostic session, and shut off ignition.  Let vehicle go to sleep before retrying test (15 mins). The vehicle engine MUST NOT be running during this test and DEF tank temperature must be above 20 F / -6 C.",
+  "steps": [
+    "The DEF (Reductant) injector should be removed and place into a graduated cylinder before starting this test.  Refer to the service documentation for removal instructions and expected results. A buzzing sound should be heard from the injector during the test.",
+    "If no buzzing sound/spray, then stop the test, end the diagnostic session, and shut off ignition.  Let vehicle go to sleep before retrying test (15 mins).",
+    "The vehicle engine MUST NOT be running during this test and DEF tank temperature must be above 20 F / -6 C."
+  ],
+  "safety_warning_refs": [
+    "The vehicle engine MUST NOT be running during this test and DEF tank temperature must be above 20 F / -6 C."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\WarningScreens\\CautionDefDoserPumpOverrideTest.html"
+}

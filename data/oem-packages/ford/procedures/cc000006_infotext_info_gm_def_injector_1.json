@@ -1,0 +1,16 @@
+{
+  "id": "cc000006_infotext_info_gm_def_injector_1",
+  "name": "GM DEF Injector",
+  "description": "DEF Injector Test The Diesel Exhaust Fluid (DEF) Injector Test is designed to check the volume of fluid dispensed during the 3 distinct spray plumes from the DEF injector. During normal operation the Engine Control Module (ECM) energizes the DEF Injector to dispense a precise amount of DEF upstream of the SCR in response to changes in the exhaust Nitrogen Oxide (NOx) levels. Test Tip:",
+  "steps": [
+    "DEF Injector Test",
+    "The Diesel Exhaust Fluid (DEF) Injector Test is designed to check the volume of fluid dispensed during the 3 distinct spray plumes from the DEF injector.",
+    "During normal operation the Engine Control Module (ECM) energizes the DEF Injector to dispense a precise amount of DEF upstream of the SCR in response to changes in the exhaust Nitrogen Oxide (NOx) levels.",
+    "Test Tip:",
+    "The DEF must be greater than 19F/-7C and ambient air temperatures must be greater than -22F/-30C before proceeding with this procedure.",
+    "The DEF injector often fails in cold weather, as a result of frozen DEF. The DEF injector is designed to be cooled by the unobstructed flow of DEF. Frozen DEF disrupts the flow overheating the DEF injector causing potential permanent damage."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_GM_DEF_Injector.html"
+}

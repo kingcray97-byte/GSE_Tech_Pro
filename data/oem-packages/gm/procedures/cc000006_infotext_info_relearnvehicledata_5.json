@@ -1,0 +1,12 @@
+{
+  "id": "cc000006_infotext_info_relearnvehicledata_5",
+  "name": "RelearnVehicleData",
+  "description": "Relearn Vehicle Data Carry out this procedure to force a previously configured PCM to relearn new configuration data so that DTC P160A can be cleared.",
+  "steps": [
+    "Relearn Vehicle Data",
+    "Carry out this procedure to force a previously configured PCM to relearn new configuration data so that DTC P160A can be cleared."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_RelearnVehicleData.html"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "cc001475_infotext_infodpfregeneration11-16my",
+  "name": "DpfRegeneration11-16MY",
+  "description": "This function is used to manually force a stationary (parked) regeneration of the Diesel Particulate Filter (DPF).  \n\t\t\tIf you are unfamiliar with Hino DPF systems, please skip to the last section of this text before starting this function. Instructions: The Engine Control Unit (ECU) controls the regeneration process.  Pressing the Start button on the bottom right of \n\t\t\tthe screen will start the process.  Once the ECU accepts the forced regen request (Start button pressed), the DPF Regeneration button on the \n\t\t\tdash will start blinking.  Pressing this button on the dash will force the regeneration. The process will end when the ECU decides the soot load on the DPF is satisfactory.  \n\t\t\tAfter completion the engine must be allowed to idle for 5 minutes for a proper cooldown of exhaust components.  The process lasts 20-60 minutes.",
+  "steps": [
+    "Burner System: Model years 2011 to 2014 (600 Series only) have a torpedo-heater-style device to achieve regeneration temperature.  \n\t\t\tThe burner is placed before the DPF and engine exhaust gas is directed into the burner housing.  Fuel is delivered to the burner housing by an injector.  \n\t\t\tAir is delivered by a valve and two spark plug-like devices called igniters create a spark.  Contrary to normal systems, the Diesel Oxidation Catalyst (DOC) comes after the DPF.\n\t\t\tBurner outlet (pre-DPF) temperature should be around 1030 ° F during the regeneration.",
+    "Standard System:  Model years 2015 and newer have a more traditional system.  Exhaust gases leaving the engine (turbo outlet) go directly into the After Turbo Catalyst (ATC).  \n\t\t\tThe ATC is a pre-DOC catalyst designed to increase exhaust temperature before the DOC in order to make the DPF achieve temperature quicker.  \n\t\t\tAfter the ATC, the system is a standard set-up and the DOC comes before the DPF."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001475\\InfoText\\InfoDpfRegeneration11-16MY.html"
+}

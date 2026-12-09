@@ -1,0 +1,17 @@
+{
+  "id": "cc001450_infotext_infoscrsystemdrain_1",
+  "name": "SCRSystemDrain",
+  "description": "SCR-System Drain is used to drain the Diesel Exhaust Fluid (DEF) from the DEF Pump/Lines. The test should be used before any service procedure that requires the SCR System to be opened. Note: Normally the system performs a draining procedure each time the Ignition is turned Off, but some vehicles may use a delayed draining to \n\t\t\t\tminimize start up time at short stops.",
+  "steps": [
+    "SCR-System Drain is used to drain the Diesel Exhaust Fluid (DEF) from the DEF Pump/Lines.",
+    "The test should be used before any service procedure that requires the SCR System to be opened.",
+    "Note:",
+    "Normally the system performs a draining procedure each time the Ignition is turned Off, but some vehicles may use a delayed draining to \n\t\t\t\tminimize start up time at short stops.",
+    "Information:",
+    "The system cannot be drained if there is no DEF in the hoses. View the DEF Pressure parameter to verify.",
+    "This test runs for a minute or less if there is DEF present in the lines."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001450\\InfoText\\InfoSCRSystemDrain.html"
+}

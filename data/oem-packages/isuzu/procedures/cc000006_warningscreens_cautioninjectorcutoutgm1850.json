@@ -1,0 +1,13 @@
+{
+  "id": "cc000006_warningscreens_cautioninjectorcutoutgm1850",
+  "name": "InjectorCutoutGM1850",
+  "description": "IMPORTANT: At the end of the Fuel Injector Cutout test, all faults on all modules will be cleared. Freeze Frame and Failure records also will no longer be available. It is advisable to collect those records prior to running this test.",
+  "steps": [
+    "IMPORTANT:",
+    "At the end of the Fuel Injector Cutout test, all faults on all modules will be cleared.",
+    "Freeze Frame and Failure records also will no longer be available. It is advisable to collect those records prior to running this test."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\WarningScreens\\CautionInjectorCutoutGM1850.html"
+}
