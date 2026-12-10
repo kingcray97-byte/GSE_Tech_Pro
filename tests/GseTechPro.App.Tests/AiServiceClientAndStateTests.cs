@@ -592,6 +592,20 @@ public sealed class AiServiceClientAndStateTests
         Assert.True(stateService.IsChatAvailable);
         Assert.Equal("AI: Ready", stateService.StatusIndicatorText);
 
+        // 3b. Degraded only because the embedding model is missing: chat still works, search is text-only
+        currentHealth = currentHealth with
+        {
+            Status = AiServiceStatus.Degraded,
+            ChatAvailable = true,
+            SearchAvailable = true,
+            DegradationReason = "embedding_model_missing",
+        };
+        await stateService.RefreshOnceAsync();
+        Assert.Equal(AiUiState.ReadyTextSearch, stateService.UiState);
+        Assert.True(stateService.IsChatAvailable);
+        Assert.Equal("AI: Ready (text search only)", stateService.StatusIndicatorText);
+        Assert.Contains("BM25 text-only fallback", stateService.StatusBannerText);
+
         // 4. Service unreachable -> Unavailable
         throwUnreachable = true;
         await stateService.RefreshOnceAsync();

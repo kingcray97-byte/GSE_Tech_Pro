@@ -2840,7 +2840,7 @@ public sealed partial class MainShellViewModel : ObservableObject, IAsyncDisposa
             : "Offline AI Tech Chat";
 
     public Visibility AiReadyBadgeVisibility =>
-        AiState.UiState == AiUiState.Ready ? Visibility.Visible : Visibility.Collapsed;
+        AiState.UiState is AiUiState.Ready or AiUiState.ReadyTextSearch ? Visibility.Visible : Visibility.Collapsed;
 
     public Visibility AiDegradedBadgeVisibility =>
         AiState.UiState is AiUiState.DegradedSearch or AiUiState.WarmingUp ? Visibility.Visible : Visibility.Collapsed;
