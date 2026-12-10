@@ -173,7 +173,16 @@ public sealed partial class AiServiceStateService : ObservableObject, IAsyncDisp
             AiUiState.WarmingUp =>
                 $"AI is starting… Warming up {modelLabel}. Manual search is available while the model loads.",
 
-            AiUiState.DegradedSearch or AiUiState.ReadyTextSearch => health?.DegradationReason switch
+            // Chat works here, so never say the AI is unavailable, whatever the reason.
+            AiUiState.ReadyTextSearch => health?.DegradationReason switch
+            {
+                "embedding_model_missing" =>
+                    $"AI Ready ({modelLabel}) — embedding model unavailable, so manual search is running in BM25 text-only fallback mode.",
+                _ =>
+                    $"AI Ready ({modelLabel}) — chat is online. The AI service reports reduced service, so manual search may be text-only.",
+            },
+
+            AiUiState.DegradedSearch => health?.DegradationReason switch
             {
                 "model_runtime_unreachable" or "ollama_unreachable" =>
                     "AI unavailable — the local model (llama.cpp) is not running. Manual search remains available (BM25 text search).",

@@ -223,6 +223,26 @@ public sealed class AiRoutingTests
         Assert.DoesNotContain("Search Only", banner);
     }
 
+    [Theory]
+    [InlineData("embedding_model_missing")]
+    [InlineData("model_runtime_unreachable")]
+    [InlineData("something_new")]
+    [InlineData(null)]
+    public void ReadyTextSearch_Banner_NeverSaysUnavailable(string? reason)
+    {
+        var health = new AiServiceHealth
+        {
+            Status = AiServiceStatus.Degraded,
+            ChatAvailable = true,
+            SearchAvailable = true,
+            DegradationReason = reason,
+        };
+        var banner = AiServiceStateService.FormatStatusBanner(AiUiState.ReadyTextSearch, health, "lfm3-omni");
+        Assert.StartsWith("AI Ready (lfm3-omni)", banner);
+        Assert.DoesNotContain("unavailable —", banner);
+        Assert.DoesNotContain("not running", banner);
+    }
+
     [Fact]
     public void ChatModelMissing_Banner_SaysNotInstalledOnThisTablet()
     {
