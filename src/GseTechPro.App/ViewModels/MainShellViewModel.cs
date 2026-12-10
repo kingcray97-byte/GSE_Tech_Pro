@@ -2224,6 +2224,8 @@ public sealed partial class MainShellViewModel : ObservableObject, IAsyncDisposa
     {
         OnPropertyChanged(nameof(ConnectButtonVisibility));
         OnPropertyChanged(nameof(DisconnectButtonVisibility));
+        if (!value)
+            ForgetRunningOnboardTest();
     }
 
     public bool IsSettingsViewVisible => ActiveSectionKey == "Settings";

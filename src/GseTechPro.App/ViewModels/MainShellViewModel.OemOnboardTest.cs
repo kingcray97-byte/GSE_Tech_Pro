@@ -23,8 +23,8 @@ public sealed partial class MainShellViewModel
         "Special tests move actuators, cycle valves and change module state. Before any test: follow the " +
         "manufacturer's procedure, apply lockout/tagout, release stored hydraulic and air pressure, keep clear of " +
         "moving parts and high-voltage circuits, and never run a test with the equipment near an aircraft. " +
-        "Tests are listed from the installed OEM packages for reference; running them from the tablet is not " +
-        "available yet (ADR-017).";
+        "Tests come from the installed OEM packages. Start Test works on the simulator only; running tests on a " +
+        "real vehicle waits for ADR-017.";
 
     /// <summary>Instance accessor for <see cref="OemOnboardTestSafetyText"/> (x:Bind cannot reach a const through ViewModel).</summary>
     public string OemOnboardTestSafetyNotice => OemOnboardTestSafetyText;
@@ -105,11 +105,13 @@ public sealed partial class MainShellViewModel
 
     private void ApplyOnboardTestFilter()
     {
+        var keep = SelectedOnboardTest;
         OnboardModuleTests.Clear();
         OnboardTestsMoreText = "";
         var module = SelectedOnboardModule;
         if (module is null)
         {
+            SelectedOnboardTest = null;
             OemOnboardTestsHeader = "Select a module to see its tests.";
             return;
         }
@@ -122,6 +124,8 @@ public sealed partial class MainShellViewModel
                 OnboardModuleTests.Add(test);
             shown++;
         }
+
+        SelectedOnboardTest = keep is not null && OnboardModuleTests.Contains(keep) ? keep : null;
 
         if (shown > MaxShownOnboardTests)
             OnboardTestsMoreText =

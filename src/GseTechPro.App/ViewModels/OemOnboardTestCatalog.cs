@@ -15,6 +15,24 @@ public sealed record OnboardTestRow(
     string PackageName,
     string MatchNote)
 {
+    /// <summary>The actuator test this row describes, or null for a reset.</summary>
+    public OemActuatorTest? Actuator { get; init; }
+
+    /// <summary>The reset / relearn function this row describes, or null for an actuator test.</summary>
+    public OemResetService? Reset { get; init; }
+
+    /// <summary>The package the test came from (capabilities for the safety gate).</summary>
+    public OemPackageSession? Package { get; init; }
+
+    /// <summary>The package ECU the test belongs to (addressing), when the package lists it.</summary>
+    public OemEcu? PackageEcu { get; init; }
+
+    /// <summary>Safety warning references and preconditions from the package (shown before a start).</summary>
+    public IReadOnlyList<string> Preconditions { get; init; } = Array.Empty<string>();
+
+    /// <summary>Safety warning references from the package.</summary>
+    public IReadOnlyList<string> SafetyWarningRefs { get; init; } = Array.Empty<string>();
+
     public Microsoft.UI.Xaml.Visibility PreconditionsVisibility =>
         string.IsNullOrWhiteSpace(PreconditionsText) ? Microsoft.UI.Xaml.Visibility.Collapsed : Microsoft.UI.Xaml.Visibility.Visible;
 
@@ -156,7 +174,16 @@ public static class OemOnboardTestCatalog
             foreach (var test in session.Actuators)
             {
                 if (matched.TryGetValue(test.EcuId, out var note) && seen.Add($"{session.PackageId}\u001F{test.Id}"))
-                    rows.Add(Row(session, test.Id, test.Name, ActuatorKind(test), test.Description, test.Preconditions, test.Source, note));
+                {
+                    rows.Add(Row(session, test.Id, test.Name, ActuatorKind(test), test.Description, test.Preconditions, test.Source, note) with
+                    {
+                        Actuator = test,
+                        Package = session,
+                        PackageEcu = EcuById(session, test.EcuId),
+                        Preconditions = test.Preconditions,
+                        SafetyWarningRefs = test.SafetyWarningRefs,
+                    });
+                }
             }
 
             foreach (var reset in session.Resets)
@@ -164,13 +191,23 @@ public static class OemOnboardTestCatalog
                 if (reset.EcuId is { } ecuId && matched.TryGetValue(ecuId, out var note) &&
                     seen.Add($"{session.PackageId}\u001F{reset.Id}"))
                 {
-                    rows.Add(Row(session, reset.Id, reset.Name, ResetKind(reset), reset.Description, reset.Preconditions, reset.Source, note));
+                    rows.Add(Row(session, reset.Id, reset.Name, ResetKind(reset), reset.Description, reset.Preconditions, reset.Source, note) with
+                    {
+                        Reset = reset,
+                        Package = session,
+                        PackageEcu = EcuById(session, ecuId),
+                        Preconditions = reset.Preconditions,
+                        SafetyWarningRefs = reset.SafetyWarningRefs,
+                    });
                 }
             }
         }
 
         return rows;
     }
+
+    private static OemEcu? EcuById(OemPackageSession session, string ecuId) =>
+        session.Ecus.FirstOrDefault(e => string.Equals(e.Id, ecuId, StringComparison.OrdinalIgnoreCase));
 
     private static OnboardTestRow Row(
         OemPackageSession session, string id, string name, string kind, string? description,

@@ -110,9 +110,46 @@ public sealed class AllisonSimEcu
                 request.Slice(1).CopyTo(positive.AsSpan(1));
                 return positive;
 
+            // State-changing test services (Onboard Test page). They only reach this ECU when the policy gate
+            // passed and the simulator knob is on for the channel. The simulator accepts any identifier: it
+            // shows the request/answer flow, not what a real module would do with that identifier.
+            case UdsServices.InputOutputControlByIdentifier:
+                // 2F DID-hi DID-lo option [state] -> 6F DID-hi DID-lo option [state]
+                return request.Length < 4
+                    ? Negative(sid, UdsNrc.IncorrectMessageLengthOrInvalidFormat)
+                    : EchoPositive(request);
+
+            case UdsServices.RoutineControl:
+                // 31 sub RID-hi RID-lo [options] -> 71 sub RID-hi RID-lo
+                if (request.Length < 4)
+                    return Negative(sid, UdsNrc.IncorrectMessageLengthOrInvalidFormat);
+                if (request[1] is < 0x01 or > 0x03)
+                    return Negative(sid, UdsNrc.SubFunctionNotSupported);
+                return EchoPositive(request[..4]);
+
+            case UdsServices.EcuReset:
+                // 11 type -> 51 type
+                return request.Length < 2
+                    ? Negative(sid, UdsNrc.IncorrectMessageLengthOrInvalidFormat)
+                    : EchoPositive(request[..2]);
+
+            case UdsServices.WriteDataByIdentifier:
+                // 2E DID-hi DID-lo data -> 6E DID-hi DID-lo
+                return request.Length < 4
+                    ? Negative(sid, UdsNrc.IncorrectMessageLengthOrInvalidFormat)
+                    : EchoPositive(request[..3]);
+
             default:
                 return Negative(sid, UdsNrc.ServiceNotSupported);
         }
+    }
+
+    /// <summary>Positive response: the request with SID + 0x40.</summary>
+    private static byte[] EchoPositive(ReadOnlySpan<byte> request)
+    {
+        var positive = request.ToArray();
+        positive[0] = (byte)(positive[0] + 0x40);
+        return positive;
     }
 
     /// <summary>

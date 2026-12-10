@@ -1547,11 +1547,56 @@
                                             <FontIcon FontFamily="{StaticResource IconFontFamily}" Glyph="&#xE711;" FontSize="16" />
                                         </Button>
                                     </StackPanel>
+                                    <TextBlock Text="Tap a test to select it, then use Start Test. Tests run on the simulator only until ADR-017 is accepted."
+                                               Foreground="{ThemeResource AppTextSecondaryBrush}" TextWrapping="Wrap"
+                                               Visibility="{x:Bind ViewModel.OnboardTestFilterVisibility, Mode=OneWay}" />
                                     <TextBlock Text="The installed OEM packages describe no special tests for this module."
                                                Foreground="{ThemeResource AppTextSecondaryBrush}" TextWrapping="Wrap"
                                                Visibility="{x:Bind ViewModel.OnboardNoTestsVisibility, Mode=OneWay}" />
-                                    <ItemsControl ItemsSource="{x:Bind ViewModel.OnboardModuleTests}">
-                                        <ItemsControl.ItemTemplate>
+                                    <!-- Start / Stop for the selected test (simulator only until ADR-017) -->
+                                    <Border BorderBrush="{ThemeResource AppWarningBrush}" BorderThickness="1" CornerRadius="4" Padding="12,10"
+                                            Visibility="{x:Bind ViewModel.OnboardTestRunPanelVisibility, Mode=OneWay}">
+                                        <StackPanel Spacing="8">
+                                            <TextBlock FontWeight="Bold" TextWrapping="Wrap">
+                                                <Run Text="Selected: " /><Run Text="{x:Bind ViewModel.SelectedOnboardTest.Name, Mode=OneWay, FallbackValue=''}" />
+                                            </TextBlock>
+                                            <TextBlock Text="{x:Bind ViewModel.OnboardTestPlanText, Mode=OneWay}" TextWrapping="Wrap" />
+                                            <StackPanel Orientation="Horizontal" Spacing="10">
+                                                <Button Style="{StaticResource ActionTouchButtonStyle}"
+                                                        Command="{x:Bind ViewModel.StartOnboardTestCommand}"
+                                                        IsEnabled="{x:Bind ViewModel.CanStartOnboardTest, Mode=OneWay}">
+                                                    <StackPanel Orientation="Horizontal" Spacing="6">
+                                                        <FontIcon FontFamily="{StaticResource IconFontFamily}" Glyph="&#xE768;" FontSize="16" />
+                                                        <TextBlock Text="Start Test…" />
+                                                    </StackPanel>
+                                                </Button>
+                                                <Button MinHeight="{StaticResource MinTouchSize}" MinWidth="120"
+                                                        Command="{x:Bind ViewModel.StopOnboardTestCommand}"
+                                                        IsEnabled="{x:Bind ViewModel.CanStopOnboardTest, Mode=OneWay}">
+                                                    <StackPanel Orientation="Horizontal" Spacing="6">
+                                                        <FontIcon FontFamily="{StaticResource IconFontFamily}" Glyph="&#xE71A;" FontSize="16" />
+                                                        <TextBlock Text="Stop Test" />
+                                                    </StackPanel>
+                                                </Button>
+                                                <ProgressRing IsActive="{x:Bind ViewModel.IsOnboardTestSending, Mode=OneWay}" Width="24" Height="24" VerticalAlignment="Center" />
+                                                <TextBlock Text="{x:Bind ViewModel.OnboardTestRunningText, Mode=OneWay}" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                            </StackPanel>
+                                            <TextBlock Text="{x:Bind ViewModel.OemOnboardTestResultText, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+                                        </StackPanel>
+                                    </Border>
+
+                                    <ListView ItemsSource="{x:Bind ViewModel.OnboardModuleTests}" SelectionMode="Single"
+                                              AutomationProperties.Name="Tests"
+                                              SelectedItem="{x:Bind ViewModel.SelectedOnboardTest, Mode=TwoWay}"
+                                              ScrollViewer.VerticalScrollMode="Disabled"
+                                              ScrollViewer.VerticalScrollBarVisibility="Disabled">
+                                        <ListView.ItemContainerStyle>
+                                            <Style TargetType="ListViewItem">
+                                                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                                                <Setter Property="Padding" Value="0" />
+                                            </Style>
+                                        </ListView.ItemContainerStyle>
+                                        <ListView.ItemTemplate>
                                             <DataTemplate x:DataType="vm:OnboardTestRow">
                                                 <Border Margin="0,0,0,8" Padding="12,10" CornerRadius="4" BorderThickness="1"
                                                         BorderBrush="{ThemeResource AppSubtleBorderBrush}">
@@ -1568,8 +1613,8 @@
                                                     </StackPanel>
                                                 </Border>
                                             </DataTemplate>
-                                        </ItemsControl.ItemTemplate>
-                                    </ItemsControl>
+                                        </ListView.ItemTemplate>
+                                    </ListView>
                                     <TextBlock Text="{x:Bind ViewModel.OnboardTestsMoreText, Mode=OneWay}" TextWrapping="Wrap"
                                                Foreground="{ThemeResource AppTextSecondaryBrush}"
                                                Visibility="{x:Bind ViewModel.OnboardTestsMoreVisibility, Mode=OneWay}" />
