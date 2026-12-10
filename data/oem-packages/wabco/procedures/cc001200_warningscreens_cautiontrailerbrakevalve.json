@@ -1,0 +1,14 @@
+{
+  "id": "cc001200_warningscreens_cautiontrailerbrakevalve",
+  "name": "TrailerBrakeValve",
+  "description": "Do not activate the service brake during the test. During the test the trailer brake valve is been cycled on and off. The brake lights should be flashing on and off. The trailer brake pressure should be at maximum and then fall off.",
+  "steps": [
+    "Do not activate the service brake during the test.",
+    "During the test the trailer brake valve is been cycled on and off. The brake lights should be flashing on and off. The trailer brake pressure should be at maximum and then fall off."
+  ],
+  "safety_warning_refs": [
+    "Do not activate the service brake during the test."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001200\\WarningScreens\\CautionTrailerBrakeValve.html"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "cc000006_infotext_info_chrysler_scr_catalyst_effic_7",
+  "name": "Chrysler SCR Catalyst Efficiency Test",
+  "description": "This test will determine the health of the SCR components.  A partial Stationary Desoot will be initiated before evaluating the state of the SCR system.  Please refer to the service information for details about the Stationary DeSoot process.",
+  "steps": [
+    "This test will determine the health of the SCR components.  A partial Stationary Desoot will be initiated before evaluating the state of the SCR system.  Please refer to the service information for details about the Stationary DeSoot process."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_Chrysler_SCR_Catalyst_Efficiency_Test.html"
+}

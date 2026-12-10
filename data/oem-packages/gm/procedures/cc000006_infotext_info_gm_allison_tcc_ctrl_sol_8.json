@@ -1,0 +1,11 @@
+{
+  "id": "cc000006_infotext_info_gm_allison_tcc_ctrl_sol_8",
+  "name": "GM Allison TCC Ctrl Sol",
+  "description": "The module commands the duty cycle of the TCC Control Solenoid. The duty cycle is represented by a percentage of energized time (On). Approximately 90-100% duty cycle represents energized (On). 0% represents non-energized (Off). The module provides voltage to Torque Converter Clutch Solenoid through High Side Driver 2.",
+  "steps": [
+    "The module commands the duty cycle of the TCC Control Solenoid. The duty cycle is represented by a percentage of energized time (On). Approximately 90-100% duty cycle represents energized (On). 0% represents non-energized (Off). The module provides voltage to Torque Converter Clutch Solenoid through High Side Driver 2."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_GM_Allison_TCC_Ctrl_Sol.html"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "cc000006_warningscreens_cautionreductantsystemleak_6",
+  "name": "ReductantSystemLeak",
+  "description": "**Important** This test can be used to pressurize the DEF system to perform a visual inspection for leaks. When the DEF System Leak Test is running, the DEF system is pressurized for 30 seconds. To verify that the DEF system has been pressurized, check the Reductant Pressure parameter. There should be no leaks in the system. A system purge will be required once the test is complete. For more information refer to the Service Information.",
+  "steps": [
+    "**Important**",
+    "This test can be used to pressurize the DEF system to perform a visual inspection for leaks. When the DEF System Leak Test is running, the DEF system is pressurized for 30 seconds. To verify that the DEF system has been pressurized, check the Reductant Pressure parameter. There should be no leaks in the system. A system purge will be required once the test is complete. For more information refer to the Service Information."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\WarningScreens\\CautionReductantSystemLeak.html"
+}

@@ -1,0 +1,16 @@
+{
+  "id": "cc001376_infotext_infoclutchtouchpointcalibration",
+  "name": "ClutchTouchPointCalibration",
+  "description": "The Clutch Touch Point Calibration accounts for mechanical wear on the Primary and Secondary Clutches and corrects for hydraulic system variations that affect the transmission's ability to build and sustain the oil pressure required to engage each clutch. The purpose of this calibration is to establish the precise threshold oil pressure at which the Primary and Secondary Clutches begin transferring torque. User Instructions: Note: The calibration process will not initiate unless the transmission is in Neutral or Park and the engine has reached idle speed.",
+  "steps": [
+    "Set the parking brake and chock the wheels.",
+    "Verify the transmission Driver Interface Device is in Neutral or Park.",
+    "Select Park if equipped with Shift Lever.",
+    "Select Neutral if equipped with Push Button.",
+    "Start the engine and allow it to run at idle speed (650-900 rpm).",
+    "Ensure proper transmission oil level per Service Manual TRSM0990 - Oil Level Inspection Procedure."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001376\\InfoText\\InfoClutchTouchPointCalibration.html"
+}

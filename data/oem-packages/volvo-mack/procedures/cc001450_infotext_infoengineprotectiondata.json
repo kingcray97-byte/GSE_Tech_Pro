@@ -1,0 +1,15 @@
+{
+  "id": "cc001450_infotext_infoengineprotectiondata",
+  "name": "EngineProtectionData",
+  "description": "Engine Protection Data Service Routine is activated when events such as coolant temperature or oil pressure exceeds or \n\t\t\tis less than predefined limits. Data is stored once the routine is activated. These values cannot be erased:",
+  "steps": [
+    "Number of occurrences: Number of times engine protection has been activated.",
+    "Value: Maximum or minimum value of the latest engine protection activation.",
+    "Lifetime value: Maximum or minimum value logged during the engine's lifetime.",
+    "Duration: Duration of latest engine protection activation.",
+    "Total time"
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001450\\InfoText\\InfoEngineProtectionData.html"
+}

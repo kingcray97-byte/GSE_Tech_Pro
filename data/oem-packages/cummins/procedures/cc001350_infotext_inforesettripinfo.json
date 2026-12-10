@@ -1,0 +1,40 @@
+{
+  "id": "cc001350_infotext_inforesettripinfo",
+  "name": "ResetTripInfo",
+  "description": "The Reset Trip Info feature is used to reset the resettable trip data. Useful times to reset this data include the following: Trip Info should be reset on a regular basis to gain a better understanding of how the vehicle is performing and being operated. Trip information is a useful way to track both engine performance and operator's driving habits.Trip information can also aid in \n\t\t\tdiagnosing vehicle performance issues. The trip data can be used as an incentive for operator improvement.  Targets for fuel economy, time \n\t\t\tin top gear, time in cruise control, etc. can be established and used to measure the efficiency of each operator. The Trip Info feature monitors, collects, and stores engine related operational information. This information can useful in providing vehicle \n\t\t\toperating Information to the vehicle owner. Operational data is recorded in two ways:",
+  "steps": [
+    "At end of trips.",
+    "Changes in loading practices.",
+    "Changes in operators.",
+    "Non-resettable cumulative data, which consists of running totals.",
+    "Resettable trip data, which consists of data collected only since the last trip reset.",
+    "Total Engine Hours-Total engine run time for all ECMs operated on this engine. Prior ECM times must be entered by the user.",
+    "Total Fuel Used-Total fuel consumed as recorded by the ECM.",
+    "Total Engine Distance-Cumulative distance vehicle has traveled for all ECMs on this engine. User must enter prior distances.",
+    "Total PTO Time-Cumulative time the PTO has been engaged as recorded by this ECM.",
+    "Total PTO Fuel Used-Cumulative total fuel consumed while the PTO has been engaged as recorded by the ECM.",
+    "Total Idle Time-Cumulative total time the engine has been at idle speed as recorded by the ECM.",
+    "Total Idle Fuel-Cumulative total fuel consumed while the engine has been at idle as recorded by the ECM.",
+    "Total Cruise Control Time-Cumulative total time the cruise control feature has been activated as recorded by the ECM.",
+    "Total Engine Protection Shutdown Overrides-Cumulative total number of engine protection shutdown overrides as recorded by the ECM.",
+    "Total Max. Vehicle Speed Time-Cumulative total time the engine has been at maximum vehicle speed as recorded by the ECM.",
+    "Total Top Gear Time-Cumulative total time the vehicle has been operated in top gear as recorded by the ECM.",
+    "Engine Average Load-Average percent load on the engine as recorded by the ECM.",
+    "Trip Drive Distance-Miles traveled in Drive condition since last trip information reset.\n\t\t\t\t\t\t Note: Drive Condition is defined as when vehicle is moving at a speed of greater than 1 MPH, engine speed is greater than zero, and PTO \n\t\t\t\t\t\t is not operating.",
+    "Trip Drive Fuel Economy-Miles per gallon consumed in Drive condition since last trip information reset.",
+    "Trip Max. Vehicle Speed-Maximum vehicle speed recorded by the ECM since last trip information reset.",
+    "Trip Distance-Distance traveled by the engine since the last trip information reset.",
+    "Trip ECM Distance-Distance traveled by the ECM since the last trip information reset.",
+    "Trip Distance in Top Gear-Miles traveled with transmission in top gear since last trip information reset.",
+    "Trip Fan Time Engr System-Time the #1 fan has run due to high coolant temperatures, high intake manifold temperatures, or engine brake \n\t\t\t\t\t\tdemand since last trip information reset.",
+    "Trip Fan Time A/C System-Time the #1 fan has run due to A/C command since last trip information reset.",
+    "Trip Engine Brake Time-Time the engine brake has been active since the last trip information reset."
+  ],
+  "safety_warning_refs": [
+    "sw-engine-state-change",
+    "sw-lockout-tagout",
+    "sw-wheel-chocks"
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001350\\InfoText\\InfoResetTripInfo.html"
+}

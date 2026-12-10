@@ -1,0 +1,29 @@
+{
+  "id": "cc001333_warningscreens_mafsensorcal",
+  "name": "KOER Procedure",
+  "description": "KOER Procedure MAF Calibration Procedure After running MAF calibration, re-cycle the key and clear DTCs Entry Conditions:",
+  "steps": [
+    "Engine Speed (Low Idle)",
+    "Engine Coolant Temperature (above 160 F to 248 F)",
+    "Engine Oil Temperature (32 F to 248 F)",
+    "Intake Manifold Temperature (32 F to 248 F)",
+    "EGR Position (Less 100%)",
+    "Battery Voltage (Above 9.5V)",
+    "Accelerator Pedal (Released)",
+    "Brake Pedal (Released)",
+    "Parking Brake (Set)",
+    "Vehicle Speed (Not Moving)",
+    "Air Filter and Intake system installed and hood closed",
+    "Turn off HVAC Unit or Climate Control Unit",
+    "Start Engine",
+    "Verify Entry Conditions are met",
+    "Press Start",
+    "Wait for Test Complete",
+    "Turn Key Off, Wait for ECM to Power Down",
+    "Turn Key On",
+    "Clear Modules Faults"
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001333\\WarningScreens\\MAFSensorCal.html"
+}

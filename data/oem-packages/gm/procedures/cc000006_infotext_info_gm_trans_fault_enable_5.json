@@ -1,0 +1,12 @@
+{
+  "id": "cc000006_infotext_info_gm_trans_fault_enable_5",
+  "name": "GM Trans Fault Enable",
+  "description": "Command the transmission flault lamp The Trans Fault Lamp Enable test controls the transmission fault lamp in the Instrument Panel Cluster.  The test will command the lamp on or off.  When commanded On or Off, the system remains in the commanded state until cancelled by the scan tool.",
+  "steps": [
+    "Command the transmission flault lamp",
+    "The Trans Fault Lamp Enable test controls the transmission fault lamp in the Instrument Panel Cluster.  The test will command the lamp on or off.  When commanded On or Off, the system remains in the commanded state until cancelled by the scan tool."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_GM_Trans_Fault_Enable.html"
+}

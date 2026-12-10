@@ -1,0 +1,13 @@
+{
+  "id": "cc001333_infotext_resetsiinfo_1",
+  "name": "ResetSIInfo",
+  "description": "Overview: Reset after Engine Oil and filter change.",
+  "steps": [
+    "Verify Entry Condition are met.",
+    "Press Start button.",
+    "DTC 1378-31, will change to Previously Active after 3 drive cycles."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001333\\InfoText\\ResetSIInfo.html"
+}

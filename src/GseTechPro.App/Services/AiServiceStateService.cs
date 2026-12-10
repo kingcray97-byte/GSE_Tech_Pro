@@ -17,6 +17,12 @@ public enum AiUiState
     /// <summary>Chat and manual search are both available (<c>status == "ok"</c> and <c>chat_available == true</c>).</summary>
     Ready,
 
+    /// <summary>
+    /// Chat is available but the service reports a degradation that does not stop chat (today: the embedding model
+    /// is missing, so manual search runs BM25 text-only). <c>status == "degraded"</c> and <c>chat_available == true</c>.
+    /// </summary>
+    ReadyTextSearch,
+
     /// <summary>Chat is unavailable (e.g. the local model runtime is not running), but manual search is available (<c>search_available == true</c>).</summary>
     DegradedSearch,
 
@@ -126,6 +132,12 @@ public sealed partial class AiServiceStateService : ObservableObject, IAsyncDisp
             return AiUiState.Ready;
         }
 
+        if (health.ChatAvailable)
+        {
+            // Degraded, but not for chat (e.g. embedding_model_missing): chat works, search is text-only.
+            return AiUiState.ReadyTextSearch;
+        }
+
         if (health.SearchAvailable)
         {
             return AiUiState.DegradedSearch;
@@ -140,6 +152,7 @@ public sealed partial class AiServiceStateService : ObservableObject, IAsyncDisp
     public static string FormatStatusIndicator(AiUiState state) => state switch
     {
         AiUiState.Ready => "AI: Ready",
+        AiUiState.ReadyTextSearch => "AI: Ready (text search only)",
         AiUiState.WarmingUp => "AI: Warming up…",
         AiUiState.DegradedSearch => "AI: Degraded (Search Only)",
         _ => "AI: Unavailable",
@@ -159,6 +172,15 @@ public sealed partial class AiServiceStateService : ObservableObject, IAsyncDisp
 
             AiUiState.WarmingUp =>
                 $"AI is starting… Warming up {modelLabel}. Manual search is available while the model loads.",
+
+            // Chat works here, so never say the AI is unavailable, whatever the reason.
+            AiUiState.ReadyTextSearch => health?.DegradationReason switch
+            {
+                "embedding_model_missing" =>
+                    $"AI Ready ({modelLabel}) — embedding model unavailable, so manual search is running in BM25 text-only fallback mode.",
+                _ =>
+                    $"AI Ready ({modelLabel}) — chat is online. The AI service reports reduced service, so manual search may be text-only.",
+            },
 
             AiUiState.DegradedSearch => health?.DegradationReason switch
             {
@@ -368,7 +390,7 @@ public sealed partial class AiServiceStateService : ObservableObject, IAsyncDisp
             }
             ChatModel = resolvedChatModel;
             EmbeddingModel = resolvedEmbeddingModel;
-            IsChatAvailable = health.ChatAvailable && uiState == AiUiState.Ready;
+            IsChatAvailable = health.ChatAvailable && uiState is AiUiState.Ready or AiUiState.ReadyTextSearch;
             IsSearchAvailable = health.SearchAvailable;
             DegradationReason = health.DegradationReason;
             UiState = uiState;

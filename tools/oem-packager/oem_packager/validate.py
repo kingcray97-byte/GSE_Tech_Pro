@@ -263,6 +263,17 @@ def validate_content(manifest: dict, content: dict) -> tuple[list[str], list[str
             value = pid.get(key)
             if value is not None and (isinstance(value, bool) or not isinstance(value, (int, float))):
                 errors.append(f"pids.json: PID '{pid_id}' {key} must be a number or null")
+        # Format-2 request / position fields (ADR-015 section 11), all optional.
+        if pid.get("ecu_id") is not None and pid["ecu_id"] not in ecu_ids:
+            errors.append(f"pids.json: PID '{pid_id}' references unknown ECU id '{pid['ecu_id']}'")
+        for key, lo, hi in (("service", 0, 0xFF), ("identifier", 0, 0xFFFF), ("byte_offset", 0, 4095),
+                            ("bit_offset", 0, 7), ("bit_length", 1, 64)):
+            if not _opt_int(pid.get(key), lo, hi):
+                errors.append(f"pids.json: PID '{pid_id}' {key} must be {lo}..{hi}")
+        if pid.get("is_signed") is not None and not isinstance(pid["is_signed"], bool):
+            errors.append(f"pids.json: PID '{pid_id}' is_signed must be a boolean or null")
+        if pid.get("byte_order") is not None and pid["byte_order"] not in model.BYTE_ORDERS:
+            errors.append(f"pids.json: PID '{pid_id}' has unknown byte_order '{pid['byte_order']}'")
         if pid.get("unit"):
             units_present += 1
 
@@ -429,7 +440,7 @@ def _check_ident(file, what, field_name, value, errors):
 
 
 def validate_extended(manifest: dict, content: dict, ecu_ids: set, procedure_ids: set) -> tuple[list[str], list[str]]:
-    """Rules for topology.json, coding.json, actuators.json and resets.json. Absent files are fine."""
+    """Rules for topology.json, coding.json, actuators.json, resets.json and signals.json. Absent files are fine."""
     errors: list[str] = []
     warnings: list[str] = []
     capabilities = set(manifest.get("capabilities", []) or [])
@@ -573,4 +584,52 @@ def validate_extended(manifest: dict, content: dict, ecu_ids: set, procedure_ids
     if doc_only:
         warnings.append(f"{file}: {doc_only} reset(s) do not have the identifier their method needs yet "
                         "and are documentation only")
+
+    file = "signals.json"
+    seen = set()
+    network_ids = {n.get("id") for n in content.get("topology.json") or []}
+    for msg in content.get(file) or []:
+        mid = _check_id(file, "message", msg.get("id"), seen, errors)
+        what = f"message '{mid}'"
+        extended = msg.get("is_extended") is True
+        can_id = msg.get("can_id")
+        if not _is_int(can_id) or not 0 <= can_id <= (MAX_CAN_ID if extended else 0x7FF):
+            errors.append(f"{file}: {what} can_id {can_id!r} does not fit a {29 if extended else 11}-bit identifier")
+        if not _opt_int(msg.get("length_bytes"), 0, 64):
+            errors.append(f"{file}: {what} length_bytes must be 0..64")
+        cycle = msg.get("cycle_time_ms")
+        if cycle is not None and (not _is_int(cycle) or cycle <= 0):
+            errors.append(f"{file}: {what} cycle_time_ms must be positive")
+        if msg.get("network_id") is not None and msg["network_id"] not in network_ids:
+            errors.append(f"{file}: {what} network_id '{msg['network_id']}' is not in topology.json")
+        _check_ecu(file, what, msg.get("transmitter_ecu_id"), ecu_ids, False, errors)
+        if msg.get("confidence", "unverified") not in model.CONFIDENCE_VALUES:
+            errors.append(f"{file}: {what} has unknown confidence '{msg.get('confidence')}'")
+        values = msg.get("platforms", []) or []
+        if not _is_str_list(values) or any(not v.strip() for v in values):
+            errors.append(f"{file}: {what} platforms must not contain empty values")
+        length = msg.get("length_bytes")
+        bits = (length if _is_int(length) and 0 <= length <= 64 else 64) * 8
+        names: set[str] = set()
+        for sig in msg.get("signals", []) or []:
+            sname = sig.get("name")
+            if not isinstance(sname, str) or not sname.strip():
+                errors.append(f"{file}: {what} has a signal without a name")
+                continue
+            if sname in names:
+                errors.append(f"{file}: {what} lists signal '{sname}' twice")
+            names.add(sname)
+            order = sig.get("byte_order", "little_endian")
+            if order not in model.BYTE_ORDERS:
+                errors.append(f"{file}: {what} signal '{sname}' has unknown byte_order '{order}'")
+            start, blen = sig.get("start_bit", 0), sig.get("bit_length", 1)
+            if not (_is_int(start) and _is_int(blen) and 1 <= blen <= 64 and 0 <= start < bits):
+                errors.append(f"{file}: {what} signal '{sname}' needs start_bit 0..{bits - 1} and bit_length 1-64")
+            elif order == "little_endian" and start + blen > bits:
+                errors.append(f"{file}: {what} signal '{sname}' lies outside the {bits // 8}-byte payload")
+            for key in ("scale", "offset", "minimum", "maximum"):
+                value = sig.get(key)
+                if value is not None and (isinstance(value, bool) or not isinstance(value, (int, float))
+                                          or value != value or value in (float("inf"), float("-inf"))):
+                    errors.append(f"{file}: {what} signal '{sname}' {key} must be a finite number")
     return errors, warnings

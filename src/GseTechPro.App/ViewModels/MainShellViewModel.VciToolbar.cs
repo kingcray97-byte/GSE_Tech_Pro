@@ -72,6 +72,9 @@ public sealed partial class MainShellViewModel
             var profile = await _vehicleIdentifier.IdentifyAsync(adapter);
             if (profile is not null)
             {
+                profile = VehicleProfileReconciler.Reconcile(ActiveVehicle, profile, out var vehicleNote);
+                if (vehicleNote is not null)
+                    AppendDiagnosticLog(vehicleNote);
                 SetActiveVehicle(profile);
                 await LoadOemPackageSessionAsync(profile, adapter);
             }

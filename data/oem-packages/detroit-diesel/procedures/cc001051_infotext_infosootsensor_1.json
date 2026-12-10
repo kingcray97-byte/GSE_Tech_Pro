@@ -1,0 +1,14 @@
+{
+  "id": "cc001051_infotext_infosootsensor_1",
+  "name": "SootSensor",
+  "description": "The Soot Sensor test allows control of the Soot Sensor heating function. The aftertreatment control module monitors the soot level leaving the tailpipe.  This is accomplished with the Soot Sensor.  Over time soot \n\t\t\tdeposits build up on the sensor and diminishes the sensor element functionality.  This test is used to activate the sensor's heating element to \n\t\t\tregenerate the sensing element. Note: This test is also used to verify repairs after correcting the following faults:",
+  "steps": [
+    "SPN 520353/FMI 17 - Soot Sensor Temperature Rationality Failure - Cold Start",
+    "SPN 520348/FMI 14 - Soot Sensor Tube Clogged / Defect",
+    "SPN 520349/FMI 14 - DPF Filtration Efficiency Low",
+    "SPN 520361/FMI 2 - Soot Sensor Temperature Rationality Signal Range Low"
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001051\\InfoText\\InfoSootSensor.html"
+}

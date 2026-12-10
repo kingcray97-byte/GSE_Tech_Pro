@@ -1,0 +1,11 @@
+{
+  "id": "cc001550_infotext_info_mil_command",
+  "name": "MIL Command",
+  "description": "The Malfunction Indictor Light (MIL) Command test enables the user to command the MIL on and off.",
+  "steps": [
+    "The Malfunction Indictor Light (MIL) Command test enables the user to command the MIL on and off."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001550\\InfoText\\Info_MIL_Command.html"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "cc000006_infotext_info_gm_line_pc_solenoid",
+  "name": "GM Line PC Solenoid",
+  "description": "The Line Pressure Control solenoid is part of the control valve solenoid valve assembly, which has no serviceable parts. The normally high PC Solenoid regulates and directs transmission fluid pressure to the isolator/pressure regulator valve. The Transmission Control Module (TCM) calculates gear ratio based on RPM signals from the Input Speed Sensor and the Output Speed Sensor. The TCM compares the expected gear ratio to the calculated gear ratio for each commanded gear. Increasing Line PC Solenoid pressure increases transmission line pressure. The TCM varies the current to Line PC Solenoid through a low side driver. Decreasing the current to Line PC Solenoid increases line PC oil pressure by closing Off the solenoid exhaust port. Increasing the current to Line PC Solenoid decreases line PC oil pressure by opening the exhaust port. Line PC Solenoid power is supplied by the TCM through the High Side Driver. The High Side Driver protects the circuit and components from excessive current flow. If excessive current flow is detected, the High Side Driver will turn Off.",
+  "steps": [
+    "The Line Pressure Control solenoid is part of the control valve solenoid valve assembly, which has no serviceable parts. The normally high PC Solenoid regulates and directs transmission fluid pressure to the isolator/pressure regulator valve.",
+    "The Transmission Control Module (TCM) calculates gear ratio based on RPM signals from the Input Speed Sensor and the Output Speed Sensor. The TCM compares the expected gear ratio to the calculated gear ratio for each commanded gear.",
+    "Increasing Line PC Solenoid pressure increases transmission line pressure. The TCM varies the current to Line PC Solenoid through a low side driver. Decreasing the current to Line PC Solenoid increases line PC oil pressure by closing Off the solenoid exhaust port. Increasing the current to Line PC Solenoid decreases line PC oil pressure by opening the exhaust port.",
+    "Line PC Solenoid power is supplied by the TCM through the High Side Driver. The High Side Driver protects the circuit and components from excessive current flow. If excessive current flow is detected, the High Side Driver will turn Off."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_GM_Line_PC_Solenoid.html"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "cc000006_infotext_info_ford_hydraulic_pump_motor",
+  "name": "Ford Hydraulic Pump Motor",
+  "description": "The Anti-Lock Brake System (ABS) module continuously monitors and compares the rotational speed of each front wheel and the speed of the rear differential. When impending wheel lock-up is detected the ABS module will modulate brake pressure to the appropriate brake caliper(s) and rear brakes. This is accomplished by triggering the hydraulic control unit (HCU) to open and close the appropriate solenoid valves. Once the affected wheel returns to normal speed the ABS Module returns the solenoid valves to their normal position, and normal base braking resumes. When the ignition switch is in the run position the ABS module initializes and then carries out a preliminary electrical check and the hydraulic pump motor is turned on for approximately half a second. Test Tip: In extreme cold temperatures (less than -25 DegC [-13 DegF]) the ABS module will briefly operate the hydraulic pump motor when the accelerator pedal is pressed to warm the brake fluid.",
+  "steps": [
+    "The Anti-Lock Brake System (ABS) module continuously monitors and compares the rotational speed of each front wheel and the speed of the rear differential. When impending wheel lock-up is detected the ABS module will modulate brake pressure to the appropriate brake caliper(s) and rear brakes. This is accomplished by triggering the hydraulic control unit (HCU) to open and close the appropriate solenoid valves. Once the affected wheel returns to normal speed the ABS Module returns the solenoid valves to their normal position, and normal base braking resumes.",
+    "When the ignition switch is in the run position the ABS module initializes and then carries out a preliminary electrical check and the hydraulic pump motor is turned on for approximately half a second.",
+    "Test Tip:",
+    "In extreme cold temperatures (less than -25 DegC [-13 DegF]) the ABS module will briefly operate the hydraulic pump motor when the accelerator pedal is pressed to warm the brake fluid."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_Ford_Hydraulic_Pump_Motor.html"
+}

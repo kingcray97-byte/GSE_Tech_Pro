@@ -1,0 +1,24 @@
+{
+  "id": "cc001500_infotext_info_turbo_act_calibration_pacca_1",
+  "name": "Turbo Act Calibration Paccar",
+  "description": "The Turbo Actuator Calibration procedure performs a sweep of the VTG Turbocharger Actuator to find the range of motion end points (calibrating the \n\t\t\tactuator). This procedure is only required if the actuator was removed from the turbo. WARNING: The Turbo Actuator Installation procedure must be completed prior to using this calibration. Calibrating an actuator that has not been \n\t\t\t\tprepped for installation will result in fault codes and engine derate. Damage to the actuator may also occur. Instructions:",
+  "steps": [
+    "Select START.",
+    "The actuator will sweep to find the end points.",
+    "The procedure stops automatically.",
+    "Remove the actuator from the turbo.",
+    "Ensure the turbocharger sector gear moves freely. Refer to Figure 2 below.",
+    "Using the Turbo Actuator Installation procedure, command the actuator gear to the default installation position.",
+    "Turn off the ignition and wait 15 seconds for the modules to power down.",
+    "Manually rotate the actuator gear until the marker is at the 225° position. Refer to Figure 1 below.",
+    "Align the turbocharger sector gear alignment hole with alignment hole in turbo housing. Refer to Figure 2 below.",
+    "Mount the actuator to the turbocharger housing as described in the \"Replace VTG Turbocharger Actuator\" section of the manufacture's \n\t\t\t\t\tservice information.",
+    "Turn on the ignition and initiate the calibration procedure."
+  ],
+  "safety_warning_refs": [
+    "WARNING:",
+    "DO NOT mount the actuator to the turbocharger housing."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001500\\InfoText\\Info_Turbo_Act_Calibration_Paccar.html"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "cc001550_infotext_info_vcps_exhaust_desired_position",
+  "name": "VCPS Exhaust Desired Position",
+  "description": "The VCPS (CAM Phaser) Exhaust Desired Position test is used to temporarily override the current degree value for the camshaft phaser exhaust desired position with a new value within the limits specified in the diagnostic tool.",
+  "steps": [
+    "The VCPS (CAM Phaser) Exhaust Desired Position test is used to temporarily override the current degree value for the camshaft phaser exhaust desired position with a new value within the limits specified in the diagnostic tool."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001550\\InfoText\\Info_VCPS_Exhaust_Desired_Position.html"
+}

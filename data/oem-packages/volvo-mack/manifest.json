@@ -2,10 +2,10 @@
   "format_version": 1,
   "id": "volvo-mack",
   "name": "Volvo / Mack Heavy Duty",
-  "version": "0.1.0",
+  "version": "0.5.0",
   "engine_api_min": "1.0.0",
   "engine_api_max": "1.9.0",
-  "tier": 0,
+  "tier": 2,
   "match": {
     "makes": [
       "Volvo",
@@ -21,9 +21,10 @@
   },
   "priority": 10,
   "capabilities": [
-    "read_dtc"
+    "read_dtc",
+    "live_data"
   ],
   "files": [],
-  "source": "ODX 2.2 PDX/ODX-D modules (developer-side import from Reference/Heavy duty OEM/output/coverage; VolvoMack, VolvoMackTCM, VolvoMackVMS, VolvoMackEBS); vendor pipeline output; no vendor binaries bundled; Reference/ not copied",
-  "coverage_note": "General, TCM, VMS and EBS modules are merged. Heavy-duty region filtering excludes European Volvo passenger cars, but it does not establish heavy-truck subsystem fitment or determine whether a particular row applies to a matched model. Tier 0 only: surviving ODX provides DTC display/numeric codes where present and PID names, with no descriptions, units, scaling, CAN addressing, request templates, or procedures; it does not establish live diagnostic capability or vehicle applicability. TODO: needs spec from manual: DTC descriptions, numeric-code conflicts, SPN/FMI where applicable, PID units/scaling, ECU addressing, request templates, procedures, safety warnings, protocol mapping, and verified model/year/application coverage."
+  "source": "ODX 2.2 PDX/ODX-D modules (developer-side import from Reference/Heavy duty OEM/output/coverage; VolvoMack, VolvoMackTCM, VolvoMackVMS, VolvoMackEBS); vendor pipeline output; no vendor binaries bundled; Reference/ not copied; merged NEXIQ 26.1.1 extraction (2026-12-09): +1191 DTC, +14123 PID, +0 ECU.",
+  "coverage_note": "General, TCM, VMS and EBS modules are merged. Heavy-duty region filtering excludes European Volvo passenger cars, but it does not establish heavy-truck subsystem fitment or determine whether a particular row applies to a matched model. Tier 0 only: surviving ODX provides DTC display/numeric codes where present and PID names, with no descriptions, units, scaling, CAN addressing, request templates, or procedures; it does not establish live diagnostic capability or vehicle applicability. TODO: needs spec from manual: DTC descriptions, numeric-code conflicts, SPN/FMI where applicable, PID units/scaling, ECU addressing, request templates, procedures, safety warnings, protocol mapping, and verified model/year/application coverage. Merged 26.1.1 extraction rows retain source-labelled DTC text and measured layout but do not add verified vehicle fitment; PID scaling/units are only those supported by the source name."
 }

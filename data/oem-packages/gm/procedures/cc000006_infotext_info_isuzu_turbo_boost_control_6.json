@@ -1,0 +1,13 @@
+{
+  "id": "cc000006_infotext_info_isuzu_turbo_boost_control_6",
+  "name": "Isuzu Turbo Boost Control",
+  "description": "The Turbocharger Vane test allows the user to move the Turbocharger vanes at different angles to verify that the full range of travel is being achieved. A Variable Geometry Turbocharger (VGT) has movable vanes which direct exhaust flow into the turbine housing. The vane angles are adjusted via an actuator. \n\t\t\tThe angle of the vanes varies throughout the engine RPM range to optimize performance and emission levels. Instructions: This test controls the vacuum supply to the actuator that moves the turbo vanes.",
+  "steps": [
+    "The +/- buttons can be used to set the percentage prior to pressing the START button. This will not send the command until START is pressed.",
+    "One person can operate the scan tool while another person visually verifies operation.",
+    "This test will not cause turbo whine during operation."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_Isuzu_Turbo_Boost_Control.html"
+}

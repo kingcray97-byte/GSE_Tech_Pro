@@ -1,0 +1,14 @@
+{
+  "id": "cc001333_warningscreens_resetsicaution_1",
+  "name": "ResetSICaution",
+  "description": "Entry Condition:",
+  "steps": [
+    "Key On, Engine Off",
+    "Accelerator Pedal (0%)",
+    "Brake Pedal (Released)",
+    "Parking Brake (Set)"
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001333\\WarningScreens\\ResetSICaution.html"
+}

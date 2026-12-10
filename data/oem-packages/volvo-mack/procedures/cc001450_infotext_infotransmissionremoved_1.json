@@ -1,0 +1,21 @@
+{
+  "id": "cc001450_infotext_infotransmissionremoved_1",
+  "name": "TransmissionRemoved",
+  "description": "How to connect to removed transmission: Apply compressed air to supply the transmission with a minimum of 700 kPa (100 psi) to a maximum of 1000 kPa (145 psi) Special tools needed to connect the removed transmission to diagnostic tool: 88890206 or 8889028",
+  "steps": [
+    "88890206 or 8889028",
+    "9808563/9809685",
+    "9990123",
+    "9998495",
+    "1/2\" OD Air Line",
+    "20378446",
+    "976282",
+    "949513",
+    "9998499",
+    "When the TECU has been reprogrammed",
+    "Clutch cylinder has been replaced"
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001450\\InfoText\\InfoTransmissionRemoved.html"
+}

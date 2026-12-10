@@ -1,0 +1,15 @@
+{
+  "id": "cc001051_infotext_infodpfrequestdrivingregeneration",
+  "name": "DpfRequestDrivingRegeneration",
+  "description": "This process is used to request a driving regeneration of the Diesel Particulate Filter (DPF). The regeneration will not start until the vehicle is \n\t\t\tcruising at constant speed; it is recommended to drive the vehicle on the freeway until the regeneration has completed. Instructions: Start the function and navigate the vehicle to a freeway. Pressing the regeneration button the dash may still be required after the test is started but after the vehicle is traveling at a \n\t\t\t\t\tconstant speed.",
+  "steps": [
+    "Start the function and navigate the vehicle to a freeway.",
+    "Pressing the regeneration button the dash may still be required after the test is started but after the vehicle is traveling at a \n\t\t\t\t\tconstant speed.",
+    "The process will end when the ECU decides the soot load on the DPF is satisfactory. After completion the engine must be allowed to \n\t\t\t\t\tidle for 5 minutes for a proper cooldown of exhaust components. The process lasts 20-60 minutes."
+  ],
+  "safety_warning_refs": [
+    "If ash cleaning is not performed proactively, and the back pressure increases beyond the system limit, the ECU will flag the Amber Warning Lamp \n\t\t\t(AWL) on the dash. This notifyies the operator ash cleaning is required. For most vehicle applications and duty cycles, this will occur after \n\t\t\tapproximately 200,000 - 400,000 miles of operation."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001051\\InfoText\\InfoDpfRequestDrivingRegeneration.html"
+}

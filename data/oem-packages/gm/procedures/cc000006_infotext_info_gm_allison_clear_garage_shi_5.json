@@ -1,0 +1,16 @@
+{
+  "id": "cc000006_infotext_info_gm_allison_clear_garage_shi_5",
+  "name": "GM Allison Clear Garage Shift Adapts",
+  "description": "After the transmission adaptive values have been reset, the vehicle should be driven under various conditions for the Transmission Control Module (TCM) to relearn shift pressure values for the best possible shift feel in all gears. The Clear All Garage Shift Adapts to Fast + Base should be performed when one of the following repairs has been made to the transmission. - Transmission internal service, repair or overhaul - Valve body repair or replacement - Control solenoid valve assembly replacement - Any service/repair in response to a shift quality concern Different shift types are categorized as upshifts, downshifts, and garage shifts. Garage shift adapt values are learned when the transmission is shifted from Reverse to Neutral and Neutral to Reverse. The Clear All Garage Shift Adapts to Fast + Base Test allows the user to clear the memory of the learned garage shift adaptive values to relearn new values.",
+  "steps": [
+    "After the transmission adaptive values have been reset, the vehicle should be driven under various conditions for the Transmission Control Module (TCM) to relearn shift pressure values for the best possible shift feel in all gears.",
+    "The Clear All Garage Shift Adapts to Fast + Base should be performed when one of the following repairs has been made to the transmission.",
+    "- Transmission internal service, repair or overhaul - Valve body repair or replacement - Control solenoid valve assembly replacement - Any service/repair in response to a shift quality concern",
+    "Different shift types are categorized as upshifts, downshifts, and garage shifts. Garage shift adapt values are learned when the transmission is shifted from Reverse to Neutral and Neutral to Reverse. The Clear All Garage Shift Adapts to Fast + Base Test allows the user to clear the memory of the learned garage shift adaptive values to relearn new values.",
+    "The TCM produces excellent shift quality with Shift Adapts by applying closed loop control that constantly adjusts shift characteristics for changes in operating conditions. These adjustments are based on vehicle conditions, such as grade, load and engine power.",
+    "When the TCM calibration is new, the TCM is in fast adaptive mode. The TCM is allowed to make large changes in the adaptive values after each shift. Once the TCM determines that a given shift is close to the ideal level, it switches to slow adaptive mode. In slow adaptive, the TCM is still evaluating shifts and changing adaptive values, but it is only allowed to do so in small increments. When a shift switches from fast to slow adaptive mode, it is described as converged."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_GM_Allison_Clear_Garage_Shift_Adapts.html"
+}

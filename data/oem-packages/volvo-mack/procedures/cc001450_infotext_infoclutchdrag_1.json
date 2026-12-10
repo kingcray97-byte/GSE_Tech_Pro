@@ -1,0 +1,15 @@
+{
+  "id": "cc001450_infotext_infoclutchdrag_1",
+  "name": "ClutchDrag",
+  "description": "This is KOER test. Purpose: Check the Clutch Drag. Description:",
+  "steps": [
+    "The clutch is engaged.",
+    "The clutch is disengaged.",
+    "The TECU waits for the countershaft to stop.",
+    "The clutch is slowly engaged until the countershaft starts to rotate.",
+    "The clutch position is observed when the countershaft starts to rotate."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001450\\InfoText\\InfoClutchDrag.html"
+}

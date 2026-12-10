@@ -1,0 +1,15 @@
+{
+  "id": "cc001350_warningscreens_cautiontadiagnostic",
+  "name": "TADiagnostic",
+  "description": "The file will be released soon.",
+  "steps": [
+    "The file will be released soon."
+  ],
+  "safety_warning_refs": [
+    "sw-engine-state-change",
+    "sw-lockout-tagout",
+    "sw-wheel-chocks"
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001350\\WarningScreens\\CautionTADiagnostic.html"
+}

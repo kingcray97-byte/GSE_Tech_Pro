@@ -233,9 +233,32 @@ class RepairCandidate(_Wire):
     evidence: str
 
 
+class OemDtcReference(_Wire):
+    """What an installed OEM package says about one of the trigger's codes (ADR-010 amendment 2026-12-09).
+
+    Reference content only; never confirmation the code applies to this unit. Absent fields were not in the package.
+    """
+
+    code: str
+    protocol: str
+    package_id: str
+    version: str
+    display_code: str
+    numeric_code: Optional[str] = None
+    has_description: bool
+    description: Optional[str] = None
+    description_note: Optional[str] = None
+    system: Optional[str] = None
+    severity: Optional[str] = None
+    spn: Optional[int] = None
+    fmi: Optional[int] = None
+    source: Optional[str] = None
+
+
 class RepairHistorySearchResponse(_Wire):
     candidates: list[RepairCandidate]
     fallback: bool
+    oem_references: list[OemDtcReference] = Field(default_factory=list)
 
 
 # ---------------------------------------------------------------- ingest

@@ -1,0 +1,11 @@
+{
+  "id": "cc000006_infotext_info_chrysler_alternator_tests_5",
+  "name": "Chrysler Alternator Tests",
+  "description": "This feature will test the output of the alternator(s).",
+  "steps": [
+    "This feature will test the output of the alternator(s)."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_Chrysler_Alternator_Tests.html"
+}

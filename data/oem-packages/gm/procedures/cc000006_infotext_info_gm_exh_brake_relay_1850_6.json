@@ -1,0 +1,11 @@
+{
+  "id": "cc000006_infotext_info_gm_exh_brake_relay_1850_6",
+  "name": "GM Exh Brake Relay 1850",
+  "description": "The Exhaust Brake creates a restriction of exhaust gases that induces back pressure against the engine. This slows the vehicle using the engine and the transmission. The exhaust brake valve is the valve in the exhaust pipe near the transmission. It is opened and closed by the exhaust brake actuator. There is a small opening that protects the engine from damage when the exhaust gas flow is too high, and allows the engine to idle if the valve sticks closed. This test allows the user to operate the Exhaust Valve.",
+  "steps": [
+    "The Exhaust Brake creates a restriction of exhaust gases that induces back pressure against the engine. This slows the vehicle using the engine and the transmission. The exhaust brake valve is the valve in the exhaust pipe near the transmission. It is opened and closed by the exhaust brake actuator. There is a small opening that protects the engine from damage when the exhaust gas flow is too high, and allows the engine to idle if the valve sticks closed. This test allows the user to operate the Exhaust Valve."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_GM_Exh_Brake_Relay_1850.html"
+}

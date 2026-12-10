@@ -1,0 +1,11 @@
+{
+  "id": "cc001550_infotext_info_blm_learn",
+  "name": "BLM Learn",
+  "description": "This test function is used to enable and disable the Block Learn Multiplier (long term fuel trim).",
+  "steps": [
+    "This test function is used to enable and disable the Block Learn Multiplier (long term fuel trim)."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001550\\InfoText\\Info_BLM_Learn.html"
+}

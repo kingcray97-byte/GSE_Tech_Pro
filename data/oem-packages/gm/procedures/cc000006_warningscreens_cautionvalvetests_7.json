@@ -1,0 +1,15 @@
+{
+  "id": "cc000006_warningscreens_cautionvalvetests_7",
+  "name": "ValveTests",
+  "description": "Before Performing the Test:",
+  "steps": [
+    "Chock vehicle wheels.",
+    "Put the vehicle in Park or Neutral.",
+    "Turn ignition on, engine off.",
+    "Verify that there are no trouble codes present.",
+    "Apply the brake pedal."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\WarningScreens\\CautionValveTests.html"
+}

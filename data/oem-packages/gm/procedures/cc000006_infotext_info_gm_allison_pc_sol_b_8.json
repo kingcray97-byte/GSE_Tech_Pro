@@ -1,0 +1,11 @@
+{
+  "id": "cc000006_infotext_info_gm_allison_pc_sol_b_8",
+  "name": "GM Allison PC Sol B",
+  "description": "PC Solenoid B is used to control on-coming, off-going, and holding pressure to any of the five clutches. This solenoid is operated by pressure proportional to current. The output hydraulic pressure supplied by this solenoid is proportional to the controlled current command. The solenoid operates using a very high frequency pulse width modulated signal of 1000Hz.",
+  "steps": [
+    "PC Solenoid B is used to control on-coming, off-going, and holding pressure to any of the five clutches. This solenoid is operated by pressure proportional to current. The output hydraulic pressure supplied by this solenoid is proportional to the controlled current command. The solenoid operates using a very high frequency pulse width modulated signal of 1000Hz."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_GM_Allison_PC_Sol_B.html"
+}

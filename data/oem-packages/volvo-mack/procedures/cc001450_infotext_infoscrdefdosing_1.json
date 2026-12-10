@@ -1,0 +1,22 @@
+{
+  "id": "cc001450_infotext_infoscrdefdosing_1",
+  "name": "SCRDEFDosing",
+  "description": "This test is used to check the function of the DEF Dosing injector. The DEF Dosing injector sprays DEF into the exhaust system. DEF forces a chemical reaction with exhaust gases and allows the SCR Catalyst to reduce \n\t\t\tmono-nitrogen oxide (NOx) emissions more easily. WARNING: The pre-test activities involve handling the exhaust system.  Allow exhaust to cool or use necessary equipment and clothing before attempting \n\t\t\t\tto remove the dosing injector.",
+  "steps": [
+    "Remove DEF dosing injector from exhaust system and place in measuring container.  Failure to remove the injector will result in damage \n\t\t\t\t\tto the catalyst on the next engine start.",
+    "Make sure electrical connections are safe from contact with DEF.",
+    "Do not run the engine.",
+    "Dosing Test, 2 seconds and 0.02g: Used to ensure lines are filled with DEF prior to the normal dosing tests (#2 and #3).  Empty \n\t\t\t\t\tcontainer before proceeding.",
+    "Dosing Test, 120 seconds and 60g: Small dosing test with an expected value of 1.7 to 2.0oz (49 to 60mL).  Empty Container before \n\t\t\t\t\tproceeding.",
+    "Dosing Test, 120 seconds and 240g: Large dosing test with an expected value of 6.6 to 8.1oz (196 to 240mL).  Empty container after \n\t\t\t\t\tmeasurements have been taken. Do not refill DEF tank with the DEF in the container.",
+    "EPA 07 and EPA 10, Dosing Test, Exit Inducement: Exercises the DEF delivery components required to reset an engine derate condition \n\t\t\t\t\ttriggered by the SCR system, resulting in diagnostic trouble code PSID 89, FMI 14 (SPN 5394, FMI 14).",
+    "EPA 13, Dosing Test, Exit Inducement:  Used only after a dosing valve replacement, when DTC P208E 00 Aftertreatment Reagent Valve Clogged \n\t\t\t\t\tis active. Once a fully operating dosing valve is installed, this test should clear the DTC."
+  ],
+  "safety_warning_refs": [
+    "WARNING:",
+    "Do not run the engine.",
+    "Dosing Test, 120 seconds and 240g: Large dosing test with an expected value of 6.6 to 8.1oz (196 to 240mL).  Empty container after \n\t\t\t\t\tmeasurements have been taken. Do not refill DEF tank with the DEF in the container."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001450\\InfoText\\InfoSCRDEFDosing.html"
+}

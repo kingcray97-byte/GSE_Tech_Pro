@@ -1,0 +1,16 @@
+{
+  "id": "cc001450_warningscreens_cautionscrdpfdosing",
+  "name": "SCRDPFDosing",
+  "description": "To prevent catastrophic damage to the catalyst, the dosing valve must be removed before starting the test.Failure to follow \n\t\t\tthis warning will result in overdosing the catalyst,  causing immediate damage to the catalyst on the next engine start.  Removing \n\t\t\tthe dosing valve involves proximity to the exhaust system.  Allow exhaust to cool or wear the necessary safety items before removing \n\t\t\tdosing valve. This test involves handling Diesel Exhaust Fluid (DEF).  DEF is extremely corrosive to metal, particularly aluminum and copper. \n\t\t\tMake sure all electrical terminals are connected and protected from any contact with the DEF. If exposure to DEF occurs, do not try to clean or rinse connections.  DEF causes almost instant oxidization to metal and creeps \n\t\t\tinto wiring.   Connections that come in contact with DEF must be removed as soon as possible and replaced.",
+  "steps": [
+    "To prevent catastrophic damage to the catalyst, the dosing valve must be removed before starting the test.Failure to follow \n\t\t\tthis warning will result in overdosing the catalyst,  causing immediate damage to the catalyst on the next engine start.  Removing \n\t\t\tthe dosing valve involves proximity to the exhaust system.  Allow exhaust to cool or wear the necessary safety items before removing \n\t\t\tdosing valve.",
+    "This test involves handling Diesel Exhaust Fluid (DEF).  DEF is extremely corrosive to metal, particularly aluminum and copper. \n\t\t\tMake sure all electrical terminals are connected and protected from any contact with the DEF.",
+    "If exposure to DEF occurs, do not try to clean or rinse connections.  DEF causes almost instant oxidization to metal and creeps \n\t\t\tinto wiring.   Connections that come in contact with DEF must be removed as soon as possible and replaced."
+  ],
+  "safety_warning_refs": [
+    "To prevent catastrophic damage to the catalyst, the dosing valve must be removed before starting the test.Failure to follow \n\t\t\tthis warning will result in overdosing the catalyst,  causing immediate damage to the catalyst on the next engine start.  Removing \n\t\t\tthe dosing valve involves proximity to the exhaust system.  Allow exhaust to cool or wear the necessary safety items before removing \n\t\t\tdosing valve.",
+    "If exposure to DEF occurs, do not try to clean or rinse connections.  DEF causes almost instant oxidization to metal and creeps \n\t\t\tinto wiring.   Connections that come in contact with DEF must be removed as soon as possible and replaced."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001450\\WarningScreens\\CautionSCRDPFDosing.html"
+}

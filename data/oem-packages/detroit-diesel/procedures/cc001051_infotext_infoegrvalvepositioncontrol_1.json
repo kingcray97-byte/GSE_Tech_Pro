@@ -1,0 +1,12 @@
+{
+  "id": "cc001051_infotext_infoegrvalvepositioncontrol_1",
+  "name": "EGRValvePositionControl",
+  "description": "The EGR Valve Position Control test is used to manipulate the EGR Valve position. This test should be used to check the functionality of the EGR Valve when EGR Valve position codes are present.",
+  "steps": [
+    "The EGR Valve Position Control test is used to manipulate the EGR Valve position.",
+    "This test should be used to check the functionality of the EGR Valve when EGR Valve position codes are present."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001051\\InfoText\\InfoEGRValvePositionControl.html"
+}

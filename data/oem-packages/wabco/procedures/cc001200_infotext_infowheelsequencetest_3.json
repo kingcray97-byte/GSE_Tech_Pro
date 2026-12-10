@@ -1,0 +1,14 @@
+{
+  "id": "cc001200_infotext_infowheelsequencetest_3",
+  "name": "WheelSequenceTest",
+  "description": "Wheel Sensor Sequence Test The Wheel Sensor Sequence Test is used after performing general brake service.  Use this test to verify the wheel sensors are adjusted correctly ensuring the ECU is receiving the correct wheel speed signals.  Sensor gap adjustment exceeding 0.040 inches may cause the system to not function correctly. Tech Tip (if no speed signal is detected) : To adjust the sensor, twist and push the sensor through the sensor bracket until the sensor touches the tooth wheel.  Pull sensor back while measuring sensor gap between sensor and tooth wheel.  Adjust as needed to manufacturer's specification",
+  "steps": [
+    "Check the sensor wiring to verify it is connected and not damaged.",
+    "Check that the sensor wiring is connected to the correct modulation / isolation channel.",
+    "Check that you are rotating the correct wheel.",
+    "Check the sensor gap adjustment. Is it within manufacturer's specification?"
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001200\\InfoText\\InfoWheelSequenceTest.html"
+}

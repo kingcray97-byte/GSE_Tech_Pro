@@ -1,0 +1,24 @@
+{
+  "id": "cc001500_infotext_info_def_leak_test_paccar_1",
+  "name": "DEF Leak Test Paccar",
+  "description": "The DEF System Leak Test is designed to command the dosing system to prime and maintain pressure. This test can be used to verify that the \n\t\t\tsystem is free of leaks after reassembly, or to validate a repair of the dosing system. Instructions: Press the START button. Upon initiating the test, the DEF Pump primes the system to operating pressure (130 PSI / 896 kPa / 8.96 Bar).",
+  "steps": [
+    "Press the START button.",
+    "Upon initiating the test, the DEF Pump primes the system to operating pressure (130 PSI / 896 kPa / 8.96 Bar).",
+    "Once primed, the system will hold the pressure for 5 minutes. Inspect the system for leaks during this time.",
+    "The system will purge after the 5-minute window ends.",
+    "The test may not start, or could stop early, for the following reasons:",
+    "If the initial conditions for the test have not been met prior to selecting START.",
+    "If the test automatically stops before priming is completed.",
+    "Once the system reaches the primed state, and any of the following conditions are present, the test will stop \n\t\t\t\t\tand the system will complete a full purge cycle:",
+    "An SCR or DPF fault code is active.",
+    "The engine is started.",
+    "The countdown timer reaches zero.",
+    "STOP is selected.",
+    "If the system fails to prime, or if the engine is started during the test, a key cycle will be required to run the test again.",
+    "If the STOP button fails to end the test, turning the key to the OFF position will be required to stop the test."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001500\\InfoText\\Info_DEF_Leak_Test_Paccar.html"
+}

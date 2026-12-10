@@ -1,0 +1,18 @@
+{
+  "id": "cc001051_infotext_infoscrairpresssyscheck_1",
+  "name": "SCRAirPressSysCheck",
+  "description": "The SCR Air Pressure System Check test is used to monitor DEF pressure and DEF Air Pressure. Vehicle air tanks need to be above 100 psi to run this test. Normal pressures during test: Use this test to diagnose the following concerns:",
+  "steps": [
+    "DEF Pressure: 66-72 psi",
+    "DEF Air Pressure: 18-29 psi",
+    "Air switching valve",
+    "Pump pressure",
+    "Metering unit",
+    "Clogging",
+    "Pressure limiting unit",
+    "Air supply"
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001051\\InfoText\\InfoSCRAirPressSysCheck.html"
+}

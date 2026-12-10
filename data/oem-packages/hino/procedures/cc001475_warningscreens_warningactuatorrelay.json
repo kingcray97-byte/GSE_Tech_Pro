@@ -1,0 +1,16 @@
+{
+  "id": "cc001475_warningscreens_warningactuatorrelay",
+  "name": "ActuatorRelay",
+  "description": "IMPORTANT: Do NOT leave the vehicle unattended. Before Running:",
+  "steps": [
+    "Apply Parking Brake and chock wheels.",
+    "Start the Engine.",
+    "Leave Transmission in Park/Neutral.",
+    "Bring engine to operating temperature for consistent and accurate results."
+  ],
+  "safety_warning_refs": [
+    "IMPORTANT: Do NOT leave the vehicle unattended."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001475\\WarningScreens\\WarningActuatorRelay.html"
+}

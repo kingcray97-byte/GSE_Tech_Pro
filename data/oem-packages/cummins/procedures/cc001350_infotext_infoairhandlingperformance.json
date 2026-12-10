@@ -1,0 +1,26 @@
+{
+  "id": "cc001350_infotext_infoairhandlingperformance",
+  "name": "AirHandlingPerformance",
+  "description": "The Air Handling Performance Test is used to evaluate the performance of the air handling system.  The air handling system consists of sensors and components \n\t\t\tthat monitor the air coming in and leaving the engine. These include: This test is automatic once initiated but requires the user to start the engine when prompted.  Following the engine start, the test continues without further input. Test Phases:",
+  "steps": [
+    "Exhaust Gas Pressure",
+    "Turbocharger Actuator Position",
+    "EGR Valve Position",
+    "Intake Air Throttle Position",
+    "Key On, Engine Off",
+    "Apt Span Check:  Sweep check of the actuators.",
+    "Key On, Engine Running",
+    "Apt Sensor Dither:  Checking the response of the sensors.",
+    "Apt Emp Sweep Check:  Sweeps the exhaust gas pressure to check the Exhaust Gas Pressure Sensor response.",
+    "Apt Emp Constant:  This phase holds the exhaust gas pressure where left it off in the Emp Sweep Check phase and checks the system for leaks.",
+    "Apt Boost Check:  Checks for boost pressure errors.",
+    "Apt Egr Check:  Checking EGR System performance."
+  ],
+  "safety_warning_refs": [
+    "sw-engine-state-change",
+    "sw-lockout-tagout",
+    "sw-wheel-chocks"
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001350\\InfoText\\InfoAirHandlingPerformance.html"
+}

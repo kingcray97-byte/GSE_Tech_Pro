@@ -1,0 +1,11 @@
+{
+  "id": "cc000006_infotext_info_gm_ac_relay_gmlan_5",
+  "name": "GM AC Relay GMLAN",
+  "description": "This test commands the A/C Relay ON or OFF, which engages or disengages the A/C Compressor Clutch.  For the A/C Relay test, the engine must be running and the Engine Control Module (ECM) must receive an A/C request from the HVAC control module in order to enable the output control and respond to the command.  The ECM de-energizes the A/C compressor clutch relay when the Off selection available on the test screen is selected.  The relay remains de-energized until the ON selection available on the test screen is selected.",
+  "steps": [
+    "This test commands the A/C Relay ON or OFF, which engages or disengages the A/C Compressor Clutch.  For the A/C Relay test, the engine must be running and the Engine Control Module (ECM) must receive an A/C request from the HVAC control module in order to enable the output control and respond to the command.  The ECM de-energizes the A/C compressor clutch relay when the Off selection available on the test screen is selected.  The relay remains de-energized until the ON selection available on the test screen is selected."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_GM_AC_Relay_GMLAN.html"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "cc000006_infotext_info_iis",
+  "name": "IIS",
+  "description": "IVD Initialization Sequence Before performing this procedure, please make sure the following operations are completed. Don't shake or bounce the vehicle Ensure that you are not pressing the brake pedal Park the vehicle on level ground Do not depress the accelerator pedal during this test Bring the steering wheel to the straight ahead position Do not move Steering wheel during the routine",
+  "steps": [
+    "Don't shake or bounce the vehicle",
+    "Ensure that you are not pressing the brake pedal",
+    "Park the vehicle on level ground",
+    "Do not depress the accelerator pedal during this test",
+    "Bring the steering wheel to the straight ahead position",
+    "Do not move Steering wheel during the routine"
+  ],
+  "safety_warning_refs": [
+    "Before performing this procedure, please make sure the following operations are completed. Don't shake or bounce the vehicle Ensure that you are not pressing the brake pedal Park the vehicle on level ground Do not depress the accelerator pedal during this test Bring the steering wheel to the straight ahead position Do not move Steering wheel during the routine",
+    "Do not depress the accelerator pedal during this test",
+    "Do not move Steering wheel during the routine"
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_IIS.html"
+}

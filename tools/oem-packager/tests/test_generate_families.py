@@ -401,4 +401,4 @@ def test_real_paccar_family_matches_the_measured_counts(tmp_path: Path):
     assert per_source["EatonPaccar_Transmission"] == (0, 4)
     assert len(_load(tree / "dtcs.json")) == 1466
     assert len(_load(tree / "pids.json")) == 1230  # 805 + 422 + 3 distinct names, no id overlaps
-    assert validate_path(tree / "paccar-0.1.0.gseoem").ok
+    assert validate_path(tree / f"paccar-{results[0]['version']}.gseoem").ok

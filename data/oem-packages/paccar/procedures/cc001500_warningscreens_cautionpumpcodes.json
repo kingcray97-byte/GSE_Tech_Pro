@@ -1,0 +1,11 @@
+{
+  "id": "cc001500_warningscreens_cautionpumpcodes",
+  "name": "PumpCodes",
+  "description": "Incorrect programing of an injector pump code(s) can result in drivability issues or engine damage.  Correct programming is required to achieve the optimum in lowered emissions and to provide a smooth running engine.",
+  "steps": [
+    "Incorrect programing of an injector pump code(s) can result in drivability issues or engine damage.  Correct programming is required to achieve the optimum in lowered emissions and to provide a smooth running engine."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001500\\WarningScreens\\CautionPumpCodes.html"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "cc001051_infotext_infoegrlambdasensor_1",
+  "name": "EGRLambdaSensor",
+  "description": "The EGR Lambda Sensor Replacement function is used to clear learned values following a replacement of the EGR Lambda Sensor.",
+  "steps": [
+    "The EGR Lambda Sensor Replacement function is used to clear learned values following a replacement of the EGR Lambda Sensor."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001051\\InfoText\\InfoEGRLambdaSensor.html"
+}

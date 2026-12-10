@@ -1,0 +1,17 @@
+{
+  "id": "cc000006_warningscreens_cautionintakeairflowvalvei_2",
+  "name": "IMPORTANT:",
+  "description": "IMPORTANT: Before Running:",
+  "steps": [
+    "Do not leave the vehicle unattended.",
+    "Apply the Parking Brake and chock wheels.",
+    "Turn the ignition on, with the engine off.",
+    "Leave the transmission in Park/Neutral.",
+    "Verify that no active DTCs exist in the ECM."
+  ],
+  "safety_warning_refs": [
+    "Do not leave the vehicle unattended."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\WarningScreens\\CautionIntakeAirflowValveIsuzu.html"
+}

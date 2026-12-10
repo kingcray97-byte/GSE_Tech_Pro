@@ -9,6 +9,7 @@ from __future__ import annotations
 import random
 
 from recommender import search as S
+from recommender.oem import DtcIdentity
 from rag.db import connect
 from support import NOW, make_models, open_trigger
 
@@ -39,17 +40,18 @@ def test_pruned_top_n_equals_exhaustive_top_n_per_tier(db):
         conn.execute("BEGIN")
         number_expr = "NULL"
         trig = S._load_trigger(conn, trigger)
-        query, _ = S._load_query(conn, trig, "")
+        identity = DtcIdentity(None)
+        query, _, _ = S._load_query(conn, trig, "", identity)
         aggs = S._load_aggregates(conn, trig, number_expr)
         assert sum(1 for g in aggs.values() if g.tier == "model") > 128  # forces more than one scoring batch
         for tier in S.TIERS:
             tier_aggs = [g for g in aggs.values() if g.tier == tier]
             if not tier_aggs:
                 continue
-            exhaustive = S._rank_tier(conn, tier_aggs, len(tier_aggs), trig.id, number_expr, query, NOW)
+            exhaustive = S._rank_tier(conn, tier_aggs, len(tier_aggs), trig.id, number_expr, query, NOW, identity)
             assert len(exhaustive) == len(tier_aggs)
             for need in (1, 3, 5, 12):
-                pruned = S._rank_tier(conn, tier_aggs, need, trig.id, number_expr, query, NOW)
+                pruned = S._rank_tier(conn, tier_aggs, need, trig.id, number_expr, query, NOW, identity)
                 want = [(g.key, g.rank) for g in exhaustive[:need]]
                 got = [(g.key, g.rank) for g in pruned[:need]]
                 assert got == want, f"tier={tier} need={need}"

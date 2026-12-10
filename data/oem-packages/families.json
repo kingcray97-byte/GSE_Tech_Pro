@@ -14,14 +14,15 @@
   "content_rule": "The remaining PDX/ODX output supplies DTC display codes, DTC numeric codes and PID names only. ODX TEXT that repeats a code is not a description. Do not infer descriptions, units, scaling, CAN addressing, request templates, SPN/FMI, procedures, protocol applicability or model/year fitment.",
   "generator_rules": {
     "import_make": "Required by import-pdx. It is the single component/primary make passed to the importer; match.makes remains the authoritative manifest match list, including for multi-make vehicle families.",
-    "coverage_note": "For a family with coverage_suffix, set coverage_note to coverage_specific followed by one space and coverage_note_suffixes[coverage_suffix]. For allison, use its complete coverage_note verbatim.",
+    "coverage_note": "For a family with coverage_suffix, set coverage_note to coverage_specific followed by one space and coverage_note_suffixes[coverage_suffix]. For allison and wabco, use the family's complete coverage_note verbatim; wabco's suffix supplies the limitation text.",
     "vehicle_entries": "Use each family's vehicle_entries exactly as the package vehicles.json content. An empty array means no package-specific catalog entries. Do not retain an importer-invented default vehicle application.",
-    "max_generated_json_bytes": 8388608,
-    "oversize_rule": "8 MiB is the per-generated-JSON-file cap. Refuse an oversized family for manual splitting; never truncate or drop rows silently. Split only along a real matchable boundary so same-make packages cannot shadow one another."
+    "external_dtc": "Optional per-family vendor DTC supplement. path resolves relative to the repository root (families.json lives in <repo>/data/oem-packages/). The normalized dataset is committed and generation is pure Python. Vendor rows never overwrite an ODX-derived row with the same display_code; collisions and joined description conflicts are reported in import_report.json and COVERAGE.md.",
+    "max_generated_json_bytes": 67108864,
+    "oversize_rule": "64 MiB is the per-generated-JSON-file cap (developer override from the original 8 MiB). Refuse an oversized family for manual splitting; never truncate or drop rows silently. Split only along a real matchable boundary so same-make packages cannot shadow one another."
   },
   "decisions": {
     "allison": "Fold WTEC into allison 0.2.0 using the shipped allison 0.1.0 JSON as the immutable base. Do not create allison-wtec: same-make packages would shadow one another under PackageOemModuleSet priority/version/id selection. WTECII and WTECIII contain byte-identical AllisonWTEC.odx-d files with identical SHA-256, so import one document and keep both labels for provenance. It contributes 243 unique DTC codes once, not 486, and supplies no II-vs-III distinction.",
-    "allison_output": "Write the new source tree to data/oem-packages/allison-0.2.0 and leave data/oem-packages/allison (0.1.0) untouched. Do not rerun make_allison.py for 0.2.0: its original BIN/EN inputs are gone.",
+    "allison_output": "Write the source tree to data/oem-packages/allison, the single shipped Allison folder. The 0.1.0 base lives in tools/oem-packager/base/allison-0.1.0 (developer-side, never shipped) and is never edited; make_allison.py regenerates only that base.",
     "ford": "Ship one ford package containing Ford_HCAN, Ford_ISO, Ford_SCP and FORD_MDX. Do not split by those source labels: they are not a safe one-to-one mapping to ProtocolType, unknown profile protocols pass every protocol-constrained package, and first-match selection could hide the other Ford packages.",
     "subsystem_modules": "Merge GM GMLAN subsystems, Volvo/Mack modules, PACCAR body/chassis, Bendix modules and WABCO modules into their respective make-level packages. The current matcher has no model or subsystem rule, so separate same-make packages would shadow one another.",
     "eaton_paccar": "Assign EatonPaccar_Transmission to paccar, not eaton. The eaton package contains EatonABS4 and EatonABS5 only. This avoids duplicating the PACCAR transmission source and follows the source label's explicit PACCAR routing.",
@@ -33,7 +34,8 @@
   },
   "coverage_note_suffixes": {
     "with_dtcs": "Tier 0 only: surviving ODX provides DTC display/numeric codes where present and PID names, with no descriptions, units, scaling, CAN addressing, request templates, or procedures; it does not establish live diagnostic capability or vehicle applicability. TODO: needs spec from manual: DTC descriptions, numeric-code conflicts, SPN/FMI where applicable, PID units/scaling, ECU addressing, request templates, procedures, safety warnings, protocol mapping, and verified model/year/application coverage.",
-    "zero_dtc": "Tier 0 only: this is a PID-name reference with no package DTC descriptions; PID names have no units or scaling, and there are no verified addresses, request templates, procedures, or live diagnostic capability. TODO: needs spec from manual: applicable DTC reference/descriptions, SPN/FMI, PID units/scaling, ECU addressing, request templates, procedures, safety warnings, protocol mapping, and verified model/year/application coverage."
+    "zero_dtc": "Tier 0 only: this is a PID-name reference with no package DTC descriptions; PID names have no units or scaling, and there are no verified addresses, request templates, procedures, or live diagnostic capability. TODO: needs spec from manual: applicable DTC reference/descriptions, SPN/FMI, PID units/scaling, ECU addressing, request templates, procedures, safety warnings, protocol mapping, and verified model/year/application coverage.",
+    "vendor_dtc": "Tier 0 only: DTC descriptions are the installed Meritor WABCO J1939 database text; the ODX sources supply PID names only, with no PID units or scaling, CAN addressing, request templates or procedures. The SPN/FMI list does not establish live diagnostic capability or vehicle applicability. TODO: needs spec from manual: PID units/scaling, ECU addressing, request templates, procedures, safety warnings, protocol mapping, and verified model/year/application coverage."
   },
   "merge_policy": {
     "documents": "Hash every extracted ODX document and import each distinct SHA-256 document once. Preserve all source module labels as provenance. There are 230 PDX files and 230 extracted folders but only 75 distinct ODX documents; the approximately 158 anonymous numeric modules are duplicate CATENGINE.odx-d copies, and WTECII/WTECIII are identical.",
@@ -47,34 +49,53 @@
     {
       "id": "allison",
       "name": "Allison Transmission (Gen 3, Gen 4, WTEC II/III)",
-      "version": "0.2.0",
+      "version": "0.6.0",
       "priority": 10,
       "tier": 0,
-      "output_dir": "data/oem-packages/allison-0.2.0",
+      "output_dir": "data/oem-packages/allison",
       "import_make": "Allison",
       "base_package": {
         "id": "allison",
         "version": "0.1.0",
-        "path": "data/oem-packages/allison",
+        "path": "tools/oem-packager/base/allison-0.1.0",
         "required": true,
         "rule": "Use the shipped 0.1.0 JSON content as the base and add the single distinct WTEC document. Do not replace the base with Allison_Gen_* PDX imports, overwrite the base directory, or copy its old .gseoem into the new source. Regenerate the manifest and file hashes for 0.2.0."
       },
       "match": {
-        "makes": ["Allison"],
+        "makes": [
+          "Allison"
+        ],
         "year_min": null,
         "year_max": null,
-        "regions": ["heavy_duty"],
-        "protocols": ["j1939"]
+        "regions": [
+          "heavy_duty"
+        ],
+        "protocols": [
+          "j1939"
+        ]
       },
-      "sources": ["WTECII", "WTECIII"],
+      "sources": [
+        "WTECII",
+        "WTECIII"
+      ],
       "source_documents": [
         {
           "import_module": "WTECII",
-          "provenance_modules": ["WTECII", "WTECIII"],
-          "document": "AllisonWTEC.odx-d",
-          "identical_sha256": true,
-          "unique_dtcs": 243,
-          "rule": "Import once. The two extracted documents are byte-identical, so there is no II-vs-III distinction in this data."
+          "provenance_modules": [
+            "WTECII"
+          ],
+          "document": "WTECII.odx-d",
+          "identical_sha256": false,
+          "rule": "Import the 26.1.1 WTECII document independently; it is no longer byte-identical to WTECIII."
+        },
+        {
+          "import_module": "WTECIII",
+          "provenance_modules": [
+            "WTECIII"
+          ],
+          "document": "WTECIII.odx-d",
+          "identical_sha256": false,
+          "rule": "Import the 26.1.1 WTECIII document independently; it is no longer byte-identical to WTECII."
         }
       ],
       "component_make": true,
@@ -86,7 +107,9 @@
           "model": "Gen 3",
           "region": "heavy_duty",
           "engine": null,
-          "ecu_ids": ["TCM"],
+          "ecu_ids": [
+            "TCM"
+          ],
           "source": "Retained unchanged from allison 0.1.0: NEXIQ Allison_Gen_3.BIN + Allison_Gen_3.EN transmission family; component-level entry, not an OEM vehicle application; year and engine TODO: needs spec from manual"
         },
         {
@@ -95,7 +118,9 @@
           "model": "Gen 4 1K/2K",
           "region": "heavy_duty",
           "engine": null,
-          "ecu_ids": ["TCM"],
+          "ecu_ids": [
+            "TCM"
+          ],
           "source": "Retained unchanged from allison 0.1.0: NEXIQ Allison_Gen_4_1K2K.BIN + Allison_Gen_4.EN transmission family; component-level entry, not an OEM vehicle application; year and engine TODO: needs spec from manual"
         },
         {
@@ -104,7 +129,9 @@
           "model": "Gen 4 3K/4K",
           "region": "heavy_duty",
           "engine": null,
-          "ecu_ids": ["TCM"],
+          "ecu_ids": [
+            "TCM"
+          ],
           "source": "Retained unchanged from allison 0.1.0: NEXIQ Allison_Gen_4_3K4K.BIN + Allison_Gen_4.EN transmission family; component-level entry, not an OEM vehicle application; year and engine TODO: needs spec from manual"
         },
         {
@@ -126,25 +153,34 @@
           "source": "WTECII and WTECIII are labels for the same byte-identical AllisonWTEC.odx-d document; component-level source-label entry, not an OEM vehicle application. No II-vs-III distinction is available. Year, engine, ECU ids and fitment TODO: needs spec from manual"
         }
       ],
-      "coverage_note": "Folds WTEC into allison 0.2.0 while retaining every Gen 3/4 row and non-null description from allison 0.1.0. WTECII and WTECIII contain byte-identical AllisonWTEC.odx-d documents with identical SHA-256; they are two labels for the same document. Import it once with both labels retained for provenance: it contributes 243 unique DTC codes once, not 486, and provides no WTEC II-versus-WTEC III distinction. The preserved j1939 rule means a known j1708 profile does not match; WTEC protocol coverage is unverified. Tier 0 only: new WTEC rows have no descriptions, PID names lack units and scaling, and there are no verified addresses, request templates, or procedures. TODO: needs spec from manual: WTEC DTC descriptions, family-specific numeric-code reconciliation, SPN/FMI where applicable, PID units/scaling, ECU addressing, request templates, procedures, safety warnings, WTEC bus protocols including any j1708 support, WTEC II/III applicability distinctions, and verified model/year/application coverage.",
+      "coverage_note": "Folds WTEC into allison 0.2.0 while retaining every Gen 3/4 row and non-null description from allison 0.1.0. WTECII and WTECIII are now distinct 26.1.1 ODX documents and are imported independently; no II-versus-III equivalence is asserted. The preserved j1939 rule means a known j1708 profile does not match; WTEC protocol coverage is unverified. Tier 0 only: new WTEC rows have no descriptions, PID names lack units and scaling, and there are no verified addresses, request templates, or procedures. TODO: needs spec from manual: WTEC DTC descriptions, family-specific numeric-code reconciliation, SPN/FMI where applicable, PID units/scaling, ECU addressing, request templates, procedures, safety warnings, WTEC bus protocols including any j1708 support, WTEC II/III applicability distinctions, and verified model/year/application coverage.",
       "basis": "Allison is the component make for the existing Gen 3/4 package and the WTEC source labels are Allison transmission-family modules in the supplied coverage set. One package is required because the matcher cannot distinguish transmission generation or model. The identical WTEC documents add one 243-code reference set, not separate II and III sets. Exact vehicle applications and years are unverified."
     },
     {
       "id": "ford",
       "name": "Ford (HCAN / ISO / SCP / MDX)",
-      "version": "0.1.0",
+      "version": "0.4.0",
       "priority": 10,
       "tier": 0,
       "output_dir": "data/oem-packages/ford",
       "import_make": "Ford",
       "match": {
-        "makes": ["Ford"],
+        "makes": [
+          "Ford"
+        ],
         "year_min": null,
         "year_max": null,
-        "regions": ["domestic"],
+        "regions": [
+          "domestic"
+        ],
         "protocols": []
       },
-      "sources": ["Ford_HCAN", "Ford_ISO", "Ford_SCP", "FORD_MDX"],
+      "sources": [
+        "Ford_HCAN",
+        "Ford_ISO",
+        "Ford_SCP",
+        "FORD_MDX"
+      ],
       "component_make": false,
       "applicability": "unverified",
       "vehicle_entries": [],
@@ -155,19 +191,34 @@
     {
       "id": "gm",
       "name": "General Motors (Chevrolet / GMC)",
-      "version": "0.1.0",
+      "version": "0.4.0",
       "priority": 10,
       "tier": 0,
       "output_dir": "data/oem-packages/gm",
       "import_make": "General Motors",
       "match": {
-        "makes": ["Chevrolet", "GMC"],
+        "makes": [
+          "Chevrolet",
+          "GMC"
+        ],
         "year_min": null,
         "year_max": null,
-        "regions": ["domestic"],
+        "regions": [
+          "domestic"
+        ],
         "protocols": []
       },
-      "sources": ["GMLAN", "GMLAN_ABS", "GMLAN_AIRBAG", "GMLAN_BODY", "GMLAN_CHASSIS", "GMLAN_CLUSTER", "GMLAN_HVAC", "GMLAN_TRANS", "GM1850"],
+      "sources": [
+        "GMLAN",
+        "GMLAN_ABS",
+        "GMLAN_AIRBAG",
+        "GMLAN_BODY",
+        "GMLAN_CHASSIS",
+        "GMLAN_CLUSTER",
+        "GMLAN_HVAC",
+        "GMLAN_TRANS",
+        "GM1850"
+      ],
       "component_make": false,
       "applicability": "unverified",
       "vehicle_entries": [],
@@ -178,19 +229,27 @@
     {
       "id": "chrysler",
       "name": "Chrysler-family (Dodge / Jeep / Ram; applicability unverified)",
-      "version": "0.1.0",
+      "version": "0.4.0",
       "priority": 10,
       "tier": 0,
       "output_dir": "data/oem-packages/chrysler",
       "import_make": "Chrysler",
       "match": {
-        "makes": ["Dodge", "Jeep", "Ram"],
+        "makes": [
+          "Dodge",
+          "Jeep",
+          "Ram"
+        ],
         "year_min": null,
         "year_max": null,
-        "regions": ["domestic"],
+        "regions": [
+          "domestic"
+        ],
         "protocols": []
       },
-      "sources": ["Chrysler"],
+      "sources": [
+        "Chrysler"
+      ],
       "component_make": false,
       "applicability": "unverified",
       "vehicle_entries": [],
@@ -201,19 +260,28 @@
     {
       "id": "paccar",
       "name": "PACCAR (Kenworth / Peterbilt)",
-      "version": "0.1.0",
+      "version": "0.5.0",
       "priority": 10,
       "tier": 0,
       "output_dir": "data/oem-packages/paccar",
       "import_make": "PACCAR",
       "match": {
-        "makes": ["Kenworth", "Peterbilt"],
+        "makes": [
+          "Kenworth",
+          "Peterbilt"
+        ],
         "year_min": null,
         "year_max": null,
-        "regions": ["heavy_duty"],
+        "regions": [
+          "heavy_duty"
+        ],
         "protocols": []
       },
-      "sources": ["paccar", "PaccarBodyChassis", "EatonPaccar_Transmission"],
+      "sources": [
+        "paccar",
+        "PaccarBodyChassis",
+        "EatonPaccar_Transmission"
+      ],
       "component_make": false,
       "applicability": "unverified",
       "vehicle_entries": [],
@@ -224,19 +292,29 @@
     {
       "id": "volvo-mack",
       "name": "Volvo / Mack Heavy Duty",
-      "version": "0.1.0",
+      "version": "0.5.0",
       "priority": 10,
       "tier": 0,
       "output_dir": "data/oem-packages/volvo-mack",
       "import_make": "Volvo",
       "match": {
-        "makes": ["Volvo", "Mack"],
+        "makes": [
+          "Volvo",
+          "Mack"
+        ],
         "year_min": null,
         "year_max": null,
-        "regions": ["heavy_duty"],
+        "regions": [
+          "heavy_duty"
+        ],
         "protocols": []
       },
-      "sources": ["VolvoMack", "VolvoMackTCM", "VolvoMackVMS", "VolvoMackEBS"],
+      "sources": [
+        "VolvoMack",
+        "VolvoMackTCM",
+        "VolvoMackVMS",
+        "VolvoMackEBS"
+      ],
       "component_make": false,
       "applicability": "unverified",
       "vehicle_entries": [],
@@ -247,19 +325,25 @@
     {
       "id": "hino",
       "name": "Hino",
-      "version": "0.1.0",
+      "version": "0.5.0",
       "priority": 10,
       "tier": 0,
       "output_dir": "data/oem-packages/hino",
       "import_make": "Hino",
       "match": {
-        "makes": ["Hino"],
+        "makes": [
+          "Hino"
+        ],
         "year_min": null,
         "year_max": null,
-        "regions": ["heavy_duty"],
+        "regions": [
+          "heavy_duty"
+        ],
         "protocols": []
       },
-      "sources": ["hino"],
+      "sources": [
+        "hino"
+      ],
       "component_make": false,
       "applicability": "unverified",
       "vehicle_entries": [],
@@ -270,19 +354,25 @@
     {
       "id": "isuzu",
       "name": "Isuzu (KWP2K source family)",
-      "version": "0.1.0",
+      "version": "0.5.0",
       "priority": 10,
       "tier": 0,
       "output_dir": "data/oem-packages/isuzu",
       "import_make": "Isuzu",
       "match": {
-        "makes": ["Isuzu"],
+        "makes": [
+          "Isuzu"
+        ],
         "year_min": null,
         "year_max": null,
-        "regions": ["heavy_duty"],
+        "regions": [
+          "heavy_duty"
+        ],
         "protocols": []
       },
-      "sources": ["Isuzu_KWP2K"],
+      "sources": [
+        "Isuzu_KWP2K"
+      ],
       "component_make": false,
       "applicability": "unverified",
       "vehicle_entries": [],
@@ -293,19 +383,27 @@
     {
       "id": "international",
       "name": "International",
-      "version": "0.1.0",
+      "version": "0.5.0",
       "priority": 10,
       "tier": 0,
       "output_dir": "data/oem-packages/international",
       "import_make": "International",
       "match": {
-        "makes": ["International"],
+        "makes": [
+          "International"
+        ],
         "year_min": null,
         "year_max": null,
-        "regions": ["heavy_duty"],
+        "regions": [
+          "heavy_duty"
+        ],
         "protocols": []
       },
-      "sources": ["International", "InternationalEx", "InternationalExA26"],
+      "sources": [
+        "International",
+        "InternationalEx",
+        "InternationalExA26"
+      ],
       "component_make": false,
       "applicability": "unverified",
       "vehicle_entries": [],
@@ -316,19 +414,25 @@
     {
       "id": "cummins",
       "name": "Cummins Engines",
-      "version": "0.1.0",
+      "version": "0.6.0",
       "priority": 10,
       "tier": 0,
       "output_dir": "data/oem-packages/cummins",
       "import_make": "Cummins",
       "match": {
-        "makes": ["Cummins"],
+        "makes": [
+          "Cummins"
+        ],
         "year_min": null,
         "year_max": null,
-        "regions": ["heavy_duty"],
+        "regions": [
+          "heavy_duty"
+        ],
         "protocols": []
       },
-      "sources": ["Cummins"],
+      "sources": [
+        "Cummins"
+      ],
       "component_make": true,
       "applicability": "unverified",
       "vehicle_entries": [
@@ -349,19 +453,25 @@
     {
       "id": "caterpillar",
       "name": "Caterpillar Electronic Engines",
-      "version": "0.1.0",
+      "version": "0.5.0",
       "priority": 10,
       "tier": 0,
       "output_dir": "data/oem-packages/caterpillar",
       "import_make": "Caterpillar",
       "match": {
-        "makes": ["Caterpillar"],
+        "makes": [
+          "Caterpillar"
+        ],
         "year_min": null,
         "year_max": null,
-        "regions": ["heavy_duty"],
+        "regions": [
+          "heavy_duty"
+        ],
         "protocols": []
       },
-      "sources": ["CATELECENGINE"],
+      "sources": [
+        "CATELECENGINE"
+      ],
       "component_make": true,
       "applicability": "unverified",
       "vehicle_entries": [
@@ -382,19 +492,27 @@
     {
       "id": "detroit-diesel",
       "name": "Detroit Diesel (DDEC source families)",
-      "version": "0.1.0",
+      "version": "0.4.0",
       "priority": 10,
       "tier": 0,
       "output_dir": "data/oem-packages/detroit-diesel",
       "import_make": "Detroit Diesel",
       "match": {
-        "makes": ["Detroit Diesel"],
+        "makes": [
+          "Detroit Diesel"
+        ],
         "year_min": null,
         "year_max": null,
-        "regions": ["heavy_duty"],
+        "regions": [
+          "heavy_duty"
+        ],
         "protocols": []
       },
-      "sources": ["DDEC", "DDEC6", "DDEC6_Body"],
+      "sources": [
+        "DDEC",
+        "DDEC6",
+        "DDEC6_Body"
+      ],
       "component_make": true,
       "applicability": "unverified",
       "vehicle_entries": [
@@ -433,19 +551,25 @@
     {
       "id": "mbe-engine",
       "name": "MBE Engine (manufacturer unverified)",
-      "version": "0.1.0",
+      "version": "0.4.0",
       "priority": 10,
       "tier": 0,
       "output_dir": "data/oem-packages/mbe-engine",
       "import_make": "MBE",
       "match": {
-        "makes": ["MBE"],
+        "makes": [
+          "MBE"
+        ],
         "year_min": null,
         "year_max": null,
-        "regions": ["heavy_duty"],
+        "regions": [
+          "heavy_duty"
+        ],
         "protocols": []
       },
-      "sources": ["MBE"],
+      "sources": [
+        "MBE"
+      ],
       "component_make": true,
       "applicability": "unverified",
       "vehicle_entries": [
@@ -466,19 +590,25 @@
     {
       "id": "psi-engine",
       "name": "PsiEngine (manufacturer unverified)",
-      "version": "0.1.0",
+      "version": "0.4.0",
       "priority": 10,
       "tier": 0,
       "output_dir": "data/oem-packages/psi-engine",
       "import_make": "PsiEngine",
       "match": {
-        "makes": ["PsiEngine"],
+        "makes": [
+          "PsiEngine"
+        ],
         "year_min": null,
         "year_max": null,
-        "regions": ["heavy_duty"],
+        "regions": [
+          "heavy_duty"
+        ],
         "protocols": []
       },
-      "sources": ["PsiEngine"],
+      "sources": [
+        "PsiEngine"
+      ],
       "component_make": true,
       "applicability": "unverified",
       "vehicle_entries": [
@@ -499,19 +629,34 @@
     {
       "id": "bendix",
       "name": "Bendix (braking and TPMS source families)",
-      "version": "0.1.0",
+      "version": "0.5.0",
       "priority": 10,
       "tier": 0,
       "output_dir": "data/oem-packages/bendix",
       "import_make": "Bendix",
       "match": {
-        "makes": ["Bendix"],
+        "makes": [
+          "Bendix"
+        ],
         "year_min": null,
         "year_max": null,
-        "regions": ["heavy_duty"],
+        "regions": [
+          "heavy_duty"
+        ],
         "protocols": []
       },
-      "sources": ["BENDIX_EC16", "BENDIX_EC17", "BENDIX_EC30", "BENDIX_EC30T", "BENDIX_EC60", "BENDIX_EC60T", "BENDIX_EC80", "BENDIX_TABS6ADV", "BENDIX_TPMS", "BendixEx"],
+      "sources": [
+        "BENDIX_EC16",
+        "BENDIX_EC17",
+        "BENDIX_EC30",
+        "BENDIX_EC30T",
+        "BENDIX_EC60",
+        "BENDIX_EC60T",
+        "BENDIX_EC80",
+        "BENDIX_TABS6ADV",
+        "BENDIX_TPMS",
+        "BendixEx"
+      ],
       "component_make": true,
       "applicability": "unverified",
       "vehicle_entries": [
@@ -613,19 +758,29 @@
     {
       "id": "wabco",
       "name": "WABCO (source families)",
-      "version": "0.1.0",
+      "version": "0.4.0",
       "priority": 10,
       "tier": 0,
       "output_dir": "data/oem-packages/wabco",
       "import_make": "WABCO",
       "match": {
-        "makes": ["WABCO"],
+        "makes": [
+          "WABCO"
+        ],
         "year_min": null,
         "year_max": null,
-        "regions": ["heavy_duty"],
+        "regions": [
+          "heavy_duty"
+        ],
         "protocols": []
       },
-      "sources": ["WABCO", "WabcoEx", "WabcoHabsE", "WabcoHpbD", "WabcoHpbE"],
+      "sources": [
+        "WABCO",
+        "WabcoEx",
+        "WabcoHabsE",
+        "WabcoHpbD",
+        "WabcoHpbE"
+      ],
       "component_make": true,
       "applicability": "unverified",
       "vehicle_entries": [
@@ -675,26 +830,37 @@
           "source": "WabcoHpbE coverage module; source label retained without expansion; component-level entry, not a vehicle application; year, ECU ids and fitment TODO: needs spec from manual"
         }
       ],
-      "coverage_specific": "All five sources have zero DTC rows. WABCO, Ex, HabsE, HpbD and HpbE are merged without expanding unclear abbreviations; component model selection does not filter rows, and no trailer/truck or controller fitment is claimed.",
-      "coverage_suffix": "zero_dtc",
-      "basis": "The source labels explicitly identify WABCO, a component supplier absent from the catalog. One merged package avoids same-make first-match shadowing. Habs/Hpb/Ex meanings and precise controller applications are unverified."
+      "external_dtc": {
+        "path": "tools/oem-packager/oem_packager/data/wabco_j1939_dtc.json",
+        "format": "wabco_j1939_mdb"
+      },
+      "coverage_note": "All five ODX sources have zero DTC rows. Missing DTC descriptions are supplied from the installed Meritor WABCO J1939 Diagnostics database (MerWabJ1939.mdb: SPNtoDescription + FMITable), keyed by SPN and FMI where the vendor database defines an SPN_Type. The database also carries standard J1939 SPNs; they are retained as source-labelled reference rows. WABCO, Ex, HabsE, HpbD and HpbE are merged without expanding unclear abbreviations; component model selection does not filter rows, and no trailer/truck or controller fitment is claimed.",
+      "coverage_suffix": "vendor_dtc",
+      "basis": "The source labels explicitly identify WABCO, a component supplier absent from the catalog. One merged package avoids same-make first-match shadowing. The vendor J1939 database supplies SPN/FMI text only; it is not a service manual and does not establish controller applications. Habs/Hpb/Ex meanings and precise controller applications are unverified."
     },
     {
       "id": "eaton",
       "name": "Eaton ABS",
-      "version": "0.1.0",
+      "version": "0.5.0",
       "priority": 10,
       "tier": 0,
       "output_dir": "data/oem-packages/eaton",
       "import_make": "Eaton",
       "match": {
-        "makes": ["Eaton"],
+        "makes": [
+          "Eaton"
+        ],
         "year_min": null,
         "year_max": null,
-        "regions": ["heavy_duty"],
+        "regions": [
+          "heavy_duty"
+        ],
         "protocols": []
       },
-      "sources": ["EatonABS4", "EatonABS5"],
+      "sources": [
+        "EatonABS4",
+        "EatonABS5"
+      ],
       "component_make": true,
       "applicability": "unverified",
       "vehicle_entries": [
@@ -724,19 +890,25 @@
     {
       "id": "haldex",
       "name": "Haldex ABS",
-      "version": "0.1.0",
+      "version": "0.4.0",
       "priority": 10,
       "tier": 0,
       "output_dir": "data/oem-packages/haldex",
       "import_make": "Haldex",
       "match": {
-        "makes": ["Haldex"],
+        "makes": [
+          "Haldex"
+        ],
         "year_min": null,
         "year_max": null,
-        "regions": ["heavy_duty"],
+        "regions": [
+          "heavy_duty"
+        ],
         "protocols": []
       },
-      "sources": ["HaldexAbs"],
+      "sources": [
+        "HaldexAbs"
+      ],
       "component_make": true,
       "applicability": "unverified",
       "vehicle_entries": [
@@ -757,19 +929,25 @@
     {
       "id": "trw-355",
       "name": "TRW 355 (source family)",
-      "version": "0.1.0",
+      "version": "0.4.0",
       "priority": 10,
       "tier": 0,
       "output_dir": "data/oem-packages/trw-355",
       "import_make": "TRW",
       "match": {
-        "makes": ["TRW"],
+        "makes": [
+          "TRW"
+        ],
         "year_min": null,
         "year_max": null,
-        "regions": ["heavy_duty"],
+        "regions": [
+          "heavy_duty"
+        ],
         "protocols": []
       },
-      "sources": ["TRW_355"],
+      "sources": [
+        "TRW_355"
+      ],
       "component_make": true,
       "applicability": "unverified",
       "vehicle_entries": [
@@ -790,19 +968,25 @@
     {
       "id": "wabash-abs",
       "name": "Wabash ABS (source family)",
-      "version": "0.1.0",
+      "version": "0.4.0",
       "priority": 10,
       "tier": 0,
       "output_dir": "data/oem-packages/wabash-abs",
       "import_make": "Wabash",
       "match": {
-        "makes": ["Wabash"],
+        "makes": [
+          "Wabash"
+        ],
         "year_min": null,
         "year_max": null,
-        "regions": ["heavy_duty"],
+        "regions": [
+          "heavy_duty"
+        ],
         "protocols": []
       },
-      "sources": ["WabashABS"],
+      "sources": [
+        "WabashABS"
+      ],
       "component_make": true,
       "applicability": "unverified",
       "vehicle_entries": [
@@ -823,24 +1007,53 @@
   ],
   "exclusions": [
     {
-      "modules": ["OBDII", "OBDIIEx"],
+      "modules": [
+        "OBDII",
+        "OBDIIEx"
+      ],
       "reason": "Exclude completely from packages under ADR-015 section 5a. SAE J1979 modes belong to the built-in OBD II engine, even though OBDIIEx contains OEM-looking rows."
     },
     {
-      "modules": ["AutoID", "CEC1", "DemoApp", "Gen5", "Momentum", "Agility", "HDS_J1708", "HDS_J1939"],
+      "modules": [
+        "AutoID",
+        "CEC1",
+        "DemoApp",
+        "Gen5",
+        "Momentum",
+        "Agility",
+        "HDS_J1708",
+        "HDS_J1939"
+      ],
       "reason": "Generic, utility, demo or transport modules with no defensible OEM family mapping in this slice. Do not use their presence to claim vehicle coverage."
     },
     {
       "module_pattern": "^[0-9A-F]{12}$",
-      "examples": ["800023000000", "820023000A00", "C00023000A00", "C20075000C00", "D30081000A00", "D40042000D00", "D80085000A00", "8A0027000000", "8B0032000000"],
+      "examples": [
+        "800023000000",
+        "820023000A00",
+        "C00023000A00",
+        "C20075000C00",
+        "D30081000A00",
+        "D40042000D00",
+        "D80085000A00",
+        "8A0027000000",
+        "8B0032000000"
+      ],
       "reason": "The approximately 158 anonymous numeric modules are duplicate copies of CATENGINE.odx-d under numeric module ids. They add no distinct coverage, so exclude the duplicate numeric instances and import only distinct documents selected through a family. Do not guess makes from numeric module ids."
     },
     {
-      "modules": ["GMALDL", "HummerGen1", "NavistarDLB", "NavistarMaxxForce"],
+      "modules": [
+        "GMALDL",
+        "HummerGen1",
+        "NavistarDLB",
+        "NavistarMaxxForce"
+      ],
       "reason": "Zero DTCs and zero PID names. Generate no standalone package and do not count these names as covered. GM and International packages include only their non-empty sources listed in families."
     },
     {
-      "modules": ["Meritor"],
+      "modules": [
+        "Meritor"
+      ],
       "reason": "No named Meritor source module exists in the supplied inventory. Do not rebrand another ABS module as Meritor."
     }
   ]

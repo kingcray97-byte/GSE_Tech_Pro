@@ -1,0 +1,14 @@
+{
+  "id": "cc001450_warningscreens_cautionscrdefpressurebuild_2",
+  "name": "SCRDEFPressureBuild",
+  "description": "This test does not require handling Diesel Exhaust Fluid (DEF) unless filling the DEF tank is needed prior to testing.  DEF tank \n\t\t\tlevel should be above 10%. When filling the DEF tank, make sure electrical connectors are connected and protected from any potential spills of DEF.  DEF is \n\t\t\textremely corrosive to metal; particularly copper and aluminum.  If terminals within electrical connectors are exposed to DEF, do not \n\t\t\ttry to clean or rinse connectors.  DEF causes almost immediate oxidization and creeps into wiring. It is necessary to remove connectors \n\t\t\tas soon as possible and replace them.",
+  "steps": [
+    "This test does not require handling Diesel Exhaust Fluid (DEF) unless filling the DEF tank is needed prior to testing.  DEF tank \n\t\t\tlevel should be above 10%.",
+    "When filling the DEF tank, make sure electrical connectors are connected and protected from any potential spills of DEF.  DEF is \n\t\t\textremely corrosive to metal; particularly copper and aluminum.  If terminals within electrical connectors are exposed to DEF, do not \n\t\t\ttry to clean or rinse connectors.  DEF causes almost immediate oxidization and creeps into wiring. It is necessary to remove connectors \n\t\t\tas soon as possible and replace them."
+  ],
+  "safety_warning_refs": [
+    "When filling the DEF tank, make sure electrical connectors are connected and protected from any potential spills of DEF.  DEF is \n\t\t\textremely corrosive to metal; particularly copper and aluminum.  If terminals within electrical connectors are exposed to DEF, do not \n\t\t\ttry to clean or rinse connectors.  DEF causes almost immediate oxidization and creeps into wiring. It is necessary to remove connectors \n\t\t\tas soon as possible and replace them."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001450\\WarningScreens\\CautionSCRDEFPressureBuild.html"
+}

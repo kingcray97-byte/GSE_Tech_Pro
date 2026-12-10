@@ -1,0 +1,11 @@
+{
+  "id": "cc001500_infotext_info_activatefueldosingvalve_1",
+  "name": "ActivateFuelDosingValve",
+  "description": "When the fuel dosing valve is activated, a pulsating sound must be audible.",
+  "steps": [
+    "When the fuel dosing valve is activated, a pulsating sound must be audible."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001500\\InfoText\\Info_ActivateFuelDosingValve.html"
+}

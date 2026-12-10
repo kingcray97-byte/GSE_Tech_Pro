@@ -1,0 +1,20 @@
+{
+  "id": "cc001333_warningscreens_dpfregeneration",
+  "name": "DPFRegeneration",
+  "description": "IMPORTANT: Do NOT leave the vehicle unattended. Before Running: Apply parking brake and chock wheels. Start the engine. Leave transmission in Park/Neutral. Bring engine to operating temperature for consistent and accurate results. It is very important that the vehicle is parked at least 30 feet away from any buildings. Also ensure that there are no temperature-sensitive objects anywhere near the vehicle. Exhaust temps can exceed 600 deg Celsius during the regeneration process. The vehicle must be parked on concrete or asphalt. Entry Condition: Engine Speed (Low Idle) Accelerator Pedal (0%) Brake Pedal (Released) Parking Brake (Set) Engine Coolant Temperature (120 F) Battery Voltage (Above 9.5 V) Vehicle Speed (Not moving) Do NOT leave the vehicle unattended. Before Running: Apply parking brake and chock wheels. Start the engine. Leave transmission in Park/Neutral. Bring engine to operating temperature for consistent and accurate results.",
+  "steps": [
+    "Engine Speed (Low Idle)",
+    "Accelerator Pedal (0%)",
+    "Brake Pedal (Released)",
+    "Parking Brake (Set)",
+    "Engine Coolant Temperature (120 F)",
+    "Battery Voltage (Above 9.5 V)",
+    "Vehicle Speed (Not moving)"
+  ],
+  "safety_warning_refs": [
+    "IMPORTANT: Do NOT leave the vehicle unattended. Before Running: Apply parking brake and chock wheels. Start the engine. Leave transmission in Park/Neutral. Bring engine to operating temperature for consistent and accurate results. It is very important that the vehicle is parked at least 30 feet away from any buildings. Also ensure that there are no temperature-sensitive objects anywhere near the vehicle. Exhaust temps can exceed 600 deg Celsius during the regeneration process. The vehicle must be parked on concrete or asphalt. Entry Condition: Engine Speed (Low Idle) Accelerator Pedal (0%) Brake Pedal (Released) Parking Brake (Set) Engine Coolant Temperature (120 F) Battery Voltage (Above 9.5 V) Vehicle Speed (Not moving)",
+    "Do NOT leave the vehicle unattended."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001333\\WarningScreens\\DPFRegeneration.html"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "cc001250_infotext_info_bendix_modulators_6",
+  "name": "Bendix Modulators",
+  "description": "The Modulators test checks the function of the ABS Modulators.  Unlike the Chuff Modulators test, which cycles all the modulators in a sequence for \n\t\t\ta maximum of two (2) seconds each, the Modulators test can cycle individual modulators for a longer duration; it also cycles each modulator twice. ABS Modulators are essential to ABS function by metering the air pressure (if any) to the brake chambers.  This allows the module to accurately \n\t\t\tcontrol how hard the brakes are applied and when to engage/disengage the brakes during an anti-lock event. Test Tips:",
+  "steps": [
+    "If the brake pedal is applied during the test, large purges of air will be audible.",
+    "If air pressure is sufficient but a purge isn't heard, isolate which modulator is silent and diagnose accordingly."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001250\\InfoText\\Info_Bendix_Modulators.html"
+}

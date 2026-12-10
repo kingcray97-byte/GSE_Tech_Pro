@@ -1,0 +1,13 @@
+{
+  "id": "cc001051_infotext_infocountershaftbrake",
+  "name": "CountershaftBrake",
+  "description": "Information: The Countershaft Brake Test is used to diagnose the countershaft brake operation, which is used to slow down the speed of the countershaft to allow efficient and smooth upshifting. When the test starts, the engine speed should increase to 1900mph, then completely open the clutch. If the clutch position is in an acceptable state, the countershaft brake will be applied. \n\t\t\t\tThe tool will then calculate the how quickly the countershaft's speed reduces. The test will conclude that the countershaft is working correctly if the speed has been brought to acceptable limits.",
+  "steps": [
+    "Information:",
+    "The Countershaft Brake Test is used to diagnose the countershaft brake operation, which is used to slow down the speed of the countershaft to allow efficient and smooth upshifting.",
+    "When the test starts, the engine speed should increase to 1900mph, then completely open the clutch. If the clutch position is in an acceptable state, the countershaft brake will be applied. \n\t\t\t\tThe tool will then calculate the how quickly the countershaft's speed reduces. The test will conclude that the countershaft is working correctly if the speed has been brought to acceptable limits."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001051\\InfoText\\InfoCountershaftBrake.html"
+}

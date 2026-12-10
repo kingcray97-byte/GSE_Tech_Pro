@@ -1,0 +1,20 @@
+{
+  "id": "cc001350_infotext_inforesetdocdpf",
+  "name": "ResetDOCDPF",
+  "description": "The Reset DOC/DPF feature is used to reset the Electronic Control Module (ECM) to allow Diesel Particulate Filter (DPR) regeneration after \n\t\t\treplacement or servicing of diesel exhaust system components. This feature should be used only when the most severe aftertreatment fault conditions \n\t\t\texist and corrective actions have been taken. These fault conditions include: Corrective actions may include replacement of the Diesel Oxidation Catalyst, replacement or servicing of the Diesel Particulate Filter, and, \n\t\t\ton heavy duty engines, repair or replacement of the hydrocarbon injector unit. Steps: Test Tip:",
+  "steps": [
+    "1691 (Diesel Oxidation Catalyst Efficiency Warning)",
+    "2637 (Diesel Oxidation Catalyst Face Plugged)",
+    "1922 (Severe Diesel Particulate Filter Soot Load)",
+    "2638 (Diesel Oxidation Catalyst Low Efficiency) on heavy-duty engines",
+    "Select the desired Reset Option from the dropdown menu.",
+    "Select Start to initiate the process.An Operation Successful message is displayed.",
+    "Turn the Ignition Switch Off, and select OK.  After approximately 100 seconds, a second Ignition Switch message is displayed.",
+    "Turn the Ignition Switch On.After a short time, the Test screen is displayed again."
+  ],
+  "safety_warning_refs": [
+    "1691 (Diesel Oxidation Catalyst Efficiency Warning)"
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001350\\InfoText\\InfoResetDOCDPF.html"
+}

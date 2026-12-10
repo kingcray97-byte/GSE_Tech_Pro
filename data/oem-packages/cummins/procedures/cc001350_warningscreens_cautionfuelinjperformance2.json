@@ -1,0 +1,20 @@
+{
+  "id": "cc001350_warningscreens_cautionfuelinjperformance2",
+  "name": "FuelInjPerformance2",
+  "description": "Before starting the Test: Make sure that the vehicle is not in motion, it must remain stationary for the duration of the test. Make sure that there are no DPF Regenerations in progress. Make sure that the Accelerator and Service Brake are released, and that the Clutch (if equipped) is disengaged.",
+  "steps": [
+    "Make sure that the vehicle is not in motion, it must remain stationary for the duration of the test.",
+    "Make sure that there are no DPF Regenerations in progress.",
+    "Make sure that the Accelerator and Service Brake are released, and that the Clutch (if equipped) is disengaged.",
+    "Verify that there are no active Engine Protection faults.",
+    "Verify that there are no active Fuel System faults.",
+    "Before entering the test, start the Engine and run at idle."
+  ],
+  "safety_warning_refs": [
+    "sw-engine-state-change",
+    "sw-lockout-tagout",
+    "sw-wheel-chocks"
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001350\\WarningScreens\\CautionFuelInjPerformance2.html"
+}

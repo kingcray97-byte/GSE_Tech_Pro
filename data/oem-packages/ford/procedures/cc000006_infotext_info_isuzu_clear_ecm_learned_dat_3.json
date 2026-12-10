@@ -1,0 +1,18 @@
+{
+  "id": "cc000006_infotext_info_isuzu_clear_ecm_learned_dat_3",
+  "name": "Isuzu Clear ECM Learned Data",
+  "description": "The Clear ECM Learned Data test is a group of functions used to erase ECM learned data following replacement part(s) installation. Descriptions: Crankcase Differential Pressure: Use to clear the ECM learned adjustment data when the Crankcase Pressure Sensor is replaced. Fuel Injection: Use to clear the ECM learned adjustment data when the injectors are replaced.",
+  "steps": [
+    "The Clear ECM Learned Data test is a group of functions used to erase ECM learned data following replacement part(s) installation.",
+    "Descriptions:",
+    "Crankcase Differential Pressure: Use to clear the ECM learned adjustment data when the Crankcase Pressure Sensor is replaced.",
+    "Fuel Injection: Use to clear the ECM learned adjustment data when the injectors are replaced.",
+    "Fuel Mass Observer: Use to clear the ECM learned adjustment data when the MAF Sensor, O2 Sensors, or injectors are replaced.",
+    "Fuel Quantity Cylinder Balancing: Use to clear the ECM learned adjustment data when the drive parts of the transmission, the propeller shaft, or the drive shaft are replaced.",
+    "Fuel Rail Pressure Regulator: Use to clear the ECM learned adjustment data when the Fuel Rail is replaced.",
+    "Heated Oxygen Sensor (HO2S): Use to clear the ECM learned adjustment data when an HO2S is replaced."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_Isuzu_Clear_ECM_Learned_Data.html"
+}

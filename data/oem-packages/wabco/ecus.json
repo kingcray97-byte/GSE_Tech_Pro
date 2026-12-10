@@ -6,9 +6,12 @@
     "request_id": null,
     "response_id": null,
     "target_address": null,
-    "source_address": null,
-    "protocols": [],
-    "source": "ODX WABCO / WABCO.odx-d: DIAG-LAYER-CONTAINER WABCO; addressing TODO: needs spec from manual; ODX SDG protocol J1708 (recorded, not mapped)"
+    "source_address": 11,
+    "protocols": [
+      "j1708",
+      "j1939"
+    ],
+    "source": "ODX WABCO / WABCO.odx-d: DIAG-LAYER-CONTAINER WABCO; addressing TODO: needs spec from manual; ODX SDG protocol J1708 (recorded, not mapped) || NEXIQ 26.1.1 extraction: WABCO"
   },
   {
     "id": "WabcoEx",
@@ -17,9 +20,12 @@
     "request_id": null,
     "response_id": null,
     "target_address": null,
-    "source_address": null,
-    "protocols": [],
-    "source": "ODX WabcoEx / WabcoEx.odx-d: DIAG-LAYER-CONTAINER WabcoEx; addressing TODO: needs spec from manual; ODX SDG protocol J1939 (recorded, not mapped)"
+    "source_address": 11,
+    "protocols": [
+      "j1708",
+      "j1939"
+    ],
+    "source": "ODX WabcoEx / WabcoEx.odx-d: DIAG-LAYER-CONTAINER WabcoEx; addressing TODO: needs spec from manual; ODX SDG protocol J1939 (recorded, not mapped) || NEXIQ 26.1.1 extraction: WabcoEx"
   },
   {
     "id": "WabcoHabsE",
@@ -28,9 +34,12 @@
     "request_id": null,
     "response_id": null,
     "target_address": null,
-    "source_address": null,
-    "protocols": [],
-    "source": "ODX WabcoHabsE / WabcoHabsE.odx-d: DIAG-LAYER-CONTAINER WabcoHabsE; addressing TODO: needs spec from manual; ODX SDG protocol J1587 (recorded, not mapped)"
+    "source_address": 11,
+    "protocols": [
+      "j1708",
+      "j1939"
+    ],
+    "source": "ODX WabcoHabsE / WabcoHabsE.odx-d: DIAG-LAYER-CONTAINER WabcoHabsE; addressing TODO: needs spec from manual; ODX SDG protocol J1587 (recorded, not mapped) || NEXIQ 26.1.1 extraction: WabcoHabsE"
   },
   {
     "id": "WabcoHpbD",
@@ -39,9 +48,12 @@
     "request_id": null,
     "response_id": null,
     "target_address": null,
-    "source_address": null,
-    "protocols": [],
-    "source": "ODX WabcoHpbD / WabcoHpbD.odx-d: DIAG-LAYER-CONTAINER WabcoHpbD; addressing TODO: needs spec from manual; ODX SDG protocol J1587 (recorded, not mapped)"
+    "source_address": 11,
+    "protocols": [
+      "j1708",
+      "j1939"
+    ],
+    "source": "ODX WabcoHpbD / WabcoHpbD.odx-d: DIAG-LAYER-CONTAINER WabcoHpbD; addressing TODO: needs spec from manual; ODX SDG protocol J1587 (recorded, not mapped) || NEXIQ 26.1.1 extraction: WabcoHpbD"
   },
   {
     "id": "WabcoHpbE",
@@ -50,8 +62,11 @@
     "request_id": null,
     "response_id": null,
     "target_address": null,
-    "source_address": null,
-    "protocols": [],
-    "source": "ODX WabcoHpbE / WabcoHpbE.odx-d: DIAG-LAYER-CONTAINER WabcoHpbE; addressing TODO: needs spec from manual; ODX SDG protocol J1587 (recorded, not mapped)"
+    "source_address": 11,
+    "protocols": [
+      "j1708",
+      "j1939"
+    ],
+    "source": "ODX WabcoHpbE / WabcoHpbE.odx-d: DIAG-LAYER-CONTAINER WabcoHpbE; addressing TODO: needs spec from manual; ODX SDG protocol J1587 (recorded, not mapped) || NEXIQ 26.1.1 extraction: WabcoHpbE"
   }
 ]

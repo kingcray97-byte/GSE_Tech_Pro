@@ -1,0 +1,15 @@
+{
+  "id": "cc001350_infotext_info_intake_air_heater_override",
+  "name": "Intake Air Heater Override",
+  "description": "The Intake Air Heater Override test is used to manually activate and deactivate the Intake Air Heater(s) in order to check the operation of \n\t\t\tthe heater(s). Warning: Consecutively running this test without sufficient intermediate time can damage the intake \n\t\t\t\theater. If this test must be used more than twice in a row, it is recommended to wait 5-10 minutes \n\t\t\t\tbefore starting the third.",
+  "steps": [
+    "The Intake Air Heater Override test is used to manually activate and deactivate the Intake Air Heater(s) in order to check the operation of \n\t\t\tthe heater(s).",
+    "Warning:",
+    "Consecutively running this test without sufficient intermediate time can damage the intake \n\t\t\t\theater. If this test must be used more than twice in a row, it is recommended to wait 5-10 minutes \n\t\t\t\tbefore starting the third."
+  ],
+  "safety_warning_refs": [
+    "Warning:"
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001350\\InfoText\\Info_Intake_Air_Heater_Override.html"
+}

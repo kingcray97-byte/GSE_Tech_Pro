@@ -1,0 +1,14 @@
+{
+  "id": "cc000006_infotext_info_isuzu_fuel_rail_pressure_2",
+  "name": "Isuzu Fuel Rail Pressure",
+  "description": "The Fuel Rail Pressure test allows the user to increase fuel pressure output from the Fuel Supply Pump. The pump is gear-driven and spins with a 1:1 ratio with the crankshaft and pumps fuel (low pressure) from the fuel tank. The Fuel Pressure Regulator(FPR) is part of the \n\t\t\t\tpump and the ECU uses the FPR to regulate the low pressure fuel into a chamber within the pump assembly. This chamber contains two plungers that, as the engine spins, \n\t\t\t\tincrease fuel pressure for the common rail, therefore, the FPR regulates quantity and pressure of the high pressure fuel system. This function controls the FPR. WARNING:",
+  "steps": [
+    "This function is useful for checking for leaks that may only be apparent when the system is under high pressure."
+  ],
+  "safety_warning_refs": [
+    "WARNING:",
+    "Fuel pressure will exceed 13,000 PSI. Use extreme caution and the necessary protective gear while testing. It is recommended to restrict the area around the vehicle\n\t\t\t\tto protect bystanders."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_Isuzu_Fuel_Rail_Pressure.html"
+}

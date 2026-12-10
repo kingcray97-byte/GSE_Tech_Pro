@@ -1,0 +1,11 @@
+{
+  "id": "cc001500_infotext_info_def_tank_htr_ctl_vlv_paccar_1",
+  "name": "DEF Tank Htr Ctl Vlv Paccar",
+  "description": "The DEF Tank Heater Control Valve test is used to check the function of the Diesel Exhaust Fluid (DEF) Tank Heating Valve. The DEF tank is equipped with a heat exchanger that allows warm coolant from the engine to heat the DEF. This supply of engine coolant is \n\t\t\tcontrolled by the DEF Tank Heating Valve.  DEF can freeze in low temperatures.  If the DEF is frozen, or the Aftertreatment Control Module (ACM) \n\t\t\tsenses that the temperature is too low, the ACM will activate the valve and allow coolant to flow into the DEF Tank Heat Exchanger. Test Tip:",
+  "steps": [
+    "The ACM controls the heating of the DEF Tank and is calibration dependent."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001500\\InfoText\\Info_DEF_Tank_Htr_Ctl_Vlv_Paccar.html"
+}

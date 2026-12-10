@@ -1,0 +1,12 @@
+{
+  "id": "cc001250_infotext_info_bendix_hsa_solenoid_2",
+  "name": "Bendix HSA Solenoid",
+  "description": "The HSA Solenoid test checks the function of Hill Start Assist (HSA) Solenoid by energizing the solenoid for three (3) seconds. Once the solenoid \n\t\t\tde-energizes, an audible exhaust of air should occur. During normal operating conditions (i.e., vehicle stationary and on an incline), when the brake pedal is released the HSA will hold brake pressure \n\t\t\tfor up to three (3) seconds.  This allows the driver to reach the accelerator pedal before the vehicle rolls backward.",
+  "steps": [
+    "The HSA Solenoid test checks the function of Hill Start Assist (HSA) Solenoid by energizing the solenoid for three (3) seconds. Once the solenoid \n\t\t\tde-energizes, an audible exhaust of air should occur.",
+    "During normal operating conditions (i.e., vehicle stationary and on an incline), when the brake pedal is released the HSA will hold brake pressure \n\t\t\tfor up to three (3) seconds.  This allows the driver to reach the accelerator pedal before the vehicle rolls backward."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001250\\InfoText\\Info_Bendix_HSA_Solenoid.html"
+}

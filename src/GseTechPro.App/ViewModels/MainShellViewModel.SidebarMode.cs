@@ -6,7 +6,8 @@ namespace GseTechPro.App.ViewModels;
 /// <summary>
 /// Vehicle/VCI selection plan, Step 8: mode-specific sidebar entries.
 /// Heavy Duty mode adds Engine / Trans / ABS / Truck; OEM mode adds Auto / Domestic / Asian / European;
-/// OBD II adds the Onboard Test page (service $08, see MainShellViewModel.OnboardTest.cs).
+/// OBD II adds the Onboard Test page (service $08, see MainShellViewModel.OnboardTest.cs); Heavy Duty and OEM
+/// add their own Onboard Test page (special OEM tests per detected module, see MainShellViewModel.OemOnboardTest.cs).
 /// The entries are actions: they run a command instead of navigating. Region and HD system actions open the
 /// Step 9 vehicle selector (<see cref="OpenVehicleSelectorAsync"/>); the choice is held in
 /// <see cref="PendingVehicleRegion"/> / <see cref="PendingHdSystem"/> while it is open and cleared afterwards.
@@ -27,6 +28,7 @@ public sealed partial class MainShellViewModel
         SidebarItem.Action("Trans", "Trans", "\uE713", "Diagnostics"),
         SidebarItem.Action("ABS", "ABS", "\uE7BA", "Diagnostics"),
         SidebarItem.Action("Truck", "Truck", "\uE806", "Diagnostics"),
+        new SidebarItem(MainShellViewModel.OemOnboardTestSectionKey, "Onboard Test", "\uE90F", "Diagnostics"),
     };
 
     private static readonly IReadOnlyList<SidebarItem> OemModeSidebarItems = new[]
@@ -35,6 +37,7 @@ public sealed partial class MainShellViewModel
         SidebarItem.Action("Domestic", "Domestic", "\uE774", "Diagnostics"),
         SidebarItem.Action("Asian", "Asian", "\uE774", "Diagnostics"),
         SidebarItem.Action("European", "European", "\uE774", "Diagnostics"),
+        new SidebarItem(MainShellViewModel.OemOnboardTestSectionKey, "Onboard Test", "\uE90F", "Diagnostics"),
     };
 
     /// <summary>Region chosen with a sidebar region button; set while the selector modal is open, cleared afterwards.</summary>

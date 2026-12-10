@@ -1,0 +1,29 @@
+{
+  "id": "cc001450_infotext_infovgtinfo_2",
+  "name": "VGTInfo",
+  "description": "The Variable Geometry Turbocharger uses a movable nozzle to adjust the Boost Pressure(Intake Pressure) for various operating conditions. This \n\t\t\ttest is used to check the VGT functionality. Nozzle movement is controlled by an actuator mounted on the turbocharger. During the test, it is possible to check VGT function conditions, \n\t\t\tmonitor sensor values, and check that the turbo nozzle moves. The components to be tested are the VGT, and the VGT actuator. Instructions:",
+  "steps": [
+    "Verify that the VGT Actuator Status displays 0 (for OK) and that the VGT nozzle moves. Wait until the test has completed.",
+    "Monitor the VGT Actuator Motor Effort Parameter and the VGT Nozzle Position Parameter while the VGT nozzle is moving.",
+    "0 = OK",
+    "1 = Temperature in excess of fault threshold",
+    "2 = Temperature in excess of warning threshold",
+    "3 = Slow to close or unable to close",
+    "4 = Actuator slow to move, or restriction detected at startup",
+    "5 = Disabled due to fault condition",
+    "7 = Test in progress",
+    "8 = CAN command source timeout",
+    "9 = Learned stroke too large",
+    "10 = End stop positions shifted since calibration",
+    "11 = No command signal present",
+    "15 = Ignition voltage low",
+    "17 = Command signal not valid",
+    "22 = Actuator motor output limited",
+    "23 = Position reference not found"
+  ],
+  "safety_warning_refs": [
+    "2 = Temperature in excess of warning threshold"
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001450\\InfoText\\InfoVGTInfo.html"
+}

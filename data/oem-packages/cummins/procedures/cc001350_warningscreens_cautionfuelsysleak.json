@@ -1,0 +1,19 @@
+{
+  "id": "cc001350_warningscreens_cautionfuelsysleak",
+  "name": "FuelSysLeak",
+  "description": "This test operates the Fuel System at a high fuel pressure. Wear safety glasses and stay clear from the engine when running this test. Before running the test: Make sure that there are no active fault codes.",
+  "steps": [
+    "This test operates the Fuel System at a high fuel pressure.",
+    "Wear safety glasses and stay clear from the engine when running this test.",
+    "Make sure that there are no active fault codes.",
+    "Make sure that the vehicle remains stationary.",
+    "Start the engine."
+  ],
+  "safety_warning_refs": [
+    "sw-engine-state-change",
+    "sw-lockout-tagout",
+    "sw-wheel-chocks"
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001350\\WarningScreens\\CautionFuelSysLeak.html"
+}

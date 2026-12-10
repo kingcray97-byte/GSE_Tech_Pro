@@ -6,8 +6,13 @@
     "request_id": null,
     "response_id": null,
     "target_address": null,
-    "source_address": null,
-    "protocols": [],
-    "source": "ODX Chrysler / Chrysler.odx-d: DIAG-LAYER-CONTAINER Chrysler; addressing TODO: needs spec from manual"
+    "source_address": 18,
+    "protocols": [
+      "j1939",
+      "j1708",
+      "manufacturer",
+      "obd2"
+    ],
+    "source": "ODX Chrysler / Chrysler.odx-d: DIAG-LAYER-CONTAINER Chrysler; addressing TODO: needs spec from manual || NEXIQ 26.1.1 extraction: Chrysler"
   }
 ]

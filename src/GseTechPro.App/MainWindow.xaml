@@ -1468,6 +1468,161 @@
                         </Border>
 
                         <!-- ======================================================= -->
+                        <!-- SECTION 4c: ONBOARD TEST (HD / VCI special OEM tests)    -->
+                        <!-- ======================================================= -->
+                        <Border Background="{ThemeResource AppSurfaceBrush}"
+                                BorderBrush="{ThemeResource AppSubtleBorderBrush}"
+                                BorderThickness="1"
+                                CornerRadius="{StaticResource CardCornerRadius}"
+                                Visibility="{x:Bind ViewModel.OemOnboardTestSectionVisibility, Mode=OneWay}">
+                            <StackPanel>
+                                <Grid Background="{ThemeResource AppToolbarBrush}" Padding="12,10" BorderBrush="{ThemeResource AppSubtleBorderBrush}" BorderThickness="0,0,0,1">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="Onboard Test — Special OEM Tests" FontWeight="Bold" />
+                                    <TextBlock Grid.Column="1" Text="From installed OEM packages" FontSize="12" Foreground="{ThemeResource AppTextSecondaryBrush}" />
+                                </Grid>
+
+                                <StackPanel Padding="14,12" Spacing="12">
+                                    <Border BorderBrush="{ThemeResource AppWarningBrush}" BorderThickness="2" CornerRadius="4" Padding="12,10">
+                                        <StackPanel Orientation="Horizontal" Spacing="10">
+                                            <FontIcon FontFamily="{StaticResource IconFontFamily}" Glyph="&#xE7BA;" FontSize="20" Foreground="{ThemeResource AppWarningBrush}" VerticalAlignment="Top" />
+                                            <TextBlock Text="{x:Bind ViewModel.OemOnboardTestSafetyNotice}" TextWrapping="Wrap" MaxWidth="900" />
+                                        </StackPanel>
+                                    </Border>
+
+                                    <StackPanel Orientation="Horizontal" Spacing="10">
+                                        <Button Style="{StaticResource ActionTouchButtonStyle}"
+                                                Command="{x:Bind ViewModel.DetectOnboardModulesCommand}"
+                                                IsEnabled="{x:Bind ViewModel.OemOnboardIdle, Mode=OneWay}">
+                                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                                <FontIcon FontFamily="{StaticResource IconFontFamily}" Glyph="&#xE72C;" FontSize="16" />
+                                                <TextBlock Text="Detect Modules" />
+                                            </StackPanel>
+                                        </Button>
+                                        <ProgressRing IsActive="{x:Bind ViewModel.IsOemOnboardBusy, Mode=OneWay}" Width="24" Height="24" VerticalAlignment="Center" />
+                                    </StackPanel>
+                                    <TextBlock Text="{x:Bind ViewModel.OemOnboardStatusText, Mode=OneWay}" TextWrapping="Wrap" />
+
+                                    <TextBlock Text="Detected modules" FontWeight="Bold" />
+                                    <GridView SelectionMode="Single" AutomationProperties.Name="Detected modules"
+                                              ItemsSource="{x:Bind ViewModel.OnboardModules}"
+                                              SelectedItem="{x:Bind ViewModel.SelectedOnboardModule, Mode=TwoWay}"
+                                              ScrollViewer.VerticalScrollMode="Disabled"
+                                              ScrollViewer.VerticalScrollBarVisibility="Disabled">
+                                        <GridView.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <ItemsWrapGrid Orientation="Horizontal" />
+                                            </ItemsPanelTemplate>
+                                        </GridView.ItemsPanel>
+                                        <GridView.ItemTemplate>
+                                            <DataTemplate x:DataType="vm:OnboardModuleButton">
+                                                <Border Width="200" MinHeight="96" Padding="12,10" CornerRadius="6" BorderThickness="1"
+                                                        BorderBrush="{ThemeResource AppSubtleBorderBrush}" Background="{ThemeResource AppToolbarBrush}"
+                                                        AutomationProperties.Name="{x:Bind Label}" ToolTipService.ToolTip="{x:Bind Label}">
+                                                    <StackPanel Spacing="4">
+                                                        <StackPanel Orientation="Horizontal" Spacing="8">
+                                                            <FontIcon FontFamily="{StaticResource IconFontFamily}" Glyph="{x:Bind Glyph}" FontSize="22" />
+                                                            <TextBlock Text="{x:Bind SystemName}" FontWeight="Bold" VerticalAlignment="Center" />
+                                                        </StackPanel>
+                                                        <TextBlock Text="{x:Bind Label}" FontSize="12" TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis" />
+                                                        <TextBlock Text="{x:Bind TestCountText}" FontSize="12" Foreground="{ThemeResource AppTextSecondaryBrush}" />
+                                                    </StackPanel>
+                                                </Border>
+                                            </DataTemplate>
+                                        </GridView.ItemTemplate>
+                                    </GridView>
+
+                                    <TextBlock Text="{x:Bind ViewModel.OemOnboardTestsHeader, Mode=OneWay}" FontWeight="Bold" TextWrapping="Wrap" />
+                                    <StackPanel Orientation="Horizontal" Spacing="8" Visibility="{x:Bind ViewModel.OnboardTestFilterVisibility, Mode=OneWay}">
+                                        <TextBox Width="420" MinHeight="{StaticResource MinTouchSize}" VerticalContentAlignment="Center"
+                                                 PlaceholderText="Search tests (name, type or description)"
+                                                 AutomationProperties.Name="Search tests"
+                                                 Text="{x:Bind ViewModel.OnboardTestFilterText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                                        <Button MinHeight="{StaticResource MinTouchSize}" MinWidth="{StaticResource MinTouchSize}"
+                                                Command="{x:Bind ViewModel.ClearOnboardTestFilterCommand}"
+                                                AutomationProperties.Name="Clear search" ToolTipService.ToolTip="Clear search">
+                                            <FontIcon FontFamily="{StaticResource IconFontFamily}" Glyph="&#xE711;" FontSize="16" />
+                                        </Button>
+                                    </StackPanel>
+                                    <TextBlock Text="Tap a test to select it, then use Start Test. Tests run on the simulator only until ADR-017 is accepted."
+                                               Foreground="{ThemeResource AppTextSecondaryBrush}" TextWrapping="Wrap"
+                                               Visibility="{x:Bind ViewModel.OnboardTestFilterVisibility, Mode=OneWay}" />
+                                    <TextBlock Text="The installed OEM packages describe no special tests for this module."
+                                               Foreground="{ThemeResource AppTextSecondaryBrush}" TextWrapping="Wrap"
+                                               Visibility="{x:Bind ViewModel.OnboardNoTestsVisibility, Mode=OneWay}" />
+                                    <!-- Start / Stop for the selected test (simulator only until ADR-017) -->
+                                    <Border BorderBrush="{ThemeResource AppWarningBrush}" BorderThickness="1" CornerRadius="4" Padding="12,10"
+                                            Visibility="{x:Bind ViewModel.OnboardTestRunPanelVisibility, Mode=OneWay}">
+                                        <StackPanel Spacing="8">
+                                            <TextBlock FontWeight="Bold" TextWrapping="Wrap">
+                                                <Run Text="Selected: " /><Run Text="{x:Bind ViewModel.SelectedOnboardTest.Name, Mode=OneWay, FallbackValue=''}" />
+                                            </TextBlock>
+                                            <TextBlock Text="{x:Bind ViewModel.OnboardTestPlanText, Mode=OneWay}" TextWrapping="Wrap" />
+                                            <StackPanel Orientation="Horizontal" Spacing="10">
+                                                <Button Style="{StaticResource ActionTouchButtonStyle}"
+                                                        Command="{x:Bind ViewModel.StartOnboardTestCommand}"
+                                                        IsEnabled="{x:Bind ViewModel.CanStartOnboardTest, Mode=OneWay}">
+                                                    <StackPanel Orientation="Horizontal" Spacing="6">
+                                                        <FontIcon FontFamily="{StaticResource IconFontFamily}" Glyph="&#xE768;" FontSize="16" />
+                                                        <TextBlock Text="Start Test…" />
+                                                    </StackPanel>
+                                                </Button>
+                                                <Button MinHeight="{StaticResource MinTouchSize}" MinWidth="120"
+                                                        Command="{x:Bind ViewModel.StopOnboardTestCommand}"
+                                                        IsEnabled="{x:Bind ViewModel.CanStopOnboardTest, Mode=OneWay}">
+                                                    <StackPanel Orientation="Horizontal" Spacing="6">
+                                                        <FontIcon FontFamily="{StaticResource IconFontFamily}" Glyph="&#xE71A;" FontSize="16" />
+                                                        <TextBlock Text="Stop Test" />
+                                                    </StackPanel>
+                                                </Button>
+                                                <ProgressRing IsActive="{x:Bind ViewModel.IsOnboardTestSending, Mode=OneWay}" Width="24" Height="24" VerticalAlignment="Center" />
+                                                <TextBlock Text="{x:Bind ViewModel.OnboardTestRunningText, Mode=OneWay}" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                            </StackPanel>
+                                            <TextBlock Text="{x:Bind ViewModel.OemOnboardTestResultText, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+                                        </StackPanel>
+                                    </Border>
+
+                                    <ListView ItemsSource="{x:Bind ViewModel.OnboardModuleTests}" SelectionMode="Single"
+                                              AutomationProperties.Name="Tests"
+                                              SelectedItem="{x:Bind ViewModel.SelectedOnboardTest, Mode=TwoWay}"
+                                              ScrollViewer.VerticalScrollMode="Disabled"
+                                              ScrollViewer.VerticalScrollBarVisibility="Disabled">
+                                        <ListView.ItemContainerStyle>
+                                            <Style TargetType="ListViewItem">
+                                                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                                                <Setter Property="Padding" Value="0" />
+                                            </Style>
+                                        </ListView.ItemContainerStyle>
+                                        <ListView.ItemTemplate>
+                                            <DataTemplate x:DataType="vm:OnboardTestRow">
+                                                <Border Margin="0,0,0,8" Padding="12,10" CornerRadius="4" BorderThickness="1"
+                                                        BorderBrush="{ThemeResource AppSubtleBorderBrush}">
+                                                    <StackPanel Spacing="4">
+                                                        <TextBlock Text="{x:Bind Name}" FontWeight="Bold" TextWrapping="Wrap" />
+                                                        <TextBlock Text="{x:Bind KindText}" FontSize="12" Foreground="{ThemeResource AppTextSecondaryBrush}" TextWrapping="Wrap" />
+                                                        <TextBlock Text="{x:Bind Description}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+                                                        <TextBlock Text="Preconditions" FontWeight="SemiBold" Visibility="{x:Bind PreconditionsVisibility}" />
+                                                        <TextBlock Text="{x:Bind PreconditionsText}" TextWrapping="Wrap" Visibility="{x:Bind PreconditionsVisibility}" />
+                                                        <TextBlock Text="{x:Bind MatchNote}" FontSize="12" Foreground="{ThemeResource AppWarningBrush}" TextWrapping="Wrap" Visibility="{x:Bind MatchNoteVisibility}" />
+                                                        <TextBlock FontSize="12" Foreground="{ThemeResource AppTextSecondaryBrush}" TextWrapping="Wrap">
+                                                            <Run Text="{x:Bind PackageName}" /><Run Text=" · " /><Run Text="{x:Bind SourceText}" />
+                                                        </TextBlock>
+                                                    </StackPanel>
+                                                </Border>
+                                            </DataTemplate>
+                                        </ListView.ItemTemplate>
+                                    </ListView>
+                                    <TextBlock Text="{x:Bind ViewModel.OnboardTestsMoreText, Mode=OneWay}" TextWrapping="Wrap"
+                                               Foreground="{ThemeResource AppTextSecondaryBrush}"
+                                               Visibility="{x:Bind ViewModel.OnboardTestsMoreVisibility, Mode=OneWay}" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- ======================================================= -->
                         <!-- SECTION 5: DIAGNOSTIC LOG / AUDIT NOTES                  -->
                         <!-- ======================================================= -->
                         <Border Background="{ThemeResource AppSurfaceBrush}"
@@ -3490,6 +3645,43 @@
                                         </StackPanel>
                                     </Button>
                                 </Grid>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- OEM package reference for the work order's codes (ADR-010 amendment 2026-12-09) -->
+                        <Border Background="{ThemeResource AppSurfaceBrush}"
+                                BorderBrush="{ThemeResource AppSubtleBorderBrush}"
+                                BorderThickness="1"
+                                CornerRadius="{StaticResource CardCornerRadius}"
+                                Padding="14,10"
+                                Visibility="{x:Bind ViewModel.RecommendationOemReferencesVisibility, Mode=OneWay}">
+                            <StackPanel Spacing="8">
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <FontIcon FontFamily="{StaticResource IconFontFamily}" Glyph="&#xE8A5;" FontSize="16" />
+                                    <TextBlock Text="OEM package reference for this work order's codes"
+                                               FontSize="{StaticResource FontSizeSubtitle}"
+                                               FontWeight="Bold" />
+                                </StackPanel>
+                                <TextBlock Text="{x:Bind ViewModel.RecommendationOemReferencesNote}"
+                                           FontSize="{StaticResource FontSizeSmall}"
+                                           Foreground="{ThemeResource AppTextSecondaryBrush}"
+                                           TextWrapping="Wrap" />
+                                <ItemsControl ItemsSource="{x:Bind ViewModel.RecommendationOemReferences, Mode=OneWay}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:OemDtcReferenceItemViewModel">
+                                            <StackPanel Spacing="2" Padding="0,6">
+                                                <StackPanel Orientation="Horizontal" Spacing="10">
+                                                    <TextBlock Text="{x:Bind CodeText}" FontWeight="Bold" />
+                                                    <TextBlock Text="{x:Bind MeaningText}" TextWrapping="Wrap" />
+                                                </StackPanel>
+                                                <TextBlock Text="{x:Bind DetailText}"
+                                                           FontSize="{StaticResource FontSizeSmall}"
+                                                           Foreground="{ThemeResource AppTextSecondaryBrush}"
+                                                           TextWrapping="Wrap" />
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
                             </StackPanel>
                         </Border>
 

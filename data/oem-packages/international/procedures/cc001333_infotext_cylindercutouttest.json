@@ -1,0 +1,18 @@
+{
+  "id": "cc001333_infotext_cylindercutouttest",
+  "name": "CylinderCutoutTest",
+  "description": "The Cylinder Cutout Test is used to cutout cylinders by disabling Fuel Injectors for troubleshooting cylinder misfires. This test can be run automatically with adjustable disabling times. The test monitors engine rpm, fuel rate, and engine load or torque, whichever \n\t\t\t\tapplies.  Minimum, average, and maximum values are available at the end of the test. When a cylinder is cutout the Engine Control Module (ECM) will try to compensate for the cylinder that is cutout. The engine speed and fuel \n\t\t\t\tconsumption values in the test will change when the cylinder is cutout. If there is no change when the cylinder is cutout, it is probable that the \n\t\t\t\tinjector or one of the cylinder components is faulty. This test can also be run manually, allowing the user to disable or enable each cylinder.",
+  "steps": [
+    "The Cylinder Cutout Test is used to cutout cylinders by disabling Fuel Injectors for troubleshooting cylinder misfires.",
+    "This test can be run automatically with adjustable disabling times. The test monitors engine rpm, fuel rate, and engine load or torque, whichever \n\t\t\t\tapplies.  Minimum, average, and maximum values are available at the end of the test.",
+    "When a cylinder is cutout the Engine Control Module (ECM) will try to compensate for the cylinder that is cutout. The engine speed and fuel \n\t\t\t\tconsumption values in the test will change when the cylinder is cutout. If there is no change when the cylinder is cutout, it is probable that the \n\t\t\t\tinjector or one of the cylinder components is faulty.",
+    "This test can also be run manually, allowing the user to disable or enable each cylinder.",
+    "Select which cylinder to shut off by pressing the appropriate cylinder. Select the cylinder again to turn it back on.",
+    "Test Tip:",
+    "Cylinders contributing less power will have lower fuel flow rate test results in comparison to the other cylinders. The cylinder number represents \n\t\t\t\tthe cylinder position number, not its firing order.",
+    "If the engine stalls or communication is lost with the ECM during the test, the Ignition switch must be cycled to turn the cylinder back on."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001333\\InfoText\\CylinderCutoutTest.html"
+}

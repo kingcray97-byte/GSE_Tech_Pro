@@ -1,0 +1,12 @@
+{
+  "id": "cc000006_infotext_info_gm_egr_solenoid_lb7_2",
+  "name": "GM EGR Solenoid LB7",
+  "description": "The Exhaust Gas Recirculation (EGR) system is designed to reduce oxides of nitrogen (NOx) emissions by lowering combustion temperatures. A metered amount of exhaust gas is recirculated into the intake manifold and mixes with the air/fuel mixture. A linear valve is used on all engines. The EGR Valve Solenoid test commands the Exhaust Gas Recirculation (EGR) solenoid that controls EGR valve position.  The normal commanded state is None. The system will increase or decrease the amount of EGR opening by 10 percent increments within a range of 0-100%.  The system remains in the commanded state for a maximum of 30 seconds, or until cancelled by the scan tool.  Once the 30 second timer has expired, output control is not allowed for 60 seconds.  If the Engine is running, too much EGR will result in a rough idle and/or stalling condition.",
+  "steps": [
+    "The Exhaust Gas Recirculation (EGR) system is designed to reduce oxides of nitrogen (NOx) emissions by lowering combustion temperatures. A metered amount of exhaust gas is recirculated into the intake manifold and mixes with the air/fuel mixture. A linear valve is used on all engines.",
+    "The EGR Valve Solenoid test commands the Exhaust Gas Recirculation (EGR) solenoid that controls EGR valve position.  The normal commanded state is None. The system will increase or decrease the amount of EGR opening by 10 percent increments within a range of 0-100%.  The system remains in the commanded state for a maximum of 30 seconds, or until cancelled by the scan tool.  Once the 30 second timer has expired, output control is not allowed for 60 seconds.  If the Engine is running, too much EGR will result in a rough idle and/or stalling condition."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_GM_EGR_Solenoid_LB7.html"
+}

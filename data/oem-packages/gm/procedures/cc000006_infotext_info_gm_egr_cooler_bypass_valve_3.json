@@ -1,0 +1,16 @@
+{
+  "id": "cc000006_infotext_info_gm_egr_cooler_bypass_valve_3",
+  "name": "GM EGR Cooler Bypass Valve",
+  "description": "EGR Cooler Bypass Bypass Valve This test can be used to verify functionality of the EGR Cooler Bypass Valve system by allowing the EGR Cooler Bypass Valve output to be commanded to a specific position. The offset of the EGR Cooler Bypass Valve is checked after the offset learning has been completed in a post drive circumstance. The difference between the minimum and maximum EGR Cooler Bypass Valve offset values is calculated by the control module. If the difference is above the calibrated threshold, greater than 50%, or the offset learned value is not within a calibrated range, then a fault is set. While the offset learning is active, the EGR Cooler Bypass Valve is checked for a jammed valve. If the valve is stuck during opening or closing for a calibrated time, usually 5 seconds, then a fault is set. The EGR Cooler Bypass Valve could be binding, sticking, or frozen. Any coking, soot build up, debris, or damage can result in the EGR Cooler Bypass Valve to stick partially open or closed.",
+  "steps": [
+    "EGR Cooler Bypass Bypass Valve",
+    "This test can be used to verify functionality of the EGR Cooler Bypass Valve system by allowing the EGR Cooler Bypass Valve output to be commanded to a specific position.",
+    "The offset of the EGR Cooler Bypass Valve is checked after the offset learning has been completed in a post drive circumstance. The difference between the minimum and maximum EGR Cooler Bypass Valve offset values is calculated by the control module. If the difference is above the calibrated threshold, greater than 50%, or the offset learned value is not within a calibrated range, then a fault is set. While the offset learning is active, the EGR Cooler Bypass Valve is checked for a jammed valve. If the valve is stuck during opening or closing for a calibrated time, usually 5 seconds, then a fault is set.",
+    "The EGR Cooler Bypass Valve could be binding, sticking, or frozen. Any coking, soot build up, debris, or damage can result in the EGR Cooler Bypass Valve to stick partially open or closed.",
+    "Test Tip:",
+    "When the EGR Cooler Bypass Valve is commanded from 0-100% the associated parameters should respond and remain within 3% throughout the commanded range."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_GM_EGR_Cooler_Bypass_Valve.html"
+}

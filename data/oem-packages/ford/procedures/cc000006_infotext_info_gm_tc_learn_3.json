@@ -1,0 +1,12 @@
+{
+  "id": "cc000006_infotext_info_gm_tc_learn_3",
+  "name": "GM TC Learn",
+  "description": "The module performs the Turbocharger (TC) Learn procedure automatically, when the enabling criteria have been met. After each ignition cycle and before the enable criteria have been met, the module will use the previously learned value. If the module does not have a previously learned value, it will default to a stored calibrated value. The module commands the TC vane control solenoid to position the TC vanes and a TC vane position sensor monitors the actual position of the vanes. During TC Learn the module commands the vanes to 0% and then to 100%, while comparing the actual and desired TC vane position values. If the difference between the values is greater than or less than the calibrated threshold, the automatic learn fails. The TC Learn procedure can detect sticking vanes, sticking control solenoid, or position sensor errors.",
+  "steps": [
+    "The module performs the Turbocharger (TC) Learn procedure automatically, when the enabling criteria have been met. After each ignition cycle and before the enable criteria have been met, the module will use the previously learned value. If the module does not have a previously learned value, it will default to a stored calibrated value.",
+    "The module commands the TC vane control solenoid to position the TC vanes and a TC vane position sensor monitors the actual position of the vanes. During TC Learn the module commands the vanes to 0% and then to 100%, while comparing the actual and desired TC vane position values. If the difference between the values is greater than or less than the calibrated threshold, the automatic learn fails. The TC Learn procedure can detect sticking vanes, sticking control solenoid, or position sensor errors."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_GM_TC_Learn.html"
+}

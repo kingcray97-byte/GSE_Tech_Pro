@@ -1,0 +1,14 @@
+{
+  "id": "cc000006_warningscreens_cautionresetdutycyclemapsd_6",
+  "name": "ResetDutyCycleMapsDodge",
+  "description": "This test is used to reset the Duty Cycle Maps.  These maps provide the customer use of the engine based on load. The vehicle engine MUST NOT be running for the Maps data to be successfully reset.",
+  "steps": [
+    "This test is used to reset the Duty Cycle Maps.  These maps provide the customer use of the engine based on load.",
+    "The vehicle engine MUST NOT be running for the Maps data to be successfully reset."
+  ],
+  "safety_warning_refs": [
+    "The vehicle engine MUST NOT be running for the Maps data to be successfully reset."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\WarningScreens\\CautionResetDutyCycleMapsDodge.html"
+}

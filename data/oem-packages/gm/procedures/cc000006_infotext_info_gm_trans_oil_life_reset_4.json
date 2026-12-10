@@ -1,0 +1,12 @@
+{
+  "id": "cc000006_infotext_info_gm_trans_oil_life_reset_4",
+  "name": "GM Trans Oil Life Reset",
+  "description": "Reset the transmission fluid life This test allows the user to reset the transmission fluid life after replacing the old fluid with new fluid.",
+  "steps": [
+    "Reset the transmission fluid life",
+    "This test allows the user to reset the transmission fluid life after replacing the old fluid with new fluid."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_GM_Trans_Oil_Life_Reset.html"
+}

@@ -211,6 +211,22 @@ public sealed class VciToolbarTests
     }
 
     [Fact]
+    public async Task RunIdentifierOnEntryAsync_VinWithoutMake_KeepsPickedVehicle()
+    {
+        var identifier = new FakeIdentifier(new VehicleProfile { Vin = "SIMULATED00000001", Source = VehicleProfileSource.Auto });
+        var (vm, _) = await CreateAsync(identifier);
+        await using var _vm = vm;
+        await SimulateConnectedAsync(vm);
+        vm.SetActiveVehicle(new VehicleProfile { Make = "Chevrolet", Model = "Silverado 1500", Year = 2023 });
+
+        await vm.RunIdentifierOnEntryAsync();
+
+        Assert.Equal("Chevrolet", vm.ActiveVehicle?.Make);
+        Assert.Equal("Silverado 1500", vm.ActiveVehicle?.Model);
+        Assert.Equal("SIMULATED00000001", vm.ActiveVehicle?.Vin);
+    }
+
+    [Fact]
     public async Task RunIdentifierOnEntryAsync_NullResult_KeepsCurrentVehicle()
     {
         var identifier = new FakeIdentifier(null);

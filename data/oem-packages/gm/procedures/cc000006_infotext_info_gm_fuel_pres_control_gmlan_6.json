@@ -1,0 +1,11 @@
+{
+  "id": "cc000006_infotext_info_gm_fuel_pres_control_gmlan_6",
+  "name": "GM Fuel Pres Control GMLAN",
+  "description": "A mechanical high pressure fuel pump is located below the intake manifold. Fuel is pumped to the fuel rails at a specified pressure. Fuel pressure is metered by two pulse width modulated fuel pressure regulators. The fuel rail pressure sensor is located in the back of the left side fuel rail assembly. The fuel rail pressure sensor provides the module an indication of the actual fuel rail pressure. The module uses this information to regulate the fuel pressure, by commanding the fuel pressure regulators to obtain the desired fuel pressure. Excess fuel from the high pressure pump returns to the tank through the return line.",
+  "steps": [
+    "A mechanical high pressure fuel pump is located below the intake manifold. Fuel is pumped to the fuel rails at a specified pressure. Fuel pressure is metered by two pulse width modulated fuel pressure regulators. The fuel rail pressure sensor is located in the back of the left side fuel rail assembly. The fuel rail pressure sensor provides the module an indication of the actual fuel rail pressure. The module uses this information to regulate the fuel pressure, by commanding the fuel pressure regulators to obtain the desired fuel pressure. Excess fuel from the high pressure pump returns to the tank through the return line."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_GM_Fuel_Pres_Control_GMLAN.html"
+}

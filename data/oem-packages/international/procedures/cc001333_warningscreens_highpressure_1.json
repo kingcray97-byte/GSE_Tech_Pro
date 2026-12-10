@@ -1,0 +1,21 @@
+{
+  "id": "cc001333_warningscreens_highpressure_1",
+  "name": "HighPressure",
+  "description": "Entry Condition: Procedure:",
+  "steps": [
+    "Engine Run, Low Idle",
+    "Air Conditioning (Off)",
+    "AFT DPF Operating State (Not in Denox, Desorb or Regen)",
+    "Accelerator Pedal Position 1 (0%)",
+    "Brake Switch (Release)",
+    "Engine Coolant Temperature (Above 100 F)",
+    "Parking Brake (Set)",
+    "Transmission (Not In Gear)",
+    "Vehicle Speed (Not Moving)",
+    "Verify Entry Conditions are met.",
+    "Press Start."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001333\\WarningScreens\\HighPressure.html"
+}

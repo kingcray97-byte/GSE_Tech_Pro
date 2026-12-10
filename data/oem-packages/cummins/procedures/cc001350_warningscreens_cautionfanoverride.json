@@ -1,0 +1,17 @@
+{
+  "id": "cc001350_warningscreens_cautionfanoverride",
+  "name": "FanOverride",
+  "description": "Before proceeding: Turn the Engine Off. Verify the Fan area is clear. Start the Engine and run at idle.",
+  "steps": [
+    "Turn the Engine Off.",
+    "Verify the Fan area is clear.",
+    "Start the Engine and run at idle."
+  ],
+  "safety_warning_refs": [
+    "sw-engine-state-change",
+    "sw-lockout-tagout",
+    "sw-wheel-chocks"
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001350\\WarningScreens\\CautionFanOverride.html"
+}

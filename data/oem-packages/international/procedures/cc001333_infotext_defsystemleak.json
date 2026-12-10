@@ -1,0 +1,20 @@
+{
+  "id": "cc001333_infotext_defsystemleak",
+  "name": "DefSystemLeak",
+  "description": "This is KOEO Test. Overwiew: This test will build and hold pressure, allowing user to check for system leaks. Entry Conditions:",
+  "steps": [
+    "Key On, Engine Off",
+    "DEF Tank Volume Above 30%",
+    "DEF Tank Temperature Above 32F",
+    "Accelerator Pedal Position 0%",
+    "Brake Pedal Released",
+    "Brake Brake Set",
+    "Verify Entry Conditions are met",
+    "Press Start Test",
+    "Inspect system for leaks",
+    "Press Stop to end the test"
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001333\\InfoText\\DefSystemLeak.html"
+}

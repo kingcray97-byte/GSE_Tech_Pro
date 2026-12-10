@@ -1,0 +1,13 @@
+{
+  "id": "cc001051_infotext_infoinjectorcodes",
+  "name": "InjectorCodes",
+  "description": "The Injector Codes function is used to program new codes when installing new injectors. Instructions: With the ignition On follow the on screen instructions. A valid injector part number is required to change an injector code.",
+  "steps": [
+    "With the ignition On follow the on screen instructions.",
+    "A valid injector part number is required to change an injector code.",
+    "Take care to enter the part numbers and injector codes exactly as they are on the injector label."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001051\\InfoText\\InfoInjectorCodes.html"
+}

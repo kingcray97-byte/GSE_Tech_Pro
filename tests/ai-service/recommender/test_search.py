@@ -57,7 +57,7 @@ def test_query_text_over_2000_chars_is_rejected(db):
 def test_no_history_returns_empty_candidates_with_fallback(db):
     m = make_models(db.seed)
     wo, _ = open_trigger(db.seed, m["m1"])
-    assert run(db, wo) == {"candidates": [], "fallback": True}
+    assert run(db, wo) == {"candidates": [], "fallback": True, "oem_references": []}
 
 
 # ---------------------------------------------------------------- evidence string (ADR-010 §5)

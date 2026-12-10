@@ -1,0 +1,11 @@
+{
+  "id": "cc000006_infotext_info_gm_high_side_driver_ctrl_3",
+  "name": "GM High Side Driver Ctrl",
+  "description": "The high side driver provides power to the TCM pressure control solenoids and shift solenoids. The high side driver is located inside the control solenoid valve assembly which has no serviceable parts.",
+  "steps": [
+    "The high side driver provides power to the TCM pressure control solenoids and shift solenoids. The high side driver is located inside the control solenoid valve assembly which has no serviceable parts."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_GM_High_Side_Driver_Ctrl.html"
+}

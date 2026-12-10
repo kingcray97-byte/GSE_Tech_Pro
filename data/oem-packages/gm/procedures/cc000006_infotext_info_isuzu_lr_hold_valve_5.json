@@ -1,0 +1,13 @@
+{
+  "id": "cc000006_infotext_info_isuzu_lr_hold_valve_5",
+  "name": "Isuzu LR Hold Valve",
+  "description": "IMPORTANT: Lift up the LR wheel before performing this test. The purpose of this test is to check whether the LR holding valve is operating when commanded On.  Even after the brake pedal is released after being commanded On, the LR wheel cannot be turned by hand. Faulty LR Hold Valve or faulty circuit in the EHCU (Electronic Hydraulic Control Unit) could be considered if rotating when commanded On with the brake pedal released.",
+  "steps": [
+    "IMPORTANT:",
+    "Lift up the LR wheel before performing this test.",
+    "The purpose of this test is to check whether the LR holding valve is operating when commanded On.  Even after the brake pedal is released after being commanded On, the LR wheel cannot be turned by hand. Faulty LR Hold Valve or faulty circuit in the EHCU (Electronic Hydraulic Control Unit) could be considered if rotating when commanded On with the brake pedal released."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_Isuzu_LR_Hold_Valve.html"
+}

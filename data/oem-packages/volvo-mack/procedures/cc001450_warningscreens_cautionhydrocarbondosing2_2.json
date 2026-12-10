@@ -1,0 +1,15 @@
+{
+  "id": "cc001450_warningscreens_cautionhydrocarbondosing2_2",
+  "name": "HydrocarbonDosing2",
+  "description": "Before Running: Note: Illustrations are used for reference only and may differ slightly from the actual vehicle).",
+  "steps": [
+    "Apply the Parking Brake.",
+    "Place the Gear Selector in the Neutral position.",
+    "Start the Engine and run at normal low idle (above 400 RPM).",
+    "Make sure that all personal protection equipment is in place including safety glasses, gloves, and mask.",
+    "Connect measurement tools according to illustration found in the Info Text section"
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001450\\WarningScreens\\CautionHydrocarbonDosing2.html"
+}

@@ -1,1 +1,506 @@
-[]
+[
+  {
+    "year": null,
+    "make": "International",
+    "model": "3 Box I6 (1994 - 1997)",
+    "region": "heavy_duty",
+    "engine": "i63BX",
+    "ecu_ids": [],
+    "source": "Navistar ServiceMaxx ENGINES 1; engine application, not a verified chassis fitment"
+  },
+  {
+    "year": null,
+    "make": "International",
+    "model": "3 Box V8 (1994 - 1997)",
+    "region": "heavy_duty",
+    "engine": "v83BX",
+    "ecu_ids": [],
+    "source": "Navistar ServiceMaxx ENGINES 2; engine application, not a verified chassis fitment"
+  },
+  {
+    "year": null,
+    "make": "International",
+    "model": "DLC I6 (1998 - 2004)",
+    "region": "heavy_duty",
+    "engine": "i308",
+    "ecu_ids": [],
+    "source": "Navistar ServiceMaxx ENGINES 3; engine application, not a verified chassis fitment"
+  },
+  {
+    "year": null,
+    "make": "International",
+    "model": "DLC V8 (1998 - 2004)",
+    "region": "heavy_duty",
+    "engine": "t444e",
+    "ecu_ids": [],
+    "source": "Navistar ServiceMaxx ENGINES 4; engine application, not a verified chassis fitment"
+  },
+  {
+    "year": null,
+    "make": "International",
+    "model": "DLCII V6 (2005 - 2006)",
+    "region": "heavy_duty",
+    "engine": "v126",
+    "ecu_ids": [],
+    "source": "Navistar ServiceMaxx ENGINES 5; engine application, not a verified chassis fitment"
+  },
+  {
+    "year": null,
+    "make": "International",
+    "model": "DLCII V8 (2002 - 2006)",
+    "region": "heavy_duty",
+    "engine": "v128",
+    "ecu_ids": [],
+    "source": "Navistar ServiceMaxx ENGINES 6; engine application, not a verified chassis fitment"
+  },
+  {
+    "year": null,
+    "make": "International",
+    "model": "MaxxForce 7 (2007 - 2009)",
+    "region": "heavy_duty",
+    "engine": "v134",
+    "ecu_ids": [],
+    "source": "Navistar ServiceMaxx ENGINES 7; engine application, not a verified chassis fitment"
+  },
+  {
+    "year": null,
+    "make": "International",
+    "model": "2004.5 MY 6.0L V8 - Stripped Chassis",
+    "region": "heavy_duty",
+    "engine": "v136",
+    "ecu_ids": [],
+    "source": "Navistar ServiceMaxx ENGINES 8; engine application, not a verified chassis fitment"
+  },
+  {
+    "year": null,
+    "make": "International",
+    "model": "MaxxForce 7 (2010 - 2012)",
+    "region": "heavy_duty",
+    "engine": "v152",
+    "ecu_ids": [],
+    "source": "Navistar ServiceMaxx ENGINES 9; engine application, not a verified chassis fitment"
+  },
+  {
+    "year": null,
+    "make": "International",
+    "model": "MaxxForce 5 (2007 - 2009)",
+    "region": "heavy_duty",
+    "engine": "v155",
+    "ecu_ids": [],
+    "source": "Navistar ServiceMaxx ENGINES 10; engine application, not a verified chassis fitment"
+  },
+  {
+    "year": null,
+    "make": "International",
+    "model": "DLCII I6 (2004 - 2006)",
+    "region": "heavy_duty",
+    "engine": "i313",
+    "ecu_ids": [],
+    "source": "Navistar ServiceMaxx ENGINES 11; engine application, not a verified chassis fitment"
+  },
+  {
+    "year": null,
+    "make": "International",
+    "model": "MaxxForce DT/9/10 (2007 - 2009)",
+    "region": "heavy_duty",
+    "engine": "i326",
+    "ecu_ids": [],
+    "source": "Navistar ServiceMaxx ENGINES 12; engine application, not a verified chassis fitment"
+  },
+  {
+    "year": null,
+    "make": "International",
+    "model": "MaxxForce DT/9/10 (2010 - 2012)",
+    "region": "heavy_duty",
+    "engine": "i334",
+    "ecu_ids": [],
+    "source": "Navistar ServiceMaxx ENGINES 13; engine application, not a verified chassis fitment"
+  },
+  {
+    "year": null,
+    "make": "International",
+    "model": "Volkswagon",
+    "region": "heavy_duty",
+    "engine": "i335",
+    "ecu_ids": [],
+    "source": "Navistar ServiceMaxx ENGINES 14; engine application, not a verified chassis fitment"
+  },
+  {
+    "year": null,
+    "make": "International",
+    "model": "MaxxForce 11/13 (2008 - 2009)",
+    "region": "heavy_duty",
+    "engine": "i766",
+    "ecu_ids": [],
+    "source": "Navistar ServiceMaxx ENGINES 15; engine application, not a verified chassis fitment"
+  },
+  {
+    "year": null,
+    "make": "International",
+    "model": "MaxxForce 11/13 (2010 - 2012)",
+    "region": "heavy_duty",
+    "engine": "i783",
+    "ecu_ids": [],
+    "source": "Navistar ServiceMaxx ENGINES 16; engine application, not a verified chassis fitment"
+  },
+  {
+    "year": null,
+    "make": "International",
+    "model": "Simulated J1939 Engine",
+    "region": "heavy_duty",
+    "engine": "j1939SIM",
+    "ecu_ids": [],
+    "source": "Navistar ServiceMaxx ENGINES 17; engine application, not a verified chassis fitment"
+  },
+  {
+    "year": null,
+    "make": "International",
+    "model": "Simulated J1708 Engine",
+    "region": "heavy_duty",
+    "engine": "j1708SIM",
+    "ecu_ids": [],
+    "source": "Navistar ServiceMaxx ENGINES 18; engine application, not a verified chassis fitment"
+  },
+  {
+    "year": null,
+    "make": "International",
+    "model": "DLCII I6 for Export (2007 - )",
+    "region": "heavy_duty",
+    "engine": "i341",
+    "ecu_ids": [],
+    "source": "Navistar ServiceMaxx ENGINES 19; engine application, not a verified chassis fitment"
+  },
+  {
+    "year": null,
+    "make": "International",
+    "model": "MWM Euro4",
+    "region": "heavy_duty",
+    "engine": "i6euro4",
+    "ecu_ids": [],
+    "source": "Navistar ServiceMaxx ENGINES 20; engine application, not a verified chassis fitment"
+  },
+  {
+    "year": null,
+    "make": "International",
+    "model": "CAT Marine V8 (2010 - )",
+    "region": "heavy_duty",
+    "engine": "v165",
+    "ecu_ids": [],
+    "source": "Navistar ServiceMaxx ENGINES 21; engine application, not a verified chassis fitment"
+  },
+  {
+    "year": null,
+    "make": "International",
+    "model": "MaxxForce 15 (2011 - 2012)",
+    "region": "heavy_duty",
+    "engine": "i770",
+    "ecu_ids": [],
+    "source": "Navistar ServiceMaxx ENGINES 22; engine application, not a verified chassis fitment"
+  },
+  {
+    "year": null,
+    "make": "International",
+    "model": "CAT CT11/13 (2010 - 2012)",
+    "region": "heavy_duty",
+    "engine": "ct11",
+    "ecu_ids": [],
+    "source": "Navistar ServiceMaxx ENGINES 23; engine application, not a verified chassis fitment"
+  },
+  {
+    "year": null,
+    "make": "International",
+    "model": "Big Bore EGNR",
+    "region": "heavy_duty",
+    "engine": "EGNR PIM",
+    "ecu_ids": [],
+    "source": "Navistar ServiceMaxx ENGINES 24; engine application, not a verified chassis fitment"
+  },
+  {
+    "year": null,
+    "make": "International",
+    "model": "MaxxForce 11/13 (2013 - )",
+    "region": "heavy_duty",
+    "engine": "b784",
+    "ecu_ids": [],
+    "source": "Navistar ServiceMaxx ENGINES 25; engine application, not a verified chassis fitment"
+  },
+  {
+    "year": null,
+    "make": "International",
+    "model": "MaxxForce 7 (2013 - )",
+    "region": "heavy_duty",
+    "engine": "v179",
+    "ecu_ids": [],
+    "source": "Navistar ServiceMaxx ENGINES 26; engine application, not a verified chassis fitment"
+  },
+  {
+    "year": null,
+    "make": "International",
+    "model": "CAT CT15",
+    "region": "heavy_duty",
+    "engine": "ct15",
+    "ecu_ids": [],
+    "source": "Navistar ServiceMaxx ENGINES 27; engine application, not a verified chassis fitment"
+  },
+  {
+    "year": null,
+    "make": "International",
+    "model": "Perkins DLCII I6 (2012 - )",
+    "region": "heavy_duty",
+    "engine": "i345",
+    "ecu_ids": [],
+    "source": "Navistar ServiceMaxx ENGINES 28; engine application, not a verified chassis fitment"
+  },
+  {
+    "year": null,
+    "make": "International",
+    "model": "MaxxForce DT/9/10 (2013 - )",
+    "region": "heavy_duty",
+    "engine": "i367",
+    "ecu_ids": [],
+    "source": "Navistar ServiceMaxx ENGINES 29; engine application, not a verified chassis fitment"
+  },
+  {
+    "year": null,
+    "make": "International",
+    "model": "1306-E87",
+    "region": "heavy_duty",
+    "engine": "i1300EDI",
+    "ecu_ids": [],
+    "source": "Navistar ServiceMaxx ENGINES 30; engine application, not a verified chassis fitment"
+  },
+  {
+    "year": null,
+    "make": "International",
+    "model": "1606-E93",
+    "region": "heavy_duty",
+    "engine": "i1600EDI",
+    "ecu_ids": [],
+    "source": "Navistar ServiceMaxx ENGINES 31; engine application, not a verified chassis fitment"
+  },
+  {
+    "year": null,
+    "make": "International",
+    "model": "MaxxForce 12.4D",
+    "region": "heavy_duty",
+    "engine": "military13",
+    "ecu_ids": [],
+    "source": "Navistar ServiceMaxx ENGINES 32; engine application, not a verified chassis fitment"
+  },
+  {
+    "year": null,
+    "make": "International",
+    "model": "ICT+ (783 Engine with SCR)",
+    "region": "heavy_duty",
+    "engine": "718",
+    "ecu_ids": [],
+    "source": "Navistar ServiceMaxx ENGINES 33; engine application, not a verified chassis fitment"
+  },
+  {
+    "year": null,
+    "make": "International",
+    "model": "MaxxForce ICT+ 11/13L (2013 - )",
+    "region": "heavy_duty",
+    "engine": "i718",
+    "ecu_ids": [],
+    "source": "Navistar ServiceMaxx ENGINES 34; engine application, not a verified chassis fitment"
+  },
+  {
+    "year": null,
+    "make": "International",
+    "model": "MaxxForce DT/9/10 SCR (2013 - )",
+    "region": "heavy_duty",
+    "engine": "i717",
+    "ecu_ids": [],
+    "source": "Navistar ServiceMaxx ENGINES 35; engine application, not a verified chassis fitment"
+  },
+  {
+    "year": null,
+    "make": "International",
+    "model": "N13 SCR (2013 - 2014)",
+    "region": "heavy_duty",
+    "engine": "b718",
+    "ecu_ids": [],
+    "source": "Navistar ServiceMaxx ENGINES 36; engine application, not a verified chassis fitment"
+  },
+  {
+    "year": null,
+    "make": "International",
+    "model": "MaxxForce 13 (2013)",
+    "region": "heavy_duty",
+    "engine": "b764",
+    "ecu_ids": [],
+    "source": "Navistar ServiceMaxx ENGINES 37; engine application, not a verified chassis fitment"
+  },
+  {
+    "year": null,
+    "make": "International",
+    "model": "MaxxForce 9.3 (Euro V)",
+    "region": "heavy_duty",
+    "engine": "i355",
+    "ecu_ids": [],
+    "source": "Navistar ServiceMaxx ENGINES 38; engine application, not a verified chassis fitment"
+  },
+  {
+    "year": null,
+    "make": "International",
+    "model": "CAT CT13 (2013 - )",
+    "region": "heavy_duty",
+    "engine": "2013 CT13",
+    "ecu_ids": [],
+    "source": "Navistar ServiceMaxx ENGINES 39; engine application, not a verified chassis fitment"
+  },
+  {
+    "year": null,
+    "make": "International",
+    "model": "CAT CT13 (2013)",
+    "region": "heavy_duty",
+    "engine": "ct764",
+    "ecu_ids": [],
+    "source": "Navistar ServiceMaxx ENGINES 40; engine application, not a verified chassis fitment"
+  },
+  {
+    "year": null,
+    "make": "International",
+    "model": "CAT CT13 SCR (2013 - 2014)",
+    "region": "heavy_duty",
+    "engine": "ct718",
+    "ecu_ids": [],
+    "source": "Navistar ServiceMaxx ENGINES 41; engine application, not a verified chassis fitment"
+  },
+  {
+    "year": null,
+    "make": "International",
+    "model": "N9/N10 SCR (2014 - )",
+    "region": "heavy_duty",
+    "engine": "i746",
+    "ecu_ids": [],
+    "source": "Navistar ServiceMaxx ENGINES 42; engine application, not a verified chassis fitment"
+  },
+  {
+    "year": null,
+    "make": "International",
+    "model": "MaxxForce 3.2 H (Euro V)",
+    "region": "heavy_duty",
+    "engine": "NP600E5",
+    "ecu_ids": [],
+    "source": "Navistar ServiceMaxx ENGINES 43; engine application, not a verified chassis fitment"
+  },
+  {
+    "year": null,
+    "make": "International",
+    "model": "MaxxForce 7.2/4.8 H (Euro V - P1090V52)",
+    "region": "heavy_duty",
+    "engine": "P1090V52",
+    "ecu_ids": [],
+    "source": "Navistar ServiceMaxx ENGINES 47; engine application, not a verified chassis fitment"
+  },
+  {
+    "year": null,
+    "make": "International",
+    "model": "Maxx Force 3.0H (Euro III - P418V50)",
+    "region": "heavy_duty",
+    "engine": "P418V50",
+    "ecu_ids": [],
+    "source": "Navistar ServiceMaxx ENGINES 48; engine application, not a verified chassis fitment"
+  },
+  {
+    "year": null,
+    "make": "International",
+    "model": "Maxx Force 7.2/4.8 H (Euro III - P625V13)",
+    "region": "heavy_duty",
+    "engine": "P625V13",
+    "ecu_ids": [],
+    "source": "Navistar ServiceMaxx ENGINES 49; engine application, not a verified chassis fitment"
+  },
+  {
+    "year": null,
+    "make": "International",
+    "model": "MaxxForce 7.2/4.8 H (Euro IV - P800V24)",
+    "region": "heavy_duty",
+    "engine": "P800V24",
+    "ecu_ids": [],
+    "source": "Navistar ServiceMaxx ENGINES 51; engine application, not a verified chassis fitment"
+  },
+  {
+    "year": null,
+    "make": "International",
+    "model": "MaxxForce 7.2/4.8 H (Euro IV - P800V32)",
+    "region": "heavy_duty",
+    "engine": "P800V32",
+    "ecu_ids": [],
+    "source": "Navistar ServiceMaxx ENGINES 52; engine application, not a verified chassis fitment"
+  },
+  {
+    "year": null,
+    "make": "International",
+    "model": "M13 (Euro V)",
+    "region": "heavy_duty",
+    "engine": "b716 - invalid",
+    "ecu_ids": [],
+    "source": "Navistar ServiceMaxx ENGINES 63; engine application, not a verified chassis fitment"
+  },
+  {
+    "year": null,
+    "make": "International",
+    "model": "M13 (Euro V)",
+    "region": "heavy_duty",
+    "engine": "b716",
+    "ecu_ids": [],
+    "source": "Navistar ServiceMaxx ENGINES 65; engine application, not a verified chassis fitment"
+  },
+  {
+    "year": null,
+    "make": "International",
+    "model": "MaxxForce 3.2 H (Euro III)",
+    "region": "heavy_duty",
+    "engine": "NP600E3",
+    "ecu_ids": [],
+    "source": "Navistar ServiceMaxx ENGINES 73; engine application, not a verified chassis fitment"
+  },
+  {
+    "year": null,
+    "make": "International",
+    "model": "MaxxForce 3.2 H (Euro IV)",
+    "region": "heavy_duty",
+    "engine": "NP820E4",
+    "ecu_ids": [],
+    "source": "Navistar ServiceMaxx ENGINES 75; engine application, not a verified chassis fitment"
+  },
+  {
+    "year": null,
+    "make": "International",
+    "model": "N13 SCR (2015 - )",
+    "region": "heavy_duty",
+    "engine": "b745",
+    "ecu_ids": [],
+    "source": "Navistar ServiceMaxx ENGINES 76; engine application, not a verified chassis fitment"
+  },
+  {
+    "year": null,
+    "make": "International",
+    "model": "MaxxForce 3.2 H (Euro IV)",
+    "region": "heavy_duty",
+    "engine": "NP600E4",
+    "ecu_ids": [],
+    "source": "Navistar ServiceMaxx ENGINES 77; engine application, not a verified chassis fitment"
+  },
+  {
+    "year": null,
+    "make": "International",
+    "model": "CAT CT13 SCR (2015 - )",
+    "region": "heavy_duty",
+    "engine": "ct745",
+    "ecu_ids": [],
+    "source": "Navistar ServiceMaxx ENGINES 78; engine application, not a verified chassis fitment"
+  },
+  {
+    "year": null,
+    "make": "International",
+    "model": "N13 SCR (2017 - )",
+    "region": "heavy_duty",
+    "engine": "b786",
+    "ecu_ids": [],
+    "source": "Navistar ServiceMaxx ENGINES 79; engine application, not a verified chassis fitment"
+  }
+]

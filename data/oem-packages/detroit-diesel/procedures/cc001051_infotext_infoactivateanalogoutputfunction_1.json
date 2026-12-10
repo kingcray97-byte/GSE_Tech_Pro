@@ -1,0 +1,14 @@
+{
+  "id": "cc001051_infotext_infoactivateanalogoutputfunction_1",
+  "name": "ActivateAnalogOutputFunctions",
+  "description": "This test is used to activate listed outputs for troubleshooting specific concerns. Instructions: Select the desired listed analog output to activate. The analog output selected may, or may not, have a variable opening input selection \n\t\t\t\tand/or duration selection. Use these to command different ranges and durations for the output. There is no pass or fail message associated with this test.",
+  "steps": [
+    "This test is used to activate listed outputs for troubleshooting specific concerns.",
+    "Instructions:",
+    "Select the desired listed analog output to activate. The analog output selected may, or may not, have a variable opening input selection \n\t\t\t\tand/or duration selection. Use these to command different ranges and durations for the output.",
+    "There is no pass or fail message associated with this test."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001051\\InfoText\\InfoActivateAnalogOutputFunctions.html"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "cc000006_infotext_info_gm_pc_solenoid_2_8",
+  "name": "GM PC Solenoid 2",
+  "description": "The clutch Pressure Control Solenoid 2 is part of the control valve solenoid valve assembly, which has no serviceable parts. The normally high PC Solenoid 2 regulates and directs transmission fluid pressure to the 3-5 Reverse clutch regulator valve and the 3-5 reverse clutch boost valve. The Transmission Control Module (TCM) calculates gear ratio based on the RPM signals from the Input Speed Sensor and the Output Speed Sensor. The TCM compares the expected gear ratio to the calculated gear ratio for each commanded gear. Increasing clutch PC Solenoid 2 pressure increases transmission fluid pressure to the 3-5 reverse clutch. The TCM varies current to PC Solenoid 2 through a low side driver. Decreasing the current to the clutch PC Solenoid 2 increases the clutch PC Solenoid 2 oil pressure by closing Off the solenoid exhaust port. Increasing the current to clutch PC Solenoid 3, decreases clutch PC Solenoid 2 transmission fluid pressure by opening the solenoid exhaust port. Clutch PC Solenoid 2 power is supplied through the High Side Driver. The High Side Driver protects the circuit and components from excessive current flow. If excessive current flow is detected, the High Side Driver will turn Off.",
+  "steps": [
+    "The clutch Pressure Control Solenoid 2 is part of the control valve solenoid valve assembly, which has no serviceable parts. The normally high PC Solenoid 2 regulates and directs transmission fluid pressure to the 3-5 Reverse clutch regulator valve and the 3-5 reverse clutch boost valve.",
+    "The Transmission Control Module (TCM) calculates gear ratio based on the RPM signals from the Input Speed Sensor and the Output Speed Sensor. The TCM compares the expected gear ratio to the calculated gear ratio for each commanded gear.",
+    "Increasing clutch PC Solenoid 2 pressure increases transmission fluid pressure to the 3-5 reverse clutch. The TCM varies current to PC Solenoid 2 through a low side driver. Decreasing the current to the clutch PC Solenoid 2 increases the clutch PC Solenoid 2 oil pressure by closing Off the solenoid exhaust port. Increasing the current to clutch PC Solenoid 3, decreases clutch PC Solenoid 2 transmission fluid pressure by opening the solenoid exhaust port.",
+    "Clutch PC Solenoid 2 power is supplied through the High Side Driver. The High Side Driver protects the circuit and components from excessive current flow. If excessive current flow is detected, the High Side Driver will turn Off."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_GM_PC_Solenoid_2.html"
+}

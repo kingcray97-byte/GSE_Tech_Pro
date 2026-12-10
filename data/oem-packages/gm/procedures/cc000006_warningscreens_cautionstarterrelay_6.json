@@ -1,0 +1,12 @@
+{
+  "id": "cc000006_warningscreens_cautionstarterrelay_6",
+  "name": "StarterRelay",
+  "description": "NOTICE: This test is not applicable to vehicles with smart key (push button start).",
+  "steps": [
+    "NOTICE:",
+    "This test is not applicable to vehicles with smart key (push button start)."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\WarningScreens\\CautionStarterRelay.html"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "cc000006_warningscreens_cautionscrsystememptying_7",
+  "name": "ScrSystemEmptying",
+  "description": "NOTE: This procedure de-pressurizes the SCR system and empties the DEF from the system lines. With no further action, lines and system will be pressurized when the vehicle is running.",
+  "steps": [
+    "NOTE:",
+    "This procedure de-pressurizes the SCR system and empties the DEF from the system lines. With no further action, lines and system will be pressurized when the vehicle is running."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\WarningScreens\\CautionScrSystemEmptying.html"
+}

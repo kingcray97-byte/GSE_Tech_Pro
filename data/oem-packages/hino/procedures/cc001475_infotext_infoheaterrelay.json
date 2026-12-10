@@ -1,0 +1,13 @@
+{
+  "id": "cc001475_infotext_infoheaterrelay",
+  "name": "HeaterRelay",
+  "description": "This test activates the heater relay for the DEF heaters. The Dosing Control Unit (DCU) supplies power (+) and ground (-) to the control side of the relay.  \n\t\t\tOnce activated, battery power runs from the DEF Heater Fuse through the relay to the DEF Line Heaters. The user can check for battery voltage at the output of the relay or at the heater connectors.  \n\t\t\tThis test only activates the relay, not the heaters.  The heaters are individually grounded in the DCU.",
+  "steps": [
+    "This test activates the heater relay for the DEF heaters.",
+    "The Dosing Control Unit (DCU) supplies power (+) and ground (-) to the control side of the relay.  \n\t\t\tOnce activated, battery power runs from the DEF Heater Fuse through the relay to the DEF Line Heaters.",
+    "The user can check for battery voltage at the output of the relay or at the heater connectors.  \n\t\t\tThis test only activates the relay, not the heaters.  The heaters are individually grounded in the DCU."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001475\\InfoText\\InfoHeaterRelay.html"
+}

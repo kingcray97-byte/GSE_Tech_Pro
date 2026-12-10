@@ -1,0 +1,15 @@
+{
+  "id": "cc001450_warningscreens_cautioninjectorcutout",
+  "name": "InjectorCutout",
+  "description": "IMPORTANT: Do not leave the vehicle unattended. Before Running:",
+  "steps": [
+    "Apply the Parking Brake.",
+    "Start the engine.",
+    "Make sure the transmission is in Neutral."
+  ],
+  "safety_warning_refs": [
+    "Do not leave the vehicle unattended."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001450\\WarningScreens\\CautionInjectorCutout.html"
+}

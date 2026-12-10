@@ -1,0 +1,11 @@
+{
+  "id": "cc001550_infotext_info_o2sensor_heaters_additive_correction",
+  "name": "O2Sensor Heaters Additive Correction",
+  "description": "This test is used to temporarily command an additional value to the current O2 sensor heater duty cycle within the limits specified in the diagnostic tool.",
+  "steps": [
+    "This test is used to temporarily command an additional value to the current O2 sensor heater duty cycle within the limits specified in the diagnostic tool."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001550\\InfoText\\Info_O2Sensor_Heaters_Additive_Correction.html"
+}

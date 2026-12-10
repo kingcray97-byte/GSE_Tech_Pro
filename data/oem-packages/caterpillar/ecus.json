@@ -9,5 +9,18 @@
     "source_address": null,
     "protocols": [],
     "source": "ODX CATELECENGINE / CATERPILLAREE.odx-d: DIAG-LAYER-CONTAINER CATERPILLAREE; addressing TODO: needs spec from manual; ODX SDG protocol J1587 (recorded, not mapped)"
+  },
+  {
+    "id": "catelecengine",
+    "name": "CATELECENGINE",
+    "description": null,
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": 128,
+    "protocols": [
+      "j1708"
+    ],
+    "source": "NEXIQ 26.1.1 extraction: CATELECENGINE; addressing from OEM maps/LMTCFG"
   }
 ]

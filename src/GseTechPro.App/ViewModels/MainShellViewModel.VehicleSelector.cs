@@ -117,6 +117,8 @@ public sealed partial class MainShellViewModel
         StatusBannerMessage = oemMessage is null ? selected : $"{selected}. {oemMessage}";
         if (packageLabel is not null)
             StatusBannerMessage = $"{StatusBannerMessage}. {packageLabel}";
+
+        await RefreshOnboardTestPageIfOpenAsync();
     }
 
     private void ClearPendingVehicleSelection()

@@ -1,0 +1,11 @@
+{
+  "id": "cc000006_infotext_infohmmwvshifttransmission_8",
+  "name": "HMMWVShiftTransmission",
+  "description": "This test sends commands to the TCM to control upshifts and downshifts. This test was designed to aid in properly diagnosing Transmission shifting problems and also to identify any potential internal Transmission failures or conditions that may be more difficult to accomplish during normal driving operation.",
+  "steps": [
+    "This test sends commands to the TCM to control upshifts and downshifts. This test was designed to aid in properly diagnosing Transmission shifting problems and also to identify any potential internal Transmission failures or conditions that may be more difficult to accomplish during normal driving operation."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\InfoHMMWVShiftTransmission.html"
+}

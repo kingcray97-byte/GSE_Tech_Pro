@@ -1,0 +1,16 @@
+{
+  "id": "cc001350_infotext_infoswitchsensorconnectiontest",
+  "name": "SwitchSensorConnectionTest",
+  "description": "Switch and Sensor Connection Intermittent Test Possible Reasons for Missing Info Text",
+  "steps": [
+    "File may be under review and will be released in a future update.",
+    "Information of test may be limited from manufacturer."
+  ],
+  "safety_warning_refs": [
+    "sw-engine-state-change",
+    "sw-lockout-tagout",
+    "sw-wheel-chocks"
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001350\\InfoText\\InfoSwitchSensorConnectionTest.html"
+}

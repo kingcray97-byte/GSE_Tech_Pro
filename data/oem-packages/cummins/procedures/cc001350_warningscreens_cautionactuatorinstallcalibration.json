@@ -1,0 +1,19 @@
+{
+  "id": "cc001350_warningscreens_cautionactuatorinstallcalibration",
+  "name": "ActuatorInstallCalibration",
+  "description": "This is not a functionality test of the actuator.  Attempting to use this procedure as a functionality \n\t\t\t\ttest of the actuator can lead to fault codes and/or damage to the turbocharger/electric actuator. The pinion gear on the actuator will move.  Keep hands and tools away from the pinion gear during the procedure. Important: Read and follow the turbocharger actuator installation instructions before continuing. Refer to 010-134 in the appropriate \n\t\t\tservice manual. Before entering the test, place the Ignition Switch in the On position with the engine not running.",
+  "steps": [
+    "This is not a functionality test of the actuator.  Attempting to use this procedure as a functionality \n\t\t\t\ttest of the actuator can lead to fault codes and/or damage to the turbocharger/electric actuator.",
+    "The pinion gear on the actuator will move.  Keep hands and tools away from the pinion gear during the procedure.",
+    "Important: Read and follow the turbocharger actuator installation instructions before continuing. Refer to 010-134 in the appropriate \n\t\t\tservice manual.",
+    "Before entering the test, place the Ignition Switch in the On position with the engine not running.",
+    "The Installation procedure must be performed first; only then can the Calibration procedure be performed."
+  ],
+  "safety_warning_refs": [
+    "sw-engine-state-change",
+    "sw-lockout-tagout",
+    "sw-wheel-chocks"
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001350\\WarningScreens\\CautionActuatorInstallCalibration.html"
+}

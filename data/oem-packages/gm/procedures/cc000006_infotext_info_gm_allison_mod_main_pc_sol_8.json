@@ -1,0 +1,11 @@
+{
+  "id": "cc000006_infotext_info_gm_allison_mod_main_pc_sol_8",
+  "name": "GM Allison Mod Main PC Sol",
+  "description": "The modulated main pressure solenoid is a variable bleed solenoid used to modulate the transmission main pressure. The Transmission Control Module (TCM) controls the variable main pressure as a function of engine toque, engine speed, transmission sump temperature, range selected, and shift. By modulating main pressure, cooler flow can be optimized and spin losses can be minimized to improve fuel economy.",
+  "steps": [
+    "The modulated main pressure solenoid is a variable bleed solenoid used to modulate the transmission main pressure. The Transmission Control Module (TCM) controls the variable main pressure as a function of engine toque, engine speed, transmission sump temperature, range selected, and shift. By modulating main pressure, cooler flow can be optimized and spin losses can be minimized to improve fuel economy."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_GM_Allison_Mod_Main_PC_Sol.html"
+}

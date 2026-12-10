@@ -1,0 +1,15 @@
+{
+  "id": "cc001450_warningscreens_cautioncompressionbraketes_1",
+  "name": "CompressionBrakeTest",
+  "description": "Two people must be present when performing this test. One person drives the vehicle while the other person operates the test \n\t\t\ttool. Driving while operating a diagnostic test tool is dangerous, unlawful and covered under the Distracted Driving Laws of the \n\t\t\tUnited States and its territories. Failure to follow these warnings may result in death or serious injury to you or others.",
+  "steps": [
+    "Two people must be present when performing this test. One person drives the vehicle while the other person operates the test \n\t\t\ttool. Driving while operating a diagnostic test tool is dangerous, unlawful and covered under the Distracted Driving Laws of the \n\t\t\tUnited States and its territories.",
+    "Failure to follow these warnings may result in death or serious injury to you or others."
+  ],
+  "safety_warning_refs": [
+    "Two people must be present when performing this test. One person drives the vehicle while the other person operates the test \n\t\t\ttool. Driving while operating a diagnostic test tool is dangerous, unlawful and covered under the Distracted Driving Laws of the \n\t\t\tUnited States and its territories.",
+    "Failure to follow these warnings may result in death or serious injury to you or others."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001450\\WarningScreens\\CautionCompressionBrakeTest.html"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "cc001550_infotext_info_main_relay",
+  "name": "Main Relay",
+  "description": "The Main Relay Output test forces the main powertrain relay to be on or off for a short period.",
+  "steps": [
+    "The Main Relay Output test forces the main powertrain relay to be on or off for a short period."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001550\\InfoText\\Info_Main_Relay.html"
+}

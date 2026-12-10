@@ -54,9 +54,9 @@ public sealed class SidebarModeTests
 
         var items = vm.CurrentModuleNavItems;
 
-        Assert.Equal(new[] { "Engine", "Trans", "ABS", "Truck" }, Labels(items.TakeLast(4)));
+        Assert.Equal(new[] { "Engine", "Trans", "ABS", "Truck", "Onboard Test" }, Labels(items.TakeLast(5)));
         Assert.Contains(items, i => i.Key == "Overview");
-        Assert.Equal(6 + 4, items.Count);
+        Assert.Equal(6 + 5, items.Count);
     }
 
     [Fact]
@@ -67,8 +67,8 @@ public sealed class SidebarModeTests
 
         var items = vm.CurrentModuleNavItems;
 
-        Assert.Equal(new[] { "Auto", "Domestic", "Asian", "European" }, Labels(items.TakeLast(4)));
-        Assert.Equal(6 + 4, items.Count);
+        Assert.Equal(new[] { "Auto", "Domestic", "Asian", "European", "Onboard Test" }, Labels(items.TakeLast(5)));
+        Assert.Equal(6 + 5, items.Count);
     }
 
     [Theory]
@@ -80,16 +80,17 @@ public sealed class SidebarModeTests
         vm.ActiveTool = tool;
 
         var modeItems = vm.GetModeSidebarItems();
+        var actions = modeItems.Where(i => i.Key != MainShellViewModel.OemOnboardTestSectionKey).ToList();
 
-        Assert.Equal(4, modeItems.Count);
-        Assert.All(modeItems, i =>
+        Assert.Equal(4, actions.Count);
+        Assert.All(actions, i =>
         {
             Assert.True(i.IsAction);
             Assert.Equal(i.Key, i.ActionKey);
             Assert.Equal("Diagnostics", i.ParentKey);
         });
-        // Base pages stay plain navigation entries.
-        Assert.All(vm.CurrentModuleNavItems.Except(modeItems), i => Assert.False(i.IsAction));
+        // Base pages and the Onboard Test page stay plain navigation entries.
+        Assert.All(vm.CurrentModuleNavItems.Except(actions), i => Assert.False(i.IsAction));
     }
 
     [Theory]

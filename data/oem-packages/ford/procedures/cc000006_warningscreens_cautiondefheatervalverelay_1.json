@@ -1,0 +1,16 @@
+{
+  "id": "cc000006_warningscreens_cautiondefheatervalverelay_1",
+  "name": "DEFHeaterValveRelayIsuzu",
+  "description": "Before Running: 1) Apply the Parking Brake and chock wheels. 2) Leave Transmission in Park/Neutral. 3) Start the engine.",
+  "steps": [
+    "Before Running:",
+    "1) Apply the Parking Brake and chock wheels.",
+    "2) Leave Transmission in Park/Neutral.",
+    "3) Start the engine.",
+    "Preconditions:",
+    "Ignition on"
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\WarningScreens\\CautionDEFHeaterValveRelayIsuzu.html"
+}

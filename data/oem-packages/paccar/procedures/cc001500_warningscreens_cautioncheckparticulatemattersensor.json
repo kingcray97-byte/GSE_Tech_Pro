@@ -1,0 +1,20 @@
+{
+  "id": "cc001500_warningscreens_cautioncheckparticulatemattersensor",
+  "name": "CheckParticulateMatterSensor",
+  "description": "WARNING: Hot exhaust gases produced during regeneration can cause an explosion, ignite a fire, or harm bystanders, resulting in serious injuries. Make sure that the vehicle has adequate (at least 5 feet) clearance from the sides and top of the vehicle to any combustibles. Never starts a regeneration while the vehicle is inside a building (a service bay or shop, for example). The illumination of the HEST lamp indicates that the exhaust outlet temperature is very hot (at least 842 °F). If the HEST lamp is on, park the vehicle outside all buildings and away from all combustibles and people until the HEST lamp goes off. Before Running the Test:",
+  "steps": [
+    "Make sure the Engine Brake is Not Applied.",
+    "Make sure the Park Brake is Engaged.",
+    "Make sure the Accelerator Pedal Position is 0%.",
+    "Make sure the Brake Pedal is Released.",
+    "Make sure the Coolant Temperature is between 140 °F and 248 °F.",
+    "Make sure the Vehicle Speed is 0 mph.",
+    "Make sure the Engine Operating State is Idling.",
+    "Make sure the DPF Regeneration Inhibit Switch Position is Not Active."
+  ],
+  "safety_warning_refs": [
+    "WARNING:"
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001500\\WarningScreens\\CautionCheckParticulateMatterSensor.html"
+}

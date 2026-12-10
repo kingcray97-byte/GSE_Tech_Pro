@@ -1,0 +1,12 @@
+{
+  "id": "cc001475_infotext_infodefpumprevertingvalve",
+  "name": "DefPumpRevertingValve",
+  "description": "This test controls the DEF Pump Reverting Valve circuit.  Whenever the key is turned off, the reverting valve activates.  \n\t\t\tThis causes the pump to push DEF back into the tank while emptying the lines.  During this purge the DEF Injector is opened to \n\t\t\tallow the system to suck air into the lines as a replacement for the DEF.  This air is purged the next time the DEF is pumped back into the lines. The DEF Pump Reverting Valve circuit should supply voltage greater than 2.7 volts but less than 5 volts. Test Tips:",
+  "steps": [
+    "When activated, there will be a single click of the valve.  When deactivating, there will be a single clunk sound from the valve.  \n\t\t\t\tThis is only on 600 Series trucks.  The 300 Series valve will click when turned on, but may not make an audible sound when deactivated.",
+    "Audible verification does not guarantee the reverting valve is operating correctly.  \n\t\t\t\tIt only verifies that supply voltage is reaching the valve and that the valve is attempting to move."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001475\\InfoText\\InfoDefPumpRevertingValve.html"
+}

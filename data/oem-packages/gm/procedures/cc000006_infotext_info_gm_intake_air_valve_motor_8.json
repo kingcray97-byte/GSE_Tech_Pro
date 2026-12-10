@@ -1,0 +1,12 @@
+{
+  "id": "cc000006_infotext_info_gm_intake_air_valve_motor_8",
+  "name": "GM Intake Air Valve Motor",
+  "description": "The Intake Airflow Valve is a normally open valve and is only operated during the Diesel Particulate Filter (DPF)  regeneration. The position of the Intake Airflow Valve is controlled by the Engine Control Module (ECM). The Intake Airflow Valve system uses a position sensor located within the valve assembly to monitor the position of the valve. The Intake Airflow Valve Motor Test allows the user to command the valve position while monitoring the position sensor feedback signal.",
+  "steps": [
+    "The Intake Airflow Valve is a normally open valve and is only operated during the Diesel Particulate Filter (DPF)  regeneration. The position of the Intake Airflow Valve is controlled by the Engine Control Module (ECM). The Intake Airflow Valve system uses a position sensor located within the valve assembly to monitor the position of the valve.",
+    "The Intake Airflow Valve Motor Test allows the user to command the valve position while monitoring the position sensor feedback signal."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_GM_Intake_Air_Valve_Motor.html"
+}

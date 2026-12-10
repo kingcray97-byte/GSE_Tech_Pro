@@ -1,0 +1,16 @@
+{
+  "id": "cc001051_infotext_infoegrlowflow_1",
+  "name": "EgrLowFlow",
+  "description": "This test is used to check the Exhaust Gas Recirculation (EGR) system. Instructions: With the ignition On, select Start and follow the test instructions while checking the following: There is no pass or fail message associated with this test. Select Stop to end the test.",
+  "steps": [
+    "Split or leaking pipes and hoses.",
+    "EGR pipes and hoses are correctly assembled.",
+    "Variable Pressure Output Device Pressure.",
+    "Minimum EGR flow while operating in EGR Mode (Variable Nozzle Turbine VNT 7%).",
+    "Increased EGR flow while operating in EGR Mode (VNT 50%).",
+    "Maximum EGR flow while operating in EGR Mode (VNT 90%)."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001051\\InfoText\\InfoEgrLowFlow.html"
+}

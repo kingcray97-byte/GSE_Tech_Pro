@@ -1,0 +1,11 @@
+{
+  "id": "cc000006_infotext_info_gm_fuel_pres_control_1",
+  "name": "GM Fuel Pres Control",
+  "description": "The fuel junction box consists of the fuel rail pressure sensor and the fuel pressure relief valve. The junction box is located between the left and right fuel rail assemblies. The fuel rail pressure sensor gives the module an indication of fuel pressure. The module uses this information to regulate fuel pressure by commanding the fuel pressure regulator open or closed on the inlet of the fuel injection pump. Fuel pressure indicates the current pressure supply from 5200-5800 psi (37-40 MPa).",
+  "steps": [
+    "The fuel junction box consists of the fuel rail pressure sensor and the fuel pressure relief valve. The junction box is located between the left and right fuel rail assemblies. The fuel rail pressure sensor gives the module an indication of fuel pressure. The module uses this information to regulate fuel pressure by commanding the fuel pressure regulator open or closed on the inlet of the fuel injection pump. Fuel pressure indicates the current pressure supply from 5200-5800 psi (37-40 MPa)."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_GM_Fuel_Pres_Control.html"
+}

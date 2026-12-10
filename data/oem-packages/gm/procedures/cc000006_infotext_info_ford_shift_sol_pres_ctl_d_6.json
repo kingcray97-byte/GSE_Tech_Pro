@@ -1,0 +1,11 @@
+{
+  "id": "cc000006_infotext_info_ford_shift_sol_pres_ctl_d_6",
+  "name": "Ford Shift Sol Pres Ctl D",
+  "description": "The direct clutch shift solenoid pressure control D is a controlled by a driver in the module, which varies the current between 0 and 1 amp. Pressure control solenoid A controls the line pressure circuits. The pressure output is opposite of the applied direct current supplied to the solenoid. 0 amps equals maximum pressure.",
+  "steps": [
+    "The direct clutch shift solenoid pressure control D is a controlled by a driver in the module, which varies the current between 0 and 1 amp. Pressure control solenoid A controls the line pressure circuits. The pressure output is opposite of the applied direct current supplied to the solenoid. 0 amps equals maximum pressure."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_Ford_Shift_Sol_Pres_Ctl_D.html"
+}

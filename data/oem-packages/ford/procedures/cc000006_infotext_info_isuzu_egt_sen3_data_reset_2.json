@@ -1,0 +1,11 @@
+{
+  "id": "cc000006_infotext_info_isuzu_egt_sen3_data_reset_2",
+  "name": "Isuzu EGT Sen3 Data Reset",
+  "description": "The Exhaust Gas Temperature (EGT) Sensor Data 3 Reset function clears the state of EGT Sensor 3. Instructions: Press the START button to clear the state. Test Tip:",
+  "steps": [
+    "This function should be used after the sensor is replaced."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_Isuzu_EGT_Sen3_Data_Reset.html"
+}

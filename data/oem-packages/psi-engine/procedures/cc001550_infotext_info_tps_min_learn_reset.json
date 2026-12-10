@@ -1,0 +1,12 @@
+{
+  "id": "cc001550_infotext_info_tps_min_learn_reset",
+  "name": "TPS Min Learn Reset",
+  "description": "The Throttle Position Sensor (TPS) Min Learn Algorithm Reset test commands the ECU to reset the Throttle Position Sensor Learn Failure. The TPS min values are maintained until a successful lean occurs. When the engine is not running, the min learn occurs immediately.",
+  "steps": [
+    "The Throttle Position Sensor (TPS) Min Learn Algorithm Reset test commands the ECU to reset the Throttle Position Sensor Learn Failure.",
+    "The TPS min values are maintained until a successful lean occurs. When the engine is not running, the min learn occurs immediately."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001550\\InfoText\\Info_TPS_Min_Learn_Reset.html"
+}

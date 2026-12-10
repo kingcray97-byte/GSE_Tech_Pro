@@ -1,0 +1,22 @@
+{
+  "id": "cc001450_infotext_infoboostpressureinfo_2",
+  "name": "BoostPressureInfo",
+  "description": "The Boost Pressure Test Drive is meant to check the function of the turbo/charge air system by observing intake manifold pressure increase while \n\t\t\tthe vehicle is fully loaded and accelerating with 100% throttle. Vehicle boost should allow engine speed to increase from 1000 rpm to 1800 rpm in under 50 seconds. Pre-Test: Instructions:",
+  "steps": [
+    "Properly and safely load the vehicle to its max load.",
+    "Determine route with a straight road and level grade.",
+    "Have assistant drive vehicle while you operate the test tool.",
+    "Select appropriate gear and press START.",
+    "Press accelerator pedal to 100%.",
+    "Allow RPM to gradually increase from 1000 rpm. Do not upshift.",
+    "Vehicle boost should allow engine speed to increase from 1000 rpm to 1800 rpm in under 50 seconds.",
+    "Countdown timer and graph will reset when RESET is pressed.",
+    "Graph will freeze when the engine controller senses the accelerator pedal percentage has fallen below 100%.  After a freeze, RESET must be \n\t\t\t\tpressed to start the test again.",
+    "When the accelerator pedal is released, there is a small gap of time before the tool notices. This causes the graph to double-back on itself. \n\t\t\t\tDisregard this part of the graph line."
+  ],
+  "safety_warning_refs": [
+    "Allow RPM to gradually increase from 1000 rpm. Do not upshift."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001450\\InfoText\\InfoBoostPressureInfo.html"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "cc000006_infotext_info_isuzu_allison_shift_sol_1_6",
+  "name": "Isuzu Allison Shift Sol 1",
+  "description": "The Shift Solenoid 1 test is used to check whether the Transmission Control Module (TCM) operates Shift Solenoid 1 correctly when commanded. Info: Shift Solenoid 1 parameter indicates ON when commanded on, and indicates OFF when commanded off.",
+  "steps": [
+    "The Shift Solenoid 1 test is used to check whether the Transmission Control Module (TCM) operates Shift Solenoid 1 correctly when commanded.",
+    "Info:",
+    "Shift Solenoid 1 parameter indicates ON when commanded on, and indicates OFF when commanded off."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_Isuzu_Allison_Shift_Sol_1.html"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "cc001333_warningscreens_airepa21_1",
+  "name": "AirEPA21",
+  "description": "This test will only run every other time. Entry Condition: Procedure:",
+  "steps": [
+    "No Active DTCs for EGR, ETP or VGT",
+    "Engine Run, Low Idle",
+    "AFT DPF Operating State (is not displaying: Denox)",
+    "Engine Coolant Temperature (100 F)",
+    "Parking Brake (Set)",
+    "Brake Pedal (Released)",
+    "Vehicle Speed (Not Moving)",
+    "Verify Entry Conditions are met.",
+    "Press Start."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001333\\WarningScreens\\AirEPA21.html"
+}

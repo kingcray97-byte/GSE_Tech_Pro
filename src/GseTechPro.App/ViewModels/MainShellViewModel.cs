@@ -484,7 +484,7 @@ public sealed partial class MainShellViewModel : ObservableObject, IAsyncDisposa
     public bool HasNoSavedRecordings => SavedRecordings.Count == 0;
 
     public bool IsDiagnosticsViewVisible =>
-        ActiveSectionKey is "Diagnostics" or "LiveData" or "DTCs" or "FreezeFrames" or "CurrentData" or "Readiness" or "Monitors" or OnboardTestSectionKey;
+        ActiveSectionKey is "Diagnostics" or "LiveData" or "DTCs" or "FreezeFrames" or "CurrentData" or "Readiness" or "Monitors" or OnboardTestSectionKey or OemOnboardTestSectionKey;
 
     public bool IsWorkOrdersViewVisible => ActiveSectionKey == "WorkOrders";
     public bool IsAssetsViewVisible => ActiveSectionKey == "Assets";
@@ -822,6 +822,8 @@ public sealed partial class MainShellViewModel : ObservableObject, IAsyncDisposa
     [RelayCommand]
     public async Task ConnectSimulatorAsync()
     {
+        // Disconnecting clears the active vehicle, so remember a vehicle picked in the selector first.
+        var pickedVehicle = ActiveVehicle;
         await StopPlaybackAndReturnToLiveAsync();
         ClearDiagnosticCollections();
         await DisconnectSimulatorAsync();
@@ -887,8 +889,12 @@ public sealed partial class MainShellViewModel : ObservableObject, IAsyncDisposa
                 Protocol = vehicleInfo.Protocol,
                 Source = VehicleProfileSource.Auto,
             };
-            SetActiveVehicle(autoProfile);
-            await LoadOemPackageSessionAsync(autoProfile, _activeAdapter);
+            // A vehicle picked in the selector survives a VIN that does not name another make.
+            var connectedProfile = VehicleProfileReconciler.Reconcile(pickedVehicle, autoProfile, out var vehicleNote);
+            if (vehicleNote is not null)
+                AppendDiagnosticLog(vehicleNote);
+            SetActiveVehicle(connectedProfile);
+            await LoadOemPackageSessionAsync(connectedProfile, _activeAdapter);
 
             DiscoveredEcus.Clear();
             foreach (var ecu in vehicleInfo.Ecus)
@@ -2218,6 +2224,8 @@ public sealed partial class MainShellViewModel : ObservableObject, IAsyncDisposa
     {
         OnPropertyChanged(nameof(ConnectButtonVisibility));
         OnPropertyChanged(nameof(DisconnectButtonVisibility));
+        if (!value)
+            ForgetRunningOnboardTest();
     }
 
     public bool IsSettingsViewVisible => ActiveSectionKey == "Settings";
@@ -2636,6 +2644,14 @@ public sealed partial class MainShellViewModel : ObservableObject, IAsyncDisposa
                 BreadcrumbLeaf = "Onboard Test (Mode $08 — EVAP Leak Test)";
                 break;
 
+            case OemOnboardTestSectionKey:
+                ActiveSectionKey = OemOnboardTestSectionKey;
+                BreadcrumbLeaf = "Onboard Test (Special OEM Tests)";
+                // Read every time: the vehicle or its OEM package may have changed since the last visit.
+                if (IsConnected)
+                    await DetectOnboardModulesAsync();
+                break;
+
             case "DataFormat":
                 if (ActiveTool == "Scope")
                 {
@@ -2795,6 +2811,7 @@ public sealed partial class MainShellViewModel : ObservableObject, IAsyncDisposa
         OnPropertyChanged(nameof(FreezeFrameSectionVisibility));
         OnPropertyChanged(nameof(ReadinessSectionVisibility));
         OnPropertyChanged(nameof(OnboardTestSectionVisibility));
+        OnPropertyChanged(nameof(OemOnboardTestSectionVisibility));
         OnPropertyChanged(nameof(MonitorTestsSectionVisibility));
         OnPropertyChanged(nameof(IsLiveDataOnlyPage));
         OnPropertyChanged(nameof(DiagnosticLogSectionVisibility));
@@ -2834,7 +2851,7 @@ public sealed partial class MainShellViewModel : ObservableObject, IAsyncDisposa
             : "Offline AI Tech Chat";
 
     public Visibility AiReadyBadgeVisibility =>
-        AiState.UiState == AiUiState.Ready ? Visibility.Visible : Visibility.Collapsed;
+        AiState.UiState is AiUiState.Ready or AiUiState.ReadyTextSearch ? Visibility.Visible : Visibility.Collapsed;
 
     public Visibility AiDegradedBadgeVisibility =>
         AiState.UiState is AiUiState.DegradedSearch or AiUiState.WarmingUp ? Visibility.Visible : Visibility.Collapsed;
@@ -4825,6 +4842,15 @@ public sealed partial class MainShellViewModel : ObservableObject, IAsyncDisposa
 
     public ObservableCollection<RecommendationTierGroupViewModel> RecommendationTierGroups { get; } = new();
 
+    /// <summary>What installed OEM packages say about the work order's DTCs (ADR-010 amendment 2026-12-09).</summary>
+    public ObservableCollection<OemDtcReferenceItemViewModel> RecommendationOemReferences { get; } = new();
+
+    public Visibility RecommendationOemReferencesVisibility =>
+        RecommendationOemReferences.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+
+    public string RecommendationOemReferencesNote =>
+        "Reference from installed OEM packages — not confirmation that a code applies to this unit. Follow the manufacturer's procedure.";
+
     [ObservableProperty]
     private string _recommendationQueryText = "";
 
@@ -5109,6 +5135,8 @@ public sealed partial class MainShellViewModel : ObservableObject, IAsyncDisposa
             {
                 RecommendationCandidates.Clear();
                 RecommendationTierGroups.Clear();
+                RecommendationOemReferences.Clear();
+                OnPropertyChanged(nameof(RecommendationOemReferencesVisibility));
                 OnPropertyChanged(nameof(HasNoRecommendations));
                 OnPropertyChanged(nameof(NoRecommendationsVisibility));
                 OnPropertyChanged(nameof(HasRecommendationsVisibility));
@@ -5132,6 +5160,10 @@ public sealed partial class MainShellViewModel : ObservableObject, IAsyncDisposa
 
             RecommendationCandidates.Clear();
             RecommendationTierGroups.Clear();
+            RecommendationOemReferences.Clear();
+            foreach (var reference in response.OemReferences ?? Array.Empty<OemDtcReference>())
+                RecommendationOemReferences.Add(new OemDtcReferenceItemViewModel(reference));
+            OnPropertyChanged(nameof(RecommendationOemReferencesVisibility));
 
             var now = Clock.UtcNow;
             for (int rank = 0; rank < response.Candidates.Count; rank++)

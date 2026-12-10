@@ -1,0 +1,11 @@
+{
+  "id": "cc000006_infotext_info_isuzu_exh_brake_cut_7",
+  "name": "Isuzu Exh Brake Cut",
+  "description": "The purpose of this test is to check whether the Exhaust Brake Cut relay is operating when commanded On.  Faulty circuit(s) or a faulty Exhaust Brake Cut relay could be considered if not operating when commanded On.",
+  "steps": [
+    "The purpose of this test is to check whether the Exhaust Brake Cut relay is operating when commanded On.  Faulty circuit(s) or a faulty Exhaust Brake Cut relay could be considered if not operating when commanded On."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_Isuzu_Exh_Brake_Cut.html"
+}

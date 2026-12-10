@@ -245,6 +245,7 @@ public sealed class OemPackageLoader : IOemPackageLoader
         var codings = content.ReadList<OemCodingDefinition>(OemPackageLayout.CodingFile);
         var actuators = content.ReadList<OemActuatorTest>(OemPackageLayout.ActuatorsFile);
         var resets = content.ReadList<OemResetService>(OemPackageLayout.ResetsFile);
+        var signals = content.ReadList<OemCanMessage>(OemPackageLayout.SignalsFile);
         var procedures = new List<OemProcedure>();
         foreach (var path in verified.Where(IsProcedurePath).OrderBy(p => p, StringComparer.Ordinal))
         {
@@ -272,6 +273,7 @@ public sealed class OemPackageLoader : IOemPackageLoader
             Codings = codings,
             Actuators = actuators,
             Resets = resets,
+            Signals = signals,
         };
         CheckContent(loaded, a);
         a.Loaded = loaded;
@@ -443,6 +445,8 @@ public sealed class OemPackageLoader : IOemPackageLoader
                 if (bit.Bit is < 0 or > 63)
                     errors.Add($"pids.json: PID '{pid.Id}' bit index {bit.Bit} is out of range (0-63).");
             }
+
+            CheckPidRequest(pid, ecuIds, errors);
         }
 
         var serviceIds = new HashSet<string>(StringComparer.Ordinal);
@@ -487,6 +491,25 @@ public sealed class OemPackageLoader : IOemPackageLoader
             a.Warnings.Add($"Tier {tier} is declared but no ECU has CAN or J1939 addressing.");
         if (tier >= (int)OemPackageTier.Procedures && p.Services.Count == 0 && p.Procedures.Count == 0)
             a.Warnings.Add($"Tier {tier} is declared but there are no service templates or procedures.");
+    }
+
+    /// <summary>Format-2 request/position fields of a PID (ADR-015 §11). All optional.</summary>
+    private static void CheckPidRequest(OemPid pid, IReadOnlySet<string> ecuIds, List<string> errors)
+    {
+        if (pid.EcuId is not null && !ecuIds.Contains(pid.EcuId))
+            errors.Add($"pids.json: PID '{pid.Id}' references unknown ECU id '{pid.EcuId}'.");
+        if (pid.Service is < 0 or > 0xFF)
+            errors.Add($"pids.json: PID '{pid.Id}' service must be 0x00..0xFF.");
+        if (pid.Identifier is < 0 or > 0xFFFF)
+            errors.Add($"pids.json: PID '{pid.Id}' identifier must be 0x0000..0xFFFF.");
+        if (pid.ByteOffset is < 0 or > 4095)
+            errors.Add($"pids.json: PID '{pid.Id}' byte_offset must be 0..4095.");
+        if (pid.BitOffset is < 0 or > 7)
+            errors.Add($"pids.json: PID '{pid.Id}' bit_offset must be 0..7.");
+        if (pid.BitLength is < 1 or > 64)
+            errors.Add($"pids.json: PID '{pid.Id}' bit_length must be 1..64.");
+        if (pid.ByteOrder is not null && !OemByteOrders.All.Contains(pid.ByteOrder, StringComparer.Ordinal))
+            errors.Add($"pids.json: PID '{pid.Id}' has unknown byte_order '{pid.ByteOrder}'.");
     }
 
     private static void CheckService(
@@ -561,6 +584,7 @@ public sealed class OemPackageLoader : IOemPackageLoader
             case OemPackageLayout.CodingFile:
             case OemPackageLayout.ActuatorsFile:
             case OemPackageLayout.ResetsFile:
+            case OemPackageLayout.SignalsFile:
                 return true;
         }
 

@@ -1,0 +1,15 @@
+{
+  "id": "cc001051_infotext_infoscrsystemoutputcomponent",
+  "name": "ScrSystemOutputComponent",
+  "description": "This test is used to check for components related to the Aftertreatment System (ATS). Instructions: The Selective Catalyst Reduction (SCR) heaters, Pressure Limiting Unit (PLU), coolant valve, Intake Throttle Valve (ITV), fuel cutoff valve, \n\t\t\t\tand hydrocarbon doser are commanded on for a brief period and individual fault codes are set during the test if a component fails. Test Tips:",
+  "steps": [
+    "This test is used to check for components related to the Aftertreatment System (ATS).",
+    "Instructions:",
+    "The Selective Catalyst Reduction (SCR) heaters, Pressure Limiting Unit (PLU), coolant valve, Intake Throttle Valve (ITV), fuel cutoff valve, \n\t\t\t\tand hydrocarbon doser are commanded on for a brief period and individual fault codes are set during the test if a component fails.",
+    "Test Tips:",
+    "This test can only run once per ignition cycle. If you need to run the test more than once, the ignition must be cycled between tests."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001051\\InfoText\\InfoScrSystemOutputComponent.html"
+}

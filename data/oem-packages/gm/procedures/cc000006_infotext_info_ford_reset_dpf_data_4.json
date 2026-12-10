@@ -1,0 +1,12 @@
+{
+  "id": "cc000006_infotext_info_ford_reset_dpf_data_4",
+  "name": "Ford Reset DPF Data",
+  "description": "Resetting the Diesel Particulate Filter (DPF) test is a scan tool function that resets the calculated ash load to its default setting. This parameter should be reset only when installing a new DPF.",
+  "steps": [
+    "Resetting the Diesel Particulate Filter (DPF) test is a scan tool function that resets the calculated ash load to its default setting.",
+    "This parameter should be reset only when installing a new DPF."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_Ford_Reset_DPF_Data.html"
+}

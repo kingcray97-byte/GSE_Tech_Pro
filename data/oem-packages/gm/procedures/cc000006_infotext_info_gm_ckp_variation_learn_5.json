@@ -1,0 +1,20 @@
+{
+  "id": "cc000006_infotext_info_gm_ckp_variation_learn_5",
+  "name": "GM CKP Variation Learn",
+  "description": "CRANKSHAFT POSITION SYSTEM VARIATION LEARN NOTE: The Crankshaft Position System Variation Learn procedure is required when the following service procedures have been performed, regardless of whether DTC P0315 is set: - A crankshaft position sensor replacement.",
+  "steps": [
+    "CRANKSHAFT POSITION SYSTEM VARIATION LEARN",
+    "NOTE:",
+    "The Crankshaft Position System Variation Learn procedure is required when the following service procedures have been performed, regardless of whether DTC P0315 is set:",
+    "- A crankshaft position sensor replacement.",
+    "- An Engine Control Module (ECM) replacement.",
+    "- An engine replacement.",
+    "- A crankshaft balancer replacement.",
+    "- A crankshaft replacement."
+  ],
+  "safety_warning_refs": [
+    "Do not accelerate beyond the RPM values for fuel cut-off."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_GM_CKP_Variation_Learn.html"
+}

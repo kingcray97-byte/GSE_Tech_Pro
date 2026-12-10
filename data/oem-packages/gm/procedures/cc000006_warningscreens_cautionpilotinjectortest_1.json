@@ -1,0 +1,14 @@
+{
+  "id": "cc000006_warningscreens_cautionpilotinjectortest_1",
+  "name": "PilotInjectorTest",
+  "description": "Before Performing a Pilot Injector Test:",
+  "steps": [
+    "Apply the Parking Brake",
+    "Chock Vehicle Wheels",
+    "Start the Engine",
+    "Turn the A/C Off"
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\WarningScreens\\CautionPilotInjectorTest.html"
+}

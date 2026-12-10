@@ -1,0 +1,16 @@
+{
+  "id": "cc001350_infotext_info_turbocharger_actuator_test",
+  "name": "Turbocharger Actuator Test",
+  "description": "Turbocharger Actuator Test The Turbocharger Actuator Test is used to help isolate and troubleshoot variable geometry turbocharger problems by allowing the user \n\t\t\t\tto command the turbocharger actuator to its retracted and extended positions. The vehicle air system must be fully charged to perform\n\t\t\t\t this test properly.",
+  "steps": [
+    "Turbocharger Actuator Test",
+    "The Turbocharger Actuator Test is used to help isolate and troubleshoot variable geometry turbocharger problems by allowing the user \n\t\t\t\tto command the turbocharger actuator to its retracted and extended positions. The vehicle air system must be fully charged to perform\n\t\t\t\t this test properly."
+  ],
+  "safety_warning_refs": [
+    "sw-engine-state-change",
+    "sw-lockout-tagout",
+    "sw-wheel-chocks"
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001350\\InfoText\\Info_Turbocharger_Actuator_Test.html"
+}

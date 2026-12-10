@@ -1,0 +1,17 @@
+{
+  "id": "cc001376_infotext_infoclutchcoolingtest",
+  "name": "ClutchCoolingTest",
+  "description": "The Clutch Cooling Test verifies the Clutch Cooling Modules is properly regulating the flow of cooling oil to the Primary and Secondary Clutches. User Instructions: Notice: During this test, live datapoint updates in the tool may be temporarily paused until the test completes.",
+  "steps": [
+    "Set the parking brake and chock the wheels.",
+    "Verify the transmission driver interface device is in Neutral or Park.",
+    "Select Park if equipped with Shift Lever.",
+    "Select Neutral if equipped with Push Button.",
+    "Install hydraulic line and gauge in the LP port on the left side of the transmission.",
+    "Start the engine and allow it to run at idle speed (650-1200 rpm).",
+    "Ensure proper transmission oil level per the Service Manual."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001376\\InfoText\\InfoClutchCoolingTest.html"
+}

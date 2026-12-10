@@ -1,0 +1,14 @@
+{
+  "id": "cc000006_warningscreens_cautiondefdoserpumpoverrid_3",
+  "name": "DEFDoserPumpOverride",
+  "description": "If no buzzing sound/spray is heard, then stop the test, end the diagnostic session, and shut off the ignition.  Let the vehicle go to sleep before retrying the test (15 mins). The vehicle engine MUST NOT be running during this test and the DEF tank temperature must be above 20 F / -6 C.",
+  "steps": [
+    "If no buzzing sound/spray is heard, then stop the test, end the diagnostic session, and shut off the ignition.  Let the vehicle go to sleep before retrying the test (15 mins).",
+    "The vehicle engine MUST NOT be running during this test and the DEF tank temperature must be above 20 F / -6 C."
+  ],
+  "safety_warning_refs": [
+    "The vehicle engine MUST NOT be running during this test and the DEF tank temperature must be above 20 F / -6 C."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\WarningScreens\\CautionDEFDoserPumpOverride.html"
+}

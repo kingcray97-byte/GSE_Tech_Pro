@@ -1,0 +1,16 @@
+{
+  "id": "cc000006_warningscreens_cautiondefrevertingvalveis_4",
+  "name": "DEFRevertingValveIsuzu",
+  "description": "Before Running: 1) Apply the Parking Brake and chock wheels. 2) Leave Transmission in Park/Neutral. Preconditions:",
+  "steps": [
+    "Before Running:",
+    "1) Apply the Parking Brake and chock wheels.",
+    "2) Leave Transmission in Park/Neutral.",
+    "Preconditions:",
+    "Ignition on",
+    "Engine off"
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\WarningScreens\\CautionDEFRevertingValveIsuzu.html"
+}

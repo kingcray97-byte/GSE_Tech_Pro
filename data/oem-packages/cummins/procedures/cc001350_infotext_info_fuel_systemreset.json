@@ -1,0 +1,16 @@
+{
+  "id": "cc001350_infotext_info_fuel_systemreset",
+  "name": "Fuel SystemReset",
+  "description": "The Fuel System Table Reset feature is used to reset the sensor data to original values after a fuel system or engine repair (e.g. after replacing a Universal \n\t\t\t\tExhaust Gas Oxygen or Gas Mass Flow Sensor). The engine's electronic control system has the ability to adapt to changing exhaust gas oxygen and gas mass flow sensor information. This changing sensor data is stored \n\t\t\t\tin the electronic control module (ECM), where it is used to adapt the engine's control system to changes in the engine's operating characteristics over time.",
+  "steps": [
+    "The Fuel System Table Reset feature is used to reset the sensor data to original values after a fuel system or engine repair (e.g. after replacing a Universal \n\t\t\t\tExhaust Gas Oxygen or Gas Mass Flow Sensor).",
+    "The engine's electronic control system has the ability to adapt to changing exhaust gas oxygen and gas mass flow sensor information. This changing sensor data is stored \n\t\t\t\tin the electronic control module (ECM), where it is used to adapt the engine's control system to changes in the engine's operating characteristics over time."
+  ],
+  "safety_warning_refs": [
+    "sw-engine-state-change",
+    "sw-lockout-tagout",
+    "sw-wheel-chocks"
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001350\\InfoText\\Info_Fuel_SystemReset.html"
+}

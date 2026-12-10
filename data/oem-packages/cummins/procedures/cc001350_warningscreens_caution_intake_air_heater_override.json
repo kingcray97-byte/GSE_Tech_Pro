@@ -1,0 +1,15 @@
+{
+  "id": "cc001350_warningscreens_caution_intake_air_heater_override",
+  "name": "Intake Air Heater Override",
+  "description": "Running this test consecutively without sufficient intermediate time can damage the intake heater.  If this test must be used \n\t\t\tmore than twice in a row, it is recommended to wait 5 minutes before starting the third.",
+  "steps": [
+    "Running this test consecutively without sufficient intermediate time can damage the intake heater.  If this test must be used \n\t\t\tmore than twice in a row, it is recommended to wait 5 minutes before starting the third."
+  ],
+  "safety_warning_refs": [
+    "sw-engine-state-change",
+    "sw-lockout-tagout",
+    "sw-wheel-chocks"
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001350\\WarningScreens\\Caution_Intake_Air_Heater_Override.html"
+}

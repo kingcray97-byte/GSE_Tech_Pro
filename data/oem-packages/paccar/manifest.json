@@ -2,10 +2,10 @@
   "format_version": 1,
   "id": "paccar",
   "name": "PACCAR (Kenworth / Peterbilt)",
-  "version": "0.1.0",
+  "version": "0.5.0",
   "engine_api_min": "1.0.0",
   "engine_api_max": "1.9.0",
-  "tier": 0,
+  "tier": 2,
   "match": {
     "makes": [
       "Kenworth",
@@ -21,9 +21,10 @@
   },
   "priority": 10,
   "capabilities": [
-    "read_dtc"
+    "read_dtc",
+    "live_data"
   ],
   "files": [],
-  "source": "ODX 2.2 PDX/ODX-D modules (developer-side import from Reference/Heavy duty OEM/output/coverage; paccar, PaccarBodyChassis, EatonPaccar_Transmission); vendor pipeline output; no vendor binaries bundled; Reference/ not copied",
-  "coverage_note": "PACCAR, body/chassis and Eaton/PACCAR transmission data are combined without proof of installed-controller fitment. Every Kenworth/Peterbilt model can match regardless of engine, transmission, body controller or year; EatonPaccar_Transmission is not duplicated in the Eaton package. Tier 0 only: surviving ODX provides DTC display/numeric codes where present and PID names, with no descriptions, units, scaling, CAN addressing, request templates, or procedures; it does not establish live diagnostic capability or vehicle applicability. TODO: needs spec from manual: DTC descriptions, numeric-code conflicts, SPN/FMI where applicable, PID units/scaling, ECU addressing, request templates, procedures, safety warnings, protocol mapping, and verified model/year/application coverage."
+  "source": "ODX 2.2 PDX/ODX-D modules (developer-side import from Reference/Heavy duty OEM/output/coverage; paccar, PaccarBodyChassis, EatonPaccar_Transmission); vendor pipeline output; no vendor binaries bundled; Reference/ not copied; merged NEXIQ 26.1.1 extraction (2026-12-09): +610 DTC, +4659 PID, +1 ECU; merged vendor tool extraction(s) (2026-12-09): PACCAR VPD; developer-side, no vendor binaries, calibrations or manuals bundled.",
+  "coverage_note": "PACCAR, body/chassis and Eaton/PACCAR transmission data are combined without proof of installed-controller fitment. Every Kenworth/Peterbilt model can match regardless of engine, transmission, body controller or year; EatonPaccar_Transmission is not duplicated in the Eaton package. Tier 0 only: surviving ODX provides DTC display/numeric codes where present and PID names, with no descriptions, units, scaling, CAN addressing, request templates, or procedures; it does not establish live diagnostic capability or vehicle applicability. TODO: needs spec from manual: DTC descriptions, numeric-code conflicts, SPN/FMI where applicable, PID units/scaling, ECU addressing, request templates, procedures, safety warnings, protocol mapping, and verified model/year/application coverage. Merged 26.1.1 extraction rows retain source-labelled DTC text and measured layout but do not add verified vehicle fitment; PID scaling/units are only those supported by the source name. PACCAR VPD rows added 2026-12-09: DTC text is the tool's own catalogue/manual text with its source on each row (existing text kept where present); a code with different meanings in different modules lists each one. PID scale/offset only where the tool states them. Coding, actuator, reset and write content is not included, and no vehicle fitment beyond the tool's own catalogue is claimed."
 }

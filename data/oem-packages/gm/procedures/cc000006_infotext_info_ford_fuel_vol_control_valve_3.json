@@ -1,0 +1,11 @@
+{
+  "id": "cc000006_infotext_info_ford_fuel_vol_control_valve_3",
+  "name": "Ford Fuel Vol Control Valve",
+  "description": "The module controls the volume of low pressure fuel that enters the one-way check valve and 3 main pump pistons by activating the Fuel Volume Control Valve (FVCV). The module regulates the fuel volume by controlling the on/off time of the FVCV solenoid. A high duty cycle indicates a high volume of fuel being commanded. A low duty cycle indicated a lower volume being commanded. The FVCV is mounted on top of the rear of the engine in the high pressure fuel pump cover and integrated to the high pressure pump.  This test allows the user to command fuel volume values Key On Engine Off condition.",
+  "steps": [
+    "The module controls the volume of low pressure fuel that enters the one-way check valve and 3 main pump pistons by activating the Fuel Volume Control Valve (FVCV). The module regulates the fuel volume by controlling the on/off time of the FVCV solenoid. A high duty cycle indicates a high volume of fuel being commanded. A low duty cycle indicated a lower volume being commanded. The FVCV is mounted on top of the rear of the engine in the high pressure fuel pump cover and integrated to the high pressure pump.  This test allows the user to command fuel volume values Key On Engine Off condition."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_Ford_Fuel_Vol_Control_Valve.html"
+}

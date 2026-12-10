@@ -1,0 +1,20 @@
+{
+  "id": "cc001350_infotext_info_aft_dpf_restriction",
+  "name": "AFT DPF Restriction",
+  "description": "The DPF Restriction Test is used to check if the DPF is restricted without requiring the use of \n\t\t\t\tspecialized tools.  This test can also be used for troubleshooting DPF System fault codes, to \n\t\t\t\tdetermine if a DPF maintenance (exchange) interval has been reached, or if the DPF Differential \n\t\t\t\tPressure Sensor is malfunctioning. This test will not perform correctly if there has been more than 1 hour of ECU run-time since the \n\t\t\t\tlast DPF Regeneration.  If it has been over an hour, exit this test and perform a service regeneration of the DPF. Pre-Test: Inspect the tailpipe outlet for exhaust residue or soot buildup.  This can help aid in determining \n\t\t\t\tthe condition of the DPF.  The tailpipe should appear clean with little to no residue or soot. A \n\t\t\t\theavy accumulation on the tailpipe is the result of an issue with the DPF, however, a light \n\t\t\t\taccumulation is normal and does not indicate an issue.",
+  "steps": [
+    "The DPF Restriction Test is used to check if the DPF is restricted without requiring the use of \n\t\t\t\tspecialized tools.  This test can also be used for troubleshooting DPF System fault codes, to \n\t\t\t\tdetermine if a DPF maintenance (exchange) interval has been reached, or if the DPF Differential \n\t\t\t\tPressure Sensor is malfunctioning.",
+    "This test will not perform correctly if there has been more than 1 hour of ECU run-time since the \n\t\t\t\tlast DPF Regeneration.  If it has been over an hour, exit this test and perform a service regeneration of the DPF.",
+    "Pre-Test:",
+    "Inspect the tailpipe outlet for exhaust residue or soot buildup.  This can help aid in determining \n\t\t\t\tthe condition of the DPF.  The tailpipe should appear clean with little to no residue or soot. A \n\t\t\t\theavy accumulation on the tailpipe is the result of an issue with the DPF, however, a light \n\t\t\t\taccumulation is normal and does not indicate an issue.",
+    "During Test:",
+    "When the test is started, the engine speed will be raised automatically to between 1800 and 2000 RPM.  The engine will then \n\t\t\t\toperate in a manner to test the DPF restriction.  Once complete, the engine will return to normal idle speed."
+  ],
+  "safety_warning_refs": [
+    "sw-engine-state-change",
+    "sw-lockout-tagout",
+    "sw-wheel-chocks"
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001350\\InfoText\\Info_AFT_DPF_Restriction.html"
+}

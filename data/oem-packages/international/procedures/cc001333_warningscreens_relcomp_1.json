@@ -1,0 +1,22 @@
+{
+  "id": "cc001333_warningscreens_relcomp_1",
+  "name": "RelComp",
+  "description": "Overview Entry Condition Engine Crank (Minimum) Procedure",
+  "steps": [
+    "Test will disable engine start during crank, data is captured for Test Results.",
+    "Use a Battery charger",
+    "Key On, Engine Off",
+    "Accelerator Pedal (0%)",
+    "Brake Switch (Released)",
+    "Parking Brake Switch (Set)",
+    "Battery Voltage (Above 10 V)",
+    "Engine Speed (Above 100 RPM)",
+    "Verify Entry Conditions are met",
+    "Press Start Test",
+    "Alert: Crank Engine",
+    "Test Complete (Stop Cranking Engine)"
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001333\\WarningScreens\\RelComp.html"
+}

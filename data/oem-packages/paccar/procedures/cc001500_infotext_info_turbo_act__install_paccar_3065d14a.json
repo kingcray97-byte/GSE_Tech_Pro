@@ -1,0 +1,22 @@
+{
+  "id": "cc001500_infotext_info_turbo_act__install_paccar_3065d14a",
+  "name": "Turbo Act  Install Paccar",
+  "description": "The Turbo Actuator Installation procedure prepares the Variable Turbine Geometry (VTG) Turbocharger Actuator for installation. This procedure is required only if the actuator was removed from the VTG housing and installed again. This can be the case when replacing a \n\t\t\tdefective actuator, or when the actuator is temporarily removed for inspection of the VTG turbocharger mechanism. WARNING: Instructions:",
+  "steps": [
+    "The actuator must be removed from the turbo before starting this procedure.",
+    "The Turbo Actuator Calibration procedure must be performed following this procedure.",
+    "Select START. The gear on the actuator has a round mark to show its position. If the install process was successful, the mark \n\t\t\t\t\tshould be pointed at the 225° marker on the actuator housing. Refer to Fig. 1 in the following illustration.",
+    "Align the turbocharger sector gear alignment hole with the alignment hole in the turbo housing. Refer to Fig. 2 in the following illustration.",
+    "Mount the actuator to the turbocharger housing as described in the \"Replace VTG Turbocharger Actuator\" section of the manufacturer's \n\t\t\t\t\tservice information.",
+    "With the actuator mounted/installed, exit this procedure and open the Turbo Actuator Calibration procedure from Tests List.",
+    "Once the Install Actuator portion of the test starts running, the Test Status will display \"Active.\"",
+    "If the test successfully achieved the default installation position, the Test Status will display \"Install Complete.\"",
+    "If the test did not successfully achieve the default installation position, the Test Status will briefly display \"Install Failed,\" \n\t\t\t\t\t\tand then immediately display \"Install Required.\"",
+    "If necessary, you can select STOP to end the procedure early. When the test stops, the Test State will display \"Install Required.\""
+  ],
+  "safety_warning_refs": [
+    "WARNING:"
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001500\\InfoText\\Info_Turbo_Act_ Install_Paccar.html"
+}

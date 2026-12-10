@@ -1,0 +1,18 @@
+{
+  "id": "cc001325_infotext_relativecompressiontest",
+  "name": "KOEO Test",
+  "description": "KOEO Test Relative Compression Results are measured on the down travel of each cylinder's power stroke. If a cylinder has low compression, \n\t\t\tthe rpm value of that cylinder will be significantly lower than the others. Ignore any fault code set during this test. \n\t\t\tSome engines may require a 3 second key cycle before results can be displayed. Always re-cycle the key before running any other tests. Entry Conditions:",
+  "steps": [
+    "Key On, Engine Off (Before instructed to crank engine)",
+    "Engine Speed (Above 140 rpm)",
+    "Battery voltage (Above 10 volts)",
+    "Use a Battery Charger.",
+    "Start Diagnostic Test from Test menu.",
+    "Start cranking engine within 5 seconds.",
+    "Crank engine until test is complete or results are displayed on the screen.",
+    "Review Test results."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001325\\InfoText\\RelativeCompressionTest.html"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "cc001450_infotext_infoaftinjectoradaptivefactorres_1",
+  "name": "AftInjectorAdaptiveFactorReset",
+  "description": "The AFT (Aftertreatment) Injector Adaptive Factor Reset is used to reset the hydrocarbon injector learned values stored in the ECM. This function should only be used following the injector being cleaned or replaced. Information: The engine management system controls the activation signal to the hydrocarbon injector to achieve and maintain proper temperature during \n\t\t\t\tactive regeneration of the Diesel Particulate Filter (DPF). As performance characteristics of the injector change over time, the activation signal \n\t\t\t\tis adapted to compensate.",
+  "steps": [
+    "The AFT (Aftertreatment) Injector Adaptive Factor Reset is used to reset the hydrocarbon injector learned values stored in the ECM.",
+    "This function should only be used following the injector being cleaned or replaced.",
+    "Information:",
+    "The engine management system controls the activation signal to the hydrocarbon injector to achieve and maintain proper temperature during \n\t\t\t\tactive regeneration of the Diesel Particulate Filter (DPF). As performance characteristics of the injector change over time, the activation signal \n\t\t\t\tis adapted to compensate."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001450\\InfoText\\InfoAftInjectorAdaptiveFactorReset.html"
+}

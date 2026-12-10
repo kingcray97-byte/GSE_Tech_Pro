@@ -98,11 +98,13 @@ class Seed:
                 (wo, sid, iso_days_ago(60)),
             )
 
-    def dtc(self, wo: str, code: str, protocol: str = "J1939") -> None:
+    def dtc(
+        self, wo: str, code: str, protocol: str = "J1939", *, spn: int | None = None, fmi: int | None = None
+    ) -> None:
         self.conn.execute(
-            "INSERT INTO dtcs (id, work_order_id, code, protocol, observed_at, created_at, updated_at) "
-            "VALUES (?,?,?,?,?,?,?)",
-            (self._id(), wo, code, protocol, iso_days_ago(60), iso_days_ago(60), iso_days_ago(60)),
+            "INSERT INTO dtcs (id, work_order_id, code, protocol, spn, fmi, observed_at, created_at, updated_at) "
+            "VALUES (?,?,?,?,?,?,?,?,?)",
+            (self._id(), wo, code, protocol, spn, fmi, iso_days_ago(60), iso_days_ago(60), iso_days_ago(60)),
         )
 
     def reading(self, wo: str, system: str) -> None:

@@ -1,0 +1,23 @@
+{
+  "id": "cc001350_infotext_infoactuatorinstallcalibration",
+  "name": "ActuatorInstallCalibration",
+  "description": "VGT Electronic Actuator Installation and Calibration enables accurate installation\n            and calibration of a new VGT actuator when replacing a defective actuator in the\n            field. After a replacement actuator is installed, the VGT controller must perform\n            a self-calibration to detect its internal reference magnet and the position of the\n            two end stops. Installation Instructions: Plug the actuator into the main harness on the vehicle. DO NOT mount the actuator to the turbocharger. Select \"Install Actuator\" from the \n\t\t\tdrop-down menu and press the START button. Once the \"Install Actuator\" portion begins, the Test Status will display \"Active.\" Note:",
+  "steps": [
+    "The test will automatically stop when it completes.",
+    "If the test was successful, the status will display \"Install Complete.\"",
+    "If the test was not successful, the status will briefly display \"Install Failed\" followed immediately by \"Install Required.\"",
+    "If necessary, you can select STOP to end the test early. When the test stops, the status will display \"Install Required.\"",
+    "The test will stop automatically when it completes. If the test was successful, the Test Status will display \n\t\t\t\t\t\t\"Calibration Complete.\"",
+    "If the test was not successful, the status will display \"Calibration Failed.\"",
+    "Select QUIT to exit the test.",
+    "You will not be able to quit the test while it is running. If required, select STOP to end the test early. The QUIT button is enabled after \n\t\t\t\t\tstopping the test.",
+    "The test will not start if the Engine Control Module (ECM) detects a condition that would prevent the test from running, such as battery\n\t\t\t\t\tvoltage being too low.",
+    "An error encountered during the test can be due to an internal issue in the turbo preventing the test from completing.",
+    "Test failure means the test has completed and determined that the VGT Actuator does not meet the required specifications. The actuator may \n\t\t\t\t\tstill be good, but some other component is causing the failure."
+  ],
+  "safety_warning_refs": [
+    "Plug the actuator into the main harness on the vehicle. DO NOT mount the actuator to the turbocharger. Select \"Install Actuator\" from the \n\t\t\tdrop-down menu and press the START button. Once the \"Install Actuator\" portion begins, the Test Status will display \"Active.\""
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001350\\InfoText\\InfoActuatorInstallCalibration.html"
+}

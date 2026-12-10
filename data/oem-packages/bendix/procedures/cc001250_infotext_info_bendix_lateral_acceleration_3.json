@@ -1,0 +1,13 @@
+{
+  "id": "cc001250_infotext_info_bendix_lateral_acceleration_3",
+  "name": "Bendix Lateral Acceleration",
+  "description": "The Lateral Acceleration test checks the current g-force reading and allows calibration of the Lateral Acceleration Sensor (LAS). The sensor should read 0g with a tolerance of +/- 0.03g.  Any reading outside of this range will require recalibration of the sensor. Lateral acceleration is the reading of centrifugal force created when a vehicle corners (i.e., the sideways motion or feeling of being pushed outward). \n\t\t\tThe LAS works with the Yaw Rate and Steering Angle sensors to provide the ECU with an indication of vehicle lateral acceleration, rotation around the \n\t\t\tvertical axis, and the driver's intended path.  This allows the Electronic Stability Program (ESP) to make adjustments to braking and throttle to keep \n\t\t\tthe vehicle stable. Test Tips:",
+  "steps": [
+    "The vehicle must be on a level and flat surface prior to calibration.",
+    "The sensor should be calibrated after replacement of the sensor, after an accident, and anytime the ABS ECU is replaced.",
+    "The Yaw Rate sensor is calibrated by the ECU during normal operation and cannot be calibrated by a technician."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001250\\InfoText\\Info_Bendix_Lateral_Acceleration.html"
+}

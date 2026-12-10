@@ -1,0 +1,11 @@
+{
+  "id": "cc000006_warningscreens_cautiondpfregenloadingstat_7",
+  "name": "DPFRegenLoadingStateError",
+  "description": "The DPF Loading State indicates the degree of flow restriction through the DPF. Note: The DPF Regeneration will only proceed if the loading state is either clogged, overloaded, or loaded. DPF Regeneration is not necessary.",
+  "steps": [
+    "The DPF Loading State indicates the degree of flow restriction through the DPF. Note: The DPF Regeneration will only proceed if the loading state is either clogged, overloaded, or loaded. DPF Regeneration is not necessary."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\WarningScreens\\CautionDPFRegenLoadingStateError.html"
+}

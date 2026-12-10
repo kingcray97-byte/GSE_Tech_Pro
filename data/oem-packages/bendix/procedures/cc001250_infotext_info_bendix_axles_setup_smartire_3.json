@@ -1,0 +1,30 @@
+{
+  "id": "cc001250_infotext_info_bendix_axles_setup_smartire_3",
+  "name": "Bendix Axles Setup SmarTire",
+  "description": "The Axles Setup function is used to program the number of axles, axle type, Sensor ID, and Cold Inflation Programming (CIP) after replacing tires, \n\t\t\tchanging tire locations, installing new pressure sensors, or installing a new Gateway Receiver. When the vehicle's ignition switch is turned on, the SmarTire® system will power up and the display will indicate that the system is initializing. \n\t\t\tDuring initialization, the display receives vehicle configuration data and tire pressure/temperature parameters from the receiver. After approximately \n\t\t\t10 seconds, the in-dash display will show the \"TPMS Ready\" screen indicating that the system is ready to receive tire data from the sensors.  When the \n\t\t\tvehicle is driven over 14 mph (24 km/h), the tire sensors will activate and SmarTire® TPMS will begin to receive tire data. While the vehicle is in \n\t\t\tmotion, the sensors will measure tire pressure and temperature every 12 seconds and transmit tire data approximately every 3 - 5 minutes. Tire sensor orientation must always be installed at the valve in order to know its approximate location after the tire has been mounted. Configurable Parameters:",
+  "steps": [
+    "The Pressure Deviation Alert is the first indicator of an underinflated tire. If a tire deviates 15% from its \"proper\" inflation pressure, \n\t\t\t\t\tthe driver is alerted to the condition by an indicator light and an audible alarm (optional).",
+    "The Critical Low Pressure Alert is the second indication of an underinflated tire. It alerts the driver when a tire's pressure falls \n\t\t\t\t\t25% below the programmed Cold Inflation Pressure (CIP) value. This visual and audible (optional) alert is intended to alert the driver to a \n\t\t\t\t\tcritical tire condition in order for them to take immediate precautions.",
+    "The High Temperature Alert warns the driver when a tire's temperature exceeds 186°F (86°C). High tire temperatures are typically caused \n\t\t\t\t\tby under-inflation and the SmarTire® system will usually provide a Pressure Deviation Alert and a Critical Low Pressure Alert well in advance \n\t\t\t\t\tof a High Temperature Alert. If triggered on its own, the High Temperature Alert can be an indication of an alternative problem, such as a \n\t\t\t\t\tdragging brake or a bearing failure.",
+    "A Low Sensor Battery Alert will be displayed for a given sensor when it is near the end of its battery life. Typically, a low sensor \n\t\t\t\t\tbattery alert will be triggered when the battery reaches 2.1 Volts and below.",
+    "Number of Axles \"1 - 12\"",
+    "Axle type \"Single Tire, Double (Dual) Tires, Spare Tire or Disabled\"",
+    "Sensor ID \"Each sensor has a unique ID located on sensor\"",
+    "Axle Cold inflation pressure (CIP) \"10 to 170 PSI\"",
+    "Select the axle to be configured and make the appropriate axle type configuration selection.",
+    "Enter new or update sensor ID in the correct tire location.",
+    "Set the Cold Inflation Pressure (CIP) pressure for all wheels on a given axle.",
+    "If the test is exited before writing the updated values to the Gateway Receiver, all of the changes will be lost.",
+    "Default values have been assigned to each axle for the following:",
+    "Cold Inflation Pressure (CIP) - 100 PSI",
+    "First Alert Level (FAL) - set to a deviation of plus or minus 15% from CIP",
+    "Second Alert Level (SAL) - set to -20% from CIP",
+    "High temperature alert (optional) - set to 85°C",
+    "Sensors have been pre-assigned to wheel positions and are identified on each unit with a position label (P1, P2, P3, etc.) - install \n\t\t\t\t\t\tthe sensors per the diagram below."
+  ],
+  "safety_warning_refs": [
+    "The Critical Low Pressure Alert is the second indication of an underinflated tire. It alerts the driver when a tire's pressure falls \n\t\t\t\t\t25% below the programmed Cold Inflation Pressure (CIP) value. This visual and audible (optional) alert is intended to alert the driver to a \n\t\t\t\t\tcritical tire condition in order for them to take immediate precautions."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001250\\InfoText\\Info_Bendix_Axles_Setup_SmarTire.html"
+}

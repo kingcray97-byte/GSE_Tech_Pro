@@ -1,0 +1,20 @@
+{
+  "id": "cc000006_infotext_info_isuzu_hold_valves_5",
+  "name": "Isuzu Hold Valves",
+  "description": "The Hold Valves test is used to check the function of the ABS Hold Valves through an automated procedure controlled by the ABS module. Instructions: The automated portion of the test begins only when the START button is pressed. Automated Process:",
+  "steps": [
+    "From the drop-down menu, select a specific valve or the 'All Valves' option.",
+    "Press and hold brake pedal with steady, medium pressure (do not force the pedal down).",
+    "Press the START button.",
+    "Pump engages to raise pressure (pedal vibration will be noticeable).",
+    "Pump stops and the pressure is held for a few seconds.",
+    "Valve is released (pedal will slightly drop).",
+    "The pedal should stay firm when the pump turns off and the pressure is being held. If the pedal drops during this phase, the selected valve may be compromised.",
+    "It is recommended to start with the 'All Valves' option first. This will test the whole system in one automated session."
+  ],
+  "safety_warning_refs": [
+    "Press and hold brake pedal with steady, medium pressure (do not force the pedal down)."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_Isuzu_Hold_Valves.html"
+}

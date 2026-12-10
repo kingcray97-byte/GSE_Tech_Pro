@@ -1,0 +1,13 @@
+{
+  "id": "cc001051_infotext_infodoclightofftempreset_1",
+  "name": "DOCLightoffTempReset",
+  "description": "The DOC Lightoff Temperature Reset function is used to clear the learned temperature for the DOC light-off. The catalyst light-off is the minimum temperature necessary to initiate the catalytic reaction.  As a DOC ages, the light-off temperature \n\t\t\tincreases. This function should be used whenever faults pertaining to the DOC have been corrected; even if the DOC was not replaced.",
+  "steps": [
+    "The DOC Lightoff Temperature Reset function is used to clear the learned temperature for the DOC light-off.",
+    "The catalyst light-off is the minimum temperature necessary to initiate the catalytic reaction.  As a DOC ages, the light-off temperature \n\t\t\tincreases.",
+    "This function should be used whenever faults pertaining to the DOC have been corrected; even if the DOC was not replaced."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001051\\InfoText\\InfoDOCLightoffTempReset.html"
+}

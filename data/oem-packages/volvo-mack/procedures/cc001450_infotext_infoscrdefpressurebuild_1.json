@@ -1,0 +1,18 @@
+{
+  "id": "cc001450_infotext_infoscrdefpressurebuild_1",
+  "name": "SCRDEFPressureBuild",
+  "description": "SCR-DEF Pressure Build is used to check the pressure build potential of the DEF system. Instructions: Allow the system to be pressurized without the engine running. Pressure should hold around 130 psi (900kPa) for both tests.  During the automatic \n\t\t\ttest, pressure may only reach close to 130psi before the Aftertreatment Control Module (ACM) decides sufficient pressure has been reached. Tests:",
+  "steps": [
+    "SCR-DEF Pressure Build is used to check the pressure build potential of the DEF system.",
+    "Instructions:",
+    "Allow the system to be pressurized without the engine running. Pressure should hold around 130 psi (900kPa) for both tests.  During the automatic \n\t\t\ttest, pressure may only reach close to 130psi before the Aftertreatment Control Module (ACM) decides sufficient pressure has been reached.",
+    "Tests:",
+    "Automatic Test:",
+    "Automatically activates the pump to build system pressure to specifications.  Once the ACM senses the pressure build is sufficient, \n\t\t\t\t\tthe pump will deactivate and the pressure will go down.  Max time to complete is 2 minutes.",
+    "Manual Test:",
+    "This test must be started and stopped by the technician.  It is necessary to run the test for a few minutes to ensure the system can \n\t\t\t\t\thold pressure over time.  Pressing STOP will abort the pressure build."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001450\\InfoText\\InfoSCRDEFPressureBuild.html"
+}

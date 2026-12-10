@@ -1,0 +1,24 @@
+{
+  "id": "cc001450_infotext_infowarmholdfunction_2",
+  "name": "WarmHoldFunction",
+  "description": "This is KOEO test. Purpose Check that the engine Warm Hold Function is performing as expected. Components to be tested are:",
+  "steps": [
+    "Parking brake must be applied (active).",
+    "Ambient air temperature (AAT) below 50°C (122°F).",
+    "Engine coolant temperature below 70°C (158°F).",
+    "Barometric pressure above 80kPa (12 psi).",
+    "Engine load below 40% at low idle speed.",
+    "Before starting this KOEO test.",
+    "Start the engine.",
+    "Wait approximately 50 seconds for the warm hold function to activate.",
+    "Engine speed should initially drop slightly and then return to the idle speed",
+    "Engine sound should change",
+    "Engine load should increase",
+    "Back Pressure Device's shutter arm moves when the PWM valve activates",
+    "Go to KOEO.",
+    "Run this test (Warm Hold Function) and monitor provided parameters"
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001450\\InfoText\\InfoWarmHoldFunction.html"
+}

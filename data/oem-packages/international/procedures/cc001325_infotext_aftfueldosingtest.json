@@ -1,0 +1,15 @@
+{
+  "id": "cc001325_infotext_aftfueldosingtest",
+  "name": "Instructions (The test has three test modes):",
+  "description": "This test can be used to troubleshoot issues with the AFT Dosing System. ** Remove AFT Fuel Injector nozzle and placed into a suitable jar. Instructions (The test has three test modes): NOTE:",
+  "steps": [
+    "AFT Dosing System Test - Which opens the AFT Fuel Injector and AFT Fuel Shutoff valve, injecting 250 ml of fuel within 2.5 minutes. The \n\t\t\t\t\tuser can measure fuel dispensed from the injector and compare it to the predetermined quantity.",
+    "AFT Fuel Injector Leak Test - Which opens the AFT Fuel Shutoff valve and closes the AFT Fuel Injector. The user can visually check if the \n\t\t\t\t\tAFT Fuel Injector is leaking.",
+    "AFT Fuel Shutoff Valve Leak Test",
+    "Test should be run twice. First time will purge all remaining fuel from the line.",
+    "This test will open the AFT Fuel Injector and close the AFT Fuel Shutoff valve. The user can visually check if the AFT Fuel Shutoff \n\t\t\t\t\tValve is leaking."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001325\\InfoText\\AFTFuelDosingTest.html"
+}

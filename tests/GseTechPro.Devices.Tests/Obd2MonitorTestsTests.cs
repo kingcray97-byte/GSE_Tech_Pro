@@ -33,7 +33,7 @@ public class Obd2MonitorTestsTests
 
         Assert.Equal((byte)0x01, result.MonitorId);
         Assert.Equal("O2 Sensor Bank 1 Sensor 1", result.MonitorName);
-        Assert.Equal("Rich to lean sensor threshold voltage", result.TestName);
+        Assert.Equal("Rich to lean sensor threshold voltage (constant)", result.TestName);
         Assert.Equal(3690 * 0.122, result.Value, 6);
         Assert.Equal(3280 * 0.122, result.Min!.Value, 6);
         Assert.Equal(4100 * 0.122, result.Max!.Value, 6);
@@ -166,4 +166,36 @@ public class Obd2MonitorTestsTests
 
         Assert.Null(await sim.ReadMonitorTestsAsync());
     }
+
+    [Fact]
+    public void UnitScalings_EveryEntryCitesASource_AndReservedIdsAreAbsent()
+    {
+        Assert.All(Obd2MonitorTests.UnitScalings, kv =>
+        {
+            Assert.False(string.IsNullOrWhiteSpace(kv.Value.Source));
+            Assert.Equal(kv.Key >= 0x80, kv.Value.Signed); // ISO 15031-5:2006 Annex E: $01-$7F unsigned, $80-$FE signed
+        });
+        Assert.False(Obd2MonitorTests.UnitScalings.ContainsKey(0x00));
+        Assert.False(Obd2MonitorTests.UnitScalings.ContainsKey(0xFF));
+        Assert.False(Obd2MonitorTests.UnitScalings.ContainsKey(0x2E)); // true/false, shown raw
+        Assert.StartsWith("ISO 15031-5:2006 Annex E Table E.22", Obd2MonitorTests.UnitScalings[0x16].Source);
+    }
+
+    [Theory]
+    [InlineData(0x85, "Boost Pressure Control Bank 1")]
+    [InlineData(0x86, "Boost Pressure Control Bank 2")]
+    [InlineData(0x87, "Monitor $87 (reserved in SAE J1979 2006)")]
+    [InlineData(0xB2, "Monitor $B2 (reserved in SAE J1979 2006)")]
+    [InlineData(0xE1, "Manufacturer specific (MID $E1)")]
+    [InlineData(0xAD, "Misfire Cylinder 12")]
+    public void MonitorName_FollowsJ1979Table(byte mid, string expected)
+        => Assert.Equal(expected, Obd2MonitorTests.MonitorName(mid));
+
+    [Theory]
+    [InlineData(0x0B, "Misfire counts, EWMA of last ten driving cycles")]
+    [InlineData(0x0D, "Reserved test $0D")]
+    [InlineData(0xFE, "Manufacturer test $FE")]
+    [InlineData(0xFF, "Reserved test $FF")]
+    public void TestName_FollowsIsoTable161(byte tid, string expected)
+        => Assert.Equal(expected, Obd2MonitorTests.TestName(tid));
 }

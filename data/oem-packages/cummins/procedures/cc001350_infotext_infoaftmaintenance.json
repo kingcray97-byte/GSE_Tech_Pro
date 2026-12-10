@@ -1,0 +1,20 @@
+{
+  "id": "cc001350_infotext_infoaftmaintenance",
+  "name": "AftMaintenance",
+  "description": "The AFT Maintenance Test gives the user the ability to reset the ECM to allow Diesel\n            Particulate Filter regeneration after replacement or servicing of diesel exhaust\n            system components. This feature should be used only when the most severe aftertreatment\n            fault conditions exist and corrective actions have been taken. These fault conditions\n            include: Corrective actions may include replacement of the Diesel Oxidation Catalyst, replacement\n            or servicing of the Diesel Particulate Filter, and, on heavy duty engines, repair\n            or replacement of the hydrocarbon injector unit. Steps: The Aftertreatment History Log is updated, adding the latest addition. If the Aftertreatment\n\t\t\tHistory Log contains a total of 10 entries prior to this reset, the oldest reset\n\t\t\tinformation will be removed, and the newest added. Histories for both components\n\t\t\tare maintained in the same log.",
+  "steps": [
+    "1691 (Diesel Oxidation Catalyst Efficiency Warning)",
+    "2637 (Diesel Oxidation Catalyst Face Plugged)",
+    "1922 (Severe Diesel Particulate Filter Soot Load)",
+    "2638 (Diesel Oxidation Catalyst Low Efficiency) on heavy-duty engines.",
+    "Select Diesel Oxidation Catalyst Maintenance Reset, Diesel Particulate Filter Reset, or All from the Reset Options dropdown.",
+    "Select Start to initiate the process. An Operation Successful message is displayed.",
+    "Turn the Ignition Switch Off, and select OK. After approximately 100 seconds, a second Ignition Switch message is displayed.",
+    "Turn the Ignition Switch On. After a short time, the Test screen is displayed again."
+  ],
+  "safety_warning_refs": [
+    "1691 (Diesel Oxidation Catalyst Efficiency Warning)"
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001350\\InfoText\\InfoAftMaintenance.html"
+}

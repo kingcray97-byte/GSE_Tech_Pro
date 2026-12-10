@@ -1,0 +1,15 @@
+{
+  "id": "cc001475_warningscreens_warningturbochargertest",
+  "name": "TurbochargerTest",
+  "description": "Before Running:",
+  "steps": [
+    "Apply parking brake and chock wheels.",
+    "Leave transmission in Park/Neutral.",
+    "Confirm PTO is off.",
+    "Start the engine.",
+    "Ensure Engine Coolant Temperature is above 140°F (60°C)"
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001475\\WarningScreens\\WarningTurbochargerTest.html"
+}

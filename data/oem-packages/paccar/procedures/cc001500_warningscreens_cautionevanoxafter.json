@@ -1,0 +1,14 @@
+{
+  "id": "cc001500_warningscreens_cautionevanoxafter",
+  "name": "EvaNoxAfter",
+  "description": "WARNING: During this test the NOx Sensor is heated to approximately 800 °C [1472 °F] Before Running the Test: Make sure the NOx sensor is removed from the exhaust.",
+  "steps": [
+    "Make sure the NOx sensor is removed from the exhaust.",
+    "Make sure the Engine Speed is 0."
+  ],
+  "safety_warning_refs": [
+    "WARNING:"
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001500\\WarningScreens\\CautionEvaNoxAfter.html"
+}

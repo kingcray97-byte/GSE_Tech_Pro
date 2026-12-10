@@ -1,0 +1,19 @@
+{
+  "id": "cc001500_warningscreens_cautionevaluinj",
+  "name": "EvaluInj",
+  "description": "WARNING: Fuel can be returned at high temperatures, which can lead to personal injury. The pressure within the fuel rail is sufficient to penetrate the skin and cause serious personal injury. Avoid contact with returned fuel.",
+  "steps": [
+    "Make sure Vehicle Speed is 0 mph.",
+    "Make sure Park Brake is Engaged.",
+    "Make sure Transmission is Neutral.",
+    "Make sure Accelerator Pedal Position is Released.",
+    "Make sure Engine Operating State is Stationary.",
+    "Make sure Coolant Temperature is between 77 °F and 248 °F.",
+    "Make sure Oil Temperature is above 77 °F."
+  ],
+  "safety_warning_refs": [
+    "WARNING:"
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001500\\WarningScreens\\CautionEvaluInj.html"
+}

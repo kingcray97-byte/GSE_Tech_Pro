@@ -1,0 +1,14 @@
+{
+  "id": "cc001051_warningscreens_cautionscrsystemparkedefficiency",
+  "name": "SCRSystemParkedEfficiency",
+  "description": "Safety Procedure:",
+  "steps": [
+    "Transmission must be in PARK or NEUTRAL.",
+    "Apply the parking brake.",
+    "This procedure may take several minutes to complete.",
+    "This procedure cannot be aborted in middle of operation."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001051\\WarningScreens\\CautionSCRSystemParkedEfficiency.html"
+}

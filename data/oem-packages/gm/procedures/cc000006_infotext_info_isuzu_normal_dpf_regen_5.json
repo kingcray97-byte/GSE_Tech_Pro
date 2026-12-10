@@ -1,0 +1,21 @@
+{
+  "id": "cc000006_infotext_info_isuzu_normal_dpf_regen_5",
+  "name": "Isuzu Normal DPF Regen",
+  "description": "The DPF Normal Regeneration function is used to manually force a parked regeneration of the Diesel Particulate Filter (DPF) for light soot loads. A high DPF Differential Pressure reading means heavier soot load and may require the DPF Slow Regen function. See the WARNINGS section in this text for more information. Instructions: The Engine Control Unit (ECU) controls the regeneration process.  Pressing the START button sends the request to the ECU.  Once the ECU accepts the forced regen \n\t\t\t\trequest, the instrument cluster will beep and prompt the user to press the DPF button on the dash.  Pressing this button starts the regeneration.",
+  "steps": [
+    "Exhaust temperatures will exceed 1000°F (538°C). Exercise extreme caution around exhaust and use protective gear if handling components. It is recommended \n\t\t\t\t\tto restrict the area around the vehicle.",
+    "Only run this procedure if the DPF Differential Pressure Sensor parameter reads lower than 0.44 PSI (3.0 kPa). If the differential pressure is above 0.44 PSI but \n\t\t\t\t\tunder 0.9 PSI (6.2 kPa), the Slow Regeneration procedure should be used.  If the differential pressure is above 0.9 PSI, the filter must be removed for cleaning \n\t\t\t\t\tor replacement.",
+    "By pressing the QUIT button, the user can leave the test screen to view other areas of the tool without affecting the regen.",
+    "The tool can be disconnected from the DLC (Data Link Connector) while the regen is active and the regen will continue.",
+    "The regen should be allowed to finish before engine shutdown.  Stopping the regen midway may cause damage to exhaust system components.",
+    "If exhaust temperatures never break 600°F, the regeneration never took place. Either the ECU decided it was unnecessary or there was a malfunction.",
+    "As soot levels drop on the filter the DPF Differential Pressure should drop as well.  Using Metric units will show more drastic changes to the parameter \n\t\t\t\t\tthan English units."
+  ],
+  "safety_warning_refs": [
+    "A high DPF Differential Pressure reading means heavier soot load and may require the DPF Slow Regen function. See the WARNINGS section in this text for more information.",
+    "WARNINGS:",
+    "Exhaust temperatures will exceed 1000°F (538°C). Exercise extreme caution around exhaust and use protective gear if handling components. It is recommended \n\t\t\t\t\tto restrict the area around the vehicle."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_Isuzu_Normal_DPF_Regen.html"
+}

@@ -1,11 +1,11 @@
 {
-  "format_version": 1,
+  "format_version": 2,
   "id": "cummins",
   "name": "Cummins Engines",
-  "version": "0.1.0",
+  "version": "0.6.0",
   "engine_api_min": "1.0.0",
   "engine_api_max": "1.9.0",
-  "tier": 0,
+  "tier": 1,
   "match": {
     "makes": [
       "Cummins"
@@ -19,8 +19,14 @@
     "ecu_ids": []
   },
   "priority": 10,
-  "capabilities": [],
+  "capabilities": [
+    "live_data",
+    "read_dtc",
+    "ecu_coding",
+    "actuator_test",
+    "reset_services"
+  ],
   "files": [],
-  "source": "ODX 2.2 PDX/ODX-D modules (developer-side import from Reference/Heavy duty OEM/output/coverage; Cummins); vendor pipeline output; no vendor binaries bundled; Reference/ not copied",
-  "coverage_note": "The source has zero DTC rows. The synthetic engine-component selection does not assert host-vehicle fitment and does not match another truck make merely because a Cummins engine is installed. Tier 0 only: this is a PID-name reference with no package DTC descriptions; PID names have no units or scaling, and there are no verified addresses, request templates, procedures, or live diagnostic capability. TODO: needs spec from manual: applicable DTC reference/descriptions, SPN/FMI, PID units/scaling, ECU addressing, request templates, procedures, safety warnings, protocol mapping, and verified model/year/application coverage."
+  "source": "ODX 2.2 PDX/ODX-D modules (developer-side import from Reference/Heavy duty OEM/output/coverage; Cummins); vendor pipeline output; no vendor binaries bundled; Reference/ not copied; merged NEXIQ 26.1.1 extraction (2026-12-09): +0 DTC, +7008 PID, +0 ECU; merged Cummins INSITE 8.8 extraction (2026-12-09): FIS service-manual fault text, PCL CBF DID dictionary, ICL live-data tokens, module variants and engine programmes; no vendor binaries or manuals bundled.",
+  "coverage_note": "Cummins engine reference merged from the NEXIQ ODX/26.1.1 data and a Cummins INSITE 8.8 extraction. DTC rows are the Cummins FIS service-manual text (title, lamp, reason, circuit, set/clear conditions, shop talk), keyed both as 'SPN s FMI f' and as 'Cummins FC <code>', each cited by manual and page; section text is taken from one manual per code and can differ between engines, so follow the manual for the engine being repaired. PIDs include INSITE measurement/identification DIDs (UDS 0x22 identifiers) with scale/offset only where the source range confirms them, and ICL live-data token names; most INSITE DIDs name no unit. INSITE publishes no per-ECU CAN request/response ids, so the module ECUs are unaddressed. Coding, actuator, reset and write services are not included. Engine programme entries are component-level and do not establish host-vehicle fitment; a truck of another make does not match this package merely because it has a Cummins engine. TODO: needs spec from manual: ECU addressing, units for most DIDs, safety-gated service templates and verified model/year coverage. INSITE coding (992), actuator (235) and reset (136) records added 2026-12-09 as documentation only, with INSITE's preconditions and the shared safety warnings. Nothing in them can be sent to a vehicle: real-hardware writes need ADR-017, observed addressing and, for most records, Cummins security access; emissions-related records are never executed."
 }

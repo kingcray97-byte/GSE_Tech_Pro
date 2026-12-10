@@ -2,6 +2,8 @@
 
 Read-only on the shared SQLite database (C# GseTechPro.Data is the only writer). The model is never involved.
 Entry point: run_repair_history_search(). Pure math lives in recommender/scoring.py.
+Installed OEM packages (optional, read-only oem-index.db) widen DTC identity and add code references:
+recommender/oem.py, ADR-010 amendment 2026-12-09.
 
 Candidate = a repair group: rows of `repairs` sharing the ADR §8 key
 `COALESCE(lower(trim(system)),'') || '|' || lower(trim(description))`. Counts are distinct work orders.
@@ -10,14 +12,17 @@ Candidate = a repair group: rows of `repairs` sharing the ADR §8 key
 from __future__ import annotations
 
 import json
+import sqlite3
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 from datetime import datetime, timezone
+from pathlib import Path
 from typing import Any, Sequence
 
 from rag.db import connect
 from rag.embedding import Embedder
 from rag.rrf import RRF_K, rrf_merge
+from recommender.oem import DtcIdentity, RecordedDtc, lookup_references, open_oem_index
 from recommender.scoring import (
     CandidateSignals,
     QuerySignals,
@@ -195,8 +200,10 @@ def _load_trigger(conn, work_order_id: str) -> _Trigger | None:
     )
 
 
-def _load_query(conn, trigger: _Trigger, query_text: str) -> tuple[QuerySignals, str]:
-    """Build the query side (ADR-010 §3) from the trigger work order. Returns signals and the raw blob."""
+def _load_query(
+    conn, trigger: _Trigger, query_text: str, identity: DtcIdentity
+) -> tuple[QuerySignals, str, list[RecordedDtc]]:
+    """Build the query side (ADR-010 §3) from the trigger work order. Returns signals, raw blob and recorded DTCs."""
     wo = trigger.id
     complaints = [
         r["text"]
@@ -210,12 +217,16 @@ def _load_query(conn, trigger: _Trigger, query_text: str) -> tuple[QuerySignals,
             "SELECT symptom_id FROM work_order_symptoms WHERE work_order_id = ?", (wo,)
         ).fetchall()
     )
-    dtcs = frozenset(
-        (normalize_text(r["code"]), normalize_text(r["protocol"]))
+    recorded = [
+        RecordedDtc.from_row(r)
         for r in conn.execute(
-            "SELECT code, protocol FROM dtcs WHERE work_order_id = ? AND deleted_at IS NULL", (wo,)
+            "SELECT code, protocol, spn, fmi FROM dtcs WHERE work_order_id = ? AND deleted_at IS NULL "
+            "ORDER BY observed_at, id",
+            (wo,),
         ).fetchall()
-    )
+    ]
+    identity.prime(recorded)
+    dtcs = identity.keys(recorded)
     system_values = [
         r[0]
         for r in conn.execute(
@@ -234,7 +245,7 @@ def _load_query(conn, trigger: _Trigger, query_text: str) -> tuple[QuerySignals,
     blob = " ".join(
         part for part in [*complaints, trigger.complaint_summary, trigger.symptoms_summary, query_text] if part
     )
-    return QuerySignals(symptoms, dtcs, systems, tokenize(blob)), blob
+    return QuerySignals(symptoms, dtcs, systems, tokenize(blob)), blob, recorded
 
 
 def _load_aggregates(conn, trigger: _Trigger, number_expr: str) -> dict[str, _GroupAgg]:
@@ -287,7 +298,7 @@ def _load_rows(conn, keys: Sequence[str], trigger_id: str, number_expr: str) -> 
     return grouped
 
 
-def _load_wo_features(conn, wo_ids: Sequence[str]):
+def _load_wo_features(conn, wo_ids: Sequence[str], identity: DtcIdentity):
     """Symptom ids and DTC identities per contributing work order (one query each, JSON key set)."""
     payload = json.dumps(sorted(set(wo_ids)))
     symptoms: dict[str, set[str]] = defaultdict(set)
@@ -297,13 +308,18 @@ def _load_wo_features(conn, wo_ids: Sequence[str]):
         (payload,),
     ).fetchall():
         symptoms[r["work_order_id"]].add(r["symptom_id"])
+    recorded: list[tuple[str, RecordedDtc]] = [
+        (r["work_order_id"], RecordedDtc.from_row(r))
+        for r in conn.execute(
+            "SELECT work_order_id, code, protocol, spn, fmi FROM dtcs WHERE deleted_at IS NULL "
+            "AND work_order_id IN (SELECT value FROM json_each(?))",
+            (payload,),
+        ).fetchall()
+    ]
+    identity.prime(d for _, d in recorded)
     dtcs: dict[str, set[tuple[str, str]]] = defaultdict(set)
-    for r in conn.execute(
-        "SELECT work_order_id, code, protocol FROM dtcs WHERE deleted_at IS NULL "
-        "AND work_order_id IN (SELECT value FROM json_each(?))",
-        (payload,),
-    ).fetchall():
-        dtcs[r["work_order_id"]].add((normalize_text(r["code"]), normalize_text(r["protocol"])))
+    for wo_id, dtc in recorded:
+        dtcs[wo_id].add(identity.key(dtc))
     return symptoms, dtcs
 
 
@@ -461,6 +477,7 @@ def _run(
     top_k: int,
     query_embedder: Embedder | None,
     now: datetime,
+    oem_conn: sqlite3.Connection | None = None,
 ) -> dict[str, Any]:
     trigger = _load_trigger(conn, work_order_id)
     if trigger is None:
@@ -468,7 +485,8 @@ def _run(
     has_number = _work_orders_has_number(conn)
     number_expr = "w.number" if has_number else "NULL"
 
-    query, query_blob = _load_query(conn, trigger, query_text)
+    identity = DtcIdentity(oem_conn)
+    query, query_blob, trigger_dtcs = _load_query(conn, trigger, query_text, identity)
     aggs = _load_aggregates(conn, trigger, number_expr)
 
     results: list[dict[str, Any]] = []
@@ -482,7 +500,7 @@ def _run(
             continue
         # Hybrid needs the whole top pool to reorder; deterministic only needs what will be shown.
         need = min(len(tier_aggs), max(remaining, VECTOR_POOL_SIZE) if query_embedder is not None else remaining)
-        scored = _rank_tier(conn, tier_aggs, need, trigger.id, number_expr, query, now)
+        scored = _rank_tier(conn, tier_aggs, need, trigger.id, number_expr, query, now, identity)
         if query_embedder is not None and scored and query_blob.strip():
             scored, used = _hybrid_order(scored, query_blob, query_embedder)
             if used:
@@ -491,7 +509,8 @@ def _run(
             results.append(_to_candidate(g))
         remaining = top_k - len(results)
 
-    return {"candidates": results, "fallback": fallback}
+    references = lookup_references(oem_conn, trigger_dtcs, trigger.make)
+    return {"candidates": results, "fallback": fallback, "oem_references": references}
 
 
 def _rank_tier(
@@ -502,6 +521,7 @@ def _rank_tier(
     number_expr: str,
     query: QuerySignals,
     now: datetime,
+    identity: DtcIdentity,
 ) -> list[_Scored]:
     """Exact top-`need` groups of one tier, scoring only what can still reach the top.
 
@@ -530,7 +550,7 @@ def _rank_tier(
             keys = [g.key for g in chunk]
             rows_by_key = _load_rows(conn, keys, trigger_id, number_expr)
             wo_ids = {row["wo_id"] for rows in rows_by_key.values() for row in rows}
-            wo_symptoms, wo_dtcs = _load_wo_features(conn, list(wo_ids))
+            wo_symptoms, wo_dtcs = _load_wo_features(conn, list(wo_ids), identity)
             for g in chunk:
                 rows = rows_by_key.get(g.key)
                 if rows:
@@ -551,10 +571,14 @@ def run_repair_history_search(
     *,
     query_embedder: Embedder | None = None,
     now: datetime | None = None,
+    oem_index_path: str | Path | None = None,
 ) -> dict:
     """Find similar past repairs for a work order (ADR-010 §2-§5, §8). Read-only.
 
-    Returns {"candidates": [...], "fallback": bool}; candidates are already ordered (index 0 = best).
+    Returns {"candidates": [...], "fallback": bool, "oem_references": [...]}; candidates are already ordered
+    (index 0 = best). `oem_index_path` is the optional oem-index.db: when it opens, installed packages widen DTC
+    identity and `oem_references` cites what they say about the trigger's codes; otherwise the list is empty and
+    ranking is exactly the ADR-010 §3 rule.
     Raises ValueError for invalid input and UnknownWorkOrderError (a ValueError) when the work order is not live.
     `query_embedder` is optional; without it (or when it returns None) ranking is deterministic and fallback=True.
     `now` is injectable for deterministic recency; default is the current UTC time.
@@ -564,8 +588,13 @@ def run_repair_history_search(
     text = _validate_query_text(query_text)
     when = _as_utc(now) if now is not None else datetime.now(timezone.utc)
     conn = connect(db_path, readonly=True, load_vec=False)
+    oem_conn = open_oem_index(oem_index_path)
     try:
         conn.execute("BEGIN")  # one read snapshot for every query in this search
-        return _run(conn, wo_id, text, k, query_embedder, when)
+        if oem_conn is not None:
+            oem_conn.execute("BEGIN")  # and one of the package index
+        return _run(conn, wo_id, text, k, query_embedder, when, oem_conn)
     finally:
+        if oem_conn is not None:
+            oem_conn.close()
         conn.close()

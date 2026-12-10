@@ -1,0 +1,14 @@
+{
+  "id": "cc001051_infotext_infoactivatedigitaloutputfunctio_1",
+  "name": "ActivateDigitalOutputFunctions",
+  "description": "This test is used to activate listed outputs for troubleshooting specific concerns. Instructions: Select the desired listed digital output to activate. The digital output state may be selected On or Off. There is no pass or fail message associated with this test.",
+  "steps": [
+    "This test is used to activate listed outputs for troubleshooting specific concerns.",
+    "Instructions:",
+    "Select the desired listed digital output to activate. The digital output state may be selected On or Off.",
+    "There is no pass or fail message associated with this test."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001051\\InfoText\\InfoActivateDigitalOutputFunctions.html"
+}

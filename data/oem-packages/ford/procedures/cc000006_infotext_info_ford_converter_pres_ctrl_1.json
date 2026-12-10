@@ -1,0 +1,13 @@
+{
+  "id": "cc000006_infotext_info_ford_converter_pres_ctrl_1",
+  "name": "Ford Converter Pres Ctrl",
+  "description": "TCC Solenoid The TCC Solenoid applies fluid pressure to the torque converter. The solenoid is a Variable Force Solenoid. The pressure of this 3-port device is proportional to the applied direct current supplied through an electronically controlled driver. The driver varies current between 0 and 1000 mA. This test allows the user to test the solenoid by applying current between 0 and 100 mA to verify that it is functioning as intended.",
+  "steps": [
+    "TCC Solenoid",
+    "The TCC Solenoid applies fluid pressure to the torque converter. The solenoid is a Variable Force Solenoid. The pressure of this 3-port device is proportional to the applied direct current supplied through an electronically controlled driver. The driver varies current between 0 and 1000 mA.",
+    "This test allows the user to test the solenoid by applying current between 0 and 100 mA to verify that it is functioning as intended."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_Ford_Converter_Pres_Ctrl.html"
+}

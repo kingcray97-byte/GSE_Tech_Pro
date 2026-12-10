@@ -1,0 +1,11 @@
+{
+  "id": "cc001500_warningscreens_cautiondpfdegreennewfilter",
+  "name": "DPFDegreennewFilter",
+  "description": "This operation should only be performed after the installation of a new Diesel Particulate Filter (DPF).",
+  "steps": [
+    "This operation should only be performed after the installation of a new Diesel Particulate Filter (DPF)."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001500\\WarningScreens\\CautionDPFDegreennewFilter.html"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "cc001051_infotext_infovoltagetest",
+  "name": "VoltageTest",
+  "description": "This test displays Pin voltages for troubleshooting possible harness, connector, and other concerns. Instructions: View the real-time pin voltage while checking the harness and connectors. There is no pass or fail message associated with this test.",
+  "steps": [
+    "This test displays Pin voltages for troubleshooting possible harness, connector, and other concerns.",
+    "Instructions:",
+    "View the real-time pin voltage while checking the harness and connectors.",
+    "There is no pass or fail message associated with this test."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001051\\InfoText\\InfoVoltageTest.html"
+}

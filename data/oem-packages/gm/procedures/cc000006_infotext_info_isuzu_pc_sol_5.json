@@ -1,0 +1,11 @@
+{
+  "id": "cc000006_infotext_info_isuzu_pc_sol_5",
+  "name": "Isuzu PC Sol",
+  "description": "The PC Solenoid is attached to the valve body. This valve controls line pressure by moving a pressure regulator valve against spring pressure. The control module varies line pressure based on engine load. Line pressure is varied by changing the amperage applied to the PC solenoid valve. Zero amps indicates high pressure and 1.1 amps indicates low pressure. This test allows the user to enable to PC Solenoid while monitoring the amperage values.",
+  "steps": [
+    "The PC Solenoid is attached to the valve body. This valve controls line pressure by moving a pressure regulator valve against spring pressure. The control module varies line pressure based on engine load. Line pressure is varied by changing the amperage applied to the PC solenoid valve. Zero amps indicates high pressure and 1.1 amps indicates low pressure. This test allows the user to enable to PC Solenoid while monitoring the amperage values."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_Isuzu_PC_Sol.html"
+}

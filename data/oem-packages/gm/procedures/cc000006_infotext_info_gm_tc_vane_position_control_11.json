@@ -1,0 +1,15 @@
+{
+  "id": "cc000006_infotext_info_gm_tc_vane_position_control_11",
+  "name": "GM TC Vane Position Control 1850",
+  "description": "The control module uses the turbocharger vanes to vary the amount of boost pressure supplied to the combustion chambers dependent upon the load requirements of the engine. The turbocharger vanes are normally open when the engine is not under a load. The Engine Control Module (ECM) uses the turbocharger vane position sensor to monitor the turbocharger vane angle. When the engine is under a load, the module commands the Turbocharger Solenoid Valve to close the turbocharger vanes, thus increasing the boost. The Turbocharger Vane Position Control Solenoid may be in one of three different positions: 1) Open: Light is visible through the Turbocharger Solenoid Valve slot. 2) Closed: The surface of the valve in the Turbocharger Solenoid Valve slot is smooth.",
+  "steps": [
+    "The control module uses the turbocharger vanes to vary the amount of boost pressure supplied to the combustion chambers dependent upon the load requirements of the engine. The turbocharger vanes are normally open when the engine is not under a load. The Engine Control Module (ECM) uses the turbocharger vane position sensor to monitor the turbocharger vane angle. When the engine is under a load, the module commands the Turbocharger Solenoid Valve to close the turbocharger vanes, thus increasing the boost.",
+    "The Turbocharger Vane Position Control Solenoid may be in one of three different positions:",
+    "1) Open: Light is visible through the Turbocharger Solenoid Valve slot.",
+    "2) Closed: The surface of the valve in the Turbocharger Solenoid Valve slot is smooth.",
+    "3) At Rest: The surface of the valve in the Turbocharger Solenoid Valve slot is serrated."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_GM_TC_Vane_Position_Control_1850.html"
+}

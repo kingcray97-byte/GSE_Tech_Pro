@@ -1,0 +1,15 @@
+{
+  "id": "cc000006_warningscreens_cautionrelativecompression_4",
+  "name": "RelativeCompression",
+  "description": "Relative Compression Safety Advisory: Once the following conditions are met, press the Start button:",
+  "steps": [
+    "Engage the parking brake.",
+    "Put the vehicle in the Neutral/Park gear position.",
+    "Turn the ignition switch to ON (KOEO).",
+    "Ensure that the battery has sufficient charge to complete the Relative Compression Test.",
+    "Depress the accelerator pedal to the floor (WOT) and hold it there."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\WarningScreens\\CautionRelativeCompression.html"
+}

@@ -84,4 +84,50 @@ public sealed record RepairHistorySearchResponse
     public IReadOnlyList<RepairCandidate> Candidates { get; init; } = Array.Empty<RepairCandidate>();
 
     public bool Fallback { get; init; }
+
+    /// <summary>
+    /// What installed OEM packages say about the work order's own DTCs (ADR-010 amendment 2026-12-09).
+    /// Reference content only, never confirmation that a code applies to this unit. Empty when no package
+    /// is installed or none lists the codes; older services omit it.
+    /// </summary>
+    public IReadOnlyList<OemDtcReference> OemReferences { get; init; } = Array.Empty<OemDtcReference>();
+}
+
+/// <summary>
+/// One installed-package row for a DTC recorded on the work order (ADR-010 amendment 2026-12-09, ADR-016 index).
+/// Null fields were not in the package; nothing is filled in.
+/// </summary>
+public sealed record OemDtcReference
+{
+    /// <summary>The code as recorded on the work order.</summary>
+    public string Code { get; init; } = "";
+
+    /// <summary>The protocol as recorded on the work order.</summary>
+    public string Protocol { get; init; } = "";
+
+    public string PackageId { get; init; } = "";
+
+    public string Version { get; init; } = "";
+
+    /// <summary>The package's display code (may differ from <see cref="Code"/> when matched by numeric code or SPN/FMI).</summary>
+    public string DisplayCode { get; init; } = "";
+
+    public string? NumericCode { get; init; }
+
+    public bool HasDescription { get; init; }
+
+    public string? Description { get; init; }
+
+    /// <summary>"no description in package" when <see cref="HasDescription"/> is false.</summary>
+    public string? DescriptionNote { get; init; }
+
+    public string? System { get; init; }
+
+    public string? Severity { get; init; }
+
+    public int? Spn { get; init; }
+
+    public int? Fmi { get; init; }
+
+    public string? Source { get; init; }
 }

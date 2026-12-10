@@ -1,0 +1,25 @@
+{
+  "id": "cc001350_infotext_info_fast_idle_warm-up",
+  "name": "Fast Idle Warm-up",
+  "description": "The Fast Idle Warm-up Test is used to quickly increase engine temperature by altering the running characteristics of the engine. When the test is started, the fast idle WILL NOT activate until ALL of the following conditions are met: Once the above conditions are met, the ECM commands the idle speed to increase to 1200 RPM and disables 3 cylinders.  To maintain the fast \n\t\t\tidle speed while running on only 3 cylinders, fueling for those cylinders is increased.  This increases engine temperatures and improves combustion \n\t\t\tefficiency in cold ambient temperatures. If the engine coolant temperature is below 32°F (0°C), the fast idle will activate regardless of intake manifold temperature. Subsequently, if \n\t\t\tcoolant temperature increases above 170°F (76.67°C), the test automatically deactivates.  The test can also be deactivated if the clutch, brake, \n\t\t\tor accelerator pedal is depressed.",
+  "steps": [
+    "The engine idles for 30 seconds",
+    "No vehicle speed is detected",
+    "Coolant temperature is 140°F (60°C) or colder",
+    "Intake manifold temperature is 15°F (-9.44°C) or colder",
+    "While Fast Idle Warm-up is active, you cannot adjust the idle speed using the increment or decrement switch.",
+    "If the Low Idle Shutdown feature is enabled, it will shut off the engine after the set time has \n\t\t\t\t\t\texpired.  If the Idle Shutdown Override feature is enabled, the shutdown can be overridden by \n\t\t\t\t\t\tusing the accelerator, clutch, or service brake and will not deactivate the Fast Idle Warm-up.",
+    "During PTO operation, fast idle will only activate if: The conditions outlined above are met. The PTO speed is below 1600 RPM. The PTO load is below a set threshold.  The default load percentage is set at 10%.",
+    "The conditions outlined above are met.",
+    "The PTO speed is below 1600 RPM.",
+    "The PTO load is below a set threshold.  The default load percentage is set at 10%.",
+    "If the engine ECM is responding to a J1939 engine control message from a transmission controller, the fast idle will deactivate."
+  ],
+  "safety_warning_refs": [
+    "sw-engine-state-change",
+    "sw-lockout-tagout",
+    "sw-wheel-chocks"
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001350\\InfoText\\Info_Fast_Idle_Warm-up.html"
+}

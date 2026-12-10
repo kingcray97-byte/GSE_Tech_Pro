@@ -1,0 +1,14 @@
+{
+  "id": "cc001500_warningscreens_cautiontainstallcalibrate_1",
+  "name": "TAInstallCalibrate",
+  "description": "WARNING: Incorrect use of this test procedure could set fault codes and/or damage the turbocharger or actuator. The pinion gear on the actuator will move.  Keep hands and tools away from the pinion gear during the procedure. Important:",
+  "steps": [
+    "Incorrect use of this test procedure could set fault codes and/or damage the turbocharger or actuator.",
+    "The pinion gear on the actuator will move.  Keep hands and tools away from the pinion gear during the procedure."
+  ],
+  "safety_warning_refs": [
+    "WARNING:"
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001500\\WarningScreens\\CautionTAInstallCalibrate.html"
+}

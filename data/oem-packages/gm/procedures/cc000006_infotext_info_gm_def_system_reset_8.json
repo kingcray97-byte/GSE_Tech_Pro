@@ -1,0 +1,9 @@
+{
+  "id": "cc000006_infotext_info_gm_def_system_reset_8",
+  "name": "GM DEF System Reset",
+  "description": null,
+  "steps": [],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_GM_DEF_System_Reset.html"
+}

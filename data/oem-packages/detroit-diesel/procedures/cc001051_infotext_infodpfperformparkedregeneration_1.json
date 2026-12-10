@@ -1,0 +1,22 @@
+{
+  "id": "cc001051_infotext_infodpfperformparkedregeneration_1",
+  "name": "DpfPerformParkedRegeneration",
+  "description": "This process is used to manually force a stationary (parked) regeneration of the Diesel Particulate Filter (DPF). Instructions: Pressing the regeneration button the dash may still be required after the test is started. The process will end when the ECU decides the soot load on the DPF is satisfactory. After completion, the engine must be allowed to idle \n\t\t\t\tfor 5 minutes for a proper cooldown of exhaust components.  The process lasts 20-60 minutes.",
+  "steps": [
+    "This process is used to manually force a stationary (parked) regeneration of the Diesel Particulate Filter (DPF).",
+    "Instructions:",
+    "Pressing the regeneration button the dash may still be required after the test is started.",
+    "The process will end when the ECU decides the soot load on the DPF is satisfactory. After completion, the engine must be allowed to idle \n\t\t\t\tfor 5 minutes for a proper cooldown of exhaust components.  The process lasts 20-60 minutes.",
+    "DPF Systems:",
+    "The DPF system is composed of several interacting components functioning as an integrated system to reduce engine exhaust emissions.",
+    "The Aftertreatment Device (ATD)",
+    "The ATD is split into two main sections. The exhaust gas first enters the Diesel Oxidation Catalyst (DOC) and then flows through the Diesel \n\t\t\t\tParticulate Filter (DPF); together they capture and regenerate the soot on a regular or passive basis. Through constant monitoring of the exhaust \n\t\t\t\tgas temperature and the system back pressure, the ECU is able to manage this regeneration."
+  ],
+  "safety_warning_refs": [
+    "If ash cleaning is not performed proactively, and the back pressure increases beyond the system limit, the ECU will flag the Amber Warning Lamp \n\t\t\t\t(AWL) on the dash. This notifies the operator ash cleaning is required. For most vehicle applications and duty cycles, this will occur after \n\t\t\t\tapproximately 200,000 - 400,000 miles of operation.",
+    "WARNING: PERSONAL INJURY",
+    "WARNING: HOT & TOXIC EXHAUST"
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001051\\InfoText\\InfoDpfPerformParkedRegeneration.html"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "cc001051_infotext_infofuelsystemintegrity",
+  "name": "FuelSystemIntegrity",
+  "description": "The Fuel System Integrity test is used to check the low-pressure fuel system. Instructions: With the ignition On follow the on-screen instructions while checking the following: There is no pass or fail message associated with this test. Select Stop to end the test.",
+  "steps": [
+    "If equipped, the low-pressure pump inlet/outlet fuel pressure sensors readings.",
+    "Fuel compensation pressure."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001051\\InfoText\\InfoFuelSystemIntegrity.html"
+}

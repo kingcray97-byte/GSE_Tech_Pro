@@ -783,7 +783,8 @@ def _join_source(a, b):
 
 
 def combine_trees(srcs: list[Path], out: Path, *, package_id: str, name: str, version: str,
-                  makes: list[str] | None = None, priority: int | None = None) -> dict:
+                  makes: list[str] | None = None, priority: int | None = None,
+                  text_conflicts: str = "null") -> dict:
     """Merge loader-valid source trees of one make into one tree (for example Ford ODX + Ford IDS).
 
     DTCs are keyed by display code (case-insensitive). The first non-empty description is kept; two different
@@ -791,7 +792,13 @@ def combine_trees(srcs: list[Path], out: Path, *, package_id: str, name: str, ve
     packager never picks one wording over another). ECUs, services and format-2 records are keyed by id: the
     first is kept and a differing duplicate is reported. A PID id reused with a different name gets a
     source-scoped id. Nothing is written when an input is missing or not valid.
+
+    ``text_conflicts="note"`` is for a caller that has decided which source's wording leads: the first input's
+    description is kept and each differing wording is appended as "(<package id> wording: ...)", so no text is
+    lost. The default, ``"null"``, leaves the description null.
     """
+    if text_conflicts not in ("null", "note"):
+        raise PackageError("text_conflicts must be 'null' or 'note'")
     if len(srcs) < 2:
         raise PackageError("combine needs at least two --src trees")
     if any(src.resolve() == out.resolve() for src in srcs):
@@ -808,6 +815,8 @@ def combine_trees(srcs: list[Path], out: Path, *, package_id: str, name: str, ve
     conflicts: list[str] = []
     dtc_by: dict[str, dict] = {}
     text_conflict: set[str] = set()
+    noted: set[str] = set()
+    wordings: dict[str, set[str]] = {}
     numeric_conflict: set[str] = set()
     ecu_by: dict[str, dict] = {}
     pid_by: dict[str, dict] = {}
@@ -818,6 +827,7 @@ def combine_trees(srcs: list[Path], out: Path, *, package_id: str, name: str, ve
     m_makes: list[str] = []
     m_regions: list[str] = []
     m_protocols: list[str] = []
+    any_region = any_protocol = False  # an empty match list means "any"; one such input keeps the result open
     caps: list[str] = []
     sources: list[str] = []
     year_min = year_max = None
@@ -835,6 +845,8 @@ def combine_trees(srcs: list[Path], out: Path, *, package_id: str, name: str, ve
         add_unique(m_makes, match.get("makes"))
         add_unique(m_regions, match.get("regions"))
         add_unique(m_protocols, match.get("protocols"))
+        any_region = any_region or not match.get("regions")
+        any_protocol = any_protocol or not match.get("protocols")
         add_unique(caps, man.get("capabilities"))
         if man.get("source"):
             sources.append(f"{label}: {man['source']}")
@@ -853,7 +865,15 @@ def combine_trees(srcs: list[Path], out: Path, *, package_id: str, name: str, ve
                 dtc_by[key] = dict(dtc)
                 continue
             new_text, old_text = dtc.get("description"), kept.get("description")
-            if new_text and old_text and new_text.strip() != old_text.strip():
+            if text_conflicts == "note" and new_text and old_text:
+                # Compare with the lead wording and the wordings already noted, not the noted text itself.
+                seen = wordings.setdefault(key, {old_text.strip().casefold()})
+                if new_text.strip().casefold() not in seen:
+                    seen.add(new_text.strip().casefold())
+                    kept["description"] = f"{old_text.strip()} ({label} wording: {new_text.strip()})"
+                    noted.add(key)
+                    conflicts.append(f"dtcs.json {kept['display_code']}: {label} wording kept as a note")
+            elif new_text and old_text and new_text.strip() != old_text.strip():
                 text_conflict.add(key)
                 conflicts.append(f"dtcs.json {kept['display_code']}: '{old_text}' vs '{new_text}' ({label}); left null")
             elif new_text and not old_text and key not in text_conflict:
@@ -891,11 +911,11 @@ def combine_trees(srcs: list[Path], out: Path, *, package_id: str, name: str, ve
         for veh in tree["vehicles"]:
             if veh not in vehicles:
                 vehicles.append(veh)
-        for name in model.EXTENDED_JSON:
-            for rec in tree.get(name) or []:
-                kept = sections[name].setdefault(rec["id"], rec)
+        for section in model.EXTENDED_JSON:  # not `name`: that is the package name argument
+            for rec in tree.get(section) or []:
+                kept = sections[section].setdefault(rec["id"], rec)
                 if kept is not rec and kept != rec:
-                    conflicts.append(f"{name} '{rec['id']}' differs in {label}; the first is kept")
+                    conflicts.append(f"{section} '{rec['id']}' differs in {label}; the first is kept")
         proc_dir = tree["path"] / "procedures"
         if proc_dir.is_dir():
             for f in sorted(proc_dir.glob("*.json")):
@@ -919,7 +939,8 @@ def combine_trees(srcs: list[Path], out: Path, *, package_id: str, name: str, ve
     tier = source.compute_tier(pids, ecus)
     if tier == 2 and (services or procedures):
         tier = 3
-    tier = min([tier] + [t["manifest"].get("tier", 0) for t in trees])
+    # The tier comes from the combined content (ADR-015 section 4), not the lowest input: merging an addressed
+    # package with a DTC-only one must not hide the addressing.
     manifest = {
         "format_version": model.SCHEMA_FORMAT_VERSION,
         "id": package_id,
@@ -929,14 +950,17 @@ def combine_trees(srcs: list[Path], out: Path, *, package_id: str, name: str, ve
         "engine_api_max": model.ENGINE_API_MAX,
         "tier": tier,
         "match": {"makes": [m.strip() for m in makes] if makes else m_makes, "year_min": year_min,
-                  "year_max": year_max, "regions": m_regions, "protocols": m_protocols, "ecu_ids": []},
+                  "year_max": year_max, "regions": [] if any_region else m_regions,
+                  "protocols": [] if any_protocol else m_protocols, "ecu_ids": []},
         "priority": priority if priority is not None else max(t["manifest"].get("priority", 0) for t in trees),
         "capabilities": caps,
         "files": [],
         "source": "Combined by oem-packager from: " + " | ".join(sources),
         "coverage_note": (f"Tier {tier}. Combined from {len(trees)} source trees "
                           f"({', '.join(str(t['manifest'].get('id')) for t in trees)}); "
-                          f"{len(text_conflict)} DTC descriptions left null where the sources disagree."),
+                          + (f"{len(noted)} DTC descriptions carry a second source's wording as a note."
+                             if text_conflicts == "note" else
+                             f"{len(text_conflict)} DTC descriptions left null where the sources disagree.")),
     }
     source.apply_extended_manifest(manifest, section_lists)
 
@@ -953,7 +977,8 @@ def combine_trees(srcs: list[Path], out: Path, *, package_id: str, name: str, ve
         "kind": "combine",
         "package_id": package_id,
         "inputs": [str(t["path"]) for t in trees],
-        "counts": {"dtcs": len(dtcs), "dtc_text_conflicts": len(text_conflict), "ecus": len(ecus),
+        "counts": {"dtcs": len(dtcs), "dtc_text_conflicts": len(text_conflict), "dtc_text_noted": len(noted),
+                   "ecus": len(ecus),
                    "pids": len(pids), "services": len(services)},
         "conflicts": conflicts,
         "errors": errors,

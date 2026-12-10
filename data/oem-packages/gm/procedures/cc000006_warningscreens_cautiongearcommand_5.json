@@ -1,0 +1,14 @@
+{
+  "id": "cc000006_warningscreens_cautiongearcommand_5",
+  "name": "GearCommand",
+  "description": "Gear Command",
+  "steps": [
+    "This test shifts gears in the transmission.",
+    "Press and hold the brake pedal throughout the duration of the test.",
+    "Place shifter in Drive.",
+    "Press OK to continue."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\WarningScreens\\CautionGearCommand.html"
+}

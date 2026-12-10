@@ -1,0 +1,14 @@
+{
+  "id": "cc001200_infotext_infotrailerbrakeabsvalvetest_3",
+  "name": "TrailerBrakeABSValveTest",
+  "description": "Trailer Brake Valves with ABS During ABS operation, the ABS valve adjusts air pressure to the brake chambers to control braking and prevent wheel lock.  The ABS valve is usually located on a frame rail or cross member, between the relay valve or quick release valve and the brake chamber..  The ABS valve is used in conjunction with ECU/Valve Assembly for 2M or 3M systems.  During an ABS event, air pressure being directed to the brake chamber is released (i.e.,dumped) and reapplied (i.e.,recharged) to the brake camber until the wheel lock condition managed. Special Test Overview This special test enables the user to command both the isolation and dump valve combination on each wheel independently.  When used in combination with external installed air pressure gauges monitoring air pressure sent to each brake chamber, the technician can command an ABS event thus ensuring the correct air pressure modulation is being sent to the brake chambers.",
+  "steps": [
+    "Trailer Brake Valves with ABS",
+    "During ABS operation, the ABS valve adjusts air pressure to the brake chambers to control braking and prevent wheel lock.  The ABS valve is usually located on a frame rail or cross member, between the relay valve or quick release valve and the brake chamber..  The ABS valve is used in conjunction with ECU/Valve Assembly for 2M or 3M systems.  During an ABS event, air pressure being directed to the brake chamber is released (i.e.,dumped) and reapplied (i.e.,recharged) to the brake camber until the wheel lock condition managed.",
+    "Special Test Overview",
+    "This special test enables the user to command both the isolation and dump valve combination on each wheel independently.  When used in combination with external installed air pressure gauges monitoring air pressure sent to each brake chamber, the technician can command an ABS event thus ensuring the correct air pressure modulation is being sent to the brake chambers."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001200\\InfoText\\InfoTrailerBrakeABSValveTest.html"
+}

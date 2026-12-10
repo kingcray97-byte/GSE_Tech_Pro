@@ -1,0 +1,35 @@
+{
+  "id": "cc001500_infotext_info_dpf_regeneration_paccar",
+  "name": "DPF Regeneration Paccar",
+  "description": "The DPF Regeneration test is used to initiate a parked regeneration of the Diesel Particulate Filter (DPF). The vehicle uses a Hydrocarbon (diesel fuel) Dosing Valve, a Diesel Oxidation Catalyst (DOC), and the DPF to limit the soot coming out of \n\t\t\t\tthe tailpipe. These are the main components of the DPF System and are upstream of the Selective Catalytic Reduction (SCR) System. Warning: Tailpipe exhaust temperatures can reach 1500°F (816°C). Exercise extreme caution around the exhaust system and use protective gear if \n\t\t\t\tworking nearby. It is recommended to restrict the area around the vehicle to a minimum 6 ft.(1.8m) safe distance.",
+  "steps": [
+    "The Regen will stop early if:",
+    "A fault becomes active.",
+    "Accelerator, Clutch, or Brake pedals are depressed.",
+    "DPF outlet temperature gets too high.",
+    "Regeneration is prohibited if engine coolant is above 248°F (120°C).",
+    "The turbocharger can emit a slight \"whining\" noise during the test. This is normal.",
+    "Typically during regeneration, DOC Inlet temperatures range between 350°F and 600°F (177°C - 315°C) for proper DPF \n\t\t\t\t\t\t\tRegeneration.",
+    "During regeneration, the DOC should raise exhaust temperature by 300°F (149°C). Typical DOC outlet temperatures will range \n\t\t\t\t\t\t\tbetween 650°F and 900°F (343°C - 482°C).",
+    "DPF inlet and outlet temperatures should not vary more than 100°F(38°C) during regeneration.",
+    "Excessive differential pressure across DPF.",
+    "Check for a restriction in the the system.",
+    "Is the Differential Pressure Sensor working correctly?",
+    "Excessive overall exhaust system back pressure.",
+    "Is the Exhaust Pressure Sensor working correctly?",
+    "Aftertreatment system temperatures are out of range.",
+    "Inlet temperature of the DOC not within guidelines.",
+    "Is the correct amount of fuel being injected?",
+    "Are the temperature senders working correctly?",
+    "Less than 300°F increase across DOC.",
+    "Is the DOC catalyst dirty, plugged, or at the end of its life expectancy?",
+    "Inlet and outlet temperature of DPF are not within a 100°F window. DPF plugged or soot load close to maximum? Are the temperature senders working correctly?",
+    "DPF plugged or soot load close to maximum?"
+  ],
+  "safety_warning_refs": [
+    "Warning:",
+    "Tailpipe exhaust temperatures can reach 1500°F (816°C). Exercise extreme caution around the exhaust system and use protective gear if \n\t\t\t\tworking nearby. It is recommended to restrict the area around the vehicle to a minimum 6 ft.(1.8m) safe distance."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001500\\InfoText\\Info_DPF_Regeneration_Paccar.html"
+}

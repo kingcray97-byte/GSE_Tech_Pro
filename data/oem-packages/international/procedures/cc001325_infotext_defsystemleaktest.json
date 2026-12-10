@@ -1,0 +1,19 @@
+{
+  "id": "cc001325_infotext_defsystemleaktest",
+  "name": "KOEO Aftertreatment Test",
+  "description": "KOEO Aftertreatment Test DEF System Leak Test This test is used to measure the amount of Diesel Exhaust Fluid flow rate for a fixed amount of time. Entry Conditions:",
+  "steps": [
+    "Key On, Engine Off.",
+    "DEF System Leak Test count (No greater than 2 times per key cycle)",
+    "DEF Tank Level (Above 30%)",
+    "No Aftertreatment Codes",
+    "Verify the Aftertreatment Diesel Exhaust Fluid System is intact and all mechanical joints are connected.",
+    "Press the Begin Test button.",
+    "Wait for the system to prime.",
+    "Inspect system for leaks.",
+    "After inspection, Press End Test or Key off to stop the test."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001325\\InfoText\\DEFSystemLeakTest.html"
+}

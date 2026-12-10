@@ -1,0 +1,14 @@
+{
+  "id": "cc001500_warningscreens_cautionactivatefueldosingvalve",
+  "name": "ActivateFuelDosingValve",
+  "description": "WARNING: Performing this test procedure carelessly can cause injury and damage to the vehicle. Once this test procedure is initiated, it must be continued and finished.",
+  "steps": [
+    "WARNING:",
+    "Performing this test procedure carelessly can cause injury and damage to the vehicle. Once this test procedure is initiated, it must be continued and finished."
+  ],
+  "safety_warning_refs": [
+    "WARNING:"
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001500\\WarningScreens\\CautionActivateFuelDosingValve.html"
+}

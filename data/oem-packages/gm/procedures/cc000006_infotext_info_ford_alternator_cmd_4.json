@@ -1,0 +1,18 @@
+{
+  "id": "cc000006_infotext_info_ford_alternator_cmd_4",
+  "name": "Ford Alternator Cmd",
+  "description": "The single alternator system: Consists of an alternator mounted on the bottom right of the engine. This system uses a 135 amp alternator with a 2.79:1 pulley ratio. The dual alternator system:",
+  "steps": [
+    "The single alternator system:",
+    "Consists of an alternator mounted on the bottom right of the engine.",
+    "This system uses a 135 amp alternator with a 2.79:1 pulley ratio.",
+    "The dual alternator system:",
+    "Consists of an upper and a lower alternator setup.",
+    "The 6.4L upper alternator is a 120 amp alternator with a 3.00:1 pulley ratio.",
+    "The 6.4L lower alternator is a 200 amp alternator with a 2.79:1 pulley ratio.",
+    "The upper and lower alternators are not interchangeable."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_Ford_Alternator_Cmd.html"
+}

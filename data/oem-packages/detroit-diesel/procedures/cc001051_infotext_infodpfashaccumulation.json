@@ -1,0 +1,13 @@
+{
+  "id": "cc001051_infotext_infodpfashaccumulation",
+  "name": "DpfAshAccumulation",
+  "description": "This process synchronizes the ash volume between the Common Powertrain Controller (CPC) and the Motor Control Module (MCM) and resets the \n\t\t\tDiesel Oxidation Catalyst (DOC)/Diesel Particulate Filter (DPF) temperature accumulators. Instructions: Select the appropriate reason to change ash accumulation: Cleaned or remanufactured filter installation",
+  "steps": [
+    "Cleaned or remanufactured filter installation",
+    "New filter installation due to failure",
+    "Aftertreatment Control Module (ACM) replacement"
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001051\\InfoText\\InfoDpfAshAccumulation.html"
+}

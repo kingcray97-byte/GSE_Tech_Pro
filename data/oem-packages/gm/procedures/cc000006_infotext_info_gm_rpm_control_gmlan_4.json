@@ -1,0 +1,11 @@
+{
+  "id": "cc000006_infotext_info_gm_rpm_control_gmlan_4",
+  "name": "GM RPM Control GMLAN",
+  "description": "This test is used to command a specific engine RPM value.",
+  "steps": [
+    "This test is used to command a specific engine RPM value."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_GM_RPM_Control_GMLAN.html"
+}

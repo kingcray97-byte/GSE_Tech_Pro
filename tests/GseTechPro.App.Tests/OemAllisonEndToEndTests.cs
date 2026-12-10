@@ -21,13 +21,13 @@ namespace GseTechPro.App.Tests;
 
 /// <summary>
 /// End-to-end verification of ADR-015's Allison slice on the simulator. Uses the real
-/// <c>data/oem-packages/allison/allison-0.1.0.gseoem</c> when present (walking up from the test assembly
+/// <c>tools/oem-packager/base/allison-0.1.0/allison-0.1.0.gseoem</c> (the packager's Allison base) when present (walking up from the test assembly
 /// to the repo root); every scenario installs into a fresh temp store root, never the real
 /// ProgramData location. All bus traffic is through the simulated Allison ECU.
 /// </summary>
 public sealed class OemAllisonEndToEndTests : IDisposable
 {
-    private const string PackageRelativePath = "data/oem-packages/allison/allison-0.1.0.gseoem";
+    private const string PackageRelativePath = "tools/oem-packager/base/allison-0.1.0/allison-0.1.0.gseoem";
     private const string PackageId = "allison";
 
     private readonly ITestOutputHelper _output;

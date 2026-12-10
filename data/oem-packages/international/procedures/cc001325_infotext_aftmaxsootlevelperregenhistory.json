@@ -1,0 +1,11 @@
+{
+  "id": "cc001325_infotext_aftmaxsootlevelperregenhistory",
+  "name": "AFTMaxSootLevelPerRegenHistory",
+  "description": "Info Text file missing or incomplete.",
+  "steps": [
+    "Info Text file missing or incomplete."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001325\\InfoText\\AFTMaxSootLevelPerRegenHistory.html"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "cc001475_infotext_infoatomfuelinjection",
+  "name": "AtomFuelInjection",
+  "description": "The Atomizer Fuel Injection test is used to check the spray pattern and flow rate of the Atomizer Fuel Injector.  This function requires the injector to be removed from \n\t\t\tthe exhaust and positioned into an appropriate container for diesel fuel. The test has three options for injector opening and fuel quantity injected in 30 seconds.  They are as follows: Instructions: Step 1:",
+  "steps": [
+    "10% Opening (PWM 10%): 0.78oz – 1.29oz (22.92mL – 38.22mL)",
+    "30% Opening (PWM 30%): 2.07oz – 2.84oz (61.14mL – 84.09mL)",
+    "50% Opening (PWM 50%): 3.36oz – 4.22oz (99.36mL – 124.83mL)",
+    "With the engine off and the exhaust cooled, remove the injector from the burner housing and direct the nozzle into a container.",
+    "In the drop-down menu, choose an opening percentage.",
+    "Start the test.  The system engages the fuel pump for 30 seconds to prime the lines for injection.  After priming is complete, the system will inject for 30 seconds. \n\t\t\t\t\t\tSpray pattern should be a uniform, atomized cone.",
+    "Stop the test. Remove container and drain fuel into measuring device.",
+    "Check fuel volume in measuring device to the corresponding opening/quantity above.",
+    "Discard fuel in accordance with environmental regulations. Reinstall injector in burner housing."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001475\\InfoText\\InfoAtomFuelInjection.html"
+}

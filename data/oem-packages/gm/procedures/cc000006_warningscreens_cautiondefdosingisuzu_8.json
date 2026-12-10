@@ -1,0 +1,15 @@
+{
+  "id": "cc000006_warningscreens_cautiondefdosingisuzu_8",
+  "name": "DEFdosingIsuzu",
+  "description": "Before Running:",
+  "steps": [
+    "The DEF Dosing Valve MUST BE REMOVED prior to starting the test. Failure to do so can damage the exhaust system on the next engine start.",
+    "Removing the dosing injector involves direct contact with the exhaust. Wear the necessary protective gear while handling exhaust components. Failure to \n\t\t\t\t\t\tfollow this warning can result in severe burns or other bodily harm.",
+    "Keep electrical connectors plugged in and away from the exhaust fluid. DEF is very corrosive to metal and oxidizes almost instantly upon contact. It is recommended \n\t\t\t\t\t\tto avoid DEF contact with any surfaces besides the catch container."
+  ],
+  "safety_warning_refs": [
+    "Removing the dosing injector involves direct contact with the exhaust. Wear the necessary protective gear while handling exhaust components. Failure to \n\t\t\t\t\t\tfollow this warning can result in severe burns or other bodily harm."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\WarningScreens\\CautionDEFdosingIsuzu.html"
+}

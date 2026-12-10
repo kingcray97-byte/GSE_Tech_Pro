@@ -1,0 +1,17 @@
+{
+  "id": "cc001500_warningscreens_cautioninj2",
+  "name": "Inj2",
+  "description": "Before Running the Test: Make sure that Vehicle Speed is 0. Make sure that Park Brake is Engaged. Make sure that Transmission is Neutral.",
+  "steps": [
+    "Make sure that Vehicle Speed is 0.",
+    "Make sure that Park Brake is Engaged.",
+    "Make sure that Transmission is Neutral.",
+    "Make sure that Acceleration Pedal Position is Released.",
+    "Make sure that the Engine Operation State is Stationary.",
+    "Make sure that the Coolant Temperature is greater than 77 °F and less than 248 °F.",
+    "Make sure that the Oil Temperature is greater than 77 °F."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001500\\WarningScreens\\CautionInj2.html"
+}

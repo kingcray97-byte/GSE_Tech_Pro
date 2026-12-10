@@ -1,0 +1,11 @@
+{
+  "id": "cc000006_infotext_info_gm_egr_motor_cmd_4",
+  "name": "GM EGR Motor Cmd",
+  "description": "The Exhaust Gas Recirculation (EGR) Valve is controlled by the control module through EGR motor high control and EGR motor low control circuits. The module supplies voltage that is near ignition voltage to the high and low control circuits at all times. This voltage is used by the module as a reference voltage during non EGR operation in order to detect circuit failures. The module pulse width modulates the low control circuit to ground when the EGR valve is commanded open. A lower pulse width increases the open position of the valve. In order to close the EGR valve, the module will pulse width modulate the high control circuit to ground.",
+  "steps": [
+    "The Exhaust Gas Recirculation (EGR) Valve is controlled by the control module through EGR motor high control and EGR motor low control circuits. The module supplies voltage that is near ignition voltage to the high and low control circuits at all times. This voltage is used by the module as a reference voltage during non EGR operation in order to detect circuit failures. The module pulse width modulates the low control circuit to ground when the EGR valve is commanded open. A lower pulse width increases the open position of the valve. In order to close the EGR valve, the module will pulse width modulate the high control circuit to ground."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_GM_EGR_Motor_Cmd.html"
+}

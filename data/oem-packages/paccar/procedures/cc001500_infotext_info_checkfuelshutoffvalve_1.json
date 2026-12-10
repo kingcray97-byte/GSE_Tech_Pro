@@ -1,0 +1,12 @@
+{
+  "id": "cc001500_infotext_info_checkfuelshutoffvalve_1",
+  "name": "CheckFuelShutOffValve",
+  "description": "Carry out this procedure according to the job on RMI. Check the fuel shutoff valve. At the end of the test, check the amount of fuel dispensed from the dosing module. The amount should be in the range of more than 0.00 fl 0z and less than 0.17 fl oz.",
+  "steps": [
+    "Carry out this procedure according to the job on RMI. Check the fuel shutoff valve.",
+    "At the end of the test, check the amount of fuel dispensed from the dosing module. The amount should be in the range of more than 0.00 fl 0z and less than 0.17 fl oz."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001500\\InfoText\\Info_CheckFuelShutOffValve.html"
+}

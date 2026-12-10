@@ -1,0 +1,11 @@
+{
+  "id": "cc001051_infotext_infoegrvalveactfunccheck",
+  "name": "EGRValveActFuncCheck",
+  "description": "The EGR Valve Actuator Functional Check routine is used to test the EGR Valve Actuator.",
+  "steps": [
+    "The EGR Valve Actuator Functional Check routine is used to test the EGR Valve Actuator."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001051\\InfoText\\InfoEGRValveActFuncCheck.html"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "cc001051_infotext_infoengineidleshutdown_1",
+  "name": "EngineIdleShutdown",
+  "description": "This process prevents the engine from shutting down. The Prevent Engine Idle Shutdown Status is updated when Allow Shutdown / Prevent Shutdown is selected.",
+  "steps": [
+    "This process prevents the engine from shutting down.",
+    "The Prevent Engine Idle Shutdown Status is updated when Allow Shutdown / Prevent Shutdown is selected."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001051\\InfoText\\InfoEngineIdleShutdown.html"
+}

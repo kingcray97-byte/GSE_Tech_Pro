@@ -592,6 +592,20 @@ public sealed class AiServiceClientAndStateTests
         Assert.True(stateService.IsChatAvailable);
         Assert.Equal("AI: Ready", stateService.StatusIndicatorText);
 
+        // 3b. Degraded only because the embedding model is missing: chat still works, search is text-only
+        currentHealth = currentHealth with
+        {
+            Status = AiServiceStatus.Degraded,
+            ChatAvailable = true,
+            SearchAvailable = true,
+            DegradationReason = "embedding_model_missing",
+        };
+        await stateService.RefreshOnceAsync();
+        Assert.Equal(AiUiState.ReadyTextSearch, stateService.UiState);
+        Assert.True(stateService.IsChatAvailable);
+        Assert.Equal("AI: Ready (text search only)", stateService.StatusIndicatorText);
+        Assert.Contains("BM25 text-only fallback", stateService.StatusBannerText);
+
         // 4. Service unreachable -> Unavailable
         throwUnreachable = true;
         await stateService.RefreshOnceAsync();
@@ -1551,7 +1565,15 @@ public sealed class AiServiceClientAndStateTests
                   "evidence": "Fixed 1 of 1 on TUG 600i, WO #004490"
                 }
               ],
-              "fallback": true
+              "fallback": true,
+              "oem_references": [
+                {
+                  "code": "3750", "protocol": "J1939", "package_id": "acme-trans", "version": "1.0.0",
+                  "display_code": "P3750", "numeric_code": "3750", "has_description": false,
+                  "description": null, "description_note": "no description in package",
+                  "system": "Transmission", "severity": null, "spn": 110, "fmi": 0, "source": null
+                }
+              ]
             }
             """;
 
@@ -1592,6 +1614,20 @@ public sealed class AiServiceClientAndStateTests
 
         Assert.True(response.Fallback);
         Assert.Equal(2, response.Candidates.Count);
+
+        var oemRef = Assert.Single(response.OemReferences);
+        Assert.Equal("3750", oemRef.Code);
+        Assert.Equal("P3750", oemRef.DisplayCode);
+        Assert.Equal("acme-trans", oemRef.PackageId);
+        Assert.False(oemRef.HasDescription);
+        Assert.Null(oemRef.Description);
+        Assert.Equal("no description in package", oemRef.DescriptionNote);
+        Assert.Equal(110, oemRef.Spn);
+        Assert.Equal(0, oemRef.Fmi);
+        var oemItem = new OemDtcReferenceItemViewModel(oemRef);
+        Assert.Equal("3750 → P3750", oemItem.CodeText);
+        Assert.Equal("No description in package", oemItem.MeaningText);
+        Assert.Equal("System: Transmission · SPN 110 / FMI 0 · acme-trans v1.0.0", oemItem.DetailText);
 
         var first = response.Candidates[0];
         Assert.Equal("rep-uuid-01", first.CandidateRepairId);
@@ -1758,6 +1794,8 @@ public sealed class AiServiceClientAndStateTests
         Assert.Equal(Visibility.Visible, vm.RecommendationFallbackBadgeVisibility);
         Assert.Contains("text-only ranking", vm.RecommendationFallbackBadgeText);
         Assert.Contains("AI SUGGESTION", vm.RecommendationSuggestionBadgeText);
+        Assert.Empty(vm.RecommendationOemReferences); // no installed package lists the codes
+        Assert.Equal(Visibility.Collapsed, vm.RecommendationOemReferencesVisibility);
 
         // Verify candidates are in exact returned order (never re-sorted) and grouped by MatchTier
         Assert.Equal(3, vm.RecommendationCandidates.Count);

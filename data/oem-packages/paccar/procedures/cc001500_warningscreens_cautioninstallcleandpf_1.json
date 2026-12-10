@@ -1,0 +1,15 @@
+{
+  "id": "cc001500_warningscreens_cautioninstallcleandpf_1",
+  "name": "InstallCleanDpf",
+  "description": "WARNING: Performing this test procedure with an unclean Diesel Particulate Filter (DPF) may result in more frequent regenerations and increased fuel consumption. Only continue when the DPF is cleaned.",
+  "steps": [
+    "WARNING:",
+    "Performing this test procedure with an unclean Diesel Particulate Filter (DPF) may result in more frequent regenerations and increased fuel consumption.",
+    "Only continue when the DPF is cleaned."
+  ],
+  "safety_warning_refs": [
+    "WARNING:"
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001500\\WarningScreens\\CautionInstallCleanDpf.html"
+}

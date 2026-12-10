@@ -1,0 +1,12 @@
+{
+  "id": "cc001250_infotext_info_bendix_serial_retarder_9",
+  "name": "Bendix Serial Retarder",
+  "description": "The Serial Retarder test verifies the ABS module's ability to control different types of retardation (via J1922 or J1939) of the engine, exhaust, \n\t\t\tdriveline, or transmission. The ABS module can control only what the vehicle supports and what is connected to the module's J1922/J1939 datalink.",
+  "steps": [
+    "The Serial Retarder test verifies the ABS module's ability to control different types of retardation (via J1922 or J1939) of the engine, exhaust, \n\t\t\tdriveline, or transmission.",
+    "The ABS module can control only what the vehicle supports and what is connected to the module's J1922/J1939 datalink."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001250\\InfoText\\Info_Bendix_Serial_Retarder.html"
+}

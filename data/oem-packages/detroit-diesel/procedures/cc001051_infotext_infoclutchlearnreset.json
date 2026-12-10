@@ -1,0 +1,13 @@
+{
+  "id": "cc001051_infotext_infoclutchlearnreset",
+  "name": "ClutchLearnReset",
+  "description": "Information: The Clutch Learn Values Reset procedure will reset all clutch values and data that is stored within the TCM. \n\t\t\t\tThis is typically performed after any repairs or modifications affecting the transmission or clutch. \n\t\t\t\tThis procedure will be run with the truck in a key on and engine off state. After completing this procedure: After running this procedure successfully, please make sure you complete the following steps:",
+  "steps": [
+    "Close the panel.",
+    "Navigate to the TCM Learn Procedure in the Tests tab.",
+    "Run this procedure with the \"Clutch Only\" option selected."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001051\\InfoText\\InfoClutchLearnReset.html"
+}

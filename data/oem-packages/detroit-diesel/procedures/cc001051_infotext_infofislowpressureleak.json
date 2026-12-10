@@ -1,0 +1,18 @@
+{
+  "id": "cc001051_infotext_infofislowpressureleak",
+  "name": "FISLowPressureLeak",
+  "description": "The FIS Low Pressure Leak Test is used to check the low pressure side of the fuel system for leaks. Possible symptoms include: Important:",
+  "steps": [
+    "Low power",
+    "Hard start",
+    "Extended crank",
+    "Rough running",
+    "Fuel system fault codes",
+    "To run this test properly, all fuel must be drained from the system and \n\t\t\t\t\tfilled with 90 psi (620 kPa) of air pressure.",
+    "Fuel in the system may produce values that are considered as a failed test.",
+    "Refer to service literature for information on special tools and the test procedure."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001051\\InfoText\\InfoFISLowPressureLeak.html"
+}

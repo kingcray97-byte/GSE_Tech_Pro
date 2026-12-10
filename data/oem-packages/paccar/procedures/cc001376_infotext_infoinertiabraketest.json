@@ -1,0 +1,14 @@
+{
+  "id": "cc001376_infotext_infoinertiabraketest",
+  "name": "InertiaBrakeTest",
+  "description": "This test commands the transmission control module (TCM) to engage the inertia brake five times in succession.\n\t\t\tEach activation is evaluated to confirm the brake can bring the countershaft to a stop within the required\n\t\t\tdeceleration threshold. User Instructions: Notice: During this test, live datapoint updates in the tool may be temporarily paused until the test completes. For best performance, a wired connection over USB is recommended. Wireless bandwidth may not be\n\t\t\tsufficient to run this test reliably.",
+  "steps": [
+    "Set the parking brake and chock the wheels.",
+    "Verify the transmission driver interface device is in Neutral.",
+    "Start the engine and allow it to idle.",
+    "Allow vehicle air pressure to reach normal operating range."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001376\\InfoText\\InfoInertiaBrakeTest.html"
+}

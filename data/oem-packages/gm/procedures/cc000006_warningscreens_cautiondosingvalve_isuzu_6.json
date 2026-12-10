@@ -1,0 +1,20 @@
+{
+  "id": "cc000006_warningscreens_cautiondosingvalve_isuzu_6",
+  "name": "DosingValve Isuzu",
+  "description": "WARNING This test involves direct contact with the exhaust system.  Allow the exhaust to cool before contact or wear heat protective gear.  Failure to follow this warning may result in burns or other bodily harm. To prevent catastrophic damage to the Selective Catalytic Reduction (SCR) catalyst, the dosing injector must be removed before starting the test.  Failure to follow this warning will result in overdosing the catalyst; causing immediate damage to the catalyst on the next engine start. This test involves handling diesel exhaust fluid (DEF).  DEF is extremely corrosive to metal, particularly aluminum and copper.  Make sure all electrical terminals are connected and protected from any contact with the DEF.",
+  "steps": [
+    "WARNING",
+    "This test involves direct contact with the exhaust system.  Allow the exhaust to cool before contact or wear heat protective gear.  Failure to follow this warning may result in burns or other bodily harm.",
+    "To prevent catastrophic damage to the Selective Catalytic Reduction (SCR) catalyst, the dosing injector must be removed before starting the test.  Failure to follow this warning will result in overdosing the catalyst; causing immediate damage to the catalyst on the next engine start.",
+    "This test involves handling diesel exhaust fluid (DEF).  DEF is extremely corrosive to metal, particularly aluminum and copper.  Make sure all electrical terminals are connected and protected from any contact with the DEF.",
+    "If exposure to DEF occurs, do not try to clean or rinse connections.  DEF causes almost instant oxidization to metal and creeps into wiring.   Connections that come in contact with DEF must be removed as soon as possible and replaced."
+  ],
+  "safety_warning_refs": [
+    "WARNING",
+    "This test involves direct contact with the exhaust system.  Allow the exhaust to cool before contact or wear heat protective gear.  Failure to follow this warning may result in burns or other bodily harm.",
+    "To prevent catastrophic damage to the Selective Catalytic Reduction (SCR) catalyst, the dosing injector must be removed before starting the test.  Failure to follow this warning will result in overdosing the catalyst; causing immediate damage to the catalyst on the next engine start.",
+    "If exposure to DEF occurs, do not try to clean or rinse connections.  DEF causes almost instant oxidization to metal and creeps into wiring.   Connections that come in contact with DEF must be removed as soon as possible and replaced."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\WarningScreens\\CautionDosingValve_Isuzu.html"
+}

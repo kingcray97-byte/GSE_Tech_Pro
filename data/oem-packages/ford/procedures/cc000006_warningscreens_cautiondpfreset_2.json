@@ -1,0 +1,13 @@
+{
+  "id": "cc000006_warningscreens_cautiondpfreset_2",
+  "name": "DPFReset",
+  "description": "This procedure is used to reset DPF data stored in the ECM. Only use this procedure after replacing the Diesel Particulate Filter (DPF). IMPORTANT: Refer to service manual for more information",
+  "steps": [
+    "This procedure is used to reset DPF data stored in the ECM.",
+    "Only use this procedure after replacing the Diesel Particulate Filter (DPF).",
+    "IMPORTANT: Refer to service manual for more information"
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\WarningScreens\\CautionDPFReset.html"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "cc001450_infotext_infosplitcylinder_3",
+  "name": "SplitCylinder",
+  "description": "This is KOEO test. Purpose: Check the split cylinder shift position and shift times Components to be tested are:",
+  "steps": [
+    "Split Cylinder Position Sensor",
+    "Split Cylinder Actuator",
+    "Split Cylinder solenoid Valves",
+    "Start the test Listen to the component and verify that it activates Check that the value changes and the status indicates an active state Stop the test, a noise should be heard Repeat the steps for neutral split and high split solenoid valves",
+    "Listen to the component and verify that it activates",
+    "Check that the value changes and the status indicates an active state",
+    "Stop the test, a noise should be heard",
+    "Repeat the steps for neutral split and high split solenoid valves",
+    "Start the test Listen to the component and verify that it activates Check that the shift time values are withing limits",
+    "Check that the shift time values are withing limits"
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001450\\InfoText\\InfoSplitCylinder.html"
+}

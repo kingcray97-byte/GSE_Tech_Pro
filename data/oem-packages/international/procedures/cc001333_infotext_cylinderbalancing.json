@@ -1,0 +1,13 @@
+{
+  "id": "cc001333_infotext_cylinderbalancing",
+  "name": "CylinderBalancing",
+  "description": "The Cylinder Balancing Test is used to check the fuel injector compensation values. Information: The injectors are always compensated to obtain a stable idle speed. Positive compensation means that the injection time is increased. \n\t\t\t\tNegative compensation means that the injection time is decreased. Test Tips:",
+  "steps": [
+    "The engine should be at operating temperature and at idle during the test.",
+    "If an injector is compensated by more than 80% it is probable that something is abnormal in that injector/cylinder.",
+    "Properly-functioning cylinders can be compensated to account for another cylinder with an issue. Just because a cylinder is \n\t\t\t\t\texcessively compensated doesn't mean that cylinder has issues."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001333\\InfoText\\CylinderBalancing.html"
+}

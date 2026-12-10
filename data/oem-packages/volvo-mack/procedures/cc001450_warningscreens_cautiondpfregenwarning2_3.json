@@ -1,0 +1,17 @@
+{
+  "id": "cc001450_warningscreens_cautiondpfregenwarning2_3",
+  "name": "DPFRegenWarning2",
+  "description": "Vehicles equipped with an exhaust Aftertreatment system generate high exhaust gas temperatures during regeneration of the diesel \n\t\t\tparticulate filter. If regeneration might occur while working with the vehicle, ensure that the exhaust outlet is not directed \n\t\t\ttowards anything that could be damaged by high-exhaust gas temperatures. Also, do not connect an exhaust vent hose to the \n\t\t\tvehicle since most exhaust vent hoses are not designed to handle high temperatures. Failure to follow these recommendations may result in high-temperature exhaust gases overheating nearby structures or components, \n\t\t\twhich may result in a fire. Before Running:",
+  "steps": [
+    "Parking Brake engaged.",
+    "Engine coolant temperature above 106°F (42°C).",
+    "Accelerator Pedal released.",
+    "RPM at idle.",
+    "Vehicle is outdoors in a suitable area."
+  ],
+  "safety_warning_refs": [
+    "Vehicles equipped with an exhaust Aftertreatment system generate high exhaust gas temperatures during regeneration of the diesel \n\t\t\tparticulate filter. If regeneration might occur while working with the vehicle, ensure that the exhaust outlet is not directed \n\t\t\ttowards anything that could be damaged by high-exhaust gas temperatures. Also, do not connect an exhaust vent hose to the \n\t\t\tvehicle since most exhaust vent hoses are not designed to handle high temperatures."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001450\\WarningScreens\\CautionDPFRegenWarning2.html"
+}

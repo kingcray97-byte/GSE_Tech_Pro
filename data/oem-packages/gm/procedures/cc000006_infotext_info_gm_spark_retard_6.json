@@ -1,0 +1,11 @@
+{
+  "id": "cc000006_infotext_info_gm_spark_retard_6",
+  "name": "GM Spark Retard",
+  "description": "The ignition timing is controlled for the best possible performance while protecting the engine from potentially damaging levels of detonation. If the control module has determined that knock is present, it will retard the ignition timing in an attempt to eliminate knock. The control module will always try to work back to a zero compensation level, or no spark retard. This test allows the user to control spark retard independent of the Engine Control Module (ECM).",
+  "steps": [
+    "The ignition timing is controlled for the best possible performance while protecting the engine from potentially damaging levels of detonation. If the control module has determined that knock is present, it will retard the ignition timing in an attempt to eliminate knock. The control module will always try to work back to a zero compensation level, or no spark retard. This test allows the user to control spark retard independent of the Engine Control Module (ECM)."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_GM_Spark_Retard.html"
+}

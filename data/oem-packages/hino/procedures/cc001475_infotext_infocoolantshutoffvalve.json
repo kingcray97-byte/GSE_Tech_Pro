@@ -1,0 +1,13 @@
+{
+  "id": "cc001475_infotext_infocoolantshutoffvalve",
+  "name": "CoolantShutoffValve",
+  "description": "This test activates the Coolant Shutoff Valve.  The Coolant Shutoff Valve allows/blocks engine coolant flow into passages within the DEF tank.  \n\t\t\tEngine coolant warms these passages, which warms the surrounding DEF.  In pre-2015 models, coolant passages run in the DEF tank and along the DEF lines.  \n\t\t\tThis was dropped and electric elements heat DEF lines in 2015 models onward.  2015 and after models still have coolant passages in the DEF tank. Test Tips:",
+  "steps": [
+    "When activated, there will be a single click of the valve.  When deactivating, there will be a single clunk sound from the valve.  \n\t\t\t\tThis is only on 600 Series trucks.  The 300 Series valve will click when activated, but may not be audible when deactivated.",
+    "To prevent DEF pump damage, the DEF pump will not run while Coolant Shutoff Valve is open.  This is because the DCU assumes the DEF system is in a thaw cycle.",
+    "If the engine coolant is at operating temperature, opening the valve should start increasing DEF temperature."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001475\\InfoText\\InfoCoolantShutoffValve.html"
+}

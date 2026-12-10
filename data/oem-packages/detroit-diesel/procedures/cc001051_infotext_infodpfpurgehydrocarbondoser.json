@@ -1,0 +1,14 @@
+{
+  "id": "cc001051_infotext_infodpfpurgehydrocarbondoser",
+  "name": "DpfPurgeHydrocarbonDoser",
+  "description": "This process is used to purge fuel from the system before the removal of the Hydrocarbon Dosing block assembly. Test Tips: It may take more than one purge attempt to completely purge the system. Do not exceed 3 purge attempts. Purging the system may help free a blockage in the system.",
+  "steps": [
+    "It may take more than one purge attempt to completely purge the system. Do not exceed 3 purge attempts.",
+    "Purging the system may help free a blockage in the system."
+  ],
+  "safety_warning_refs": [
+    "It may take more than one purge attempt to completely purge the system. Do not exceed 3 purge attempts."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001051\\InfoText\\InfoDpfPurgeHydrocarbonDoser.html"
+}

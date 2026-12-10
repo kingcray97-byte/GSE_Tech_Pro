@@ -1,0 +1,18 @@
+{
+  "id": "cc001350_warningscreens_caution_fast_idle_warmup",
+  "name": "Fast Idle Warmup",
+  "description": "Before running this test:",
+  "steps": [
+    "Chock the vehicle wheels.",
+    "When indoors, attach a vent hose to exhaust tailpipe.",
+    "Start the engine.",
+    "Keep clear of the engine compartment."
+  ],
+  "safety_warning_refs": [
+    "sw-engine-state-change",
+    "sw-lockout-tagout",
+    "sw-wheel-chocks"
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001350\\WarningScreens\\Caution_Fast_Idle_Warmup.html"
+}

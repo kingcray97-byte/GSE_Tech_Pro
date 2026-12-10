@@ -1,0 +1,13 @@
+{
+  "id": "cc000006_infotext_info_isuzu_rr_release_valve_4",
+  "name": "Isuzu RR Release Valve",
+  "description": "IMPORTANT: Lift up the RR wheel before performing this test. The purpose of this test is for checking whether the RR release valve is operating when commanded On.  While the brake pedal is being applied, and after the release valve has been commanded On, the RR wheel can be turned by hand. Faulty RR Release Valve, ABS motor, or faulty circuit in the EHCU (Electronic Hydraulic Control Unit) could be considered if the wheel cannot rotate when the release valve is commanded On with the brake pedal applied.",
+  "steps": [
+    "IMPORTANT:",
+    "Lift up the RR wheel before performing this test.",
+    "The purpose of this test is for checking whether the RR release valve is operating when commanded On.  While the brake pedal is being applied, and after the release valve has been commanded On, the RR wheel can be turned by hand. Faulty RR Release Valve, ABS motor, or faulty circuit in the EHCU (Electronic Hydraulic Control Unit) could be considered if the wheel cannot rotate when the release valve is commanded On with the brake pedal applied."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_Isuzu_RR_Release_Valve.html"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "cc000006_warningscreens_cautioncleartransmissionad_7",
+  "name": "ClearTransmissionAdapts",
+  "description": "After the transmission adaptive values have been reset, the vehicle should be driven under various conditions for the TCM to relearn shift pressure values for the best possible shift feel in all gears. The Reset / Clear Adapts Test(s) should be performed when one of the following repairs have been made to the transmission.",
+  "steps": [
+    "–Transmission internal service, repair or overhaul",
+    "–Valve body repair or replacement",
+    "–Control solenoid valve assembly replacement",
+    "–Any service/repair in response to a shift quality concern"
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\WarningScreens\\CautionClearTransmissionAdapts.html"
+}

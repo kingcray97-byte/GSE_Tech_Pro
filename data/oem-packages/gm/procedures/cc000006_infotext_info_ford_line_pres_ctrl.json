@@ -1,0 +1,12 @@
+{
+  "id": "cc000006_infotext_info_ford_line_pres_ctrl",
+  "name": "Ford Line Pres Ctrl",
+  "description": "The pressure control solenoid A controls the line pressure circuits. The solenoid body assembly contains a pressure relief valve that limits line pressure through pressure control solenoid A and a feedback to the pump main regulator valve. The line pressure relief valve controls the line pressure spikes in cold operating conditions. The module also uses the transmission range signal for line pressure control, shift scheduling and Torque Converter Clutch operation.",
+  "steps": [
+    "The pressure control solenoid A controls the line pressure circuits. The solenoid body assembly contains a pressure relief valve that limits line pressure through pressure control solenoid A and a feedback to the pump main regulator valve. The line pressure relief valve controls the line pressure spikes in cold operating conditions.",
+    "The module also uses the transmission range signal for line pressure control, shift scheduling and Torque Converter Clutch operation."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_Ford_Line_Pres_Ctrl.html"
+}

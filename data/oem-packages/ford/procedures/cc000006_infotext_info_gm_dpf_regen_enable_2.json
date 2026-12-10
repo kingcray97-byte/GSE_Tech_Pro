@@ -1,0 +1,18 @@
+{
+  "id": "cc000006_infotext_info_gm_dpf_regen_enable_2",
+  "name": "GM DPF Regen Enable",
+  "description": "This test enables a Diesel Particulate Filter (DPF) Regen when the vehicle meets the conditions for running. This function will by-pass the normal soot model, so that the next time the vehicle is under the conditions for an active regeneration to take place, the Engine Control Module (ECM) will go ahead and initiate the regeneration event. This test is used to force the Diesel Particulate Filter to perform regeneration. The test sets an indication in the ECU that the controller shall perform regeneration, the next time the driving conditions are met. The Regeneration shall be performed even if the tool is no longer connected to the vehicle. DIESEL PARTICULATE FILTER (DPF) REGENERATION ENABLE SYSTEM OVERVIEW NOTE: The DPF Regeneration Enable is required when specific service procedures have been performed. Do not perform a DPF Regeneration Enable unless instructed to in the Repair Instruction section of the service procedure. After the system is repaired, perform the following to avoid possible damage to the DPF:",
+  "steps": [
+    "This test enables a Diesel Particulate Filter (DPF) Regen when the vehicle meets the conditions for running. This function will by-pass the normal soot model, so that the next time the vehicle is under the conditions for an active regeneration to take place, the Engine Control Module (ECM) will go ahead and initiate the regeneration event. This test is used to force the Diesel Particulate Filter to perform regeneration. The test sets an indication in the ECU that the controller shall perform regeneration, the next time the driving conditions are met. The Regeneration shall be performed even if the tool is no longer connected to the vehicle.",
+    "DIESEL PARTICULATE FILTER (DPF) REGENERATION ENABLE SYSTEM OVERVIEW",
+    "NOTE:",
+    "The DPF Regeneration Enable is required when specific service procedures have been performed. Do not perform a DPF Regeneration Enable unless instructed to in the Repair Instruction section of the service procedure. After the system is repaired, perform the following to avoid possible damage to the DPF:",
+    "1) Ignition ON; clear the DTCs with a scan tool. 2) Select DPF Regeneration Enable with a scan tool. 3) Select Enable. The DPF Regeneration Reason parameter should display DLC Override. 4) Exit the Special Tests menu. 5) Remove the scan tool.",
+    "The engine control module (ECM) activates the DPF Regeneration when the engine running conditions are met."
+  ],
+  "safety_warning_refs": [
+    "The DPF Regeneration Enable is required when specific service procedures have been performed. Do not perform a DPF Regeneration Enable unless instructed to in the Repair Instruction section of the service procedure. After the system is repaired, perform the following to avoid possible damage to the DPF:"
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_GM_DPF_Regen_Enable.html"
+}

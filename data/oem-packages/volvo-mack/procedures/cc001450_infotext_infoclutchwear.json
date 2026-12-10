@@ -1,0 +1,18 @@
+{
+  "id": "cc001450_infotext_infoclutchwear",
+  "name": "ClutchWear",
+  "description": "Note: X1 is the calibrated engagement point for a newly installed clutch plate. X2 is the current engagement point for the clutch plate. The difference between X2 and X1 is a measure of the clutch wear.",
+  "steps": [
+    "Note:",
+    "X1 is the calibrated engagement point for a newly installed clutch plate.",
+    "X2 is the current engagement point for the clutch plate.",
+    "The difference between X2 and X1 is a measure of the clutch wear.",
+    "If the X2 value is less than the service due position, the clutch is worn out.",
+    "Information:",
+    "The Transmission Control Module (TCM) moves the clutch cylinder to the engaged and the disengaged position, the current engaged position is compared with the calibrated engaged position.",
+    "The purpose of this procedure is to check the X1 value and the clutch wear."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001450\\InfoText\\InfoClutchWear.html"
+}

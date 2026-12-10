@@ -1,0 +1,23 @@
+{
+  "id": "cc000006_infotext_info_isuzu_slow_dpf_regen",
+  "name": "Isuzu Slow DPF Regen",
+  "description": "The DPF Slow Regeneration function is used to manually force a parked regeneration of the Diesel Particulate Filter (DPF) for heavy soot loads. This procedure has major differences and takes longer than the DPF Normal Regen function.  See WARNINGS section for information. Instructions: The Engine Control Unit (ECU) controls the regeneration process.  Pressing the START button will send the request to the ECU.  Once the ECU accepts the forced regen \n\t\t\t\trequest, the instrument cluster will beep and prompt the user to press the DPF button on the dash.  Pressing this button will start the regeneration.",
+  "steps": [
+    "Press the START button.",
+    "Monitor temperatures.",
+    "After completion, allow engine/exhaust to cool.",
+    "Change engine oil (mandatory).",
+    "By pressing the QUIT button, the user can leave the test screen to view other areas of the tool without affecting the regen.",
+    "The tool can be disconnected from the DLC (Data Link Connector) while the regen is active and the regen will continue.",
+    "The regen should be allowed to finish before engine shutdown.  Stopping the regen midway may cause damage to exhaust system components.",
+    "If exhaust temperatures never break 600°F, the regeneration never took place. Either the ECU decided it was unnecessary or there is a malfunction.",
+    "As soot levels drop on the filter the DPF Differential Pressure should drop as well.  Using Metric units will show more drastic changes to the \n\t\t\t\t\tparameter than English units."
+  ],
+  "safety_warning_refs": [
+    "This procedure has major differences and takes longer than the DPF Normal Regen function.  See WARNINGS section for information.",
+    "WARNINGS:",
+    "Exhaust temperatures will exceed 1000°F (538°C). Exercise extreme caution around exhaust and use protective gear if handling components. It is recommended to\n\t\t\t\t\trestrict the area around the vehicle."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_Isuzu_Slow_DPF_Regen.html"
+}

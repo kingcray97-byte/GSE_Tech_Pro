@@ -1,0 +1,16 @@
+{
+  "id": "cc001051_infotext_inforealtimeclock_1",
+  "name": "RealTimeClock",
+  "description": "This process allows the Engine Control Unit (ECU) Date and Time to be updated. Instructions: With the ignition On follow the on-screen instructions. Displays the current ECU time. Set the ECU real-time clock to match (GMT Day & Time).",
+  "steps": [
+    "This process allows the Engine Control Unit (ECU) Date and Time to be updated.",
+    "Instructions:",
+    "With the ignition On follow the on-screen instructions.",
+    "Displays the current ECU time. Set the ECU real-time clock to match (GMT Day & Time).",
+    "Test Tips:",
+    "The Real-Time Clock, when updated, will be reflected in the current ECU time."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001051\\InfoText\\InfoRealTimeClock.html"
+}

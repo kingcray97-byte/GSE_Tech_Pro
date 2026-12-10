@@ -1,0 +1,16 @@
+{
+  "id": "cc001376_infotext_inforailcalibration",
+  "name": "RailCalibration",
+  "description": "The Rail Calibration compensates for minor variances of the transmission system to command Shift Rails A, B, and C into the fore, aft, or neutral detent positions, and to command Shift Rail D into the neutral or aft detent positions. This calibration is required after any replacement of the Actuation Control Manifold (ACM), 3-Rail Position Sensor, Rail D Position Sensor, Shift Pressure Solenoid 1/2 (SPS1/2), Rail A Valve Solenoid (RAVS), Rail B Valve Solenoid (RBVS), Rail C Valve Solenoid (RCVS), Rail D Valve Solenoid (RDVS), Interface Manifold (IM), Shift Rails, or Shift Rail Seals/Pistons. User Instructions: Notice: During this test, live datapoint updates in the tool may be temporarily paused until the test completes.",
+  "steps": [
+    "Set the parking brake and chock the wheels.",
+    "Verify the transmission driver interface device is in Neutral or Park.",
+    "Select Park if equipped with Shift Lever.",
+    "Select Neutral if equipped with Push Button.",
+    "Start the engine and allow it to run at idle speed (>525 rpm).",
+    "Ensure proper transmission oil level per the Service Manual."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001376\\InfoText\\InfoRailCalibration.html"
+}

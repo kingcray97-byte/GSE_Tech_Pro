@@ -1,0 +1,16 @@
+{
+  "id": "cc001500_warningscreens_cautioncylindercutout",
+  "name": "CylinderCutout",
+  "description": "Use extreme caution around moving parts of the vehicle to prevent injury. Ensure that the area around the engine is clear before starting or running engine. Before Running the Test: Start the engine. Make sure that the Air Conditioning unit is turned Off.",
+  "steps": [
+    "Start the engine.",
+    "Make sure that the Air Conditioning unit is turned Off.",
+    "Make sure that the Engine Fan is locked in the On position.",
+    "Make sure that the Engine Coolant Temperature is greater than 140 °F (60 °C) for the most consistent and accurate test results."
+  ],
+  "safety_warning_refs": [
+    "Use extreme caution around moving parts of the vehicle to prevent injury. Ensure that the area around the engine is clear before starting or running engine."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001500\\WarningScreens\\CautionCylinderCutout.html"
+}

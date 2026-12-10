@@ -1,0 +1,18 @@
+{
+  "id": "cc001450_infotext_infodpfregeneration_3",
+  "name": "DPFRegeneration",
+  "description": "This function is used to perform a service (stationary) regeneration of the Diesel Particulate Filter (DPF) when normal (driving) regeneration is not \n\t\t\table to effectively remove the soot from the DPF. WARNING: Soot on the DPF filter cannot be removed under normal operating temperatures. The DPF filter must be heated to 1100°F (600°C) for soot \n\t\t\t\tto be burned off into ash. It is recommended to restrict access to an area of at least 5ft (1.5 m) around the vehicle. Wear proper heat-shielding gear and use extreme caution while working around a vehicle during and after a regeneration.",
+  "steps": [
+    "Press the START button.",
+    "Depending on the engine coolant and exhaust temperature, there may be a delay before the regen starts.",
+    "When the engine coolant and exhaust have reached suitable temperature, the aftertreatment Shut-Off Valve will be activated in order \n\t\t\t\t\t\tto supply fuel pressure to the Hydrocarbon Dosing Valve. The dosing valve will dispense fuel into the exhaust to raise the exhaust \n\t\t\t\t\t\ttemperature past normal operating temperatures. Exhaust temperatures can reach 1200°F (648°C).",
+    "When the process is complete, the aftertreatment fuel shut-off valve will be deactivated and the engine speed will return to a normal \n\t\t\t\t\t\tidle speed.",
+    "Allow the engine/exhaust to cool off by idling for 5-10 minutes before shutting down."
+  ],
+  "safety_warning_refs": [
+    "WARNING:",
+    "Wear proper heat-shielding gear and use extreme caution while working around a vehicle during and after a regeneration."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001450\\InfoText\\InfoDPFRegeneration.html"
+}

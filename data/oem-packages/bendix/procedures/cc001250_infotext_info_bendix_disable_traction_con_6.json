@@ -1,0 +1,14 @@
+{
+  "id": "cc001250_infotext_info_bendix_disable_traction_con_6",
+  "name": "Bendix Disable Traction Control",
+  "description": "The Traction Control Enable/Disable test checks the ABS module's ability to turn the Automatic Traction Control (ATC) on and off. \n\t\t\t\tDuring this test the traction control gets disabled for a few seconds and reactivates. The ATC Lamp may illuminate when the traction control is disabled. Test Tips:",
+  "steps": [
+    "Turning off the ATC via the ATC Disable Switch on the dash (if equipped) will turn on the ATC Warning Light.",
+    "This test may not work while the switch is disabling the ATC."
+  ],
+  "safety_warning_refs": [
+    "Turning off the ATC via the ATC Disable Switch on the dash (if equipped) will turn on the ATC Warning Light."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001250\\InfoText\\Info_Bendix_Disable_Traction_Control.html"
+}

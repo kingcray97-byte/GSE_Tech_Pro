@@ -1,0 +1,11 @@
+{
+  "id": "cc001250_infotext_info_bendix_outputs",
+  "name": "Bendix Outputs",
+  "description": "The Outputs test allows individual circuit activation of different outputs for up to one thousand milliseconds (1 second).  This function is \n\t\t\tuseful for electrical diagnosis as it allows the circuit to be isolated while testing.",
+  "steps": [
+    "The Outputs test allows individual circuit activation of different outputs for up to one thousand milliseconds (1 second).  This function is \n\t\t\tuseful for electrical diagnosis as it allows the circuit to be isolated while testing."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001250\\InfoText\\Info_Bendix_Outputs.html"
+}

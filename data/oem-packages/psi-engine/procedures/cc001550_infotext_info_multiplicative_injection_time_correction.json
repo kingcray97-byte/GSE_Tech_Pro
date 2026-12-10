@@ -1,0 +1,11 @@
+{
+  "id": "cc001550_infotext_info_multiplicative_injection_time_correction",
+  "name": "Multiplicative Injection Time Correction",
+  "description": "This test is used to temporarily adjust injector pulse width for the selected cylinder using a multiplier factor.",
+  "steps": [
+    "This test is used to temporarily adjust injector pulse width for the selected cylinder using a multiplier factor."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001550\\InfoText\\Info_Multiplicative_Injection_Time_Correction.html"
+}

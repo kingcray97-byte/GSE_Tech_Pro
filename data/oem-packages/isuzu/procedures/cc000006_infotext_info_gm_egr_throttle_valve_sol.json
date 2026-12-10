@@ -1,0 +1,14 @@
+{
+  "id": "cc000006_infotext_info_gm_egr_throttle_valve_sol",
+  "name": "GM EGR Throttle Valve Sol",
+  "description": "The Exhaust Gas Recirculation (EGR) system is designed to reduce oxides of nitrogen (NOx) emissions by lowering combustion temperatures. A metered amount of exhaust gas is recirculated into the intake manifold and mixes with the air/fuel mixture. A linear valve is used on all engines. The EGR Throttle Valve Solenoid test controls the Exhaust Gas Recirculation (EGR) throttle valve solenoid On or Off.  The solenoid device control remains in the commanded state until cancelled by the scan tool. Test Tip: When the user activates the EGR Throttle Valve Solenoid it closes to 0%. When the user deactivates the EGR Vent Solenoid it opens to 100%.",
+  "steps": [
+    "The Exhaust Gas Recirculation (EGR) system is designed to reduce oxides of nitrogen (NOx) emissions by lowering combustion temperatures. A metered amount of exhaust gas is recirculated into the intake manifold and mixes with the air/fuel mixture. A linear valve is used on all engines.",
+    "The EGR Throttle Valve Solenoid test controls the Exhaust Gas Recirculation (EGR) throttle valve solenoid On or Off.  The solenoid device control remains in the commanded state until cancelled by the scan tool.",
+    "Test Tip:",
+    "When the user activates the EGR Throttle Valve Solenoid it closes to 0%. When the user deactivates the EGR Vent Solenoid it opens to 100%."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_GM_EGR_Throttle_Valve_Sol.html"
+}

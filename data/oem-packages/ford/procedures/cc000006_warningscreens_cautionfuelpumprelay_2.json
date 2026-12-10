@@ -1,0 +1,11 @@
+{
+  "id": "cc000006_warningscreens_cautionfuelpumprelay_2",
+  "name": "FuelPumpRelay",
+  "description": "– Ensure all the fuel lines are connected.",
+  "steps": [
+    "– Ensure all the fuel lines are connected."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\WarningScreens\\CautionFuelPumpRelay.html"
+}

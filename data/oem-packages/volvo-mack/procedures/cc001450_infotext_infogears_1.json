@@ -1,0 +1,28 @@
+{
+  "id": "cc001450_infotext_infogears_1",
+  "name": "Gears",
+  "description": "This is KOEO test. Purpose: Check the engagement of a gear in the transmission Check the position of the selector forks in the transmissiion",
+  "steps": [
+    "Solenoid valve(s)",
+    "Air cylinder",
+    "Select a gear to engage",
+    "Start the test. Listen for activation sound",
+    "The \"selected gear\" should correspond with the \"engaged gear\"",
+    "After evaluation, repeat test sequence for the other gears",
+    "Apply compressed air to supply the transmission with the minimum of 700 kPa (100 psi) to a maximum of 1000 kPa (145 psi)",
+    "Connect special tools according to illustration",
+    "If an error occurs, the gear cogs in the transmission may not have meshed",
+    "Sensor failure in the component where the value is out of range",
+    "Low air pressure",
+    "Mechanical fault",
+    "Relevant DTCs",
+    "Rotate the input shaft and start the test sequence again",
+    "Observe if any of the readout values are out of range and focus on that area as a possible cause of failure",
+    "Check that the condditions are met"
+  ],
+  "safety_warning_refs": [
+    "DANGER"
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001450\\InfoText\\InfoGears.html"
+}

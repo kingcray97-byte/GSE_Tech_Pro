@@ -1,0 +1,16 @@
+{
+  "id": "cc000006_warningscreens_cautiongmtcmlearn_5",
+  "name": "GmTcmLearn",
+  "description": null,
+  "steps": [
+    "WARNING: Failure to firmly hold the brake pedal for the duration of this test may allow the vehicle to lurch forward resulting in personal injury, damage to the vehicle, or both.",
+    "Notice: This test may take up to 10 minutes to complete.",
+    "It is recommended that the transmission is warmed up before beginning this test.",
+    "Before starting this test: make sure the vehicle is KOER, in Drive, and then press and hold the brake pedal."
+  ],
+  "safety_warning_refs": [
+    "WARNING: Failure to firmly hold the brake pedal for the duration of this test may allow the vehicle to lurch forward resulting in personal injury, damage to the vehicle, or both."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\WarningScreens\\CautionGmTcmLearn.html"
+}

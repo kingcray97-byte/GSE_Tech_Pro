@@ -1,0 +1,12 @@
+{
+  "id": "cc001051_infotext_infoegractuatorslowlearn",
+  "name": "EgrActuatorSlowLearn",
+  "description": "The EGR Actuator Slow Learn process is used to recalibrate the EGR after istallation of the following items: Exhaust Gas Recirculation (EGR) Valve EGR Valve Actuator/Pull Rod EGR pipes and hoses EGR Valve Hot Pipe",
+  "steps": [
+    "The EGR Actuator Slow Learn process is used to recalibrate the EGR after istallation of the following items:",
+    "Exhaust Gas Recirculation (EGR) Valve EGR Valve Actuator/Pull Rod EGR pipes and hoses EGR Valve Hot Pipe"
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001051\\InfoText\\InfoEgrActuatorSlowLearn.html"
+}

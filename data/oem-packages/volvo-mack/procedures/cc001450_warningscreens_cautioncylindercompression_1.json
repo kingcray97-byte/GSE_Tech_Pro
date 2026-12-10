@@ -1,0 +1,17 @@
+{
+  "id": "cc001450_warningscreens_cautioncylindercompression_1",
+  "name": "CylinderCompression",
+  "description": "IMPORTANT: Do not leave the vehicle unattended. Before Running:",
+  "steps": [
+    "Apply the Parking Brake.",
+    "Ignition on, engine off.",
+    "Accelerator Pedal released.",
+    "Transmission in Neutral.",
+    "Engine coolant temperature above 50 °F (10 °C)."
+  ],
+  "safety_warning_refs": [
+    "Do not leave the vehicle unattended."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001450\\WarningScreens\\CautionCylinderCompression.html"
+}

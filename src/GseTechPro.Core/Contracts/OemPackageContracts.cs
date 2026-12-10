@@ -221,6 +221,32 @@ public sealed record OemPid
 
     /// <summary>Citation (manual/standard), or null when unrecorded.</summary>
     public string? Source { get; init; }
+
+    // Request and position (format 2, ADR-015 §11). All optional; null = not given by the source.
+
+    /// <summary>ECU id from <c>ecus.json</c> that answers this PID; null when unknown.</summary>
+    public string? EcuId { get; init; }
+
+    /// <summary>Request service id (0x01 OBD mode 1, 0x22 ReadDataByIdentifier, 0x21 by local id, …); null when unknown.</summary>
+    public int? Service { get; init; }
+
+    /// <summary>PID / DID / local identifier sent after the service id; null when unknown.</summary>
+    public int? Identifier { get; init; }
+
+    /// <summary>Zero-based index of the first value byte in the response data after the echoed identifier; null when unknown.</summary>
+    public int? ByteOffset { get; init; }
+
+    /// <summary>Bit offset inside the first byte (0 = least significant); null = 0.</summary>
+    public int? BitOffset { get; init; }
+
+    /// <summary>Raw value width in bits (1-64); null when unknown.</summary>
+    public int? BitLength { get; init; }
+
+    /// <summary>True when the raw value is two's complement; null when unknown.</summary>
+    public bool? IsSigned { get; init; }
+
+    /// <summary>One of <see cref="OemByteOrders"/>; null = big endian (diagnostic responses).</summary>
+    public string? ByteOrder { get; init; }
 }
 
 /// <summary>A raw integer → display name mapping in an <see cref="OemPid"/> enumeration table.</summary>
@@ -433,6 +459,9 @@ public sealed record OemLoadedPackage
 
     /// <summary>Reset / relearn functions (<c>resets.json</c>, format 2); empty when absent.</summary>
     public IReadOnlyList<OemResetService> Resets { get; init; } = Array.Empty<OemResetService>();
+
+    /// <summary>Broadcast CAN messages (<c>signals.json</c>, format 2); empty when absent.</summary>
+    public IReadOnlyList<OemCanMessage> Signals { get; init; } = Array.Empty<OemCanMessage>();
 }
 
 /// <summary>Stable composite-key helpers for package data (ADR-015 §6).</summary>

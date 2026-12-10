@@ -1,0 +1,13 @@
+{
+  "id": "cc001450_warningscreens_cautionpistoncoolingvalve_2",
+  "name": "PistonCoolingValve",
+  "description": "Do not drive the vehicle during this test.",
+  "steps": [
+    "Do not drive the vehicle during this test."
+  ],
+  "safety_warning_refs": [
+    "Do not drive the vehicle during this test."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001450\\WarningScreens\\CautionPistonCoolingValve.html"
+}

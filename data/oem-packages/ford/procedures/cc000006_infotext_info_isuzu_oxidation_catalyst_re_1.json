@@ -1,0 +1,11 @@
+{
+  "id": "cc000006_infotext_info_isuzu_oxidation_catalyst_re_1",
+  "name": "Isuzu Oxidation Catalyst Reset",
+  "description": "The Oxidation Catalyst Data Reset function clears the SCR System control status parameters. Instructions: Press the START button to clear the parameters. Test Tip:",
+  "steps": [
+    "This function should be used when the Oxidation Catalyst is replaced."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_Isuzu_Oxidation_Catalyst_Reset.html"
+}

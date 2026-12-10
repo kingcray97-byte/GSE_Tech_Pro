@@ -1,0 +1,21 @@
+{
+  "id": "cc001051_infotext_infometeringunitfloodroutine_1",
+  "name": "MeteringUnitFloodRoutine",
+  "description": "This routine is used to check that the correct amount of Diesel Exhaust Fluid (DEF) is delivered in a certain period of time. A fault code will \n\t\t\tnormally accompany this procedure. Instructions: Remove the DEF injection nozzle from the SCR System. Place the nozzle in suitable DEF container.",
+  "steps": [
+    "Remove the DEF injection nozzle from the SCR System.",
+    "Place the nozzle in suitable DEF container.",
+    "Select Start Test and follow the on-screen instructions.",
+    "Note the time that the DEF starts flowing into the container; this portion of the test should run for approximately 1 minute.",
+    "Measure the collected DEF and calculate the Grams Per Hour (g/h) rate.",
+    "DEF dosing rate should measure around 8000 g/h.",
+    "The key is On and the engine is Off.",
+    "The vehicle air supply tanks must be above 100 psi.",
+    "Ambient temperature greater than 0 deg F (-18 deg C).",
+    "DEF temperature greater than 14 deg F (-10 deg C).",
+    "DEF tank temperature greater than 21 deg F (-6 deg C)."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001051\\InfoText\\InfoMeteringUnitFloodRoutine.html"
+}

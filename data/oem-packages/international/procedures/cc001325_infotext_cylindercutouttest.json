@@ -1,0 +1,19 @@
+{
+  "id": "cc001325_infotext_cylindercutouttest",
+  "name": "KOER Test",
+  "description": "KOER Test Cylinder Cutout Test Cylinder Cutout Test results point to possible fault with one or more components that comprise the power cylinder. Entry Conditions:",
+  "steps": [
+    "Coolant temperature should be above 160 degrees F.",
+    "Run engine for 10 seconds. Record average Engine Load and Fuel Rate.",
+    "Disable (#) injector for 10 seconds.",
+    "Return to Normal for 10 seconds.",
+    "Repeat step 2 for each Injector tested.",
+    "Verify Fuel Pressure is within specification and not Aerated.",
+    "Run the Relative Compression Test to verify cylinders are evenly balanced."
+  ],
+  "safety_warning_refs": [
+    "DO NOT automatically replace injectors when results indicate a low contributing cylinder. To find root cause consider results from other tests such as: Relative Compression Test (RCT), Crank-case Pressure Test (CCP), or Valve adjustment."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001325\\InfoText\\CylinderCutoutTest.html"
+}

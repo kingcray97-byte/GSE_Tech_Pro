@@ -1,0 +1,14 @@
+{
+  "id": "cc001450_warningscreens_cautiongenerickoeowarning_1",
+  "name": "GenericKOEOWarning",
+  "description": "IMPORTANT: Do not leave the vehicle unattended. Before Running:",
+  "steps": [
+    "Apply the Parking Brake.",
+    "Turn the Ignition On with the Engine Off (KOEO)."
+  ],
+  "safety_warning_refs": [
+    "IMPORTANT: Do not leave the vehicle unattended."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001450\\WarningScreens\\CautionGenericKOEOWarning.html"
+}

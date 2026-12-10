@@ -1,0 +1,18 @@
+{
+  "id": "cc001051_warningscreens_cautiondpfparkedregen_1",
+  "name": "DPFParkedRegen",
+  "description": "Aftertreatment systems generate high exhaust gas temperatures during regeneration of the Particulate Matter Sensor (PM Sensor). \n\t\t\tExercise caution and wear the proper protective gear if working near the vehicle. Safety Procedure:",
+  "steps": [
+    "Vehicle speed must be 0 mph",
+    "Clutch switch must be cycled ON/OFF/ON (manual transmission).",
+    "Parking brake must be cycled ON/OFF/ON.",
+    "J1939 Gear Selected must be in neutral and be cycled ON/OFF/ON.",
+    "J1939 Gear Actual must be in neutral and be cycled ON/OFF/ON.",
+    "Engine must be running on the idle governor, not in PTO Mode."
+  ],
+  "safety_warning_refs": [
+    "Aftertreatment systems generate high exhaust gas temperatures during regeneration of the Particulate Matter Sensor (PM Sensor). \n\t\t\tExercise caution and wear the proper protective gear if working near the vehicle."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001051\\WarningScreens\\CautionDPFParkedRegen.html"
+}

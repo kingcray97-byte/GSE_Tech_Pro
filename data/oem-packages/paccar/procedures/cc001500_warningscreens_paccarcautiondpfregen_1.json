@@ -1,0 +1,18 @@
+{
+  "id": "cc001500_warningscreens_paccarcautiondpfregen_1",
+  "name": "PaccarCautionDPFRegen",
+  "description": "Aftertreatment exhaust systems generate high-exhaust gas temperatures during regeneration of the Diesel Particulate Filter (DPF). Exercise \n\t\t\t\tcaution and wear the proper protective gear if working near the vehicle. Do not connect an exhaust vent hose to the vehicle since most exhaust vent hoses are not designed to handle high temperatures. Keep flammable materials at a 6 ft. (1.8 m) minimum distance from the exhaust gases and pipes. A fire extinguisher should be accessible in case of fire. Aftertreatment exhaust systems generate high-exhaust gas temperatures during regeneration of the Diesel Particulate Filter (DPF). Exercise \n\t\t\t\tcaution and wear the proper protective gear if working near the vehicle. Do not connect an exhaust vent hose to the vehicle since most exhaust vent hoses are not designed to handle high temperatures. Keep flammable materials at a 6 ft. (1.8 m) minimum distance from the exhaust gases and pipes.",
+  "steps": [
+    "Aftertreatment exhaust systems generate high-exhaust gas temperatures during regeneration of the Diesel Particulate Filter (DPF). Exercise \n\t\t\t\tcaution and wear the proper protective gear if working near the vehicle.",
+    "Do not connect an exhaust vent hose to the vehicle since most exhaust vent hoses are not designed to handle high temperatures.",
+    "Keep flammable materials at a 6 ft. (1.8 m) minimum distance from the exhaust gases and pipes.",
+    "A fire extinguisher should be accessible in case of fire."
+  ],
+  "safety_warning_refs": [
+    "Aftertreatment exhaust systems generate high-exhaust gas temperatures during regeneration of the Diesel Particulate Filter (DPF). Exercise \n\t\t\t\tcaution and wear the proper protective gear if working near the vehicle. Do not connect an exhaust vent hose to the vehicle since most exhaust vent hoses are not designed to handle high temperatures. Keep flammable materials at a 6 ft. (1.8 m) minimum distance from the exhaust gases and pipes. A fire extinguisher should be accessible in case of fire.",
+    "Aftertreatment exhaust systems generate high-exhaust gas temperatures during regeneration of the Diesel Particulate Filter (DPF). Exercise \n\t\t\t\tcaution and wear the proper protective gear if working near the vehicle.",
+    "Do not connect an exhaust vent hose to the vehicle since most exhaust vent hoses are not designed to handle high temperatures."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001500\\WarningScreens\\PaccarCautionDPFRegen.html"
+}

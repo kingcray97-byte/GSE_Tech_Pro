@@ -369,6 +369,29 @@ def test_combine_merges_and_leaves_disagreement_null(tmp_path):
     assert validate_path(tmp_path / "x.gseoem").ok
 
 
+def test_combine_note_keeps_first_wording_and_notes_the_other(tmp_path):
+    from .helpers import dtc
+    a = _valid(tmp_path / "a", "fake.a", [dtc("P0001", "Fake text A"), dtc("P0002", "Same")])
+    b = _valid(tmp_path / "b", "fake.b", [dtc("P0001", "Fake text B"), dtc("P0002", "Same")])
+    report = automotive.combine_trees([a, b], tmp_path / "out", package_id="fake.n", name="N", version="0.1.0",
+                                      text_conflicts="note")
+    assert report["errors"] == [] and report["counts"]["dtc_text_noted"] == 1
+    assert report["counts"]["dtc_text_conflicts"] == 0
+    dtcs = {d["display_code"]: d for d in json.loads((tmp_path / "out" / "dtcs.json").read_text(encoding="utf-8"))}
+    assert dtcs["P0001"]["description"] == "Fake text A (fake.b wording: Fake text B)"
+    assert dtcs["P0002"]["description"] == "Same"
+    c = _valid(tmp_path / "c", "fake.c", [dtc("P0001", "fake text a"), dtc("P0002", "Other")])
+    automotive.combine_trees([a, b, c], tmp_path / "out3", package_id="fake.n3", name="N", version="0.1.0",
+                             text_conflicts="note")
+    dtcs = {d["display_code"]: d for d in json.loads((tmp_path / "out3" / "dtcs.json").read_text(encoding="utf-8"))}
+    # A third source repeating the lead wording (any case) adds no note.
+    assert dtcs["P0001"]["description"] == "Fake text A (fake.b wording: Fake text B)"
+    assert dtcs["P0002"]["description"] == "Same (fake.c wording: Other)"
+    with pytest.raises(PackageError, match="text_conflicts"):
+        automotive.combine_trees([a, b], tmp_path / "o", package_id="x", name="x", version="0.1.0",
+                                 text_conflicts="pick")
+
+
 def test_combine_carries_sections_and_refuses_invalid_input(tmp_path):
     from .helpers import dtc
     a = _valid(tmp_path / "a", "fake.a", [dtc("P0001")])
@@ -378,6 +401,17 @@ def test_combine_carries_sections_and_refuses_invalid_input(tmp_path):
     assert report["errors"] == []
     man = json.loads((tmp_path / "out" / "manifest.json").read_text(encoding="utf-8"))
     assert man["format_version"] == 2 and "ecu_coding" in man["capabilities"]
+    assert man["name"] == "C"  # the extended-section loop once overwrote the name argument
+
+    # An input that matches any protocol keeps the combined package open to any protocol.
+    for tree, protocols in ((a, ["uds"]), (b, [])):
+        mp = tree / "manifest.json"
+        m = json.loads(mp.read_text(encoding="utf-8"))
+        m["match"]["protocols"] = protocols
+        mp.write_text(json.dumps(m), encoding="utf-8")
+    automotive.combine_trees([a, b], tmp_path / "out2", package_id="fake.c2", name="C2", version="0.1.0")
+    m2 = json.loads((tmp_path / "out2" / "manifest.json").read_text(encoding="utf-8"))
+    assert m2["match"]["protocols"] == []
 
     bad = _extraction_tree(tmp_path / "bad")
     with pytest.raises(PackageError, match="run normalize first"):

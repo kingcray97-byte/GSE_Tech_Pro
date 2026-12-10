@@ -1,0 +1,13 @@
+{
+  "id": "cc000006_infotext_info_ford_relative_compression_2",
+  "name": "Ford Relative Compression",
+  "description": "This test identifies a mechanical compression problem by comparing the crankshaft acceleration value of each cylinder to the mean crankshaft acceleration of all the cylinders. This test disables the fuel system and allows the user to crank the engine. Test Tip: A low compression concern will be identified by a cylinder that is contributing less than 100% when compared to the other cylinders.",
+  "steps": [
+    "This test identifies a mechanical compression problem by comparing the crankshaft acceleration value of each cylinder to the mean crankshaft acceleration of all the cylinders. This test disables the fuel system and allows the user to crank the engine.",
+    "Test Tip:",
+    "A low compression concern will be identified by a cylinder that is contributing less than 100% when compared to the other cylinders."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_Ford_Relative_Compression.html"
+}

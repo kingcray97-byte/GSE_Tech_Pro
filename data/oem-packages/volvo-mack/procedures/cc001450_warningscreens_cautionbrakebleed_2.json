@@ -1,0 +1,14 @@
+{
+  "id": "cc001450_warningscreens_cautionbrakebleed_2",
+  "name": "BrakeBleed",
+  "description": "Before performing a Brake Bleed test:",
+  "steps": [
+    "Apply the Parking Brake and chock the wheels.",
+    "Turn the ignition on, with the engine off.",
+    "Check Brake fluid.",
+    "Depress Brake pedal for the duration of the test."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001450\\WarningScreens\\CautionBrakeBleed.html"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "cc001325_infotext_glowplugintakeairheater",
+  "name": "KOEO Test",
+  "description": "KOEO Test Inlet Air Heater Test The Inlet Air Heater system is only enabled during cold weather startups. This test will allow the system to run at any temperature so it can be diagnosed. Entry Conditions:",
+  "steps": [
+    "Key On, Engine Off",
+    "Accelerator Pedal Position (0%)",
+    "Brake Switch (Released)",
+    "Parking Brake (Set)",
+    "Start Inlet Air Heater Test. The ECM will energize the Igniter. (You can use a current probe to verify the Igniter is working).",
+    "Monitor the Wait to Start Lamp The lamp will illuminate solid before it begins to flash.",
+    "Start the Engine when the Wait to Start Lamp starts to flash.",
+    "A few seconds after the engine has started, the IAH Fuel Solenoid is commanded on, allowing fuel to feed the igniter. \n\t\t\t\t(You can use a fuel pressure gauge between igniter and supply line to verify the igniter is receiving fuel)"
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001325\\InfoText\\GlowPlugIntakeAirHeater.html"
+}

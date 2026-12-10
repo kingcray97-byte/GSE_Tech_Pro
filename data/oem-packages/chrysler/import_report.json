@@ -2,7 +2,7 @@
   "kind": "family",
   "family_id": "chrysler",
   "name": "Chrysler-family (Dodge / Jeep / Ram; applicability unverified)",
-  "version": "0.1.0",
+  "version": "0.3.0",
   "table_schema_version": 1,
   "source_root": "Reference/Heavy duty OEM/output/coverage",
   "import_make": "Chrysler",
@@ -56,6 +56,9 @@
     "vehicles": 0,
     "services": 0
   },
+  "external_dtc_rows": 0,
+  "external_dtc_added": 0,
+  "external_dtc_source": null,
   "dtc_without_display_code": 0,
   "dop_without_name": 0,
   "conflicts_left_null": [],

@@ -1,0 +1,11 @@
+{
+  "id": "cc000006_infotext_info_gm_def_system_leak",
+  "name": "GM DEF System Leak",
+  "description": "This test is used to pressurize the reductant system in order to perform a visual inspection for leaks. A system purge will be required once the test is complete.",
+  "steps": [
+    "This test is used to pressurize the reductant system in order to perform a visual inspection for leaks. A system purge will be required once the test is complete."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_GM_DEF_System_Leak.html"
+}

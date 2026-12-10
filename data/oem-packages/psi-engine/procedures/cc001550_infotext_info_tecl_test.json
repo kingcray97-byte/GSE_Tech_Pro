@@ -1,0 +1,11 @@
+{
+  "id": "cc001550_infotext_info_tecl_test",
+  "name": "TECL Test",
+  "description": "The Tooth Error Correction Learn (TECL) Test accounts for engine-to-engine variation in crankshaft position sensing. This improves the accuracy of the misfire detection algorithm and is required to meet OBD requirements.",
+  "steps": [
+    "The Tooth Error Correction Learn (TECL) Test accounts for engine-to-engine variation in crankshaft position sensing. This improves the accuracy of the misfire detection algorithm and is required to meet OBD requirements."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001550\\InfoText\\Info_TECL_Test.html"
+}

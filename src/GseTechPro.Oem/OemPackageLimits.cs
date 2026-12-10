@@ -11,8 +11,9 @@ public sealed record OemPackageLimits
     /// <summary>Default limits.</summary>
     public static OemPackageLimits Default { get; } = new();
 
-    /// <summary>Maximum number of zip entries (files + directories).</summary>
-    public int MaxEntries { get; init; } = 2048;
+    /// <summary>Maximum number of zip entries (files + directories). Default 5000, matching the packager:
+    /// the GM package alone carries about 2,900 procedure files.</summary>
+    public int MaxEntries { get; init; } = 5000;
 
     /// <summary>Maximum uncompressed size of one file (bytes). Default 64 MiB.</summary>
     public long MaxFileBytes { get; init; } = 64L * 1024 * 1024;

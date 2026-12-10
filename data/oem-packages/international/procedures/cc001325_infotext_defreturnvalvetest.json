@@ -1,0 +1,13 @@
+{
+  "id": "cc001325_infotext_defreturnvalvetest",
+  "name": "KOEO Aftertreatment Test",
+  "description": "KOEO Aftertreatment Test Actuator  DEF Reverting Control Valve This test can be used to troubleshoot the DEF Reverting Control Valve, by allowing the technician to command the valve open (retract) or closed (extend), to measure the relay's voltage output and confirm that the actuator is working. Entry Conditions:",
+  "steps": [
+    "Key On, Engine Off.",
+    "Adjust the Delay time, if test start delay is desired.",
+    "Press the Begin Test button."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001325\\InfoText\\DEFReturnValveTest.html"
+}

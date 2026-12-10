@@ -1,0 +1,11 @@
+{
+  "id": "cc000006_infotext_info_ford_abs_power_relay_8",
+  "name": "Ford ABS Power Relay",
+  "description": "The ABS system is designed to allow the vehicle to stop in the shortest possible distance while maintaining full steering control. The ABS system consists of a system power relay, Hydraulic Control Unit, wheel speed sensors and toothed sensor rings. This test allows the user to enable and disable the ABS Power Relay.",
+  "steps": [
+    "The ABS system is designed to allow the vehicle to stop in the shortest possible distance while maintaining full steering control. The ABS system consists of a system power relay, Hydraulic Control Unit, wheel speed sensors and toothed sensor rings. This test allows the user to enable and disable the ABS Power Relay."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_Ford_ABS_Power_Relay.html"
+}

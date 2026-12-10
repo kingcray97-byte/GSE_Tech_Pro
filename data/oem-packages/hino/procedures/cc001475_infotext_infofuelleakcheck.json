@@ -1,0 +1,13 @@
+{
+  "id": "cc001475_infotext_infofuelleakcheck",
+  "name": "FuelLeakCheck",
+  "description": "PROPER SAFETY GEAR IS NECESSARY BEFORE RUNNING THIS TEST. THIS TEST MUST BE STARTED AND STOPPED BY THE USER. This test is used to raise the high-pressure fuel system to maximum pressure to check for leaks that may not be apparent at low pressures (idle, etc.).  \n\t\t\t\tThis test can be also used to check that the ECU is capable of commanding high fuel pressure and meeting the demand. Verification of the high-pressure fuel system can be determined by comparing the Desired Common Rail Pressure and Actual Common Rail Pressure.  \n\t\t\t\tDO NOT connect a standard fuel gauge to the high pressure system.  Only fuel gauges capable of 40,000 psi or more should be used.",
+  "steps": [
+    "Even under high pressure, leaks may not be immediately evident.  Ultraviolet dye can be used to quickly find leaks and lessen the time the fuel system is under high pressure.  \n\t\t\t\t\tOnly ultraviolet dye that is safe for diesel fuel should be used."
+  ],
+  "safety_warning_refs": [
+    "Verification of the high-pressure fuel system can be determined by comparing the Desired Common Rail Pressure and Actual Common Rail Pressure.  \n\t\t\t\tDO NOT connect a standard fuel gauge to the high pressure system.  Only fuel gauges capable of 40,000 psi or more should be used."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001475\\InfoText\\InfoFuelLeakCheck.html"
+}

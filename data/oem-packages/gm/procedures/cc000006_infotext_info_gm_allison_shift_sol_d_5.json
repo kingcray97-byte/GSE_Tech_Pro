@@ -1,0 +1,12 @@
+{
+  "id": "cc000006_infotext_info_gm_allison_shift_sol_d_5",
+  "name": "GM Allison Shift Sol D",
+  "description": "Shift Solenoid D provides the necessary logic to distribute the fluid to the correct clutches. Shift Solenoid D provides either full control main pressure or exhaust to the head of corresponding Shift Valve D. Since the valve state, Stroked or Unstroked, is critical to providing the correct transmission gear range, each shift valve has a pressure switch which provides feedback to the module. The valve body contains both normally open and normally closed solenoids. Shift Solenoid D is normally closed solenoid remains closed until a signal from the module energizes the solenoid. When a solenoid valve is in the closed position, the valve blocks flow.",
+  "steps": [
+    "Shift Solenoid D provides the necessary logic to distribute the fluid to the correct clutches. Shift Solenoid D provides either full control main pressure or exhaust to the head of corresponding Shift Valve D. Since the valve state, Stroked or Unstroked, is critical to providing the correct transmission gear range, each shift valve has a pressure switch which provides feedback to the module.",
+    "The valve body contains both normally open and normally closed solenoids. Shift Solenoid D is normally closed solenoid remains closed until a signal from the module energizes the solenoid. When a solenoid valve is in the closed position, the valve blocks flow."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_GM_Allison_Shift_Sol_D.html"
+}

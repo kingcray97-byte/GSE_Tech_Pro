@@ -1,0 +1,15 @@
+{
+  "id": "cc000006_infotext_info_isuzu_allison_linear_sol_2_3",
+  "name": "Isuzu Allison Linear Sol 2",
+  "description": "The Linear Solenoid 2 test is used to check whether the Transmission Control Module (TCM) operates Linear Solenoid 2 correctly when commanded. Info: Linear Solenoid 2 controls the pressure supplied to the clutches and the brakes. The Linear Solenoid 2 Desired Current parameter indicates a high value \n\t\t\t\twhen commanded to MAX, and indicates a low value when commanded to MIN. Test Tip:",
+  "steps": [
+    "The Linear Solenoid 2 test is used to check whether the Transmission Control Module (TCM) operates Linear Solenoid 2 correctly when commanded.",
+    "Info:",
+    "Linear Solenoid 2 controls the pressure supplied to the clutches and the brakes. The Linear Solenoid 2 Desired Current parameter indicates a high value \n\t\t\t\twhen commanded to MAX, and indicates a low value when commanded to MIN.",
+    "Test Tip:",
+    "When the current is low the control pressure to the clutches and the brakes should be low."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_Isuzu_Allison_Linear_Sol_2.html"
+}

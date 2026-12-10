@@ -1,0 +1,16 @@
+{
+  "id": "cc000006_warningscreens_cautioninjectorcutout_6",
+  "name": "InjectorCutout",
+  "description": "IMPORTANT: Do not leave vehicle unattended. Before Running: NOTE: Cutting out more than one cylinder may not yield desired effects. If this occurs, please wait a few minutes before trying again.",
+  "steps": [
+    "Apply the Parking Brake and chock the wheels.",
+    "Start the engine.",
+    "Leave transmission in Park/Neutral.",
+    "Bring engine to operating temperature for consistent and accurate results."
+  ],
+  "safety_warning_refs": [
+    "Do not leave vehicle unattended."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\WarningScreens\\CautionInjectorCutout.html"
+}

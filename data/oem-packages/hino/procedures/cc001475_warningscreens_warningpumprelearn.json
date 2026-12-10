@@ -1,0 +1,30 @@
+{
+  "id": "cc001475_warningscreens_warningpumprelearn",
+  "name": "PumpRelearn",
+  "description": "Start engine and check: Ensure the following faults are not active: Check for the following vehicle statuses:",
+  "steps": [
+    "Engine Coolant Temperature is 158°F (70°C) or greater",
+    "Fuel Temperature is 86°F (30°C) or greater",
+    "Injection Quantity is 25 mm³/st or less",
+    "P0191-P0193 | Malfunction of PC Sensors",
+    "P0200       | Malfunction of Engine ECU",
+    "P0201-P0206 | Disconnection of Solenoid Valve Drive System",
+    "P0500-P0501 | Malfunction of Vehicle Speed Sensors",
+    "P0611       | Malfunction of ECU",
+    "P0617       | Malfunction of Starter Switch",
+    "P0628-P0629 | Malfunction of Supply Pump Solenoid Valve",
+    "P0850       | Malfunction of Neutral Switch",
+    "P1211-P1215 | Malfunction of Injector Solenoid Valve Drive System",
+    "Apply parking brake and chock wheels.",
+    "Leave transmission in Park/Neutral.",
+    "Confirm PTO is off.",
+    "Auto idle status.",
+    "Auxiliary brake is off.",
+    "DPF is not regenerating.",
+    "Air conditioner is off.",
+    "Turn the Key On, Engine Off and start the test"
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001475\\WarningScreens\\WarningPumpRelearn.html"
+}

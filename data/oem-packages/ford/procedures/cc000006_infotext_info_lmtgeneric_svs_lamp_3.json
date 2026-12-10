@@ -1,0 +1,12 @@
+{
+  "id": "cc000006_infotext_info_lmtgeneric_svs_lamp_3",
+  "name": "LMTgeneric SVS Lamp",
+  "description": "The Service Vehicle Soon (SVS) Lamp Test controls the SVS Lamp in the Instrument Cluster. Instructions: The ON and OFF buttons control the SVS commanded state.  The commanded state on the tool will change instantly, the lamp in the Instrument Cluster \n\t\t\t\twill turn on/off momentarily. Test Tip:",
+  "steps": [
+    "The OFF command may not work if there are active Diagnostic Trouble Codes (DTCs).",
+    "If the lamp doesn't illuminate when commanded to ON, a faulty circuit or a bad bulb can be considered."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_LMTgeneric_SVS_Lamp.html"
+}

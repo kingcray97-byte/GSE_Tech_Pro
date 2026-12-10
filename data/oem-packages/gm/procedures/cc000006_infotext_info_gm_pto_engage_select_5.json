@@ -1,0 +1,11 @@
+{
+  "id": "cc000006_infotext_info_gm_pto_engage_select_5",
+  "name": "GM PTO Engage Select",
+  "description": "The Allison transmissions have a provision to mount and drive a power takeoff unit on the left and or right side of the transmission housing. The torque converter turbine drives the optional PTO drive gear. The PTO reflects engine and torque converter characteristics. The vehicle manufacturer and or body builder provides units and associated controls. This test allows the user to activate the PTO Relay, if equipped, to verify that it is not faulty.",
+  "steps": [
+    "The Allison transmissions have a provision to mount and drive a power takeoff unit on the left and or right side of the transmission housing. The torque converter turbine drives the optional PTO drive gear. The PTO reflects engine and torque converter characteristics. The vehicle manufacturer and or body builder provides units and associated controls. This test allows the user to activate the PTO Relay, if equipped, to verify that it is not faulty."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_GM_PTO_Engage_Select.html"
+}

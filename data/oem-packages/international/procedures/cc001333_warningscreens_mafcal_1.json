@@ -1,0 +1,31 @@
+{
+  "id": "cc001333_warningscreens_mafcal_1",
+  "name": "MAFCal",
+  "description": "When to Calibrate the MAF: Entry Condition: Procedure: Complete When:",
+  "steps": [
+    "MAF Sensor Replacement",
+    "DTC 132-13 Active",
+    "MAF Learn Complete (Not Learned)",
+    "Engine Speed (Low Idle)",
+    "Engine Coolant Temperature (160 F to 248 F)",
+    "Engine Oil Temperature (32 F to 248 F)",
+    "Intake Manifold Temperature (32 F to 248 F)",
+    "EGR Position (Less than 100%)",
+    "Battery Voltage (Above 9.5V)",
+    "Accelerator Pedal (0%)",
+    "Brake Pedal (Released)",
+    "Parking Brake (Set)",
+    "Vehicle Speed (Not moving)",
+    "Air Filter and Intake system installed and hood closed.",
+    "Turn off: HVAC Unit or Climate Control Unit",
+    "Start Engine",
+    "Verify Entry Conditions are met",
+    "Press Start Procedure",
+    "Wait for Test Complete message",
+    "MAF Learn Complete (Learned)",
+    "DTC 132-13, will change to Previously Active after 3 drive cycles."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001333\\WarningScreens\\MAFCal.html"
+}

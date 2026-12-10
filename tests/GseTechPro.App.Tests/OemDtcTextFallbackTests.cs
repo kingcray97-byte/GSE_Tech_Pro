@@ -49,17 +49,18 @@ public sealed class OemDtcTextFallbackTests : IDisposable
 
     private static string PackagePath(string id, string version)
     {
-        if (id == "allison" && version == "0.2.0")
-            return Path.Combine(PackagesRoot, "allison-0.2.0", "allison-0.2.0.gseoem");
+        // Allison 0.1.0 is the packager's base, not a shipped package.
+        if (id == "allison" && version == "0.1.0")
+            return Path.Combine(FindRepoRoot(), "tools", "oem-packager", "base", "allison-0.1.0", "allison-0.1.0.gseoem");
         return Path.Combine(PackagesRoot, id, $"{id}-{version}.gseoem");
     }
 
     [Fact]
     public async Task CodesOnlyPackage_DoesNotBlankDescription()
     {
-        // P0016 exists in paccar package but has null description (codes-only import)
+        // P1028 exists in the paccar package but has a null description (codes-only row)
         var store = new OemPackageStore(_temp, new OemPackageLoader());
-        await store.InstallAsync(PackagePath("paccar", "0.1.0"));
+        await store.InstallAsync(PackagePath("paccar", "0.5.0"));
 
         // Load the session to get DTC text lookup capability
         var profile = new VehicleProfile { Make = "kenworth", Model = "T680", Year = 2024, Region = VehicleRegion.HeavyDuty };
@@ -68,15 +69,15 @@ public sealed class OemDtcTextFallbackTests : IDisposable
 
         // Build module set and load session manually (simpler than full bootstrap)
         var loader = new OemPackageLoader();
-        var loaded = loader.Open(PackagePath("paccar", "0.1.0"));
-        var module = new PackageOemModule(loaded.Manifest, PackagePath("paccar", "0.1.0"));
+        var loaded = loader.Open(PackagePath("paccar", "0.5.0"));
+        var module = new PackageOemModule(loaded.Manifest, PackagePath("paccar", "0.5.0"));
         await module.LoadAsync(profile, adapter);
 
         var session = module.Session;
         Assert.NotNull(session);
 
-        // Resolve P0016 - should return HasPackageText=false because description is null
-        var result = OemDtcText.Resolve(session, "P0016");
+        // Resolve P1028 - should return HasPackageText=false because description is null
+        var result = OemDtcText.Resolve(session, "P1028");
         Assert.NotNull(result);
         Assert.False(result.HasPackageText);
         Assert.Null(result.Description);
@@ -117,15 +118,15 @@ public sealed class OemDtcTextFallbackTests : IDisposable
     public async Task CodeNotInPackage_ReturnsNull()
     {
         var store = new OemPackageStore(_temp, new OemPackageLoader());
-        await store.InstallAsync(PackagePath("paccar", "0.1.0"));
+        await store.InstallAsync(PackagePath("paccar", "0.5.0"));
 
         var profile = new VehicleProfile { Make = "kenworth", Model = "T680", Year = 2024, Region = VehicleRegion.HeavyDuty };
         var adapter = new GseTechPro.Devices.DiagnosticAdapterFactory().CreateSimulator(ProtocolType.J1939, seed: null);
         await adapter.ConnectAsync();
 
         var loader = new OemPackageLoader();
-        var loaded = loader.Open(PackagePath("paccar", "0.1.0"));
-        var module = new PackageOemModule(loaded.Manifest, PackagePath("paccar", "0.1.0"));
+        var loaded = loader.Open(PackagePath("paccar", "0.5.0"));
+        var module = new PackageOemModule(loaded.Manifest, PackagePath("paccar", "0.5.0"));
         await module.LoadAsync(profile, adapter);
 
         var session = module.Session;

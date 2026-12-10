@@ -1,0 +1,15 @@
+{
+  "id": "cc001450_warningscreens_cautionfuelpressure_2",
+  "name": "FuelPressure",
+  "description": "This test can be used as a stationary test or a driving test. When running the driving test, two people must be present in the vehicle. One person drives the vehicle while the other person \n\t\t\toperates the test tool. Driving while operating a diagnostic test tool is dangerous, unlawful and covered under the Distracted \n\t\t\tDriving Laws of the United States and its territories. Be sure to locate a safe route for a test drive. Data needs to be recorded at idle and 1200 rpm consistently and long enough \n\t\t\tto provide useful fuel pressure recordings.",
+  "steps": [
+    "This test can be used as a stationary test or a driving test.",
+    "When running the driving test, two people must be present in the vehicle. One person drives the vehicle while the other person \n\t\t\toperates the test tool. Driving while operating a diagnostic test tool is dangerous, unlawful and covered under the Distracted \n\t\t\tDriving Laws of the United States and its territories.",
+    "Be sure to locate a safe route for a test drive. Data needs to be recorded at idle and 1200 rpm consistently and long enough \n\t\t\tto provide useful fuel pressure recordings."
+  ],
+  "safety_warning_refs": [
+    "When running the driving test, two people must be present in the vehicle. One person drives the vehicle while the other person \n\t\t\toperates the test tool. Driving while operating a diagnostic test tool is dangerous, unlawful and covered under the Distracted \n\t\t\tDriving Laws of the United States and its territories."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001450\\WarningScreens\\CautionFuelPressure.html"
+}

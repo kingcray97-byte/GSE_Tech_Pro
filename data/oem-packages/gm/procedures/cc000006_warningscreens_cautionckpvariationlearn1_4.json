@@ -1,0 +1,16 @@
+{
+  "id": "cc000006_warningscreens_cautionckpvariationlearn1_4",
+  "name": "CKPVariationLearn1",
+  "description": "– Set Parking Brake. – Block Drive Wheels. – Cycle Ignition from Off to On. – Run Engine until 70 °C or 158 °F  coolant temperature is reached. – Vehicle must remain in Park/Neutral – Apply and hold the Brake Pedal.",
+  "steps": [
+    "– Set Parking Brake.",
+    "– Block Drive Wheels.",
+    "– Cycle Ignition from Off to On.",
+    "– Run Engine until 70 °C or 158 °F  coolant temperature is reached.",
+    "– Vehicle must remain in Park/Neutral",
+    "– Apply and hold the Brake Pedal."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\WarningScreens\\CautionCKPVariationLearn1.html"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "cc000006_infotext_info_gm_eng_oil_life_reset_gmlan_5",
+  "name": "GM Eng Oil Life Reset GMLAN",
+  "description": "Engine Oil Life Reset When the Engine Control Module (ECM) has calculated that the oil life is diminished, it will indicate that an oil change is necessary with a message on the instrument cluster. This test allows the user to reset the engine oil life following an oil change. Test Tip: If the Change Engine Oil Soon message comes back on when you start the vehicle, the reset was incomplete. Repeat the test.",
+  "steps": [
+    "Engine Oil Life Reset",
+    "When the Engine Control Module (ECM) has calculated that the oil life is diminished, it will indicate that an oil change is necessary with a message on the instrument cluster. This test allows the user to reset the engine oil life following an oil change.",
+    "Test Tip:",
+    "If the Change Engine Oil Soon message comes back on when you start the vehicle, the reset was incomplete. Repeat the test."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_GM_Eng_Oil_Life_Reset_GMLAN.html"
+}

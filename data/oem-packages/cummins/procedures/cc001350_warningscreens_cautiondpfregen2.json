@@ -1,0 +1,16 @@
+{
+  "id": "cc001350_warningscreens_cautiondpfregen2",
+  "name": "DPFRegen2",
+  "description": "Before Running Test: Start the Engine. Make sure that the vehicle remains stationary for the duration of the test. Failure to follow these recommendations may result in high-temperature exhaust gases overheating nearby structures or components, which may result \n\t\t\t\tin a fire.",
+  "steps": [
+    "Start the Engine.",
+    "Make sure that the vehicle remains stationary for the duration of the test."
+  ],
+  "safety_warning_refs": [
+    "sw-engine-state-change",
+    "sw-lockout-tagout",
+    "sw-wheel-chocks"
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001350\\WarningScreens\\CautionDPFRegen2.html"
+}

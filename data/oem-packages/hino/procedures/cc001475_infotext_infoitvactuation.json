@@ -1,0 +1,11 @@
+{
+  "id": "cc001475_infotext_infoitvactuation",
+  "name": "ItvActuation",
+  "description": "This is a Key On, Engine Off (KOEO) test. This test is used to actuate the Intake Throttle Valve (ITV).  The user inputs a desired percentage for the Intake Throttle Valve actuator.  A value of 100% indicates an \n\t\t\t\tITV actuator that is at its wide-open position.  A value of zero percent indicates an actuator near its most closed position. Operation of the Intake Throttle Valve can be confirmed by comparing Desired and Actual Intake Throttle Opening parameters.  If the ECU accepts the user-selected command, \n\t\t\t\tthe Desired Intake Throttle Opening value will change to what the user commanded.  Furthermore, if the Intake Throttle actuator is working, the Actual Intake Throttle Opening value should match the desired value. Test Tip:",
+  "steps": [
+    "If the air-to-air outlet duct is removed, the Intake Throttle Valve can be viewed directly."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001475\\InfoText\\InfoItvActuation.html"
+}

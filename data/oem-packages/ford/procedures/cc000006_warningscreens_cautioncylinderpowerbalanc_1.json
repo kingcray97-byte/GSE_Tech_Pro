@@ -1,0 +1,18 @@
+{
+  "id": "cc000006_warningscreens_cautioncylinderpowerbalanc_1",
+  "name": "CylinderPowerBalanceIsuzu",
+  "description": "IMPORTANT: Before Running: 1) Apply the Parking Brake and chock wheels. 2) Start the engine.",
+  "steps": [
+    "IMPORTANT:",
+    "Before Running:",
+    "1) Apply the Parking Brake and chock wheels.",
+    "2) Start the engine.",
+    "3) Leave Transmission in Park/Neutral.",
+    "4) Bring engine to operating temperature for consistent and accurate results.",
+    "Preconditions:",
+    "- Ignition on"
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\WarningScreens\\CautionCylinderPowerBalanceIsuzu.html"
+}

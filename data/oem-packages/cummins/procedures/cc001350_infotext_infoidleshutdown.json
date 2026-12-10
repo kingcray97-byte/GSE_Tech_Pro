@@ -1,0 +1,19 @@
+{
+  "id": "cc001350_infotext_infoidleshutdown",
+  "name": "IdleShutdown",
+  "description": "The Idle Shutdown parameter is used to program the time the engine will run in Park at idle before the engine shuts down. It can also be used to enable or disable the Idle Shutdown option. The Idle Shutdown feature is used to limit the amount of idle time. This is a fuel saving feature that automatically shuts the engine down after a programmed time at idle.  The Idle Shutdown Timer determines the length of time before the engine shuts down.  The timer only starts after a minimum engine speed is achieved with no pedal activity.  Pedal activity before the shutdown sequence will reset the shutdown timer to zero. Idle Shutdown incorporates an additional security measure that monitors the position of the pedals and overrides the timer reset if it detects a relatively long period of constant input.  This ensures that Idle Shutdown will still be effective even if the position of the pedals has been artificially changed such as would be achieved through the use of a throttle stick. If the Idle Shutdown Override Feature is chosen, the operator can bypass the feature during the shutdown sequence.  When the engine is ready to shut down, the red stoplight will begin to flash for thirty seconds.  Pedal activity during this sequence will override the shutdown.  The feature will not attempt to shut down again until the vehicle is driven, or the key switch is cycled.",
+  "steps": [
+    "The Idle Shutdown parameter is used to program the time the engine will run in Park at idle before the engine shuts down. It can also be used to enable or disable the Idle Shutdown option.",
+    "The Idle Shutdown feature is used to limit the amount of idle time. This is a fuel saving feature that automatically shuts the engine down after a programmed time at idle.  The Idle Shutdown Timer determines the length of time before the engine shuts down.  The timer only starts after a minimum engine speed is achieved with no pedal activity.  Pedal activity before the shutdown sequence will reset the shutdown timer to zero.",
+    "Idle Shutdown incorporates an additional security measure that monitors the position of the pedals and overrides the timer reset if it detects a relatively long period of constant input.  This ensures that Idle Shutdown will still be effective even if the position of the pedals has been artificially changed such as would be achieved through the use of a throttle stick.",
+    "If the Idle Shutdown Override Feature is chosen, the operator can bypass the feature during the shutdown sequence.  When the engine is ready to shut down, the red stoplight will begin to flash for thirty seconds.  Pedal activity during this sequence will override the shutdown.  The feature will not attempt to shut down again until the vehicle is driven, or the key switch is cycled.",
+    "Note:"
+  ],
+  "safety_warning_refs": [
+    "sw-engine-state-change",
+    "sw-lockout-tagout",
+    "sw-wheel-chocks"
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001350\\InfoText\\InfoIdleShutdown.html"
+}

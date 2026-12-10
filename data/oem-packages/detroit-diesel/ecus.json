@@ -6,30 +6,44 @@
     "request_id": null,
     "response_id": null,
     "target_address": null,
-    "source_address": null,
-    "protocols": [],
-    "source": "ODX DDEC / DDEC.odx-d: DIAG-LAYER-CONTAINER DDEC; addressing TODO: needs spec from manual; ODX SDG protocol J1587 (recorded, not mapped)"
+    "source_address": 128,
+    "protocols": [
+      "j1708",
+      "j1939"
+    ],
+    "source": "ODX DDEC / DDEC.odx-d: DIAG-LAYER-CONTAINER DDEC; addressing TODO: needs spec from manual; ODX SDG protocol J1587 (recorded, not mapped) || NEXIQ 26.1.1 extraction: DDEC"
   },
   {
     "id": "DDEC6",
     "name": "DDEC6",
     "description": null,
-    "request_id": null,
-    "response_id": null,
+    "request_id": 416940273,
+    "response_id": 417001728,
     "target_address": null,
-    "source_address": null,
-    "protocols": [],
-    "source": "ODX DDEC6 / DDEC6.odx-d: DIAG-LAYER-CONTAINER DDEC6; addressing TODO: needs spec from manual; ODX SDG protocol ISO15765 (recorded, not mapped)"
+    "source_address": 0,
+    "protocols": [
+      "j1939",
+      "uds",
+      "j1708",
+      "manufacturer"
+    ],
+    "source": "ODX DDEC6 / DDEC6.odx-d: DIAG-LAYER-CONTAINER DDEC6; addressing TODO: needs spec from manual; ODX SDG protocol ISO15765 (recorded, not mapped) || NEXIQ 26.1.1 extraction: DDEC6",
+    "is_extended": true
   },
   {
     "id": "DDEC6_Body",
     "name": "DDEC6_Body",
     "description": null,
-    "request_id": null,
-    "response_id": null,
+    "request_id": 416940273,
+    "response_id": 417001728,
     "target_address": null,
-    "source_address": null,
-    "protocols": [],
-    "source": "ODX DDEC6_Body / DDEC6_Body.odx-d: DIAG-LAYER-CONTAINER DDEC6_Body; addressing TODO: needs spec from manual; ODX SDG protocol J1939 (recorded, not mapped)"
+    "source_address": 0,
+    "protocols": [
+      "j1939",
+      "uds",
+      "j1708"
+    ],
+    "source": "ODX DDEC6_Body / DDEC6_Body.odx-d: DIAG-LAYER-CONTAINER DDEC6_Body; addressing TODO: needs spec from manual; ODX SDG protocol J1939 (recorded, not mapped) || NEXIQ 26.1.1 extraction: DDEC6_Body",
+    "is_extended": true
   }
 ]

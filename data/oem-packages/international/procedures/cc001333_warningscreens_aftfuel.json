@@ -1,0 +1,21 @@
+{
+  "id": "cc001333_warningscreens_aftfuel",
+  "name": "AFTFuel",
+  "description": "AFT Dosing System Test: AFT Fuel Enabled Actuator (Leak Test) Entry Condition: Procedure:",
+  "steps": [
+    "AFT Purge Air Actuator (OPEN)",
+    "AFT Fuel Enable Actuator (CLOSED)",
+    "AFT Hydrocarbon Doser (OPEN)",
+    "Engine Speed (Low Idle)",
+    "Accelerator Pedal (0%)",
+    "Brake Pedal (Released)",
+    "Parking Brake (Set)",
+    "Vehicle Speed (Not Moving)",
+    "Follow the written diagnostic procedures.",
+    "Verify Entry Conditions are met.",
+    "Press Start."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001333\\WarningScreens\\AFTFuel.html"
+}

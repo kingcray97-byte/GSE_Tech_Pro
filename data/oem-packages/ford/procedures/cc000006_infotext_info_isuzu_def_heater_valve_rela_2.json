@@ -1,0 +1,11 @@
+{
+  "id": "cc000006_infotext_info_isuzu_def_heater_valve_rela_2",
+  "name": "Isuzu DEF Heater Valve Relay",
+  "description": "The DEF Heater Valve Relay test activates the relay that supplies voltage to the DEF Heater Valve. The DEF Heater Valve controls the flow of engine coolant to passages in the DEF tank and supply pump. Engine coolant keeps the DEF warm and thaws DEF that may have \n\t\t\t\tbecome frozen in cold climates. Coolant does not come into direct contact with the DEF. Instructions: Pressing the START button will activate the valve. Feel the lines going to the DEF tank for warmth (w/ engine warm and running).",
+  "steps": [
+    "During normal operation, the DEF Control Module turns the valve on and off depending on temperature readings in the tank. If the DEF in the tank does not reach a \n\t\t\t\t\t\tcertain temperature by a predetermined time a DTC is set."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_Isuzu_DEF_Heater_Valve_Relay.html"
+}

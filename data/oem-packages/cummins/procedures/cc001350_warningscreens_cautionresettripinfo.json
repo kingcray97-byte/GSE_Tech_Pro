@@ -1,0 +1,15 @@
+{
+  "id": "cc001350_warningscreens_cautionresettripinfo",
+  "name": "ResetTripInfo",
+  "description": "Running this test will reset trip information stored in the ECU. It is recommended that you first print or store the current trip information prior \n\t\t\tto resetting as it will be deleted upon activating this function.",
+  "steps": [
+    "Running this test will reset trip information stored in the ECU. It is recommended that you first print or store the current trip information prior \n\t\t\tto resetting as it will be deleted upon activating this function."
+  ],
+  "safety_warning_refs": [
+    "sw-engine-state-change",
+    "sw-lockout-tagout",
+    "sw-wheel-chocks"
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001350\\WarningScreens\\CautionResetTripInfo.html"
+}

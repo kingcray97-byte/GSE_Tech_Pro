@@ -1,0 +1,11 @@
+{
+  "id": "cc000006_infotext_info_isuzu_def_data_reset_1",
+  "name": "Isuzu DEF Data Reset",
+  "description": "The DEF Control Module Data Reset function clears the learned values stored in the DEF Control Module (DEFCM). Instructions: Press the START button to clear learned values. Test Tip:",
+  "steps": [
+    "This function should be used when the DEFCM or SCR Catalyst are replaced."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_Isuzu_DEF_Data_Reset.html"
+}

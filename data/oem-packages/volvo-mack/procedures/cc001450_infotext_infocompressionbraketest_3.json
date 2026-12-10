@@ -1,0 +1,12 @@
+{
+  "id": "cc001450_infotext_infocompressionbraketest_3",
+  "name": "CompressionBrakeTest",
+  "description": "The Compression Brake Test controls the opening of exhaust valves during the engine compression and combustion stroke. This is an automatic test and does not require manual engagement of the brake. Components to be tested are: This test will do a comparison of engine RPM fall time with the brake engaged and disengaged. Observe the parameters in the test list after the \n\t\t\t\ttest has completed.",
+  "steps": [
+    "Retarder Stalk (If available)",
+    "Engine brake"
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001450\\InfoText\\InfoCompressionBrakeTest.html"
+}

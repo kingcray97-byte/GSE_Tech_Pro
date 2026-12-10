@@ -1,0 +1,11 @@
+{
+  "id": "cc001475_infotext_infodefdoser",
+  "name": "DefDoser",
+  "description": "THIS TEST INVOLVES DIRECT CONTACT WITH EXHAUST SYSTEM.  ALLOW THE EXHAUST TO COOL OR WEAR HEAT PROTECTIVE GEAR. This test is used to check that the DEF System can dose a 5 ounce (150cc) volume. Instructions: The user must first remove the DEF Injector from the exhaust housing and direct the nozzle into a measuring container.  \n\t\t\tFailure to remove the injector will dose DEF into the exhaust when it shouldn't be there.  \n\t\t\tThis can overdose the SCR catalyst and may cause severe damage on the next engine start.",
+  "steps": [
+    "There is an unknown tolerance of dosing volume.  The system may dose more or less than the specified volume, however, it should be close."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001475\\InfoText\\InfoDefDoser.html"
+}

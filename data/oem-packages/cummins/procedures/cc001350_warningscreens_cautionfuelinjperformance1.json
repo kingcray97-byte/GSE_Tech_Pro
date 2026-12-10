@@ -1,0 +1,23 @@
+{
+  "id": "cc001350_warningscreens_cautionfuelinjperformance1",
+  "name": "FuelInjPerformance1",
+  "description": "During the Fuel Injector Performance Test, expected engine behavior requires the consideration of added measures to ensure that the vehicle \n\t\t\tremains stationary. To prepare for the Fuel Injector Performance test: Ensure that the vehicle and surrounding areas are monitored during the test. If any unsafe condition occurs, stop the test immediately. Select OK only when all of the conditions noted above have been met.",
+  "steps": [
+    "Select an appropriate location to park the vehicle. Perform the test at a reasonable distance from other vehicles. Away from vehicular and foot traffic.",
+    "Perform the test at a reasonable distance from other vehicles.",
+    "Away from vehicular and foot traffic.",
+    "Park the vehicle securely. Set the parking brake. Place transmission in Park if provided, otherwise in Neutral. Install wheel chocks at front and rear of at least one tire.",
+    "Set the parking brake.",
+    "Place transmission in Park if provided, otherwise in Neutral.",
+    "Install wheel chocks at front and rear of at least one tire.",
+    "Prepare for engine speed changes during the test. Do not operate any PTO operated devices. These devices must be disconnected/disengaged before starting the test. Stay clear of the engine compartment while the test is running.",
+    "Do not operate any PTO operated devices. These devices must be disconnected/disengaged before starting the test.",
+    "Stay clear of the engine compartment while the test is running."
+  ],
+  "safety_warning_refs": [
+    "Prepare for engine speed changes during the test. Do not operate any PTO operated devices. These devices must be disconnected/disengaged before starting the test. Stay clear of the engine compartment while the test is running.",
+    "Do not operate any PTO operated devices. These devices must be disconnected/disengaged before starting the test."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001350\\WarningScreens\\CautionFuelInjPerformance1.html"
+}

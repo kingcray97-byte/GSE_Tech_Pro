@@ -1,0 +1,13 @@
+{
+  "id": "cc001500_infotext_info_exh_bpv_act_paccar_1",
+  "name": "Exh BPV Act Paccar",
+  "description": "The Exhaust Back Pressure Valve Actuator test is designed to actuate the Exhaust Back Pressure Valve (BPV) Actuator. The BPV Actuator is an electro pneumatic valve used to control the Back Pressure Valve located near the turbo outlet and controls the air to the\n\t\t\tactuation cylinder of the BPV. The Back Pressure Valve is used to create higher exhaust back pressure resulting in increased exhaust gas temperatures. Test Tips:",
+  "steps": [
+    "Ensure that the vehicle's air supply is above 100 PSI.",
+    "The Exhaust Brake is located right after the turbo outlet. BPV activation should be visible during test.",
+    "Audible and visible verification of valve movement does not mean the system is without issues. Please refer to your service \n\t\t\t\t\tinformation for proper adjustment procedure."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001500\\InfoText\\Info_Exh_BPV_Act_Paccar.html"
+}

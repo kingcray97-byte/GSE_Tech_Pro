@@ -1,0 +1,19 @@
+{
+  "id": "cc001325_infotext_defdoserpumpoverridetest",
+  "name": "KOEO Aftertreatment Test",
+  "description": "KOEO Aftertreatment Test DEF Supply Pump Override Test This test is used to measure the amount of Diesel Exhaust Fluid flow rate for a fixed amount of time. Remove the DEF Dosing nozzle (Between DPF and SCR) and place into a suitable container to measure flow. (This will avoid system damage)",
+  "steps": [
+    "Key On, Engine Off",
+    "Parking Brake (Set)",
+    "DEF Tank Level (Above 30%)",
+    "Key On, Engine Off.",
+    "Press Begin Test button.",
+    "Verify correct volume of Diesel Exhaust Fluid is collected.",
+    "There is an initialization delay before the test starts. If required, you may stop to end the test early.",
+    "Test will command the system to inject Diesel Exhaust Fluid at a fixed rate.",
+    "Test will inject 100 ml for 6 minutes, allowing detection of problems with the Aftertreatment system."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001325\\InfoText\\DEFDoserPumpOverrideTest.html"
+}

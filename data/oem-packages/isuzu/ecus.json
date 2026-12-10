@@ -9,5 +9,5184 @@
     "source_address": null,
     "protocols": [],
     "source": "ODX Isuzu_KWP2K / Isuzu_KWP.odx-d: DIAG-LAYER-CONTAINER Isuzu_KWP; addressing TODO: needs spec from manual; ODX SDG protocol KWP2000 (recorded, not mapped)"
+  },
+  {
+    "id": "isuzu_kwp2k",
+    "name": "Isuzu KWP2K",
+    "description": null,
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "NEXIQ 26.1.1 extraction: Isuzu_KWP2K; addressing from OEM maps/LMTCFG",
+    "is_extended": false
+  },
+  {
+    "id": "00_ALLISON_LT",
+    "name": "00_ALLISON_LT",
+    "description": "IDSS module 00_ALLISON_LT (J1850VPW)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database 00_ALLISON_LT.mdb"
+  },
+  {
+    "id": "04_ALLISON_LT",
+    "name": "04_ALLISON_LT",
+    "description": "IDSS module 04_ALLISON_LT (J1850VPW)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database 04_ALLISON_LT.mdb"
+  },
+  {
+    "id": "05_ALLISON_LT",
+    "name": "05_ALLISON_LT",
+    "description": "IDSS module 05_ALLISON_LT (J1850VPW)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database 05_ALLISON_LT.mdb"
+  },
+  {
+    "id": "05_ALLISON_MED",
+    "name": "05_ALLISON_MED",
+    "description": "IDSS module 05_ALLISON_MED (J1850VPW)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database 05_ALLISON_MED.mdb"
+  },
+  {
+    "id": "06_ALLISON_LD",
+    "name": "06_ALLISON_LD",
+    "description": "IDSS module 06_ALLISON_LD (ISO15765)",
+    "request_id": 2018,
+    "response_id": 2026,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 06_ALLISON_LD.mdb",
+    "is_extended": false
+  },
+  {
+    "id": "06_ALLISON_MED_5_SPEED",
+    "name": "06_ALLISON_MED_5_SPEED",
+    "description": "IDSS module 06_ALLISON_MED_5_SPEED (ISO15765)",
+    "request_id": 2018,
+    "response_id": 2026,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 06_ALLISON_MED_5_SPEED.mdb",
+    "is_extended": false
+  },
+  {
+    "id": "07_ALLISON_LD_L18",
+    "name": "07_ALLISON_LD_L18",
+    "description": "IDSS module 07_ALLISON_LD_L18 (ISO15765)",
+    "request_id": 2018,
+    "response_id": 2026,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 07_ALLISON_LD_L18.mdb",
+    "is_extended": false
+  },
+  {
+    "id": "07I_ALLISON_MED",
+    "name": "07I_ALLISON_MED",
+    "description": "IDSS module 07I_ALLISON_MED (ISO15765)",
+    "request_id": 2018,
+    "response_id": 2026,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 07I_ALLISON_MED.mdb",
+    "is_extended": false
+  },
+  {
+    "id": "2008_ESeries_5_4L_AUTO_ABS",
+    "name": "2008_ESeries_5_4L_AUTO_ABS",
+    "description": "IDSS module 2008_ESeries_5_4L_AUTO_ABS (ISO15765)",
+    "request_id": 1888,
+    "response_id": 1896,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2008_ESeries_5_4L_AUTO_ABS.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2008_ESeries_5_4L_AUTO_IC",
+    "name": "2008_ESeries_5_4L_AUTO_IC",
+    "description": "IDSS module 2008_ESeries_5_4L_AUTO_IC (ISO15765)",
+    "request_id": 1824,
+    "response_id": 1832,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2008_ESeries_5_4L_AUTO_IC.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2008_ESeries_5_4L_AUTO_PCM",
+    "name": "2008_ESeries_5_4L_AUTO_PCM",
+    "description": "IDSS module 2008_ESeries_5_4L_AUTO_PCM (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2008_ESeries_5_4L_AUTO_PCM.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2008_ESeries_6_0L_AUTO_IC",
+    "name": "2008_ESeries_6_0L_AUTO_IC",
+    "description": "IDSS module 2008_ESeries_6_0L_AUTO_IC (ISO15765)",
+    "request_id": 1824,
+    "response_id": 1832,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2008_ESeries_6_0L_AUTO_IC.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2008_ESeries_6_0L_AUTO_PCM",
+    "name": "2008_ESeries_6_0L_AUTO_PCM",
+    "description": "IDSS module 2008_ESeries_6_0L_AUTO_PCM (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2008_ESeries_6_0L_AUTO_PCM.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2008_F150_4_2L_AUTO_ABS",
+    "name": "2008_F150_4_2L_AUTO_ABS",
+    "description": "IDSS module 2008_F150_4_2L_AUTO_ABS (ISO15765)",
+    "request_id": 1888,
+    "response_id": 1896,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2008_F150_4_2L_AUTO_ABS.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2008_F150_4_2L_AUTO_IC",
+    "name": "2008_F150_4_2L_AUTO_IC",
+    "description": "IDSS module 2008_F150_4_2L_AUTO_IC (ISO15765)",
+    "request_id": 1824,
+    "response_id": 1832,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2008_F150_4_2L_AUTO_IC.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2008_F150_4_2L_AUTO_PCM",
+    "name": "2008_F150_4_2L_AUTO_PCM",
+    "description": "IDSS module 2008_F150_4_2L_AUTO_PCM (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2008_F150_4_2L_AUTO_PCM.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2008_F150_4_6L_AUTO_PCM",
+    "name": "2008_F150_4_6L_AUTO_PCM",
+    "description": "IDSS module 2008_F150_4_6L_AUTO_PCM (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2008_F150_4_6L_AUTO_PCM.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2008_F150_5_4L_AUTO_PCM",
+    "name": "2008_F150_5_4L_AUTO_PCM",
+    "description": "IDSS module 2008_F150_5_4L_AUTO_PCM (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2008_F150_5_4L_AUTO_PCM.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2008_F650___F750_6_7L_AUTO_ABS",
+    "name": "2008_F650___F750_6_7L_AUTO_ABS",
+    "description": "IDSS module 2008_F650___F750_6_7L_AUTO_ABS (ISO15765)",
+    "request_id": 1888,
+    "response_id": 1896,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2008_F650___F750_6_7L_AUTO_ABS.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2008_F650___F750_6_7L_AUTO_IC",
+    "name": "2008_F650___F750_6_7L_AUTO_IC",
+    "description": "IDSS module 2008_F650___F750_6_7L_AUTO_IC (ISO15765)",
+    "request_id": 1824,
+    "response_id": 1832,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2008_F650___F750_6_7L_AUTO_IC.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2008_F650___F750_6_7L_AUTO_PCM",
+    "name": "2008_F650___F750_6_7L_AUTO_PCM",
+    "description": "IDSS module 2008_F650___F750_6_7L_AUTO_PCM (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2008_F650___F750_6_7L_AUTO_PCM.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2008_Ford_Motor_Home___Bus_Chassis_6_8L_AUTO_IC",
+    "name": "2008_Ford_Motor_Home___Bus_Chassis_6_8L_AUTO_IC",
+    "description": "IDSS module 2008_Ford_Motor_Home___Bus_Chassis_6_8L_AUTO_IC (ISO15765)",
+    "request_id": 1824,
+    "response_id": 1832,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2008_Ford_Motor_Home___Bus_Chassis_6_8L_AUTO_IC.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2008_Ford_Motor_Home___Bus_Chassis_6_8L_AUTO_PCM",
+    "name": "2008_Ford_Motor_Home___Bus_Chassis_6_8L_AUTO_PCM",
+    "description": "IDSS module 2008_Ford_Motor_Home___Bus_Chassis_6_8L_AUTO_PCM (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2008_Ford_Motor_Home___Bus_Chassis_6_8L_AUTO_PCM.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2008_FSeries_Super_Duty_5_4L_AUTO_IC",
+    "name": "2008_FSeries_Super_Duty_5_4L_AUTO_IC",
+    "description": "IDSS module 2008_FSeries_Super_Duty_5_4L_AUTO_IC (ISO15765)",
+    "request_id": 1824,
+    "response_id": 1832,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2008_FSeries_Super_Duty_5_4L_AUTO_IC.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2008_FSeries_Super_Duty_5_4L_AUTO_PCM",
+    "name": "2008_FSeries_Super_Duty_5_4L_AUTO_PCM",
+    "description": "IDSS module 2008_FSeries_Super_Duty_5_4L_AUTO_PCM (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2008_FSeries_Super_Duty_5_4L_AUTO_PCM.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2008_FSeries_Super_Duty_6_4L_AUTO_IC",
+    "name": "2008_FSeries_Super_Duty_6_4L_AUTO_IC",
+    "description": "IDSS module 2008_FSeries_Super_Duty_6_4L_AUTO_IC (ISO15765)",
+    "request_id": 1824,
+    "response_id": 1832,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2008_FSeries_Super_Duty_6_4L_AUTO_IC.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2008_FSeries_Super_Duty_6_4L_AUTO_PCM",
+    "name": "2008_FSeries_Super_Duty_6_4L_AUTO_PCM",
+    "description": "IDSS module 2008_FSeries_Super_Duty_6_4L_AUTO_PCM (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2008_FSeries_Super_Duty_6_4L_AUTO_PCM.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2008_FSeries_Super_Duty_6_8L_AUTO_PCM",
+    "name": "2008_FSeries_Super_Duty_6_8L_AUTO_PCM",
+    "description": "IDSS module 2008_FSeries_Super_Duty_6_8L_AUTO_PCM (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2008_FSeries_Super_Duty_6_8L_AUTO_PCM.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2009_ESeries_4_6L_AUTO_IPC",
+    "name": "2009_ESeries_4_6L_AUTO_IPC",
+    "description": "IDSS module 2009_ESeries_4_6L_AUTO_IPC (ISO15765)",
+    "request_id": 1824,
+    "response_id": 1832,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2009_ESeries_4_6L_AUTO_IPC.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2009_ESeries_4_6L_AUTO_PCM",
+    "name": "2009_ESeries_4_6L_AUTO_PCM",
+    "description": "IDSS module 2009_ESeries_4_6L_AUTO_PCM (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2009_ESeries_4_6L_AUTO_PCM.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2009_ESeries_5_4L_AUTO_PCM",
+    "name": "2009_ESeries_5_4L_AUTO_PCM",
+    "description": "IDSS module 2009_ESeries_5_4L_AUTO_PCM (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2009_ESeries_5_4L_AUTO_PCM.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2009_ESeries_6_0L_AUTO_IPC",
+    "name": "2009_ESeries_6_0L_AUTO_IPC",
+    "description": "IDSS module 2009_ESeries_6_0L_AUTO_IPC (ISO15765)",
+    "request_id": 1824,
+    "response_id": 1832,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2009_ESeries_6_0L_AUTO_IPC.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2009_ESeries_6_8L_AUTO_PCM",
+    "name": "2009_ESeries_6_8L_AUTO_PCM",
+    "description": "IDSS module 2009_ESeries_6_8L_AUTO_PCM (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2009_ESeries_6_8L_AUTO_PCM.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2009_F150_4_6L_AUTO_ABS",
+    "name": "2009_F150_4_6L_AUTO_ABS",
+    "description": "IDSS module 2009_F150_4_6L_AUTO_ABS (ISO15765)",
+    "request_id": 1888,
+    "response_id": 1896,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2009_F150_4_6L_AUTO_ABS.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2009_F150_4_6L_AUTO_IC",
+    "name": "2009_F150_4_6L_AUTO_IC",
+    "description": "IDSS module 2009_F150_4_6L_AUTO_IC (ISO15765)",
+    "request_id": 1824,
+    "response_id": 1832,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2009_F150_4_6L_AUTO_IC.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2009_F150_4_6L_AUTO_PCM",
+    "name": "2009_F150_4_6L_AUTO_PCM",
+    "description": "IDSS module 2009_F150_4_6L_AUTO_PCM (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2009_F150_4_6L_AUTO_PCM.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2009_F150_5_4L_AUTO_PCM",
+    "name": "2009_F150_5_4L_AUTO_PCM",
+    "description": "IDSS module 2009_F150_5_4L_AUTO_PCM (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2009_F150_5_4L_AUTO_PCM.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2009_F650___F750_6_7L_AUTO_IC",
+    "name": "2009_F650___F750_6_7L_AUTO_IC",
+    "description": "IDSS module 2009_F650___F750_6_7L_AUTO_IC (ISO15765)",
+    "request_id": 1824,
+    "response_id": 1832,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2009_F650___F750_6_7L_AUTO_IC.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2009_Ford_Motor_Home___Bus_Chassis_6_8L_AUTO_IC",
+    "name": "2009_Ford_Motor_Home___Bus_Chassis_6_8L_AUTO_IC",
+    "description": "IDSS module 2009_Ford_Motor_Home___Bus_Chassis_6_8L_AUTO_IC (ISO15765)",
+    "request_id": 1824,
+    "response_id": 1832,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2009_Ford_Motor_Home___Bus_Chassis_6_8L_AUTO_IC.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2009_Ford_Motor_Home___Bus_Chassis_6_8L_AUTO_PCM",
+    "name": "2009_Ford_Motor_Home___Bus_Chassis_6_8L_AUTO_PCM",
+    "description": "IDSS module 2009_Ford_Motor_Home___Bus_Chassis_6_8L_AUTO_PCM (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2009_Ford_Motor_Home___Bus_Chassis_6_8L_AUTO_PCM.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2009_FSeries_Super_Duty_5_4L_AUTO_PCM",
+    "name": "2009_FSeries_Super_Duty_5_4L_AUTO_PCM",
+    "description": "IDSS module 2009_FSeries_Super_Duty_5_4L_AUTO_PCM (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2009_FSeries_Super_Duty_5_4L_AUTO_PCM.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2010_ESeries_4_6L_AUTO_ABS",
+    "name": "2010_ESeries_4_6L_AUTO_ABS",
+    "description": "IDSS module 2010_ESeries_4_6L_AUTO_ABS (ISO15765)",
+    "request_id": 1888,
+    "response_id": 1896,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2010_ESeries_4_6L_AUTO_ABS.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2010_ESeries_4_6L_AUTO_IPC",
+    "name": "2010_ESeries_4_6L_AUTO_IPC",
+    "description": "IDSS module 2010_ESeries_4_6L_AUTO_IPC (ISO15765)",
+    "request_id": 1824,
+    "response_id": 1832,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2010_ESeries_4_6L_AUTO_IPC.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2010_ESeries_6_0L_AUTO_IPC",
+    "name": "2010_ESeries_6_0L_AUTO_IPC",
+    "description": "IDSS module 2010_ESeries_6_0L_AUTO_IPC (ISO15765)",
+    "request_id": 1824,
+    "response_id": 1832,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2010_ESeries_6_0L_AUTO_IPC.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2010_ESeries_6_8L_AUTO_PCM",
+    "name": "2010_ESeries_6_8L_AUTO_PCM",
+    "description": "IDSS module 2010_ESeries_6_8L_AUTO_PCM (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2010_ESeries_6_8L_AUTO_PCM.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2010_F150_4_6L_AUTO_ABS",
+    "name": "2010_F150_4_6L_AUTO_ABS",
+    "description": "IDSS module 2010_F150_4_6L_AUTO_ABS (ISO15765)",
+    "request_id": 1888,
+    "response_id": 1896,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2010_F150_4_6L_AUTO_ABS.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2010_F150_4_6L_AUTO_IC",
+    "name": "2010_F150_4_6L_AUTO_IC",
+    "description": "IDSS module 2010_F150_4_6L_AUTO_IC (ISO15765)",
+    "request_id": 1824,
+    "response_id": 1832,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2010_F150_4_6L_AUTO_IC.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2010_F150_5_4L_AUTO_PCM",
+    "name": "2010_F150_5_4L_AUTO_PCM",
+    "description": "IDSS module 2010_F150_5_4L_AUTO_PCM (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2010_F150_5_4L_AUTO_PCM.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2010_F150_6_2L_AUTO_PCM",
+    "name": "2010_F150_6_2L_AUTO_PCM",
+    "description": "IDSS module 2010_F150_6_2L_AUTO_PCM (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2010_F150_6_2L_AUTO_PCM.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2010_F650___F750_6_7L_AUTO_IC",
+    "name": "2010_F650___F750_6_7L_AUTO_IC",
+    "description": "IDSS module 2010_F650___F750_6_7L_AUTO_IC (ISO15765)",
+    "request_id": 1824,
+    "response_id": 1832,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2010_F650___F750_6_7L_AUTO_IC.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2010_F650___F750_6_7L_AUTO_PCM",
+    "name": "2010_F650___F750_6_7L_AUTO_PCM",
+    "description": "IDSS module 2010_F650___F750_6_7L_AUTO_PCM (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2010_F650___F750_6_7L_AUTO_PCM.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2010_Transit_Connect_2_0L_AUTO_ABS",
+    "name": "2010_Transit_Connect_2_0L_AUTO_ABS",
+    "description": "IDSS module 2010_Transit_Connect_2_0L_AUTO_ABS (ISO15765)",
+    "request_id": 1888,
+    "response_id": 1896,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2010_Transit_Connect_2_0L_AUTO_ABS.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2010_Transit_Connect_2_0L_AUTO_ABS_2",
+    "name": "2010_Transit_Connect_2_0L_AUTO_ABS_2",
+    "description": "IDSS module 2010_Transit_Connect_2_0L_AUTO_ABS_2 (ISO15765)",
+    "request_id": 1888,
+    "response_id": 1896,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2010_Transit_Connect_2_0L_AUTO_ABS_2.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2010_Transit_Connect_2_0L_AUTO_IC",
+    "name": "2010_Transit_Connect_2_0L_AUTO_IC",
+    "description": "IDSS module 2010_Transit_Connect_2_0L_AUTO_IC (ISO15765)",
+    "request_id": 1824,
+    "response_id": 1832,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2010_Transit_Connect_2_0L_AUTO_IC.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2010_Transit_Connect_2_0L_AUTO_PCM",
+    "name": "2010_Transit_Connect_2_0L_AUTO_PCM",
+    "description": "IDSS module 2010_Transit_Connect_2_0L_AUTO_PCM (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2010_Transit_Connect_2_0L_AUTO_PCM.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2011_ESeries_4_6L_AUTO_IPC",
+    "name": "2011_ESeries_4_6L_AUTO_IPC",
+    "description": "IDSS module 2011_ESeries_4_6L_AUTO_IPC (ISO15765)",
+    "request_id": 1824,
+    "response_id": 1832,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2011_ESeries_4_6L_AUTO_IPC.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2011_ESeries_4_6L_AUTO_PCM",
+    "name": "2011_ESeries_4_6L_AUTO_PCM",
+    "description": "IDSS module 2011_ESeries_4_6L_AUTO_PCM (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2011_ESeries_4_6L_AUTO_PCM.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2011_ESeries_5_4L_AUTO_PCM",
+    "name": "2011_ESeries_5_4L_AUTO_PCM",
+    "description": "IDSS module 2011_ESeries_5_4L_AUTO_PCM (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2011_ESeries_5_4L_AUTO_PCM.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2011_ESeries_6_8L_AUTO_PCM",
+    "name": "2011_ESeries_6_8L_AUTO_PCM",
+    "description": "IDSS module 2011_ESeries_6_8L_AUTO_PCM (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2011_ESeries_6_8L_AUTO_PCM.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2011_F150_3_5L_AUTO_ABS",
+    "name": "2011_F150_3_5L_AUTO_ABS",
+    "description": "IDSS module 2011_F150_3_5L_AUTO_ABS (ISO15765)",
+    "request_id": 1888,
+    "response_id": 1896,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2011_F150_3_5L_AUTO_ABS.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2011_F150_3_5L_AUTO_IPC",
+    "name": "2011_F150_3_5L_AUTO_IPC",
+    "description": "IDSS module 2011_F150_3_5L_AUTO_IPC (ISO15765)",
+    "request_id": 1824,
+    "response_id": 1832,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2011_F150_3_5L_AUTO_IPC.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2011_F150_3_5L_AUTO_PCM",
+    "name": "2011_F150_3_5L_AUTO_PCM",
+    "description": "IDSS module 2011_F150_3_5L_AUTO_PCM (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2011_F150_3_5L_AUTO_PCM.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2011_F150_3_7L_AUTO_PCM",
+    "name": "2011_F150_3_7L_AUTO_PCM",
+    "description": "IDSS module 2011_F150_3_7L_AUTO_PCM (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2011_F150_3_7L_AUTO_PCM.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2011_F150_5_0L_AUTO_PCM",
+    "name": "2011_F150_5_0L_AUTO_PCM",
+    "description": "IDSS module 2011_F150_5_0L_AUTO_PCM (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2011_F150_5_0L_AUTO_PCM.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2011_F150_6_2L_AUTO_PCM",
+    "name": "2011_F150_6_2L_AUTO_PCM",
+    "description": "IDSS module 2011_F150_6_2L_AUTO_PCM (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2011_F150_6_2L_AUTO_PCM.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2011_Ford_Motor_Home___Bus_Chassis_6_8L_AUTO_PCM",
+    "name": "2011_Ford_Motor_Home___Bus_Chassis_6_8L_AUTO_PCM",
+    "description": "IDSS module 2011_Ford_Motor_Home___Bus_Chassis_6_8L_AUTO_PCM (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2011_Ford_Motor_Home___Bus_Chassis_6_8L_AUTO_PCM.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2011_FSeries_Super_Duty_6_2L_AUTO_ABS",
+    "name": "2011_FSeries_Super_Duty_6_2L_AUTO_ABS",
+    "description": "IDSS module 2011_FSeries_Super_Duty_6_2L_AUTO_ABS (ISO15765)",
+    "request_id": 1888,
+    "response_id": 1896,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2011_FSeries_Super_Duty_6_2L_AUTO_ABS.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2011_FSeries_Super_Duty_6_2L_AUTO_ABS_2",
+    "name": "2011_FSeries_Super_Duty_6_2L_AUTO_ABS_2",
+    "description": "IDSS module 2011_FSeries_Super_Duty_6_2L_AUTO_ABS_2 (ISO15765)",
+    "request_id": 1888,
+    "response_id": 1896,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2011_FSeries_Super_Duty_6_2L_AUTO_ABS_2.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2011_FSeries_Super_Duty_6_2L_AUTO_IPC",
+    "name": "2011_FSeries_Super_Duty_6_2L_AUTO_IPC",
+    "description": "IDSS module 2011_FSeries_Super_Duty_6_2L_AUTO_IPC (ISO15765)",
+    "request_id": 1824,
+    "response_id": 1832,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2011_FSeries_Super_Duty_6_2L_AUTO_IPC.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2011_FSeries_Super_Duty_6_2L_AUTO_PCM",
+    "name": "2011_FSeries_Super_Duty_6_2L_AUTO_PCM",
+    "description": "IDSS module 2011_FSeries_Super_Duty_6_2L_AUTO_PCM (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2011_FSeries_Super_Duty_6_2L_AUTO_PCM.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2011_FSeries_Super_Duty_6_7L_AUTO_IPC",
+    "name": "2011_FSeries_Super_Duty_6_7L_AUTO_IPC",
+    "description": "IDSS module 2011_FSeries_Super_Duty_6_7L_AUTO_IPC (ISO15765)",
+    "request_id": 1824,
+    "response_id": 1832,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2011_FSeries_Super_Duty_6_7L_AUTO_IPC.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2011_FSeries_Super_Duty_6_7L_AUTO_PCM",
+    "name": "2011_FSeries_Super_Duty_6_7L_AUTO_PCM",
+    "description": "IDSS module 2011_FSeries_Super_Duty_6_7L_AUTO_PCM (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2011_FSeries_Super_Duty_6_7L_AUTO_PCM.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2011_FSeries_Super_Duty_6_8L_AUTO_PCM",
+    "name": "2011_FSeries_Super_Duty_6_8L_AUTO_PCM",
+    "description": "IDSS module 2011_FSeries_Super_Duty_6_8L_AUTO_PCM (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2011_FSeries_Super_Duty_6_8L_AUTO_PCM.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2011_Transit_Connect_2_0L_AUTO_IC",
+    "name": "2011_Transit_Connect_2_0L_AUTO_IC",
+    "description": "IDSS module 2011_Transit_Connect_2_0L_AUTO_IC (ISO15765)",
+    "request_id": 1824,
+    "response_id": 1832,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2011_Transit_Connect_2_0L_AUTO_IC.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2011_Transit_Connect_2_0L_AUTO_PCM",
+    "name": "2011_Transit_Connect_2_0L_AUTO_PCM",
+    "description": "IDSS module 2011_Transit_Connect_2_0L_AUTO_PCM (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2011_Transit_Connect_2_0L_AUTO_PCM.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2012_F150_3_5L_AUTO_PCM",
+    "name": "2012_F150_3_5L_AUTO_PCM",
+    "description": "IDSS module 2012_F150_3_5L_AUTO_PCM (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2012_F150_3_5L_AUTO_PCM.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2012_Ford_Motor_Home___Bus_Chassis_6_8L_AUTO_ABS",
+    "name": "2012_Ford_Motor_Home___Bus_Chassis_6_8L_AUTO_ABS",
+    "description": "IDSS module 2012_Ford_Motor_Home___Bus_Chassis_6_8L_AUTO_ABS (ISO15765)",
+    "request_id": 1888,
+    "response_id": 1896,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2012_Ford_Motor_Home___Bus_Chassis_6_8L_AUTO_ABS.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2012_FSeries_Super_Duty_6_7L_AUTO_PCM",
+    "name": "2012_FSeries_Super_Duty_6_7L_AUTO_PCM",
+    "description": "IDSS module 2012_FSeries_Super_Duty_6_7L_AUTO_PCM (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2012_FSeries_Super_Duty_6_7L_AUTO_PCM.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2013_ESeries_6_8L_AUTO_PCM",
+    "name": "2013_ESeries_6_8L_AUTO_PCM",
+    "description": "IDSS module 2013_ESeries_6_8L_AUTO_PCM (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2013_ESeries_6_8L_AUTO_PCM.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2013_F150_3_5L_AUTO_ABS",
+    "name": "2013_F150_3_5L_AUTO_ABS",
+    "description": "IDSS module 2013_F150_3_5L_AUTO_ABS (ISO15765)",
+    "request_id": 1888,
+    "response_id": 1896,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2013_F150_3_5L_AUTO_ABS.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2013_F150_3_5L_AUTO_IPC",
+    "name": "2013_F150_3_5L_AUTO_IPC",
+    "description": "IDSS module 2013_F150_3_5L_AUTO_IPC (ISO15765)",
+    "request_id": 1824,
+    "response_id": 1832,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2013_F150_3_5L_AUTO_IPC.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2013_F150_3_5L_AUTO_PCM",
+    "name": "2013_F150_3_5L_AUTO_PCM",
+    "description": "IDSS module 2013_F150_3_5L_AUTO_PCM (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2013_F150_3_5L_AUTO_PCM.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2013_F150_3_7L_AUTO_ABS",
+    "name": "2013_F150_3_7L_AUTO_ABS",
+    "description": "IDSS module 2013_F150_3_7L_AUTO_ABS (ISO15765)",
+    "request_id": 1888,
+    "response_id": 1896,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2013_F150_3_7L_AUTO_ABS.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2013_F150_3_7L_AUTO_IPC",
+    "name": "2013_F150_3_7L_AUTO_IPC",
+    "description": "IDSS module 2013_F150_3_7L_AUTO_IPC (ISO15765)",
+    "request_id": 1824,
+    "response_id": 1832,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2013_F150_3_7L_AUTO_IPC.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2013_F150_3_7L_AUTO_PCM",
+    "name": "2013_F150_3_7L_AUTO_PCM",
+    "description": "IDSS module 2013_F150_3_7L_AUTO_PCM (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2013_F150_3_7L_AUTO_PCM.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2013_F150_5_0L_AUTO_ABS",
+    "name": "2013_F150_5_0L_AUTO_ABS",
+    "description": "IDSS module 2013_F150_5_0L_AUTO_ABS (ISO15765)",
+    "request_id": 1888,
+    "response_id": 1896,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2013_F150_5_0L_AUTO_ABS.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2013_F150_5_0L_AUTO_IPC",
+    "name": "2013_F150_5_0L_AUTO_IPC",
+    "description": "IDSS module 2013_F150_5_0L_AUTO_IPC (ISO15765)",
+    "request_id": 1824,
+    "response_id": 1832,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2013_F150_5_0L_AUTO_IPC.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2013_F150_5_0L_AUTO_PCM",
+    "name": "2013_F150_5_0L_AUTO_PCM",
+    "description": "IDSS module 2013_F150_5_0L_AUTO_PCM (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2013_F150_5_0L_AUTO_PCM.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2013_F150_6_2L_AUTO_ABS",
+    "name": "2013_F150_6_2L_AUTO_ABS",
+    "description": "IDSS module 2013_F150_6_2L_AUTO_ABS (ISO15765)",
+    "request_id": 1888,
+    "response_id": 1896,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2013_F150_6_2L_AUTO_ABS.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2013_F150_6_2L_AUTO_IPC",
+    "name": "2013_F150_6_2L_AUTO_IPC",
+    "description": "IDSS module 2013_F150_6_2L_AUTO_IPC (ISO15765)",
+    "request_id": 1824,
+    "response_id": 1832,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2013_F150_6_2L_AUTO_IPC.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2013_F150_6_2L_AUTO_PCM",
+    "name": "2013_F150_6_2L_AUTO_PCM",
+    "description": "IDSS module 2013_F150_6_2L_AUTO_PCM (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2013_F150_6_2L_AUTO_PCM.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2013_Ford_Motor_Home___Bus_Chassis_6_8L_AUTO_ABS",
+    "name": "2013_Ford_Motor_Home___Bus_Chassis_6_8L_AUTO_ABS",
+    "description": "IDSS module 2013_Ford_Motor_Home___Bus_Chassis_6_8L_AUTO_ABS (ISO15765)",
+    "request_id": 1888,
+    "response_id": 1896,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2013_Ford_Motor_Home___Bus_Chassis_6_8L_AUTO_ABS.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2013_Transit_Connect_2_0L_AUTO_ABS",
+    "name": "2013_Transit_Connect_2_0L_AUTO_ABS",
+    "description": "IDSS module 2013_Transit_Connect_2_0L_AUTO_ABS (ISO15765)",
+    "request_id": 1888,
+    "response_id": 1896,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2013_Transit_Connect_2_0L_AUTO_ABS.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2014_ESeries_4_6L_AUTO_ABS",
+    "name": "2014_ESeries_4_6L_AUTO_ABS",
+    "description": "IDSS module 2014_ESeries_4_6L_AUTO_ABS (ISO15765)",
+    "request_id": 1888,
+    "response_id": 1896,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2014_ESeries_4_6L_AUTO_ABS.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2014_ESeries_4_6L_AUTO_IPC",
+    "name": "2014_ESeries_4_6L_AUTO_IPC",
+    "description": "IDSS module 2014_ESeries_4_6L_AUTO_IPC (ISO15765)",
+    "request_id": 1824,
+    "response_id": 1832,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2014_ESeries_4_6L_AUTO_IPC.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2014_ESeries_4_6L_AUTO_PCM",
+    "name": "2014_ESeries_4_6L_AUTO_PCM",
+    "description": "IDSS module 2014_ESeries_4_6L_AUTO_PCM (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2014_ESeries_4_6L_AUTO_PCM.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2014_ESeries_5_4L_AUTO_ABS",
+    "name": "2014_ESeries_5_4L_AUTO_ABS",
+    "description": "IDSS module 2014_ESeries_5_4L_AUTO_ABS (ISO15765)",
+    "request_id": 1888,
+    "response_id": 1896,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2014_ESeries_5_4L_AUTO_ABS.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2014_ESeries_5_4L_AUTO_IPC",
+    "name": "2014_ESeries_5_4L_AUTO_IPC",
+    "description": "IDSS module 2014_ESeries_5_4L_AUTO_IPC (ISO15765)",
+    "request_id": 1824,
+    "response_id": 1832,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2014_ESeries_5_4L_AUTO_IPC.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2014_ESeries_5_4L_AUTO_PCM",
+    "name": "2014_ESeries_5_4L_AUTO_PCM",
+    "description": "IDSS module 2014_ESeries_5_4L_AUTO_PCM (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2014_ESeries_5_4L_AUTO_PCM.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2014_ESeries_6_8L_AUTO_ABS",
+    "name": "2014_ESeries_6_8L_AUTO_ABS",
+    "description": "IDSS module 2014_ESeries_6_8L_AUTO_ABS (ISO15765)",
+    "request_id": 1888,
+    "response_id": 1896,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2014_ESeries_6_8L_AUTO_ABS.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2014_ESeries_6_8L_AUTO_IPC",
+    "name": "2014_ESeries_6_8L_AUTO_IPC",
+    "description": "IDSS module 2014_ESeries_6_8L_AUTO_IPC (ISO15765)",
+    "request_id": 1824,
+    "response_id": 1832,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2014_ESeries_6_8L_AUTO_IPC.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2014_ESeries_6_8L_AUTO_PCM",
+    "name": "2014_ESeries_6_8L_AUTO_PCM",
+    "description": "IDSS module 2014_ESeries_6_8L_AUTO_PCM (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2014_ESeries_6_8L_AUTO_PCM.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2014_F150_3_5L_AUTO_ABS",
+    "name": "2014_F150_3_5L_AUTO_ABS",
+    "description": "IDSS module 2014_F150_3_5L_AUTO_ABS (ISO15765)",
+    "request_id": 1888,
+    "response_id": 1896,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2014_F150_3_5L_AUTO_ABS.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2014_F150_3_5L_AUTO_PCM",
+    "name": "2014_F150_3_5L_AUTO_PCM",
+    "description": "IDSS module 2014_F150_3_5L_AUTO_PCM (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2014_F150_3_5L_AUTO_PCM.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2014_F150_3_7L_AUTO_ABS",
+    "name": "2014_F150_3_7L_AUTO_ABS",
+    "description": "IDSS module 2014_F150_3_7L_AUTO_ABS (ISO15765)",
+    "request_id": 1888,
+    "response_id": 1896,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2014_F150_3_7L_AUTO_ABS.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2014_F150_3_7L_AUTO_IPC",
+    "name": "2014_F150_3_7L_AUTO_IPC",
+    "description": "IDSS module 2014_F150_3_7L_AUTO_IPC (ISO15765)",
+    "request_id": 1824,
+    "response_id": 1832,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2014_F150_3_7L_AUTO_IPC.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2014_F150_3_7L_AUTO_PCM",
+    "name": "2014_F150_3_7L_AUTO_PCM",
+    "description": "IDSS module 2014_F150_3_7L_AUTO_PCM (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2014_F150_3_7L_AUTO_PCM.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2014_F150_5_0L_AUTO_ABS",
+    "name": "2014_F150_5_0L_AUTO_ABS",
+    "description": "IDSS module 2014_F150_5_0L_AUTO_ABS (ISO15765)",
+    "request_id": 1888,
+    "response_id": 1896,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2014_F150_5_0L_AUTO_ABS.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2014_F150_5_0L_AUTO_IPC",
+    "name": "2014_F150_5_0L_AUTO_IPC",
+    "description": "IDSS module 2014_F150_5_0L_AUTO_IPC (ISO15765)",
+    "request_id": 1824,
+    "response_id": 1832,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2014_F150_5_0L_AUTO_IPC.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2014_F150_5_0L_AUTO_PCM",
+    "name": "2014_F150_5_0L_AUTO_PCM",
+    "description": "IDSS module 2014_F150_5_0L_AUTO_PCM (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2014_F150_5_0L_AUTO_PCM.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2014_F150_6_2L_AUTO_ABS",
+    "name": "2014_F150_6_2L_AUTO_ABS",
+    "description": "IDSS module 2014_F150_6_2L_AUTO_ABS (ISO15765)",
+    "request_id": 1888,
+    "response_id": 1896,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2014_F150_6_2L_AUTO_ABS.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2014_F150_6_2L_AUTO_IPC",
+    "name": "2014_F150_6_2L_AUTO_IPC",
+    "description": "IDSS module 2014_F150_6_2L_AUTO_IPC (ISO15765)",
+    "request_id": 1824,
+    "response_id": 1832,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2014_F150_6_2L_AUTO_IPC.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2014_F150_6_2L_AUTO_PCM",
+    "name": "2014_F150_6_2L_AUTO_PCM",
+    "description": "IDSS module 2014_F150_6_2L_AUTO_PCM (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2014_F150_6_2L_AUTO_PCM.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2014_Ford_Motor_Home___Bus_Chassis_6_8L_AUTO_ABS",
+    "name": "2014_Ford_Motor_Home___Bus_Chassis_6_8L_AUTO_ABS",
+    "description": "IDSS module 2014_Ford_Motor_Home___Bus_Chassis_6_8L_AUTO_ABS (ISO15765)",
+    "request_id": 1888,
+    "response_id": 1896,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2014_Ford_Motor_Home___Bus_Chassis_6_8L_AUTO_ABS.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2014_Ford_Motor_Home___Bus_Chassis_6_8L_AUTO_IC",
+    "name": "2014_Ford_Motor_Home___Bus_Chassis_6_8L_AUTO_IC",
+    "description": "IDSS module 2014_Ford_Motor_Home___Bus_Chassis_6_8L_AUTO_IC (ISO15765)",
+    "request_id": 1824,
+    "response_id": 1832,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2014_Ford_Motor_Home___Bus_Chassis_6_8L_AUTO_IC.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2014_Ford_Motor_Home___Bus_Chassis_6_8L_AUTO_PCM",
+    "name": "2014_Ford_Motor_Home___Bus_Chassis_6_8L_AUTO_PCM",
+    "description": "IDSS module 2014_Ford_Motor_Home___Bus_Chassis_6_8L_AUTO_PCM (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2014_Ford_Motor_Home___Bus_Chassis_6_8L_AUTO_PCM.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2014_SDuty_F250F550_6_2L_AUTO_ABS",
+    "name": "2014_SDuty_F250F550_6_2L_AUTO_ABS",
+    "description": "IDSS module 2014_SDuty_F250F550_6_2L_AUTO_ABS (ISO15765)",
+    "request_id": 1888,
+    "response_id": 1896,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2014_SDuty_F250F550_6_2L_AUTO_ABS.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2014_SDuty_F250F550_6_2L_AUTO_ABS_2",
+    "name": "2014_SDuty_F250F550_6_2L_AUTO_ABS_2",
+    "description": "IDSS module 2014_SDuty_F250F550_6_2L_AUTO_ABS_2 (ISO15765)",
+    "request_id": 1888,
+    "response_id": 1896,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2014_SDuty_F250F550_6_2L_AUTO_ABS_2.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2014_SDuty_F250F550_6_2L_AUTO_IPC",
+    "name": "2014_SDuty_F250F550_6_2L_AUTO_IPC",
+    "description": "IDSS module 2014_SDuty_F250F550_6_2L_AUTO_IPC (ISO15765)",
+    "request_id": 1824,
+    "response_id": 1832,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2014_SDuty_F250F550_6_2L_AUTO_IPC.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2014_SDuty_F250F550_6_2L_AUTO_PCM",
+    "name": "2014_SDuty_F250F550_6_2L_AUTO_PCM",
+    "description": "IDSS module 2014_SDuty_F250F550_6_2L_AUTO_PCM (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2014_SDuty_F250F550_6_2L_AUTO_PCM.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2014_SDuty_F250F550_6_7L_AUTO_ABS",
+    "name": "2014_SDuty_F250F550_6_7L_AUTO_ABS",
+    "description": "IDSS module 2014_SDuty_F250F550_6_7L_AUTO_ABS (ISO15765)",
+    "request_id": 1888,
+    "response_id": 1896,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2014_SDuty_F250F550_6_7L_AUTO_ABS.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2014_SDuty_F250F550_6_7L_AUTO_ABS_2",
+    "name": "2014_SDuty_F250F550_6_7L_AUTO_ABS_2",
+    "description": "IDSS module 2014_SDuty_F250F550_6_7L_AUTO_ABS_2 (ISO15765)",
+    "request_id": 1888,
+    "response_id": 1896,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2014_SDuty_F250F550_6_7L_AUTO_ABS_2.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2014_SDuty_F250F550_6_7L_AUTO_IPC",
+    "name": "2014_SDuty_F250F550_6_7L_AUTO_IPC",
+    "description": "IDSS module 2014_SDuty_F250F550_6_7L_AUTO_IPC (ISO15765)",
+    "request_id": 1824,
+    "response_id": 1832,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2014_SDuty_F250F550_6_7L_AUTO_IPC.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2014_SDuty_F250F550_6_7L_AUTO_PCM",
+    "name": "2014_SDuty_F250F550_6_7L_AUTO_PCM",
+    "description": "IDSS module 2014_SDuty_F250F550_6_7L_AUTO_PCM (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2014_SDuty_F250F550_6_7L_AUTO_PCM.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2014_SDuty_F250F550_6_7L_AUTO_TCM",
+    "name": "2014_SDuty_F250F550_6_7L_AUTO_TCM",
+    "description": "IDSS module 2014_SDuty_F250F550_6_7L_AUTO_TCM (ISO15765)",
+    "request_id": 2017,
+    "response_id": 2025,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2014_SDuty_F250F550_6_7L_AUTO_TCM.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2014_SDuty_F250F550_6_8L_AUTO_ABS",
+    "name": "2014_SDuty_F250F550_6_8L_AUTO_ABS",
+    "description": "IDSS module 2014_SDuty_F250F550_6_8L_AUTO_ABS (ISO15765)",
+    "request_id": 1888,
+    "response_id": 1896,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2014_SDuty_F250F550_6_8L_AUTO_ABS.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2014_SDuty_F250F550_6_8L_AUTO_ABS_2",
+    "name": "2014_SDuty_F250F550_6_8L_AUTO_ABS_2",
+    "description": "IDSS module 2014_SDuty_F250F550_6_8L_AUTO_ABS_2 (ISO15765)",
+    "request_id": 1888,
+    "response_id": 1896,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2014_SDuty_F250F550_6_8L_AUTO_ABS_2.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2014_SDuty_F250F550_6_8L_AUTO_IPC",
+    "name": "2014_SDuty_F250F550_6_8L_AUTO_IPC",
+    "description": "IDSS module 2014_SDuty_F250F550_6_8L_AUTO_IPC (ISO15765)",
+    "request_id": 1824,
+    "response_id": 1832,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2014_SDuty_F250F550_6_8L_AUTO_IPC.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2014_SDuty_F250F550_6_8L_AUTO_PCM",
+    "name": "2014_SDuty_F250F550_6_8L_AUTO_PCM",
+    "description": "IDSS module 2014_SDuty_F250F550_6_8L_AUTO_PCM (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2014_SDuty_F250F550_6_8L_AUTO_PCM.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2014_Transit_Connect_1_6L_AUTO_ABS",
+    "name": "2014_Transit_Connect_1_6L_AUTO_ABS",
+    "description": "IDSS module 2014_Transit_Connect_1_6L_AUTO_ABS (ISO15765)",
+    "request_id": 1888,
+    "response_id": 1896,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2014_Transit_Connect_1_6L_AUTO_ABS.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2014_Transit_Connect_1_6L_AUTO_IPC",
+    "name": "2014_Transit_Connect_1_6L_AUTO_IPC",
+    "description": "IDSS module 2014_Transit_Connect_1_6L_AUTO_IPC (ISO15765_PS)",
+    "request_id": 1824,
+    "response_id": 1832,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2014_Transit_Connect_1_6L_AUTO_IPC.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2014_Transit_Connect_1_6L_AUTO_PCM",
+    "name": "2014_Transit_Connect_1_6L_AUTO_PCM",
+    "description": "IDSS module 2014_Transit_Connect_1_6L_AUTO_PCM (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2014_Transit_Connect_1_6L_AUTO_PCM.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2014_Transit_Connect_2_5L_AUTO_ABS",
+    "name": "2014_Transit_Connect_2_5L_AUTO_ABS",
+    "description": "IDSS module 2014_Transit_Connect_2_5L_AUTO_ABS (ISO15765)",
+    "request_id": 1888,
+    "response_id": 1896,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2014_Transit_Connect_2_5L_AUTO_ABS.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2014_Transit_Connect_2_5L_AUTO_IPC",
+    "name": "2014_Transit_Connect_2_5L_AUTO_IPC",
+    "description": "IDSS module 2014_Transit_Connect_2_5L_AUTO_IPC (ISO15765_PS)",
+    "request_id": 1824,
+    "response_id": 1832,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2014_Transit_Connect_2_5L_AUTO_IPC.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2014_Transit_Connect_2_5L_AUTO_PCM",
+    "name": "2014_Transit_Connect_2_5L_AUTO_PCM",
+    "description": "IDSS module 2014_Transit_Connect_2_5L_AUTO_PCM (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2014_Transit_Connect_2_5L_AUTO_PCM.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2015_ESeries_5_4L_AUTO_ABS",
+    "name": "2015_ESeries_5_4L_AUTO_ABS",
+    "description": "IDSS module 2015_ESeries_5_4L_AUTO_ABS (ISO15765)",
+    "request_id": 1888,
+    "response_id": 1896,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2015_ESeries_5_4L_AUTO_ABS.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2015_ESeries_5_4L_AUTO_IPC",
+    "name": "2015_ESeries_5_4L_AUTO_IPC",
+    "description": "IDSS module 2015_ESeries_5_4L_AUTO_IPC (ISO15765)",
+    "request_id": 1824,
+    "response_id": 1832,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2015_ESeries_5_4L_AUTO_IPC.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2015_ESeries_5_4L_AUTO_PCM",
+    "name": "2015_ESeries_5_4L_AUTO_PCM",
+    "description": "IDSS module 2015_ESeries_5_4L_AUTO_PCM (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2015_ESeries_5_4L_AUTO_PCM.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2015_ESeries_6_8L_AUTO_IPC",
+    "name": "2015_ESeries_6_8L_AUTO_IPC",
+    "description": "IDSS module 2015_ESeries_6_8L_AUTO_IPC (ISO15765)",
+    "request_id": 1824,
+    "response_id": 1832,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2015_ESeries_6_8L_AUTO_IPC.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2015_ESeries_6_8L_AUTO_PCM",
+    "name": "2015_ESeries_6_8L_AUTO_PCM",
+    "description": "IDSS module 2015_ESeries_6_8L_AUTO_PCM (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2015_ESeries_6_8L_AUTO_PCM.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2015_F150_2_7L_AUTO_ABS",
+    "name": "2015_F150_2_7L_AUTO_ABS",
+    "description": "IDSS module 2015_F150_2_7L_AUTO_ABS (ISO15765)",
+    "request_id": 1888,
+    "response_id": 1896,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2015_F150_2_7L_AUTO_ABS.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2015_F150_2_7L_AUTO_IPC",
+    "name": "2015_F150_2_7L_AUTO_IPC",
+    "description": "IDSS module 2015_F150_2_7L_AUTO_IPC (ISO15765)",
+    "request_id": 1824,
+    "response_id": 1832,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2015_F150_2_7L_AUTO_IPC.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2015_F150_2_7L_AUTO_PCM",
+    "name": "2015_F150_2_7L_AUTO_PCM",
+    "description": "IDSS module 2015_F150_2_7L_AUTO_PCM (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2015_F150_2_7L_AUTO_PCM.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2015_F150_3_5L_AUTO_ABS",
+    "name": "2015_F150_3_5L_AUTO_ABS",
+    "description": "IDSS module 2015_F150_3_5L_AUTO_ABS (ISO15765)",
+    "request_id": 1888,
+    "response_id": 1896,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2015_F150_3_5L_AUTO_ABS.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2015_F150_3_5L_AUTO_IPC",
+    "name": "2015_F150_3_5L_AUTO_IPC",
+    "description": "IDSS module 2015_F150_3_5L_AUTO_IPC (ISO15765)",
+    "request_id": 1824,
+    "response_id": 1832,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2015_F150_3_5L_AUTO_IPC.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2015_F150_3_5L_AUTO_PCM",
+    "name": "2015_F150_3_5L_AUTO_PCM",
+    "description": "IDSS module 2015_F150_3_5L_AUTO_PCM (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2015_F150_3_5L_AUTO_PCM.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2015_F150_5_0L_AUTO_IPC",
+    "name": "2015_F150_5_0L_AUTO_IPC",
+    "description": "IDSS module 2015_F150_5_0L_AUTO_IPC (ISO15765)",
+    "request_id": 1824,
+    "response_id": 1832,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2015_F150_5_0L_AUTO_IPC.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2015_F150_5_0L_AUTO_PCM",
+    "name": "2015_F150_5_0L_AUTO_PCM",
+    "description": "IDSS module 2015_F150_5_0L_AUTO_PCM (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2015_F150_5_0L_AUTO_PCM.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2015_Ford_Motor_Home___Bus_Chassis_6_8L_AUTO_ABS",
+    "name": "2015_Ford_Motor_Home___Bus_Chassis_6_8L_AUTO_ABS",
+    "description": "IDSS module 2015_Ford_Motor_Home___Bus_Chassis_6_8L_AUTO_ABS (ISO15765)",
+    "request_id": 1888,
+    "response_id": 1896,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2015_Ford_Motor_Home___Bus_Chassis_6_8L_AUTO_ABS.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2015_Ford_Motor_Home___Bus_Chassis_6_8L_AUTO_IC",
+    "name": "2015_Ford_Motor_Home___Bus_Chassis_6_8L_AUTO_IC",
+    "description": "IDSS module 2015_Ford_Motor_Home___Bus_Chassis_6_8L_AUTO_IC (ISO15765)",
+    "request_id": 1824,
+    "response_id": 1832,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2015_Ford_Motor_Home___Bus_Chassis_6_8L_AUTO_IC.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2015_Ford_Motor_Home___Bus_Chassis_6_8L_AUTO_PCM",
+    "name": "2015_Ford_Motor_Home___Bus_Chassis_6_8L_AUTO_PCM",
+    "description": "IDSS module 2015_Ford_Motor_Home___Bus_Chassis_6_8L_AUTO_PCM (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2015_Ford_Motor_Home___Bus_Chassis_6_8L_AUTO_PCM.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2015_SDuty_F250F550_6_2L_AUTO_ABS",
+    "name": "2015_SDuty_F250F550_6_2L_AUTO_ABS",
+    "description": "IDSS module 2015_SDuty_F250F550_6_2L_AUTO_ABS (ISO15765)",
+    "request_id": 1888,
+    "response_id": 1896,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2015_SDuty_F250F550_6_2L_AUTO_ABS.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2015_SDuty_F250F550_6_2L_AUTO_ABS_2",
+    "name": "2015_SDuty_F250F550_6_2L_AUTO_ABS_2",
+    "description": "IDSS module 2015_SDuty_F250F550_6_2L_AUTO_ABS_2 (ISO15765)",
+    "request_id": 1888,
+    "response_id": 1896,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2015_SDuty_F250F550_6_2L_AUTO_ABS_2.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2015_SDuty_F250F550_6_2L_AUTO_IPC",
+    "name": "2015_SDuty_F250F550_6_2L_AUTO_IPC",
+    "description": "IDSS module 2015_SDuty_F250F550_6_2L_AUTO_IPC (ISO15765)",
+    "request_id": 1824,
+    "response_id": 1832,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2015_SDuty_F250F550_6_2L_AUTO_IPC.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2015_SDuty_F250F550_6_2L_AUTO_PCM",
+    "name": "2015_SDuty_F250F550_6_2L_AUTO_PCM",
+    "description": "IDSS module 2015_SDuty_F250F550_6_2L_AUTO_PCM (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2015_SDuty_F250F550_6_2L_AUTO_PCM.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2015_SDuty_F250F550_6_7L_AUTO_ABS",
+    "name": "2015_SDuty_F250F550_6_7L_AUTO_ABS",
+    "description": "IDSS module 2015_SDuty_F250F550_6_7L_AUTO_ABS (ISO15765)",
+    "request_id": 1888,
+    "response_id": 1896,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2015_SDuty_F250F550_6_7L_AUTO_ABS.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2015_SDuty_F250F550_6_7L_AUTO_ABS_2",
+    "name": "2015_SDuty_F250F550_6_7L_AUTO_ABS_2",
+    "description": "IDSS module 2015_SDuty_F250F550_6_7L_AUTO_ABS_2 (ISO15765)",
+    "request_id": 1888,
+    "response_id": 1896,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2015_SDuty_F250F550_6_7L_AUTO_ABS_2.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2015_SDuty_F250F550_6_7L_AUTO_IPC",
+    "name": "2015_SDuty_F250F550_6_7L_AUTO_IPC",
+    "description": "IDSS module 2015_SDuty_F250F550_6_7L_AUTO_IPC (ISO15765)",
+    "request_id": 1824,
+    "response_id": 1832,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2015_SDuty_F250F550_6_7L_AUTO_IPC.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2015_SDuty_F250F550_6_7L_AUTO_PCM",
+    "name": "2015_SDuty_F250F550_6_7L_AUTO_PCM",
+    "description": "IDSS module 2015_SDuty_F250F550_6_7L_AUTO_PCM (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2015_SDuty_F250F550_6_7L_AUTO_PCM.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2015_SDuty_F250F550_6_7L_AUTO_TCM",
+    "name": "2015_SDuty_F250F550_6_7L_AUTO_TCM",
+    "description": "IDSS module 2015_SDuty_F250F550_6_7L_AUTO_TCM (ISO15765)",
+    "request_id": 2017,
+    "response_id": 2025,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2015_SDuty_F250F550_6_7L_AUTO_TCM.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2015_SDuty_F250F550_6_8L_AUTO_ABS",
+    "name": "2015_SDuty_F250F550_6_8L_AUTO_ABS",
+    "description": "IDSS module 2015_SDuty_F250F550_6_8L_AUTO_ABS (ISO15765)",
+    "request_id": 1888,
+    "response_id": 1896,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2015_SDuty_F250F550_6_8L_AUTO_ABS.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2015_SDuty_F250F550_6_8L_AUTO_ABS_2",
+    "name": "2015_SDuty_F250F550_6_8L_AUTO_ABS_2",
+    "description": "IDSS module 2015_SDuty_F250F550_6_8L_AUTO_ABS_2 (ISO15765)",
+    "request_id": 1888,
+    "response_id": 1896,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2015_SDuty_F250F550_6_8L_AUTO_ABS_2.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2015_SDuty_F250F550_6_8L_AUTO_IPC",
+    "name": "2015_SDuty_F250F550_6_8L_AUTO_IPC",
+    "description": "IDSS module 2015_SDuty_F250F550_6_8L_AUTO_IPC (ISO15765)",
+    "request_id": 1824,
+    "response_id": 1832,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2015_SDuty_F250F550_6_8L_AUTO_IPC.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2015_SDuty_F250F550_6_8L_AUTO_PCM",
+    "name": "2015_SDuty_F250F550_6_8L_AUTO_PCM",
+    "description": "IDSS module 2015_SDuty_F250F550_6_8L_AUTO_PCM (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2015_SDuty_F250F550_6_8L_AUTO_PCM.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2015_Transit_3_2L_AUTO_ABS",
+    "name": "2015_Transit_3_2L_AUTO_ABS",
+    "description": "IDSS module 2015_Transit_3_2L_AUTO_ABS (ISO15765)",
+    "request_id": 1888,
+    "response_id": 1896,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2015_Transit_3_2L_AUTO_ABS.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2015_Transit_3_2L_AUTO_IPC",
+    "name": "2015_Transit_3_2L_AUTO_IPC",
+    "description": "IDSS module 2015_Transit_3_2L_AUTO_IPC (ISO15765_PS)",
+    "request_id": 1824,
+    "response_id": 1832,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2015_Transit_3_2L_AUTO_IPC.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2015_Transit_3_2L_AUTO_PCM",
+    "name": "2015_Transit_3_2L_AUTO_PCM",
+    "description": "IDSS module 2015_Transit_3_2L_AUTO_PCM (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2015_Transit_3_2L_AUTO_PCM.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2015_Transit_3_2L_AUTO_TCM",
+    "name": "2015_Transit_3_2L_AUTO_TCM",
+    "description": "IDSS module 2015_Transit_3_2L_AUTO_TCM (ISO15765)",
+    "request_id": 2017,
+    "response_id": 2025,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2015_Transit_3_2L_AUTO_TCM.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2015_Transit_3_5L_AUTO_ABS",
+    "name": "2015_Transit_3_5L_AUTO_ABS",
+    "description": "IDSS module 2015_Transit_3_5L_AUTO_ABS (ISO15765)",
+    "request_id": 1888,
+    "response_id": 1896,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2015_Transit_3_5L_AUTO_ABS.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2015_Transit_3_5L_AUTO_IPC",
+    "name": "2015_Transit_3_5L_AUTO_IPC",
+    "description": "IDSS module 2015_Transit_3_5L_AUTO_IPC (ISO15765_PS)",
+    "request_id": 1824,
+    "response_id": 1832,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2015_Transit_3_5L_AUTO_IPC.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2015_Transit_3_5L_AUTO_PCM",
+    "name": "2015_Transit_3_5L_AUTO_PCM",
+    "description": "IDSS module 2015_Transit_3_5L_AUTO_PCM (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2015_Transit_3_5L_AUTO_PCM.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2015_Transit_3_7L_AUTO_ABS",
+    "name": "2015_Transit_3_7L_AUTO_ABS",
+    "description": "IDSS module 2015_Transit_3_7L_AUTO_ABS (ISO15765)",
+    "request_id": 1888,
+    "response_id": 1896,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2015_Transit_3_7L_AUTO_ABS.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2015_Transit_3_7L_AUTO_IPC",
+    "name": "2015_Transit_3_7L_AUTO_IPC",
+    "description": "IDSS module 2015_Transit_3_7L_AUTO_IPC (ISO15765_PS)",
+    "request_id": 1824,
+    "response_id": 1832,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2015_Transit_3_7L_AUTO_IPC.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2015_Transit_3_7L_AUTO_PCM",
+    "name": "2015_Transit_3_7L_AUTO_PCM",
+    "description": "IDSS module 2015_Transit_3_7L_AUTO_PCM (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2015_Transit_3_7L_AUTO_PCM.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2015_Transit_Connect_1_6L_AUTO_ABS",
+    "name": "2015_Transit_Connect_1_6L_AUTO_ABS",
+    "description": "IDSS module 2015_Transit_Connect_1_6L_AUTO_ABS (ISO15765)",
+    "request_id": 1888,
+    "response_id": 1896,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2015_Transit_Connect_1_6L_AUTO_ABS.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2015_Transit_Connect_1_6L_AUTO_IPC",
+    "name": "2015_Transit_Connect_1_6L_AUTO_IPC",
+    "description": "IDSS module 2015_Transit_Connect_1_6L_AUTO_IPC (ISO15765_PS)",
+    "request_id": 1824,
+    "response_id": 1832,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2015_Transit_Connect_1_6L_AUTO_IPC.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2015_Transit_Connect_1_6L_AUTO_PCM",
+    "name": "2015_Transit_Connect_1_6L_AUTO_PCM",
+    "description": "IDSS module 2015_Transit_Connect_1_6L_AUTO_PCM (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2015_Transit_Connect_1_6L_AUTO_PCM.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2015_Transit_Connect_2_5L_AUTO_ABS",
+    "name": "2015_Transit_Connect_2_5L_AUTO_ABS",
+    "description": "IDSS module 2015_Transit_Connect_2_5L_AUTO_ABS (ISO15765)",
+    "request_id": 1888,
+    "response_id": 1896,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2015_Transit_Connect_2_5L_AUTO_ABS.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2015_Transit_Connect_2_5L_AUTO_PCM",
+    "name": "2015_Transit_Connect_2_5L_AUTO_PCM",
+    "description": "IDSS module 2015_Transit_Connect_2_5L_AUTO_PCM (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2015_Transit_Connect_2_5L_AUTO_PCM.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2016_ESeries_5_4L_AUTO_ABS",
+    "name": "2016_ESeries_5_4L_AUTO_ABS",
+    "description": "IDSS module 2016_ESeries_5_4L_AUTO_ABS (ISO15765)",
+    "request_id": 1888,
+    "response_id": 1896,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2016_ESeries_5_4L_AUTO_ABS.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2016_ESeries_5_4L_AUTO_IPC",
+    "name": "2016_ESeries_5_4L_AUTO_IPC",
+    "description": "IDSS module 2016_ESeries_5_4L_AUTO_IPC (ISO15765)",
+    "request_id": 1824,
+    "response_id": 1832,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2016_ESeries_5_4L_AUTO_IPC.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2016_ESeries_5_4L_AUTO_PCM",
+    "name": "2016_ESeries_5_4L_AUTO_PCM",
+    "description": "IDSS module 2016_ESeries_5_4L_AUTO_PCM (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2016_ESeries_5_4L_AUTO_PCM.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2016_ESeries_6_8L_AUTO_ABS",
+    "name": "2016_ESeries_6_8L_AUTO_ABS",
+    "description": "IDSS module 2016_ESeries_6_8L_AUTO_ABS (ISO15765)",
+    "request_id": 1888,
+    "response_id": 1896,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2016_ESeries_6_8L_AUTO_ABS.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2016_ESeries_6_8L_AUTO_IPC",
+    "name": "2016_ESeries_6_8L_AUTO_IPC",
+    "description": "IDSS module 2016_ESeries_6_8L_AUTO_IPC (ISO15765)",
+    "request_id": 1824,
+    "response_id": 1832,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2016_ESeries_6_8L_AUTO_IPC.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2016_ESeries_6_8L_AUTO_PCM",
+    "name": "2016_ESeries_6_8L_AUTO_PCM",
+    "description": "IDSS module 2016_ESeries_6_8L_AUTO_PCM (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2016_ESeries_6_8L_AUTO_PCM.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2016_F150_2_7L_AUTO_ABS",
+    "name": "2016_F150_2_7L_AUTO_ABS",
+    "description": "IDSS module 2016_F150_2_7L_AUTO_ABS (ISO15765)",
+    "request_id": 1888,
+    "response_id": 1896,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2016_F150_2_7L_AUTO_ABS.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2016_F150_2_7L_AUTO_IPC",
+    "name": "2016_F150_2_7L_AUTO_IPC",
+    "description": "IDSS module 2016_F150_2_7L_AUTO_IPC (ISO15765)",
+    "request_id": 1824,
+    "response_id": 1832,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2016_F150_2_7L_AUTO_IPC.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2016_F150_2_7L_AUTO_PCM",
+    "name": "2016_F150_2_7L_AUTO_PCM",
+    "description": "IDSS module 2016_F150_2_7L_AUTO_PCM (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2016_F150_2_7L_AUTO_PCM.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2016_F150_3_5L_AUTO_PCM",
+    "name": "2016_F150_3_5L_AUTO_PCM",
+    "description": "IDSS module 2016_F150_3_5L_AUTO_PCM (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2016_F150_3_5L_AUTO_PCM.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2016_F150_5_0L_AUTO_PCM",
+    "name": "2016_F150_5_0L_AUTO_PCM",
+    "description": "IDSS module 2016_F150_5_0L_AUTO_PCM (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2016_F150_5_0L_AUTO_PCM.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2016_Ford_Motor_Home___Bus_Chassis_6_8L_AUTO_ABS",
+    "name": "2016_Ford_Motor_Home___Bus_Chassis_6_8L_AUTO_ABS",
+    "description": "IDSS module 2016_Ford_Motor_Home___Bus_Chassis_6_8L_AUTO_ABS (ISO15765)",
+    "request_id": 1888,
+    "response_id": 1896,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2016_Ford_Motor_Home___Bus_Chassis_6_8L_AUTO_ABS.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2016_Ford_Motor_Home___Bus_Chassis_6_8L_AUTO_IC",
+    "name": "2016_Ford_Motor_Home___Bus_Chassis_6_8L_AUTO_IC",
+    "description": "IDSS module 2016_Ford_Motor_Home___Bus_Chassis_6_8L_AUTO_IC (ISO15765)",
+    "request_id": 1824,
+    "response_id": 1832,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2016_Ford_Motor_Home___Bus_Chassis_6_8L_AUTO_IC.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2016_Ford_Motor_Home___Bus_Chassis_6_8L_AUTO_PCM",
+    "name": "2016_Ford_Motor_Home___Bus_Chassis_6_8L_AUTO_PCM",
+    "description": "IDSS module 2016_Ford_Motor_Home___Bus_Chassis_6_8L_AUTO_PCM (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2016_Ford_Motor_Home___Bus_Chassis_6_8L_AUTO_PCM.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2016_SDuty_F250F550_6_2L_AUTO_ABS",
+    "name": "2016_SDuty_F250F550_6_2L_AUTO_ABS",
+    "description": "IDSS module 2016_SDuty_F250F550_6_2L_AUTO_ABS (ISO15765)",
+    "request_id": 1888,
+    "response_id": 1896,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2016_SDuty_F250F550_6_2L_AUTO_ABS.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2016_SDuty_F250F550_6_2L_AUTO_PCM",
+    "name": "2016_SDuty_F250F550_6_2L_AUTO_PCM",
+    "description": "IDSS module 2016_SDuty_F250F550_6_2L_AUTO_PCM (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2016_SDuty_F250F550_6_2L_AUTO_PCM.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2016_SDuty_F250F550_6_7L_AUTO_ABS",
+    "name": "2016_SDuty_F250F550_6_7L_AUTO_ABS",
+    "description": "IDSS module 2016_SDuty_F250F550_6_7L_AUTO_ABS (ISO15765)",
+    "request_id": 1888,
+    "response_id": 1896,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2016_SDuty_F250F550_6_7L_AUTO_ABS.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2016_SDuty_F250F550_6_7L_AUTO_ABS_2",
+    "name": "2016_SDuty_F250F550_6_7L_AUTO_ABS_2",
+    "description": "IDSS module 2016_SDuty_F250F550_6_7L_AUTO_ABS_2 (ISO15765)",
+    "request_id": 1888,
+    "response_id": 1896,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2016_SDuty_F250F550_6_7L_AUTO_ABS_2.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2016_SDuty_F250F550_6_7L_AUTO_IPC",
+    "name": "2016_SDuty_F250F550_6_7L_AUTO_IPC",
+    "description": "IDSS module 2016_SDuty_F250F550_6_7L_AUTO_IPC (ISO15765)",
+    "request_id": 1824,
+    "response_id": 1832,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2016_SDuty_F250F550_6_7L_AUTO_IPC.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2016_SDuty_F250F550_6_7L_AUTO_PCM",
+    "name": "2016_SDuty_F250F550_6_7L_AUTO_PCM",
+    "description": "IDSS module 2016_SDuty_F250F550_6_7L_AUTO_PCM (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2016_SDuty_F250F550_6_7L_AUTO_PCM.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2016_SDuty_F250F550_6_7L_AUTO_TCM",
+    "name": "2016_SDuty_F250F550_6_7L_AUTO_TCM",
+    "description": "IDSS module 2016_SDuty_F250F550_6_7L_AUTO_TCM (ISO15765)",
+    "request_id": 2017,
+    "response_id": 2025,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2016_SDuty_F250F550_6_7L_AUTO_TCM.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2016_SDuty_F250F550_6_8L_AUTO_ABS",
+    "name": "2016_SDuty_F250F550_6_8L_AUTO_ABS",
+    "description": "IDSS module 2016_SDuty_F250F550_6_8L_AUTO_ABS (ISO15765)",
+    "request_id": 1888,
+    "response_id": 1896,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2016_SDuty_F250F550_6_8L_AUTO_ABS.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2016_SDuty_F250F550_6_8L_AUTO_ABS_2",
+    "name": "2016_SDuty_F250F550_6_8L_AUTO_ABS_2",
+    "description": "IDSS module 2016_SDuty_F250F550_6_8L_AUTO_ABS_2 (ISO15765)",
+    "request_id": 1888,
+    "response_id": 1896,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2016_SDuty_F250F550_6_8L_AUTO_ABS_2.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2016_SDuty_F250F550_6_8L_AUTO_IPC",
+    "name": "2016_SDuty_F250F550_6_8L_AUTO_IPC",
+    "description": "IDSS module 2016_SDuty_F250F550_6_8L_AUTO_IPC (ISO15765)",
+    "request_id": 1824,
+    "response_id": 1832,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2016_SDuty_F250F550_6_8L_AUTO_IPC.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2016_SDuty_F250F550_6_8L_AUTO_PCM",
+    "name": "2016_SDuty_F250F550_6_8L_AUTO_PCM",
+    "description": "IDSS module 2016_SDuty_F250F550_6_8L_AUTO_PCM (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2016_SDuty_F250F550_6_8L_AUTO_PCM.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2016_Transit_3_2L_AUTO_IPC",
+    "name": "2016_Transit_3_2L_AUTO_IPC",
+    "description": "IDSS module 2016_Transit_3_2L_AUTO_IPC (ISO15765_PS)",
+    "request_id": 1824,
+    "response_id": 1832,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2016_Transit_3_2L_AUTO_IPC.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2016_Transit_3_2L_AUTO_PCM",
+    "name": "2016_Transit_3_2L_AUTO_PCM",
+    "description": "IDSS module 2016_Transit_3_2L_AUTO_PCM (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2016_Transit_3_2L_AUTO_PCM.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2016_Transit_3_5L_AUTO_IPC",
+    "name": "2016_Transit_3_5L_AUTO_IPC",
+    "description": "IDSS module 2016_Transit_3_5L_AUTO_IPC (ISO15765_PS)",
+    "request_id": 1824,
+    "response_id": 1832,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2016_Transit_3_5L_AUTO_IPC.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2016_Transit_3_5L_AUTO_PCM",
+    "name": "2016_Transit_3_5L_AUTO_PCM",
+    "description": "IDSS module 2016_Transit_3_5L_AUTO_PCM (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2016_Transit_3_5L_AUTO_PCM.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2016_Transit_3_7L_AUTO_IPC",
+    "name": "2016_Transit_3_7L_AUTO_IPC",
+    "description": "IDSS module 2016_Transit_3_7L_AUTO_IPC (ISO15765_PS)",
+    "request_id": 1824,
+    "response_id": 1832,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2016_Transit_3_7L_AUTO_IPC.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2016_Transit_3_7L_AUTO_PCM",
+    "name": "2016_Transit_3_7L_AUTO_PCM",
+    "description": "IDSS module 2016_Transit_3_7L_AUTO_PCM (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2016_Transit_3_7L_AUTO_PCM.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2016_Transit_Connect_1_6L_AUTO_ABS",
+    "name": "2016_Transit_Connect_1_6L_AUTO_ABS",
+    "description": "IDSS module 2016_Transit_Connect_1_6L_AUTO_ABS (ISO15765)",
+    "request_id": 1888,
+    "response_id": 1896,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2016_Transit_Connect_1_6L_AUTO_ABS.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2016_Transit_Connect_1_6L_AUTO_IPC",
+    "name": "2016_Transit_Connect_1_6L_AUTO_IPC",
+    "description": "IDSS module 2016_Transit_Connect_1_6L_AUTO_IPC (ISO15765_PS)",
+    "request_id": 1824,
+    "response_id": 1832,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2016_Transit_Connect_1_6L_AUTO_IPC.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2016_Transit_Connect_1_6L_AUTO_PCM",
+    "name": "2016_Transit_Connect_1_6L_AUTO_PCM",
+    "description": "IDSS module 2016_Transit_Connect_1_6L_AUTO_PCM (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2016_Transit_Connect_1_6L_AUTO_PCM.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2016_Transit_Connect_2_5L_AUTO_PCM",
+    "name": "2016_Transit_Connect_2_5L_AUTO_PCM",
+    "description": "IDSS module 2016_Transit_Connect_2_5L_AUTO_PCM (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2016_Transit_Connect_2_5L_AUTO_PCM.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2017_ESeries_6_2L_AUTO_PCM",
+    "name": "2017_ESeries_6_2L_AUTO_PCM",
+    "description": "IDSS module 2017_ESeries_6_2L_AUTO_PCM (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2017_ESeries_6_2L_AUTO_PCM.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2017_ESeries_6_8L_AUTO_PCM",
+    "name": "2017_ESeries_6_8L_AUTO_PCM",
+    "description": "IDSS module 2017_ESeries_6_8L_AUTO_PCM (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2017_ESeries_6_8L_AUTO_PCM.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "2017_Ford_Motor_Home___Bus_Chassis_6_8L_AUTO_PCM",
+    "name": "2017_Ford_Motor_Home___Bus_Chassis_6_8L_AUTO_PCM",
+    "description": "IDSS module 2017_Ford_Motor_Home___Bus_Chassis_6_8L_AUTO_PCM (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database 2017_Ford_Motor_Home___Bus_Chassis_6_8L_AUTO_PCM.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "ABS_CV_0",
+    "name": "ABS_CV_0",
+    "description": "IDSS module ABS_CV_0 (J1850VPW)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database ABS_CV_0.mdb"
+  },
+  {
+    "id": "ABS_CV_100",
+    "name": "ABS_CV_100",
+    "description": "IDSS module ABS_CV_100 (J1850VPW)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database ABS_CV_100.MDB"
+  },
+  {
+    "id": "ABS_CV_24",
+    "name": "ABS_CV_24",
+    "description": "IDSS module ABS_CV_24 (J1850VPW)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database ABS_CV_24.mdb"
+  },
+  {
+    "id": "ABS_CV_4",
+    "name": "ABS_CV_4",
+    "description": "IDSS module ABS_CV_4 (J1850VPW)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database ABS_CV_4.mdb"
+  },
+  {
+    "id": "ABS_CV_43",
+    "name": "ABS_CV_43",
+    "description": "IDSS module ABS_CV_43 (J1850VPW)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database ABS_CV_43.mdb"
+  },
+  {
+    "id": "ABS_CV_560_Gas",
+    "name": "ABS_CV_560_Gas",
+    "description": "IDSS module ABS_CV_560_Gas (J1850VPW)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database ABS_CV_560_Gas.mdb"
+  },
+  {
+    "id": "ABS_CV_6",
+    "name": "ABS_CV_6",
+    "description": "IDSS module ABS_CV_6 (J1850VPW)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database ABS_CV_6.mdb"
+  },
+  {
+    "id": "ABS_CV_68",
+    "name": "ABS_CV_68",
+    "description": "IDSS module ABS_CV_68 (J1850VPW)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database ABS_CV_68.mdb"
+  },
+  {
+    "id": "ABS_CV_702",
+    "name": "ABS_CV_702",
+    "description": "IDSS module ABS_CV_702 (J1850VPW)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database ABS_CV_702.mdb"
+  },
+  {
+    "id": "ABS_CV_706",
+    "name": "ABS_CV_706",
+    "description": "IDSS module ABS_CV_706 (ISO14230)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database ABS_CV_706.mdb"
+  },
+  {
+    "id": "ABS_CV_706__update",
+    "name": "ABS_CV_706",
+    "description": "IDSS module ABS_CV_706__update (ISO14230)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database ABS_CV_706.mdb"
+  },
+  {
+    "id": "ABS_CV_727",
+    "name": "ABS_CV_727",
+    "description": "IDSS module ABS_CV_727 (ISO15765_PS)",
+    "request_id": 416943089,
+    "response_id": 417001739,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database ABS_CV_727.mdb",
+    "is_extended": true
+  },
+  {
+    "id": "ABS_CV_737",
+    "name": "ABS_CV_737",
+    "description": "IDSS module ABS_CV_737 (ISO14230)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database ABS_CV_737.mdb"
+  },
+  {
+    "id": "ABS_CV_814",
+    "name": "ABS_CV_814",
+    "description": "IDSS module ABS_CV_814 (KWP81)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database ABS_CV_814.MDB"
+  },
+  {
+    "id": "ABS_CV_88",
+    "name": "ABS_CV_88",
+    "description": "IDSS module ABS_CV_88 (J1850VPW)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database ABS_CV_88.MDB"
+  },
+  {
+    "id": "BCM_CV_68",
+    "name": "BCM_CV_68",
+    "description": "IDSS module BCM_CV_68 (ISO14230)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database BCM_CV_68.mdb"
+  },
+  {
+    "id": "BCM_CV_68__update",
+    "name": "BCM_CV_68",
+    "description": "IDSS module BCM_CV_68__update (ISO14230)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database BCM_CV_68.mdb"
+  },
+  {
+    "id": "BCM_CV_707",
+    "name": "BCM_CV_707",
+    "description": "IDSS module BCM_CV_707 (ISO14230)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database BCM_CV_707.mdb"
+  },
+  {
+    "id": "BCM_CV_708",
+    "name": "BCM_CV_708",
+    "description": "IDSS module BCM_CV_708 (ISO14230)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database BCM_CV_708.mdb"
+  },
+  {
+    "id": "BCM_CV_719",
+    "name": "BCM_CV_719",
+    "description": "IDSS module BCM_CV_719 (ISO14230)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database BCM_CV_719.mdb"
+  },
+  {
+    "id": "BCM_CV_727",
+    "name": "BCM_CV_727",
+    "description": "IDSS module BCM_CV_727 (ISO14230)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database BCM_CV_727.mdb"
+  },
+  {
+    "id": "CHIME_CV_6",
+    "name": "CHIME_CV_6",
+    "description": "IDSS module CHIME_CV_6 (J1850VPW)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database CHIME_CV_6.mdb"
+  },
+  {
+    "id": "DEFCM_CV_68",
+    "name": "DEFCM_CV_68",
+    "description": "IDSS module DEFCM_CV_68 (ISO15765)",
+    "request_id": 2016,
+    "response_id": 1515,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database DEFCM_CV_68.mdb",
+    "is_extended": false
+  },
+  {
+    "id": "DEFCM_CV_68__update",
+    "name": "DEFCM_CV_68",
+    "description": "IDSS module DEFCM_CV_68__update (ISO15765)",
+    "request_id": 2016,
+    "response_id": 1515,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database DEFCM_CV_68.mdb",
+    "is_extended": false
+  },
+  {
+    "id": "DEFCM_CV_719",
+    "name": "DEFCM_CV_719",
+    "description": "IDSS module DEFCM_CV_719 (ISO15765)",
+    "request_id": 587,
+    "response_id": 1611,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database DEFCM_CV_719.mdb",
+    "is_extended": false
+  },
+  {
+    "id": "DEFCM_CV_727",
+    "name": "DEFCM_CV_727",
+    "description": "IDSS module DEFCM_CV_727 (ISO15765)",
+    "request_id": 587,
+    "response_id": 1611,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database DEFCM_CV_727.mdb",
+    "is_extended": false
+  },
+  {
+    "id": "ENGINE_2014_Exp_Sav_48L20_53LMF_60L96_60LC8",
+    "name": "ENGINE_2014_Exp_Sav_48L20_53LMF_60L96_60LC8",
+    "description": "IDSS module ENGINE_2014_Exp_Sav_48L20_53LMF_60L96_60LC8 (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database ENGINE_2014_Exp_Sav_48L20_53LMF_60L96_60LC8.mdb",
+    "is_extended": false
+  },
+  {
+    "id": "ENGINE_2015_Exp_Sav_48L20_53LMF_60L96_60LC8",
+    "name": "ENGINE_2015_Exp_Sav_48L20_53LMF_60L96_60LC8",
+    "description": "IDSS module ENGINE_2015_Exp_Sav_48L20_53LMF_60L96_60LC8 (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database ENGINE_2015_Exp_Sav_48L20_53LMF_60L96_60LC8.mdb",
+    "is_extended": false
+  },
+  {
+    "id": "ENGINE_2016_Exp_Sav_48L20_60L96_60LC8",
+    "name": "ENGINE_2016_Exp_Sav_48L20_60L96_60LC8",
+    "description": "IDSS module ENGINE_2016_Exp_Sav_48L20_60L96_60LC8 (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database ENGINE_2016_Exp_Sav_48L20_60L96_60LC8.mdb",
+    "is_extended": false
+  },
+  {
+    "id": "ENGINE_CV_0",
+    "name": "ENGINE_CV_0",
+    "description": "IDSS module ENGINE_CV_0 (J1850VPW)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database ENGINE_CV_0.mdb"
+  },
+  {
+    "id": "ENGINE_CV_00-99_FED",
+    "name": "ENGINE_CV_00-99_FED",
+    "description": "IDSS module ENGINE_CV_00-99_FED (J1850VPW)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database ENGINE_CV_00-99_FED.MDB"
+  },
+  {
+    "id": "ENGINE_CV_10",
+    "name": "ENGINE_CV_10",
+    "description": "IDSS module ENGINE_CV_10 (J1850VPW)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database ENGINE_CV_10.mdb"
+  },
+  {
+    "id": "ENGINE_CV_12",
+    "name": "ENGINE_CV_12",
+    "description": "IDSS module ENGINE_CV_12 (J1850VPW)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database ENGINE_CV_12.mdb"
+  },
+  {
+    "id": "ENGINE_CV_18",
+    "name": "ENGINE_CV_18",
+    "description": "IDSS module ENGINE_CV_18 (J1850VPW)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database ENGINE_CV_18.mdb"
+  },
+  {
+    "id": "ENGINE_CV_2",
+    "name": "ENGINE_CV_2",
+    "description": "IDSS module ENGINE_CV_2 (J1850VPW)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database ENGINE_CV_2.mdb"
+  },
+  {
+    "id": "ENGINE_CV_24",
+    "name": "ENGINE_CV_24",
+    "description": "IDSS module ENGINE_CV_24 (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database ENGINE_CV_24.mdb",
+    "is_extended": false
+  },
+  {
+    "id": "ENGINE_CV_24__update",
+    "name": "ENGINE_CV_24",
+    "description": "IDSS module ENGINE_CV_24__update (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database ENGINE_CV_24.mdb",
+    "is_extended": false
+  },
+  {
+    "id": "ENGINE_CV_27",
+    "name": "ENGINE_CV_27",
+    "description": "IDSS module ENGINE_CV_27 (J1850VPW)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database ENGINE_CV_27.mdb"
+  },
+  {
+    "id": "ENGINE_CV_2__update",
+    "name": "ENGINE_CV_2",
+    "description": "IDSS module ENGINE_CV_2__update (J1850VPW)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database ENGINE_CV_2.mdb"
+  },
+  {
+    "id": "ENGINE_CV_31",
+    "name": "ENGINE_CV_31",
+    "description": "IDSS module ENGINE_CV_31 (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database ENGINE_CV_31.mdb",
+    "is_extended": false
+  },
+  {
+    "id": "ENGINE_CV_31__update",
+    "name": "ENGINE_CV_31",
+    "description": "IDSS module ENGINE_CV_31__update (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database ENGINE_CV_31.mdb",
+    "is_extended": false
+  },
+  {
+    "id": "ENGINE_CV_35",
+    "name": "ENGINE_CV_35",
+    "description": "IDSS module ENGINE_CV_35 (J1850VPW)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database ENGINE_CV_35.mdb"
+  },
+  {
+    "id": "ENGINE_CV_35__update",
+    "name": "ENGINE_CV_35",
+    "description": "IDSS module ENGINE_CV_35__update (J1850VPW)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database ENGINE_CV_35.mdb"
+  },
+  {
+    "id": "ENGINE_CV_36",
+    "name": "ENGINE_CV_36",
+    "description": "IDSS module ENGINE_CV_36 (J1850VPW)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database ENGINE_CV_36.mdb"
+  },
+  {
+    "id": "ENGINE_CV_36__update",
+    "name": "ENGINE_CV_36",
+    "description": "IDSS module ENGINE_CV_36__update (J1850VPW)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database ENGINE_CV_36.mdb"
+  },
+  {
+    "id": "ENGINE_CV_4",
+    "name": "ENGINE_CV_4",
+    "description": "IDSS module ENGINE_CV_4 (J1850VPW)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database ENGINE_CV_4.mdb"
+  },
+  {
+    "id": "ENGINE_CV_43",
+    "name": "ENGINE_CV_43",
+    "description": "IDSS module ENGINE_CV_43 (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database ENGINE_CV_43.mdb",
+    "is_extended": false
+  },
+  {
+    "id": "ENGINE_CV_46",
+    "name": "ENGINE_CV_46",
+    "description": "IDSS module ENGINE_CV_46 (J1850VPW)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database ENGINE_CV_46.mdb"
+  },
+  {
+    "id": "ENGINE_CV_46__update",
+    "name": "ENGINE_CV_46",
+    "description": "IDSS module ENGINE_CV_46__update (J1850VPW)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database ENGINE_CV_46.mdb"
+  },
+  {
+    "id": "ENGINE_CV_47",
+    "name": "ENGINE_CV_47",
+    "description": "IDSS module ENGINE_CV_47 (J1850VPW)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database ENGINE_CV_47.mdb"
+  },
+  {
+    "id": "ENGINE_CV_47__update",
+    "name": "ENGINE_CV_47",
+    "description": "IDSS module ENGINE_CV_47__update (J1850VPW)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database ENGINE_CV_47.mdb"
+  },
+  {
+    "id": "ENGINE_CV_6",
+    "name": "ENGINE_CV_6",
+    "description": "IDSS module ENGINE_CV_6 (J1850VPW)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database ENGINE_CV_6.mdb"
+  },
+  {
+    "id": "ENGINE_CV_68",
+    "name": "ENGINE_CV_68",
+    "description": "IDSS module ENGINE_CV_68 (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database ENGINE_CV_68.mdb",
+    "is_extended": false
+  },
+  {
+    "id": "ENGINE_CV_68__update",
+    "name": "ENGINE_CV_68",
+    "description": "IDSS module ENGINE_CV_68__update (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database ENGINE_CV_68.mdb",
+    "is_extended": false
+  },
+  {
+    "id": "ENGINE_CV_69",
+    "name": "ENGINE_CV_69",
+    "description": "IDSS module ENGINE_CV_69 (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database ENGINE_CV_69.mdb",
+    "is_extended": false
+  },
+  {
+    "id": "ENGINE_CV_69__update",
+    "name": "ENGINE_CV_69",
+    "description": "IDSS module ENGINE_CV_69__update (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database ENGINE_CV_69.mdb",
+    "is_extended": false
+  },
+  {
+    "id": "ENGINE_CV_706",
+    "name": "ENGINE_CV_706",
+    "description": "IDSS module ENGINE_CV_706 (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database ENGINE_CV_706.mdb",
+    "is_extended": false
+  },
+  {
+    "id": "ENGINE_CV_706__update",
+    "name": "ENGINE_CV_706",
+    "description": "IDSS module ENGINE_CV_706__update (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database ENGINE_CV_706.mdb",
+    "is_extended": false
+  },
+  {
+    "id": "ENGINE_CV_708",
+    "name": "ENGINE_CV_708",
+    "description": "IDSS module ENGINE_CV_708 (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database ENGINE_CV_708.mdb",
+    "is_extended": false
+  },
+  {
+    "id": "ENGINE_CV_708__update",
+    "name": "ENGINE_CV_708",
+    "description": "IDSS module ENGINE_CV_708__update (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database ENGINE_CV_708.mdb",
+    "is_extended": false
+  },
+  {
+    "id": "ENGINE_CV_710",
+    "name": "ENGINE_CV_710",
+    "description": "IDSS module ENGINE_CV_710 (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database ENGINE_CV_710.mdb",
+    "is_extended": false
+  },
+  {
+    "id": "ENGINE_CV_716",
+    "name": "ENGINE_CV_716",
+    "description": "IDSS module ENGINE_CV_716 (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database ENGINE_CV_716.mdb",
+    "is_extended": false
+  },
+  {
+    "id": "ENGINE_CV_719",
+    "name": "ENGINE_CV_719",
+    "description": "IDSS module ENGINE_CV_719 (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database ENGINE_CV_719.mdb",
+    "is_extended": false
+  },
+  {
+    "id": "ENGINE_CV_720",
+    "name": "ENGINE_CV_720",
+    "description": "IDSS module ENGINE_CV_720 (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database ENGINE_CV_720.mdb",
+    "is_extended": false
+  },
+  {
+    "id": "ENGINE_CV_721",
+    "name": "ENGINE_CV_721",
+    "description": "IDSS module ENGINE_CV_721 (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database ENGINE_CV_721.mdb",
+    "is_extended": false
+  },
+  {
+    "id": "ENGINE_CV_727",
+    "name": "ENGINE_CV_727",
+    "description": "IDSS module ENGINE_CV_727 (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database ENGINE_CV_727.mdb",
+    "is_extended": false
+  },
+  {
+    "id": "ENGINE_CV_73",
+    "name": "ENGINE_CV_73",
+    "description": "IDSS module ENGINE_CV_73 (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database ENGINE_CV_73.mdb",
+    "is_extended": false
+  },
+  {
+    "id": "ENGINE_CV_730",
+    "name": "ENGINE_CV_730",
+    "description": "IDSS module ENGINE_CV_730 (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database ENGINE_CV_730.mdb",
+    "is_extended": false
+  },
+  {
+    "id": "ENGINE_CV_737",
+    "name": "ENGINE_CV_737",
+    "description": "IDSS module ENGINE_CV_737 (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database ENGINE_CV_737.mdb",
+    "is_extended": false
+  },
+  {
+    "id": "ENGINE_CV_73__update",
+    "name": "ENGINE_CV_73",
+    "description": "IDSS module ENGINE_CV_73__update (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database ENGINE_CV_73.mdb",
+    "is_extended": false
+  },
+  {
+    "id": "ENGINE_CV_75",
+    "name": "ENGINE_CV_75",
+    "description": "IDSS module ENGINE_CV_75 (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database ENGINE_CV_75.mdb",
+    "is_extended": false
+  },
+  {
+    "id": "ENGINE_CV_75__update",
+    "name": "ENGINE_CV_75",
+    "description": "IDSS module ENGINE_CV_75__update (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database ENGINE_CV_75.mdb",
+    "is_extended": false
+  },
+  {
+    "id": "ENGINE_CV_76",
+    "name": "ENGINE_CV_76",
+    "description": "IDSS module ENGINE_CV_76 (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database ENGINE_CV_76.mdb",
+    "is_extended": false
+  },
+  {
+    "id": "ENGINE_CV_76__update",
+    "name": "ENGINE_CV_76",
+    "description": "IDSS module ENGINE_CV_76__update (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database ENGINE_CV_76.mdb",
+    "is_extended": false
+  },
+  {
+    "id": "ENGINE_CV_79",
+    "name": "ENGINE_CV_79",
+    "description": "IDSS module ENGINE_CV_79 (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database ENGINE_CV_79.mdb",
+    "is_extended": false
+  },
+  {
+    "id": "ENGINE_CV_79__update",
+    "name": "ENGINE_CV_79",
+    "description": "IDSS module ENGINE_CV_79__update (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database ENGINE_CV_79.mdb",
+    "is_extended": false
+  },
+  {
+    "id": "ENGINE_CV_80",
+    "name": "ENGINE_CV_80",
+    "description": "IDSS module ENGINE_CV_80 (J1850VPW)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database ENGINE_CV_80.mdb"
+  },
+  {
+    "id": "ENGINE_CV_81",
+    "name": "ENGINE_CV_81",
+    "description": "IDSS module ENGINE_CV_81 (J1850VPW)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database ENGINE_CV_81.mdb"
+  },
+  {
+    "id": "ENGINE_CV_823",
+    "name": "ENGINE_CV_823",
+    "description": "IDSS module ENGINE_CV_823 (J1850VPW)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database ENGINE_CV_823.mdb"
+  },
+  {
+    "id": "ENGINE_CV_84",
+    "name": "ENGINE_CV_84",
+    "description": "IDSS module ENGINE_CV_84 (J1850VPW)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database ENGINE_CV_84.mdb"
+  },
+  {
+    "id": "ENGINE_CV_85",
+    "name": "ENGINE_CV_85",
+    "description": "IDSS module ENGINE_CV_85 (J1850VPW)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database ENGINE_CV_85.mdb"
+  },
+  {
+    "id": "ENGINE_CV_85__update",
+    "name": "ENGINE_CV_85",
+    "description": "IDSS module ENGINE_CV_85__update (J1850VPW)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database ENGINE_CV_85.MDB"
+  },
+  {
+    "id": "ENGINE_CV_86",
+    "name": "ENGINE_CV_86",
+    "description": "IDSS module ENGINE_CV_86 (J1850VPW)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database ENGINE_CV_86.mdb"
+  },
+  {
+    "id": "ENGINE_CV_87",
+    "name": "ENGINE_CV_87",
+    "description": "IDSS module ENGINE_CV_87 (J1850VPW)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database ENGINE_CV_87.mdb"
+  },
+  {
+    "id": "ENGINE_CV_87__update",
+    "name": "ENGINE_CV_87",
+    "description": "IDSS module ENGINE_CV_87__update (J1850VPW)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database ENGINE_CV_87.MDB"
+  },
+  {
+    "id": "ENGINE_CV_90",
+    "name": "ENGINE_CV_90",
+    "description": "IDSS module ENGINE_CV_90 (J1850VPW)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database ENGINE_CV_90.mdb"
+  },
+  {
+    "id": "ENGINE_CV_91",
+    "name": "ENGINE_CV_91",
+    "description": "IDSS module ENGINE_CV_91 (J1850VPW)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database ENGINE_CV_91.mdb"
+  },
+  {
+    "id": "ENGINE_CV_92",
+    "name": "ENGINE_CV_92",
+    "description": "IDSS module ENGINE_CV_92 (J1850VPW)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database ENGINE_CV_92.mdb"
+  },
+  {
+    "id": "ENGINE_CV_93",
+    "name": "ENGINE_CV_93",
+    "description": "IDSS module ENGINE_CV_93 (J1850VPW)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database ENGINE_CV_93.mdb"
+  },
+  {
+    "id": "ENGINE_CV_96-97_CAL",
+    "name": "ENGINE_CV_96-97_CAL",
+    "description": "IDSS module ENGINE_CV_96-97_CAL (J1850VPW)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database ENGINE_CV_96-97_CAL.MDB"
+  },
+  {
+    "id": "ENGINE_CV_96-97_FED",
+    "name": "ENGINE_CV_96-97_FED",
+    "description": "IDSS module ENGINE_CV_96-97_FED (J1850VPW)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database ENGINE_CV_96-97_FED.MDB"
+  },
+  {
+    "id": "ENGINE_CV_96",
+    "name": "ENGINE_CV_96",
+    "description": "IDSS module ENGINE_CV_96 (J1850VPW)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database ENGINE_CV_96.mdb"
+  },
+  {
+    "id": "ENGINE_CV_97",
+    "name": "ENGINE_CV_97",
+    "description": "IDSS module ENGINE_CV_97 (J1850VPW)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database ENGINE_CV_97.mdb"
+  },
+  {
+    "id": "ENGINE_CV_98",
+    "name": "ENGINE_CV_98",
+    "description": "IDSS module ENGINE_CV_98 (KWP81)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database ENGINE_CV_98.mdb"
+  },
+  {
+    "id": "ENGINE_CV_98_CAL",
+    "name": "ENGINE_CV_98_CAL",
+    "description": "IDSS module ENGINE_CV_98_CAL (J1850VPW)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database ENGINE_CV_98_CAL.MDB"
+  },
+  {
+    "id": "ENGINE_CV_98_FED",
+    "name": "ENGINE_CV_98_FED",
+    "description": "IDSS module ENGINE_CV_98_FED (J1850VPW)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database ENGINE_CV_98_FED.MDB"
+  },
+  {
+    "id": "ENGINE_CV_99",
+    "name": "ENGINE_CV_99",
+    "description": "IDSS module ENGINE_CV_99 (KWP81)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database ENGINE_CV_99.MDB"
+  },
+  {
+    "id": "ENGINE_CV_99_CAL",
+    "name": "ENGINE_CV_99_CAL",
+    "description": "IDSS module ENGINE_CV_99_CAL (J1850VPW)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database ENGINE_CV_99_CAL.MDB"
+  },
+  {
+    "id": "ENGINE_CV_LLY05",
+    "name": "ENGINE_CV_LLY05",
+    "description": "IDSS module ENGINE_CV_LLY05 (J1850VPW)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database ENGINE_CV_LLY05.MDB"
+  },
+  {
+    "id": "ENGINE_CV_LLY06",
+    "name": "ENGINE_CV_LLY06",
+    "description": "IDSS module ENGINE_CV_LLY06 (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database ENGINE_CV_LLY06.mdb",
+    "is_extended": false
+  },
+  {
+    "id": "ENGINE_CV_LMM",
+    "name": "ENGINE_CV_LMM",
+    "description": "IDSS module ENGINE_CV_LMM (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database ENGINE_CV_LMM.MDB",
+    "is_extended": false
+  },
+  {
+    "id": "FMS_CV_707",
+    "name": "FMS_CV_707",
+    "description": "IDSS module FMS_CV_707 (ISO14230)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database FMS_CV_707.mdb"
+  },
+  {
+    "id": "FMS_CV_724",
+    "name": "FMS_CV_724",
+    "description": "IDSS module FMS_CV_724 (ISO14230)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database FMS_CV_724.mdb"
+  },
+  {
+    "id": "FMS_CV_727",
+    "name": "FMS_CV_727",
+    "description": "IDSS module FMS_CV_727 (ISO14230)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database FMS_CV_727.mdb"
+  },
+  {
+    "id": "GenericGMLAN",
+    "name": "GenericGMLAN",
+    "description": "IDSS module GenericGMLAN (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database GenericGMLAN.mdb",
+    "is_extended": false
+  },
+  {
+    "id": "GenericJ1850",
+    "name": "GenericJ1850",
+    "description": "IDSS module GenericJ1850 (J1850VPW)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database GenericJ1850.mdb"
+  },
+  {
+    "id": "GenericKW2000",
+    "name": "GenericKW2000",
+    "description": "IDSS module GenericKW2000 (ISO14230)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database GenericKW2000.mdb"
+  },
+  {
+    "id": "GenericKW81",
+    "name": "GenericKW81",
+    "description": "IDSS module GenericKW81 (KWP81)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database GenericKW81.mdb"
+  },
+  {
+    "id": "GenericSnapshot",
+    "name": "GenericSnapshot",
+    "description": "IDSS module GenericSnapshot (J1850VPW)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database GenericSnapshot.mdb"
+  },
+  {
+    "id": "GPCM_07i",
+    "name": "GPCM_07i",
+    "description": "IDSS module GPCM_07i (ISO15765)",
+    "request_id": 2016,
+    "response_id": 1518,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database GPCM_07i.mdb",
+    "is_extended": false
+  },
+  {
+    "id": "IPC_CV_6",
+    "name": "IPC_CV_6",
+    "description": "IDSS module IPC_CV_6 (J1850VPW)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database IPC_CV_6.mdb"
+  },
+  {
+    "id": "J1979_15765",
+    "name": "J1979_15765",
+    "description": "IDSS module J1979_15765 (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database J1979_15765.mdb",
+    "is_extended": false
+  },
+  {
+    "id": "J1979_1850",
+    "name": "J1979_1850",
+    "description": "IDSS module J1979_1850 (J1850VPW)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database J1979_1850.mdb"
+  },
+  {
+    "id": "J1979_1850PWM",
+    "name": "J1979_1850PWM",
+    "description": "IDSS module J1979_1850PWM (J1850PWM)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database J1979_1850PWM.mdb"
+  },
+  {
+    "id": "J1979_SSFF",
+    "name": "J1979_SSFF",
+    "description": "IDSS module J1979_SSFF (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database J1979_SSFF.mdb",
+    "is_extended": false
+  },
+  {
+    "id": "PIM_CV_43",
+    "name": "PIM_CV_43",
+    "description": "IDSS module PIM_CV_43 (ISO15765)",
+    "request_id": 580,
+    "response_id": 1348,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database PIM_CV_43.mdb",
+    "is_extended": false
+  },
+  {
+    "id": "PIM_CV_43__update",
+    "name": "PIM_CV_43",
+    "description": "IDSS module PIM_CV_43__update (ISO15765)",
+    "request_id": 580,
+    "response_id": 1348,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database PIM_CV_43.mdb",
+    "is_extended": false
+  },
+  {
+    "id": "PIM_CV_737",
+    "name": "PIM_CV_737",
+    "description": "IDSS module PIM_CV_737 (ISO15765)",
+    "request_id": 580,
+    "response_id": 1348,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database PIM_CV_737.mdb",
+    "is_extended": false
+  },
+  {
+    "id": "RADIO_CV_6",
+    "name": "RADIO_CV_6",
+    "description": "IDSS module RADIO_CV_6 (J1850VPW)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database RADIO_CV_6.mdb"
+  },
+  {
+    "id": "SGM_CV_6",
+    "name": "SGM_CV_6",
+    "description": "IDSS module SGM_CV_6 (J1850VPW)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database SGM_CV_6.mdb"
+  },
+  {
+    "id": "SPS_GMLAN_DEF",
+    "name": "SPS_GMLAN_DEF",
+    "description": "IDSS module SPS_GMLAN_DEF (ISO15765)",
+    "request_id": 2018,
+    "response_id": 1515,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database SPS_GMLAN_DEF.mdb",
+    "is_extended": false
+  },
+  {
+    "id": "SPS_GMLAN_DEF2",
+    "name": "SPS_GMLAN_DEF2",
+    "description": "IDSS module SPS_GMLAN_DEF2 (ISO15765)",
+    "request_id": 587,
+    "response_id": 1355,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database SPS_GMLAN_DEF2.mdb",
+    "is_extended": false
+  },
+  {
+    "id": "SPS_GMLAN_ECM",
+    "name": "SPS_GMLAN_ECM",
+    "description": "IDSS module SPS_GMLAN_ECM (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database SPS_GMLAN_ECM.mdb",
+    "is_extended": false
+  },
+  {
+    "id": "SPS_GMLAN_TCM",
+    "name": "SPS_GMLAN_TCM",
+    "description": "IDSS module SPS_GMLAN_TCM (ISO15765)",
+    "request_id": 2018,
+    "response_id": 2026,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database SPS_GMLAN_TCM.mdb",
+    "is_extended": false
+  },
+  {
+    "id": "SPS_J1850_ECM-old",
+    "name": "SPS_J1850_ECM-old",
+    "description": "IDSS module SPS_J1850_ECM-old (J1850VPW)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database SPS_J1850_ECM-old.mdb"
+  },
+  {
+    "id": "SPS_J1850_ECM",
+    "name": "SPS_J1850_ECM",
+    "description": "IDSS module SPS_J1850_ECM (J1850VPW)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database SPS_J1850_ECM.mdb"
+  },
+  {
+    "id": "SPS_J1850_TCM",
+    "name": "SPS_J1850_TCM",
+    "description": "IDSS module SPS_J1850_TCM (J1850VPW)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database SPS_J1850_TCM.mdb"
+  },
+  {
+    "id": "SPS_KW2000_ECM",
+    "name": "SPS_KW2000_ECM",
+    "description": "IDSS module SPS_KW2000_ECM (KWP81)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database SPS_KW2000_ECM.mdb"
+  },
+  {
+    "id": "SPS_KW2000_MIMAMORI",
+    "name": "SPS_KW2000_MIMAMORI",
+    "description": "IDSS module SPS_KW2000_MIMAMORI (ISO14230)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database SPS_KW2000_MIMAMORI.mdb"
+  },
+  {
+    "id": "SPS_UDS_ECM",
+    "name": "SPS_UDS_ECM",
+    "description": "IDSS module SPS_UDS_ECM (ISO15765)",
+    "request_id": 2016,
+    "response_id": 2024,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database SPS_UDS_ECM.mdb",
+    "is_extended": false
+  },
+  {
+    "id": "TRANS_CV_0",
+    "name": "TRANS_CV_0",
+    "description": "IDSS module TRANS_CV_0 (J1850VPW)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database TRANS_CV_0.mdb"
+  },
+  {
+    "id": "TRANS_CV_00",
+    "name": "TRANS_CV_00",
+    "description": "IDSS module TRANS_CV_00 (J1850VPW)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database TRANS_CV_00.MDB"
+  },
+  {
+    "id": "TRANS_CV_08",
+    "name": "TRANS_CV_08",
+    "description": "IDSS module TRANS_CV_08 (ISO15765)",
+    "request_id": 2018,
+    "response_id": 2026,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database TRANS_CV_08.mdb",
+    "is_extended": false
+  },
+  {
+    "id": "TRANS_CV_10",
+    "name": "TRANS_CV_10",
+    "description": "IDSS module TRANS_CV_10 (J1850VPW)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database TRANS_CV_10.mdb"
+  },
+  {
+    "id": "TRANS_CV_12",
+    "name": "TRANS_CV_12",
+    "description": "IDSS module TRANS_CV_12 (J1850VPW)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database TRANS_CV_12.mdb"
+  },
+  {
+    "id": "TRANS_CV_2",
+    "name": "TRANS_CV_2",
+    "description": "IDSS module TRANS_CV_2 (J1850VPW)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database TRANS_CV_2.mdb"
+  },
+  {
+    "id": "TRANS_CV_24",
+    "name": "TRANS_CV_24",
+    "description": "IDSS module TRANS_CV_24 (ISO15765)",
+    "request_id": 2018,
+    "response_id": 2026,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database TRANS_CV_24.mdb",
+    "is_extended": false
+  },
+  {
+    "id": "TRANS_CV_31",
+    "name": "TRANS_CV_31",
+    "description": "IDSS module TRANS_CV_31 (ISO15765)",
+    "request_id": 2018,
+    "response_id": 2026,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database TRANS_CV_31.mdb",
+    "is_extended": false
+  },
+  {
+    "id": "TRANS_CV_4",
+    "name": "TRANS_CV_4",
+    "description": "IDSS module TRANS_CV_4 (J1850VPW)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database TRANS_CV_4.mdb"
+  },
+  {
+    "id": "TRANS_CV_43",
+    "name": "TRANS_CV_43",
+    "description": "IDSS module TRANS_CV_43 (ISO15765)",
+    "request_id": 2018,
+    "response_id": 2026,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database TRANS_CV_43.mdb",
+    "is_extended": false
+  },
+  {
+    "id": "TRANS_CV_43__update",
+    "name": "TRANS_CV_43",
+    "description": "IDSS module TRANS_CV_43__update (ISO15765)",
+    "request_id": 2018,
+    "response_id": 2026,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database TRANS_CV_43.mdb",
+    "is_extended": false
+  },
+  {
+    "id": "TRANS_CV_68",
+    "name": "TRANS_CV_68",
+    "description": "IDSS module TRANS_CV_68 (ISO15765)",
+    "request_id": 2018,
+    "response_id": 2026,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database TRANS_CV_68.mdb",
+    "is_extended": false
+  },
+  {
+    "id": "TRANS_CV_68__update",
+    "name": "TRANS_CV_68",
+    "description": "IDSS module TRANS_CV_68__update (ISO15765)",
+    "request_id": 2018,
+    "response_id": 2026,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database TRANS_CV_68.mdb",
+    "is_extended": false
+  },
+  {
+    "id": "TRANS_CV_706",
+    "name": "TRANS_CV_706",
+    "description": "IDSS module TRANS_CV_706 (ISO15765)",
+    "request_id": 2018,
+    "response_id": 2026,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database TRANS_CV_706.mdb",
+    "is_extended": false
+  },
+  {
+    "id": "TRANS_CV_706__update",
+    "name": "TRANS_CV_706",
+    "description": "IDSS module TRANS_CV_706__update (ISO15765)",
+    "request_id": 2018,
+    "response_id": 2026,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database TRANS_CV_706.mdb",
+    "is_extended": false
+  },
+  {
+    "id": "TRANS_CV_73",
+    "name": "TRANS_CV_73",
+    "description": "IDSS module TRANS_CV_73 (ISO15765)",
+    "request_id": 2018,
+    "response_id": 2026,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database TRANS_CV_73.mdb",
+    "is_extended": false
+  },
+  {
+    "id": "TRANS_CV_737",
+    "name": "TRANS_CV_737",
+    "description": "IDSS module TRANS_CV_737 (ISO15765)",
+    "request_id": 2018,
+    "response_id": 2026,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database TRANS_CV_737.mdb",
+    "is_extended": false
+  },
+  {
+    "id": "TRANS_CV_73__update",
+    "name": "TRANS_CV_73",
+    "description": "IDSS module TRANS_CV_73__update (ISO15765)",
+    "request_id": 2018,
+    "response_id": 2026,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database TRANS_CV_73.mdb",
+    "is_extended": false
+  },
+  {
+    "id": "TRANS_CV_80",
+    "name": "TRANS_CV_80",
+    "description": "IDSS module TRANS_CV_80 (J1850VPW)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database TRANS_CV_80.mdb"
+  },
+  {
+    "id": "TRANS_CV_84",
+    "name": "TRANS_CV_84",
+    "description": "IDSS module TRANS_CV_84 (J1850VPW)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database TRANS_CV_84.mdb"
+  },
+  {
+    "id": "TRANS_CV_88",
+    "name": "TRANS_CV_88",
+    "description": "IDSS module TRANS_CV_88 (J1850VPW)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database TRANS_CV_88.MDB"
+  },
+  {
+    "id": "TRANS_CV_90",
+    "name": "TRANS_CV_90",
+    "description": "IDSS module TRANS_CV_90 (J1850VPW)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database TRANS_CV_90.mdb"
+  },
+  {
+    "id": "TRANS_CV_92",
+    "name": "TRANS_CV_92",
+    "description": "IDSS module TRANS_CV_92 (J1850VPW)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database TRANS_CV_92.mdb"
+  },
+  {
+    "id": "TRANS_CV_96-97",
+    "name": "TRANS_CV_96-97",
+    "description": "IDSS module TRANS_CV_96-97 (J1850VPW)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database TRANS_CV_96-97.MDB"
+  },
+  {
+    "id": "TRANS_CV_96",
+    "name": "TRANS_CV_96",
+    "description": "IDSS module TRANS_CV_96 (J1850VPW)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database TRANS_CV_96.mdb"
+  },
+  {
+    "id": "TRANS_CV_97",
+    "name": "TRANS_CV_97",
+    "description": "IDSS module TRANS_CV_97 (J1850VPW)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database TRANS_CV_97.mdb"
+  },
+  {
+    "id": "TRANS_CV_98-99",
+    "name": "TRANS_CV_98-99",
+    "description": "IDSS module TRANS_CV_98-99 (J1850VPW)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database TRANS_CV_98-99.MDB"
+  },
+  {
+    "id": "TRANS_CV_98",
+    "name": "TRANS_CV_98",
+    "description": "IDSS module TRANS_CV_98 (KWP81)",
+    "request_id": null,
+    "response_id": null,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "manufacturer"
+    ],
+    "source": "Isuzu IDSS II module database TRANS_CV_98.mdb"
+  },
+  {
+    "id": "TRANS_T43_2014_Exp_Sav_48L20_60L96_60LC8_66LGH",
+    "name": "TRANS_T43_2014_Exp_Sav_48L20_60L96_60LC8_66LGH",
+    "description": "IDSS module TRANS_T43_2014_Exp_Sav_48L20_60L96_60LC8_66LGH (ISO15765)",
+    "request_id": 2018,
+    "response_id": 2026,
+    "target_address": null,
+    "source_address": null,
+    "protocols": [
+      "uds"
+    ],
+    "source": "Isuzu IDSS II module database TRANS_T43_2014_Exp_Sav_48L20_60L96_60LC8_66LGH.mdb",
+    "is_extended": false
   }
 ]

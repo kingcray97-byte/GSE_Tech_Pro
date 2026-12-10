@@ -1,0 +1,11 @@
+{
+  "id": "cc000006_infotext_info_gm_def_purge_valve_3",
+  "name": "GM DEF Purge Valve",
+  "description": "This test is used to command the state of the NOx Reductant Line Purge valve.",
+  "steps": [
+    "This test is used to command the state of the NOx Reductant Line Purge valve."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_GM_DEF_Purge_Valve.html"
+}

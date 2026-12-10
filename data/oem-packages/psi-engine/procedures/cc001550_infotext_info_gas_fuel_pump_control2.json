@@ -1,0 +1,11 @@
+{
+  "id": "cc001550_infotext_info_gas_fuel_pump_control2",
+  "name": "Gas Fuel Pump Control2",
+  "description": "The Gas Fuel Pump Control 2 test will turn the Scavenge Fuel Pump (pump 2), on and off. In a fuel system equipped with two fuel pumps, the second fuel pump will be referred to as “Fuel Pump 2.”",
+  "steps": [
+    "The Gas Fuel Pump Control 2 test will turn the Scavenge Fuel Pump (pump 2), on and off. In a fuel system equipped with two fuel pumps, the second fuel pump will be referred to as “Fuel Pump 2.”"
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001550\\InfoText\\Info_Gas_Fuel_Pump_Control2.html"
+}

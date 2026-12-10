@@ -1,0 +1,20 @@
+{
+  "id": "cc001350_infotext_infoenginestatemonitor",
+  "name": "EngineStateMonitor",
+  "description": "The Engine State Monitor Test is used to monitor the current operating state controlling the operation of the engine.  Any active engine derate conditions can be identified using this state monitor.  \n\t\tThis feature can be used to identify the root cause of engine performance issues. There is no need to start this feature, as it is already monitoring the Engine Operating State upon entry.  Therefore, there are no Start or Stop buttons available for this feature. Select Quit to exit the feature. Test Tips:",
+  "steps": [
+    "The Engine State Monitor Test is used to monitor the current operating state controlling the operation of the engine.  Any active engine derate conditions can be identified using this state monitor.  \n\t\tThis feature can be used to identify the root cause of engine performance issues.",
+    "There is no need to start this feature, as it is already monitoring the Engine Operating State upon entry.  Therefore, there are no Start or Stop buttons available for this feature.",
+    "Select Quit to exit the feature.",
+    "Test Tips:",
+    "Drive or operate the vehicle on a chassis dynamometer under the same operating conditions experienced during the performance complaint.",
+    "The upper portion of the screen will display a more detailed description for the actual Engine State displayed on the lower portion of the screen."
+  ],
+  "safety_warning_refs": [
+    "sw-engine-state-change",
+    "sw-lockout-tagout",
+    "sw-wheel-chocks"
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001350\\InfoText\\InfoEngineStateMonitor.html"
+}

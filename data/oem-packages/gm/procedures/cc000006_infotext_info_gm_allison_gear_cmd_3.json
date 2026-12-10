@@ -1,0 +1,18 @@
+{
+  "id": "cc000006_infotext_info_gm_allison_gear_cmd_3",
+  "name": "GM Allison Gear Cmd",
+  "description": "Not all vehicles will be equipped with a six-speed transmission. The Commanded Gear test commands the Transmission Control Module (TCM) to upshift and downshift. The scan tool Commanded Gear parameter should correspond with the shift solenoid combination. Refer to either the Solenoid and Clutch Chart (Tow/Haul) or the Solenoid and Clutch Chart (Normal Mode) below. When the ignition is ON and the engine is OFF: There are no limits to this control. The Shift Solenoid parameters change state to match the Commanded Gear selected.",
+  "steps": [
+    "Not all vehicles will be equipped with a six-speed transmission.",
+    "The Commanded Gear test commands the Transmission Control Module (TCM) to upshift and downshift. The scan tool Commanded Gear parameter should correspond with the shift solenoid combination. Refer to either the Solenoid and Clutch Chart (Tow/Haul) or the Solenoid and Clutch Chart (Normal Mode) below.",
+    "When the ignition is ON and the engine is OFF:",
+    "There are no limits to this control. The Shift Solenoid parameters change state to match the Commanded Gear selected.",
+    "When the engine is running, the following control limits apply:",
+    "- The TCM does not allow a shift if it causes the engine RPM to exceed a calibrated limit. If a gear is requested and the engine speed is too high, the message Engine speed too high appears on the scan tool display.",
+    "- The TCM does not allow a downshift if the vehicle speed exceeds a calibrated limit. If a downshift is requested and the vehicle speed is too high, the message Engine is on and vehicle speed too high for downshift appears on the scan tool display.",
+    "- The TCM does not allow an upshift if the vehicle speed exceeds a calibrated limit. If an upshift is requested and the vehicle speed is too high, the message Vehicle speed too high appears on the scan tool display."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_GM_Allison_Gear_Cmd.html"
+}

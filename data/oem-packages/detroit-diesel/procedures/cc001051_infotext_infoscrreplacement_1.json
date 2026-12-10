@@ -1,0 +1,16 @@
+{
+  "id": "cc001051_infotext_infoscrreplacement_1",
+  "name": "ScrReplacement",
+  "description": "This process is used to reset the maintenance intervals. Instructions: Provide the 14 digit SCR Serial Number (XXXXXXXXXXXXXX) With the ignition on, follow the on-screen instructions.",
+  "steps": [
+    "This process is used to reset the maintenance intervals.",
+    "Instructions:",
+    "Provide the 14 digit SCR Serial Number (XXXXXXXXXXXXXX)",
+    "With the ignition on, follow the on-screen instructions.",
+    "Test Tip:",
+    "This routine should be used when replacing the SCR system."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001051\\InfoText\\InfoScrReplacement.html"
+}

@@ -189,6 +189,60 @@ public sealed class AiRoutingTests
         Assert.Contains("Manual search remains available", banner);
     }
 
+    [Theory]
+    [InlineData(AiServiceStatus.Degraded, true, "embedding_model_missing", AiUiState.ReadyTextSearch)]
+    [InlineData(AiServiceStatus.Degraded, false, "model_runtime_unreachable", AiUiState.DegradedSearch)]
+    [InlineData(AiServiceStatus.Degraded, false, "chat_model_missing", AiUiState.DegradedSearch)]
+    [InlineData(AiServiceStatus.Ok, true, null, AiUiState.Ready)]
+    public void Degraded_WithChatAvailable_IsReadyTextSearch_NotSearchOnly(
+        AiServiceStatus status, bool chatAvailable, string? reason, AiUiState expected)
+    {
+        var health = new AiServiceHealth
+        {
+            Status = status,
+            ChatAvailable = chatAvailable,
+            SearchAvailable = true,
+            DegradationReason = reason,
+        };
+        Assert.Equal(expected, AiServiceStateService.MapHealthToUiState(health));
+    }
+
+    [Fact]
+    public void ReadyTextSearch_Badge_SaysReady_AndBannerExplainsTextSearch()
+    {
+        var health = new AiServiceHealth
+        {
+            Status = AiServiceStatus.Degraded,
+            ChatAvailable = true,
+            SearchAvailable = true,
+            DegradationReason = "embedding_model_missing",
+        };
+        Assert.Equal("AI: Ready (text search only)", AiServiceStateService.FormatStatusIndicator(AiUiState.ReadyTextSearch));
+        var banner = AiServiceStateService.FormatStatusBanner(AiUiState.ReadyTextSearch, health, "lfm3-omni");
+        Assert.Contains("BM25 text-only fallback", banner);
+        Assert.DoesNotContain("Search Only", banner);
+    }
+
+    [Theory]
+    [InlineData("embedding_model_missing")]
+    [InlineData("model_runtime_unreachable")]
+    [InlineData("something_new")]
+    [InlineData(null)]
+    public void ReadyTextSearch_Banner_NeverSaysUnavailable(string? reason)
+    {
+        var health = new AiServiceHealth
+        {
+            Status = AiServiceStatus.Degraded,
+            ChatAvailable = true,
+            SearchAvailable = true,
+            DegradationReason = reason,
+        };
+        var banner = AiServiceStateService.FormatStatusBanner(AiUiState.ReadyTextSearch, health, "lfm3-omni");
+        Assert.StartsWith("AI Ready (lfm3-omni)", banner);
+        Assert.DoesNotContain("unavailable —", banner);
+        Assert.DoesNotContain("not running", banner);
+    }
+
     [Fact]
     public void ChatModelMissing_Banner_SaysNotInstalledOnThisTablet()
     {

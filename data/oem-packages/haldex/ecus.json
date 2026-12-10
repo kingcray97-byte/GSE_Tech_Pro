@@ -6,8 +6,10 @@
     "request_id": null,
     "response_id": null,
     "target_address": null,
-    "source_address": null,
-    "protocols": [],
-    "source": "ODX HaldexAbs / HaldexABS.odx-d: DIAG-LAYER-CONTAINER HaldexABS; addressing TODO: needs spec from manual; ODX SDG protocol J1587 (recorded, not mapped)"
+    "source_address": 137,
+    "protocols": [
+      "j1708"
+    ],
+    "source": "ODX HaldexAbs / HaldexABS.odx-d: DIAG-LAYER-CONTAINER HaldexABS; addressing TODO: needs spec from manual; ODX SDG protocol J1587 (recorded, not mapped) || NEXIQ 26.1.1 extraction: HaldexAbs"
   }
 ]

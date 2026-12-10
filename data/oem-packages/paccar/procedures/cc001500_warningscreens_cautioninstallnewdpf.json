@@ -1,0 +1,14 @@
+{
+  "id": "cc001500_warningscreens_cautioninstallnewdpf",
+  "name": "InstallNewDpf",
+  "description": "WARNING: Degreening is only allowed when a new DPF is installed. Only continue when a new Diesel Particulate Filter (DPF) is installed.",
+  "steps": [
+    "WARNING:",
+    "Degreening is only allowed when a new DPF is installed. Only continue when a new Diesel Particulate Filter (DPF) is installed."
+  ],
+  "safety_warning_refs": [
+    "WARNING:"
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001500\\WarningScreens\\CautionInstallNewDpf.html"
+}

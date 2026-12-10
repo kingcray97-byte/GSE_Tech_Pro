@@ -1,0 +1,13 @@
+{
+  "id": "cc001475_infotext_infoatominjectoropening",
+  "name": "AtomInjectorOpening",
+  "description": "This test cycles the Atomizer Injector Opening. The injector opening is inside the Air Atomizer Module (AAM).  Air is mixed with fuel inside the AAM to achieve a proper atomized mixture.  \n\t\t\tThe injector then cycles to send the atomized mixture to the Burner Chamber.  This test does not inject fuel into the Burner.  It only cycles the injector. The cycling injector will be audible, however, repetitive sound depends on the percentage entered in the test screen.",
+  "steps": [
+    "This test cycles the Atomizer Injector Opening.",
+    "The injector opening is inside the Air Atomizer Module (AAM).  Air is mixed with fuel inside the AAM to achieve a proper atomized mixture.  \n\t\t\tThe injector then cycles to send the atomized mixture to the Burner Chamber.  This test does not inject fuel into the Burner.  It only cycles the injector.",
+    "The cycling injector will be audible, however, repetitive sound depends on the percentage entered in the test screen."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001475\\InfoText\\InfoAtomInjectorOpening.html"
+}

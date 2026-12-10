@@ -1,0 +1,14 @@
+{
+  "id": "cc001350_warningscreens_cautionaftshutoff",
+  "name": "AftShutoff",
+  "description": "WARNING: Aftertreatment Fuel Dosing Injector MUST BE removed and directed into a suitable container prior to running this function. This function involves direct contact with diesel fuel. Adhere to the following instructions: Wear proper protective clothing and equipment, including safety goggles or face shield and chemical resistant gloves.",
+  "steps": [
+    "Wear proper protective clothing and equipment, including safety goggles or face shield and chemical resistant gloves.",
+    "Eliminate all potential ignitors (e.g., sparks, open flames, and other heat sources)."
+  ],
+  "safety_warning_refs": [
+    "WARNING:"
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001350\\WarningScreens\\CautionAftShutoff.html"
+}

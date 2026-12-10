@@ -1,0 +1,12 @@
+{
+  "id": "cc001550_infotext_info_ac_compressor_1_relay",
+  "name": "AC Compressor 1 Relay",
+  "description": "The AC Compressor #1 Relay  test enables the user to temporarily engage or disengage the AC Compressor relay. The HVAC controls must be set to AC mode and the AC sytem turned to ON position.",
+  "steps": [
+    "The AC Compressor #1 Relay  test enables the user to temporarily engage or disengage the AC Compressor relay.",
+    "The HVAC controls must be set to AC mode and the AC sytem turned to ON position."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001550\\InfoText\\Info_AC_Compressor_1_Relay.html"
+}

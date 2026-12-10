@@ -1,0 +1,11 @@
+{
+  "id": "cc001550_infotext_info_trip_reset",
+  "name": "Trip Reset",
+  "description": "The TCIS (Trip Information Reset) test resets all trip information to zero.",
+  "steps": [
+    "The TCIS (Trip Information Reset) test resets all trip information to zero."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001550\\InfoText\\Info_Trip_Reset.html"
+}

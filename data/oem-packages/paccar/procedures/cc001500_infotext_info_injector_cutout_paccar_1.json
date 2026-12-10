@@ -1,0 +1,14 @@
+{
+  "id": "cc001500_infotext_info_injector_cutout_paccar_1",
+  "name": "Injector Cutout Paccar",
+  "description": "The Injector Cutout test is used to disable injectors for troubleshooting cylinder performance issues and or cylinder misfires. This test can be run manually, on a single cylinder of your choice, or automatically. The Automatic Test monitors various parameters, logging the \n\t\t\tminimum, average, and maximum values for review upon completion. Monitored parameters may vary based on your engine's calibration. When an injector is disabled, the electronic control module (ECM) will try to compensate for the cylinder that is not contributing power. The engine \n\t\t\tspeed and fuel consumption values will change when an injector is disabled. If there is no change when the injector is disabled, that is an indication \n\t\t\tthat the injector, or one of the cylinder components, is faulty. *Due to ECM limitations, an injector is only disabled for six (6) seconds even when the cutout time limit is set higher. After those six seconds, the ECM activates the injector. The test screen will still show the injector as disabled until the user-selected time limit \n\t\t\tis reached.",
+  "steps": [
+    "When cylinders contributing less power are disabled, the remaining enabled injectors will show smaller increases in fuel flow rates.",
+    "When cylinders contributing more power are disabled, the remaining enabled injectors will show larger increases in fuel flow rates.",
+    "The injector numbering represents the cylinder position, not the firing order.",
+    "If the engine stalls or communication is lost with the ECM during the test, the Ignition Switch must be cycled to re-enable the \n\t\t\t\t\tinjectors."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001500\\InfoText\\Info_Injector_Cutout_Paccar.html"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "cc000006_infotext_infohmmwvtccsolenoid_1",
+  "name": "HMMWVTCCSolenoid",
+  "description": "The Transmission Control Module (TCM) energizes the Torque Converter Clutch (TCC) pulse width modulated solenoid valve, which is located in the transmission valve body. The TCC solenoid valve acts on the TCC apply valve in order to control the TCC application. The TCC pulse width modulated solenoid valve is pulse width modulated by the TCM. This means that the TCM pulses the solenoid so that the hydraulic pressure against the TCC modulates. This modulated pressure allows the TCC to slip slightly, thus keeping the TCC balanced just at the point of engagement. Test Tip: The module continuously monitors the TCC Solenoid valve circuit for an electrical fault concern. If a fault is detected, the module commands maximum line pressure, freezes shift adapts from being updated, and inhibits 3-2 downshifts.",
+  "steps": [
+    "The Transmission Control Module (TCM) energizes the Torque Converter Clutch (TCC) pulse width modulated solenoid valve, which is located in the transmission valve body. The TCC solenoid valve acts on the TCC apply valve in order to control the TCC application.",
+    "The TCC pulse width modulated solenoid valve is pulse width modulated by the TCM. This means that the TCM pulses the solenoid so that the hydraulic pressure against the TCC modulates. This modulated pressure allows the TCC to slip slightly, thus keeping the TCC balanced just at the point of engagement.",
+    "Test Tip:",
+    "The module continuously monitors the TCC Solenoid valve circuit for an electrical fault concern. If a fault is detected, the module commands maximum line pressure, freezes shift adapts from being updated, and inhibits 3-2 downshifts."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\InfoHMMWVTCCSolenoid.html"
+}

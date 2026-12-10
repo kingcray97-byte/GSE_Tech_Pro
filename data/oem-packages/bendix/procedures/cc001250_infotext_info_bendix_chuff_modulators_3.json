@@ -1,0 +1,12 @@
+{
+  "id": "cc001250_infotext_info_bendix_chuff_modulators_3",
+  "name": "Bendix Chuff Modulators",
+  "description": "The Chuff Modulators test is used to verify that the control module can command the modulators by energizing them for 1-2 seconds each. If the brake pedal is applied during the test, small 'chuffs' of air will be audible. If air pressure is sufficient but no chuff is heard, \n\t\t\tisolate which modulator is silent and diagnose accordingly. Test Tips:",
+  "steps": [
+    "The ECU runs the Chuff Modulators test during power-up and after every reset.",
+    "If an error is detected during the test, a fault code will be set."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001250\\InfoText\\Info_Bendix_Chuff_Modulators.html"
+}

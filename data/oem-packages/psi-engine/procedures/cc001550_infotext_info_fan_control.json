@@ -1,0 +1,11 @@
+{
+  "id": "cc001550_infotext_info_fan_control",
+  "name": "Fan Control",
+  "description": "The Fan Control test enables the user to command the electric cooling fan on and off. If the vehicle supports multiple fan speeds, it can also control fan speed to HI, MEDIUM, or LOW.",
+  "steps": [
+    "The Fan Control test enables the user to command the electric cooling fan on and off. If the vehicle supports multiple fan speeds, it can also control fan speed to HI, MEDIUM, or LOW."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001550\\InfoText\\Info_Fan_Control.html"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "cc001500_warningscreens_cautioncheckinj2_1",
+  "name": "CheckInj2",
+  "description": "WARNING: When cranking the engine more than three times in a row, make sure to wait 15 seconds to cool down the starter motor. Before Running the Test: Make sure the Engine Operating State is Stationary.",
+  "steps": [
+    "Make sure the Engine Operating State is Stationary.",
+    "Make sure the Battery Voltage is above 9 V.",
+    "Make sure the Coolant Temperature is between 5 °F and 248 °F.",
+    "Make sure the Oil Temperature is above 5 °F.",
+    "Make sure the Transmission is Neutral.",
+    "Make sure the Park Brake is Engaged.",
+    "Make sure the Vehicle Speed is 0 mph.",
+    "Make sure the Accelerator Pedal Position is Released.",
+    "Make sure the Common Rail Fuel Pressure (Actual) is below 40611 psi.",
+    "Make sure the Air Pressure Circuit 1 is above 0 psi.",
+    "Make sure the Air Pressure Circuit 2 is above 0 psi.",
+    "Make sure the Battery State is Fully Charged."
+  ],
+  "safety_warning_refs": [
+    "WARNING:"
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001500\\WarningScreens\\CautionCheckInj2.html"
+}

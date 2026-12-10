@@ -1,0 +1,17 @@
+{
+  "id": "cc000006_infotext_info_ford_reset_trans_adapts_7",
+  "name": "Ford Reset Trans Adapts",
+  "description": "Reset Transmission Adapts is a procedure for automatic transmissions in which the shift pressure learn values of each clutch is reset to zero or a base calibrated value in the transmission control module (TCM). Once the transmission adapts have been reset to zero, the vehicle should be driven under various conditions for the TCM to relearn shift pressure values for the best possible shift feel in all gears. The Reset Transmission Adapts procedure should be performed when one of the following repairs have been made to the transmission: - Transmission internal service, repair or overhaul",
+  "steps": [
+    "Reset Transmission Adapts is a procedure for automatic transmissions in which the shift pressure learn values of each clutch is reset to zero or a base calibrated value in the transmission control module (TCM).",
+    "Once the transmission adapts have been reset to zero, the vehicle should be driven under various conditions for the TCM to relearn shift pressure values for the best possible shift feel in all gears.",
+    "The Reset Transmission Adapts procedure should be performed when one of the following repairs have been made to the transmission:",
+    "- Transmission internal service, repair or overhaul",
+    "- Valve body repair or replacement",
+    "- Control solenoid valve assembly replacement",
+    "- Any service/repair in response to a shift quality concern"
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_Ford_Reset_Trans_Adapts.html"
+}

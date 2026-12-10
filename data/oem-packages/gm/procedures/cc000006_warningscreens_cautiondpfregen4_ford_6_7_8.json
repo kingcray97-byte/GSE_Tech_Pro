@@ -1,0 +1,16 @@
+{
+  "id": "cc000006_warningscreens_cautiondpfregen4_ford_6_7_8",
+  "name": "DpfRegen4 Ford 6 7",
+  "description": null,
+  "steps": [
+    "– Some vehicles require that the engine must be running for approximately 20 minutes before the test will begin.",
+    "– The engine will return to idle when the test has completed.",
+    "– Switching off the ignition.",
+    "– Depressing the brake pedal, which will return the vehicle to idle speed.",
+    "– Selecting the QUIT button.",
+    "– Powering off or disconnecting the scan tool."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\WarningScreens\\CautionDpfRegen4_Ford_6_7.html"
+}

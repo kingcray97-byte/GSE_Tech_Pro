@@ -1,0 +1,22 @@
+{
+  "id": "cc001450_warningscreens_cautiongearskoeowarning",
+  "name": "GearsKOEOWarning",
+  "description": "IMPORTANT: Do not leave the vehicle unattended. Before Running: If an Error Occurs: Probable cause",
+  "steps": [
+    "Apply the Parking Brake.",
+    "Turn the Ignition On with the Engine Off (KOEO).",
+    "If an error occurs, the gear cogs in the transmission may not have meshed",
+    "Sensor failure in the component where the value is out of range",
+    "Low air pressure",
+    "Mechanical fault",
+    "Relevant DTCs",
+    "Rotate the input shaft and start the test sequence again",
+    "Observe if any of the readout values are out of range and focus on that area as a possible cause of failure",
+    "Check that the condditions are met"
+  ],
+  "safety_warning_refs": [
+    "IMPORTANT: Do not leave the vehicle unattended."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001450\\WarningScreens\\CautionGearsKOEOWarning.html"
+}

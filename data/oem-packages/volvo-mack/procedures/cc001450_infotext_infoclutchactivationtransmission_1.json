@@ -1,0 +1,18 @@
+{
+  "id": "cc001450_infotext_infoclutchactivationtransmission_1",
+  "name": "ClutchActivationTransmissionRemoved",
+  "description": "This is KOEO test. Purpose: Check the clutch PWM valves and check for air leakage. Components to be tested are:",
+  "steps": [
+    "A leak check can be performed by either listening or using soapy water",
+    "Air will be applied and released to the clutch PWM valves in order to disengage and engage \n\t\t\t\t\t\t   the clutch to check for proper operation (Transmission Installed only)",
+    "88890381",
+    "9808563/9809685",
+    "991075",
+    "1/2\" OD Air Line",
+    "20378446",
+    "1/4\" Adapter"
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001450\\InfoText\\InfoClutchActivationTransmissionRemoved.html"
+}

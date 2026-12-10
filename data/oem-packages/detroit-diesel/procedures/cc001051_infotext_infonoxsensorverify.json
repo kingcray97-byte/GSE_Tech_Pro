@@ -1,0 +1,12 @@
+{
+  "id": "cc001051_infotext_infonoxsensorverify",
+  "name": "NOxSensorVerify",
+  "description": "The NOx Sensor Verification diagnostic routine is used to check if the NOx Sensor are working correctly. This routine runs for 30-40 minutes and resembles a parked regeneration, however, hydrocarbon (fuel) dosing in the aftertreatment system \n\t\t\tis disabled.",
+  "steps": [
+    "The NOx Sensor Verification diagnostic routine is used to check if the NOx Sensor are working correctly.",
+    "This routine runs for 30-40 minutes and resembles a parked regeneration, however, hydrocarbon (fuel) dosing in the aftertreatment system \n\t\t\tis disabled."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001051\\InfoText\\InfoNOxSensorVerify.html"
+}

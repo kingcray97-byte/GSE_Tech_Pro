@@ -1,0 +1,15 @@
+{
+  "id": "cc001350_infotext_info_engine_abuse_history",
+  "name": "Engine Abuse History",
+  "description": "The Engine Abuse History feature tracks the time the engine has been running above or below \n\t\t\t\trecommended values for various engine parameters.  This data provides insight into the life of the \n\t\t\t\tengine, how it may have been used and maintained, and what abuse it may have been subjected to.",
+  "steps": [
+    "The Engine Abuse History feature tracks the time the engine has been running above or below \n\t\t\t\trecommended values for various engine parameters.  This data provides insight into the life of the \n\t\t\t\tengine, how it may have been used and maintained, and what abuse it may have been subjected to."
+  ],
+  "safety_warning_refs": [
+    "sw-engine-state-change",
+    "sw-lockout-tagout",
+    "sw-wheel-chocks"
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001350\\InfoText\\Info_Engine_Abuse_History.html"
+}

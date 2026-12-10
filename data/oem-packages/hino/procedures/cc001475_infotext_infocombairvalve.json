@@ -1,0 +1,12 @@
+{
+  "id": "cc001475_infotext_infocombairvalve",
+  "name": "CombAirValve",
+  "description": "This test actuates the Combustion Air Valve (CAV). The CAV is a simple, normally-closed solenoid valve that receives both power and ground from the Burner Control Unit.  \n\t\t\tWhen the valve is opened, air from the engine Air Intake System flows to the Burner to support the combustion inside the Burner Chamber.",
+  "steps": [
+    "This test actuates the Combustion Air Valve (CAV).",
+    "The CAV is a simple, normally-closed solenoid valve that receives both power and ground from the Burner Control Unit.  \n\t\t\tWhen the valve is opened, air from the engine Air Intake System flows to the Burner to support the combustion inside the Burner Chamber."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001475\\InfoText\\InfoCombAirValve.html"
+}

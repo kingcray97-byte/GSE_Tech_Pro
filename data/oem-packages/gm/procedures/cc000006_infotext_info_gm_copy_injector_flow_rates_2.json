@@ -1,0 +1,15 @@
+{
+  "id": "cc000006_infotext_info_gm_copy_injector_flow_rates_2",
+  "name": "GM Copy Injector Flow Rates To GPCM",
+  "description": "Copy Injector Flow Rates To Glow Plug Control Module (GPCM) Copy Injector Flow Rates To GPCM will update the GPCM with the ECM flow rate numbers. If the GPCM was replaced or if the flow rate numbers are not the same for the Engine Control Module (ECM) and the GPCM modules, go to Copy Injector Flow Rates To GPCM. Test Tip: If an injector is replaced, Reprogram the Injector FlowRate parameter and enter the flow rate number of the new injector to the corresponding cylinder. The flow rate numbers will automatically update both GPCM and ECM modules. If the ECM was replaced, go to Copy Injector Flow Rates From GPCM When installing new fuel injectors, ensure that the injection quantity adjustment (IQA) data number from the yellow IQA Data Tag, shipped with the new injector, is programmed to the correct cylinder If the GPCM was replaced or if the flow rate numbers are not the same for the Engine Control Module (ECM) and the GPCM modules, go to Copy Injector Flow Rates To GPCM. Test Tip:",
+  "steps": [
+    "Copy Injector Flow Rates To Glow Plug Control Module (GPCM)",
+    "Copy Injector Flow Rates To GPCM will update the GPCM with the ECM flow rate numbers. If the GPCM was replaced or if the flow rate numbers are not the same for the Engine Control Module (ECM) and the GPCM modules, go to Copy Injector Flow Rates To GPCM. Test Tip: If an injector is replaced, Reprogram the Injector FlowRate parameter and enter the flow rate number of the new injector to the corresponding cylinder. The flow rate numbers will automatically update both GPCM and ECM modules. If the ECM was replaced, go to Copy Injector Flow Rates From GPCM When installing new fuel injectors, ensure that the injection quantity adjustment (IQA) data number from the yellow IQA Data Tag, shipped with the new injector, is programmed to the correct cylinder",
+    "If the GPCM was replaced or if the flow rate numbers are not the same for the Engine Control Module (ECM) and the GPCM modules, go to Copy Injector Flow Rates To GPCM.",
+    "Test Tip:",
+    "If an injector is replaced, Reprogram the Injector FlowRate parameter and enter the flow rate number of the new injector to the corresponding cylinder. The flow rate numbers will automatically update both GPCM and ECM modules. If the ECM was replaced, go to Copy Injector Flow Rates From GPCM"
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_GM_Copy_Injector_Flow_Rates_To_GPCM.html"
+}

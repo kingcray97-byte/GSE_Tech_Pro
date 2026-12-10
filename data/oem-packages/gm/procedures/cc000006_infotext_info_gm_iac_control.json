@@ -1,0 +1,11 @@
+{
+  "id": "cc000006_infotext_info_gm_iac_control",
+  "name": "GM IAC Control",
+  "description": "This special test activates the Throttle Activation Control (TAC) system to change the engine RPM. The system will increase or decrease the RPM within a range of 350-1975 RPM.",
+  "steps": [
+    "This special test activates the Throttle Activation Control (TAC) system to change the engine RPM. The system will increase or decrease the RPM within a range of 350-1975 RPM."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_GM_IAC_Control.html"
+}

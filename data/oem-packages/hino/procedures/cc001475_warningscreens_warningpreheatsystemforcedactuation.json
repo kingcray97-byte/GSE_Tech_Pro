@@ -1,0 +1,12 @@
+{
+  "id": "cc001475_warningscreens_warningpreheatsystemforcedactuation",
+  "name": "PreheatSystemForcedActuation",
+  "description": "Running this test repeatedly may result in Glow Plug System malfunction.  Allow a cooldown time that is proportional to the amount of time the glow plugs are activated. If the glow plugs are removed from their ports, keep them away from materials that aren't capable of withstanding high temperatures.",
+  "steps": [
+    "Running this test repeatedly may result in Glow Plug System malfunction.  Allow a cooldown time that is proportional to the amount of time the glow plugs are activated.",
+    "If the glow plugs are removed from their ports, keep them away from materials that aren't capable of withstanding high temperatures."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001475\\WarningScreens\\WarningPreheatSystemForcedActuation.html"
+}

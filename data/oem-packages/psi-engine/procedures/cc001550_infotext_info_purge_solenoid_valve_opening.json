@@ -1,0 +1,11 @@
+{
+  "id": "cc001550_infotext_info_purge_solenoid_valve_opening",
+  "name": "Purge Solenoid Valve Opening",
+  "description": "The Purge Solenoid Valve Opening test is used to activate (duty cycle 100%) and deactivate (duty cycle 0%) of the Purge Solenoid Valve.",
+  "steps": [
+    "The Purge Solenoid Valve Opening test is used to activate (duty cycle 100%) and deactivate (duty cycle 0%) of the Purge Solenoid Valve."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001550\\InfoText\\Info_Purge_Solenoid_Valve_Opening.html"
+}

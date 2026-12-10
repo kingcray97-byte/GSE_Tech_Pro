@@ -1,0 +1,14 @@
+{
+  "id": "cc001450_infotext_infohydrocarbondosing_1",
+  "name": "HydrocarbonDosing",
+  "description": "The Hydrocarbon Doser functionality test is used to activate the hydrocarbon dosing, check the spray pattern from the dosing injector, and \n\t\t\tmeasure the volume of fuel delivered from the dosing valve. Note: The expected fuel volumes below are general ranges on the dosing amounts.  Upon test completion the actual range that is programmed in \n\t\t\t\tthe Engine Control Module will be displayed. Small Volume Dosing Test:",
+  "steps": [
+    "Start the test.",
+    "Note the measured volume, and make sure that the injector spray pattern is evenly dispersed during dosing.",
+    "Wait until the test is completed.",
+    "The test should take approximately 4 minutes to complete."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001450\\InfoText\\InfoHydrocarbonDosing.html"
+}

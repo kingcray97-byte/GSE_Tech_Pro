@@ -1,0 +1,11 @@
+{
+  "id": "cc000006_infotext_info_gm_intake_air_heat_1850_4",
+  "name": "GM Intake Air Heat 1850",
+  "description": "The control module uses and Intake Air Heater (IAH) to warm the incoming air for proper cylinder combustion. The module grounds the control coil of the IAH Relay to energize the heater during cold operation. The module detects the voltage on the IAH circuit when the relay in commanded Off, or incorrect voltage when the relay is commanded On, a fault code will be set. This test allows the user to ground the control circuit and energize the IAH relay and coil.",
+  "steps": [
+    "The control module uses and Intake Air Heater (IAH) to warm the incoming air for proper cylinder combustion. The module grounds the control coil of the IAH Relay to energize the heater during cold operation. The module detects the voltage on the IAH circuit when the relay in commanded Off, or incorrect voltage when the relay is commanded On, a fault code will be set. This test allows the user to ground the control circuit and energize the IAH relay and coil."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_GM_Intake_Air_Heat_1850.html"
+}

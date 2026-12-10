@@ -1,0 +1,11 @@
+{
+  "id": "cc000006_infotext_info_gm_ac_relay_lb7_lly_3",
+  "name": "GM AC Relay LB7 LLY",
+  "description": "The A/C Relay test commands the A/C Relay On or Off, which engages or disengages the A/C Compressor Clutch.",
+  "steps": [
+    "The A/C Relay test commands the A/C Relay On or Off, which engages or disengages the A/C Compressor Clutch."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_GM_AC_Relay_LB7_LLY.html"
+}

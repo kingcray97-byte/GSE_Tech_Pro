@@ -1,0 +1,11 @@
+{
+  "id": "cc001550_infotext_info_blm_reset",
+  "name": "BLM Reset",
+  "description": "This test function is used to reset the Block Learn Multiplier (long term fuel trim) to zero.",
+  "steps": [
+    "This test function is used to reset the Block Learn Multiplier (long term fuel trim) to zero."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001550\\InfoText\\Info_BLM_Reset.html"
+}

@@ -72,11 +72,13 @@ TOP_LEVEL_JSON = ("ecus.json", "dtcs.json", "pids.json", "services.json", "vehic
 PROCEDURE_DIR = "procedures/"
 STRINGS_DIR = "strings/"
 # Optional format-2 sections (ADR-015 section 11). Mirrors OemPackageLayout.ExtendedFiles.
-EXTENDED_JSON = ("topology.json", "coding.json", "actuators.json", "resets.json")
+EXTENDED_JSON = ("topology.json", "coding.json", "actuators.json", "resets.json", "signals.json")
 
 # Allowed values in the format-2 sections. Mirrors OemExtendedContracts.cs (OemConfidence, OemNetworkKinds,
 # OemCodingKinds, OemActuatorKinds, OemResetKinds). Keep in sync.
 CONFIDENCE_VALUES = ("source", "derived", "observed", "unverified")
+# OemByteOrders: signals.json signals and pids.json byte_order.
+BYTE_ORDERS = ("little_endian", "big_endian")
 NETWORK_KINDS = ("can", "can_fd", "lin", "k_line", "j1850", "j1708", "flexray", "most", "ethernet", "other")
 CODING_KINDS = ("long_coding", "short_coding", "adaptation", "did_write")
 ACTUATOR_METHODS = ("io_control", "routine")

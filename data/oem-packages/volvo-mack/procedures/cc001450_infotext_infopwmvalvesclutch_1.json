@@ -1,0 +1,12 @@
+{
+  "id": "cc001450_infotext_infopwmvalvesclutch_1",
+  "name": "PWMValvesClutch",
+  "description": "This is KOER test. Purpose: Check for air leakage in the clutch cylinder system and check the performance and function of the clutch Components to be tested are:",
+  "steps": [
+    "The leakage test will disengage the clutch, turn off all valves to the clutch, then wait a specified time to see if the clutch position has changed",
+    "The clutch performance test will engage and disengage the clutch and present the measured times to check for proper operation of the clutch system"
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001450\\InfoText\\InfoPWMValvesClutch.html"
+}

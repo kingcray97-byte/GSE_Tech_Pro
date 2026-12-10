@@ -8,7 +8,7 @@ import re
 import sys
 from pathlib import Path
 
-from . import automotive, families, model, pdx_import, reference, source
+from . import automotive, families, model, opendbc, pdx_import, reference, source
 from .package import PackageError, build_package, validate_path
 
 SEMVER_TEXT = re.compile(r"^[0-9]+\.[0-9]+\.[0-9]+$")
@@ -112,6 +112,9 @@ def build_parser() -> argparse.ArgumentParser:
     cmb.add_argument("--make", action="append", default=None,
                      help="make(s) to match (repeatable; default: the union of the inputs' makes)")
     cmb.add_argument("--priority", type=int, default=None, help="priority (default: the highest input priority)")
+    cmb.add_argument("--note-conflicts", action="store_true",
+                     help="keep the first --src's DTC wording and append differing wordings as a note "
+                          "(default: leave the description null)")
 
     ext = sub.add_parser("import-extended",
                          help="add topology / coding / bi-directional control / reset rows from CSV staging files")
@@ -130,6 +133,15 @@ def build_parser() -> argparse.ArgumentParser:
                      help="override the format's default confidence")
     top.add_argument("--add-missing-ecus", action="store_true",
                      help="add an ECU (addressing null; the bus addressing is in topology.json) for every new node")
+
+    odb = sub.add_parser("import-opendbc",
+                         help="build one source tree per opendbc brand (ECU CAN addressing, topology, vehicle years)")
+    odb.add_argument("--opendbc", type=Path, required=True, help="opendbc checkout (read only, never imported)")
+    odb.add_argument("--out", type=Path, required=True, help="folder that receives opendbc-<brand>/ trees")
+    odb.add_argument("--brand", action="append", default=None, help="only this opendbc brand folder (repeatable)")
+    odb.add_argument("--version", type=_semver, default=None, help="package version (default: opendbc's version)")
+    odb.add_argument("--priority", type=int, default=opendbc.DEFAULT_PRIORITY,
+                     help=f"package priority (default {opendbc.DEFAULT_PRIORITY}, below the OEM packages)")
 
     val = sub.add_parser("validate", help="validate a .gseoem file or an unpacked folder")
     val.add_argument("path", type=Path)
@@ -264,7 +276,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "combine":
             report = automotive.combine_trees(
                 args.src, args.out, package_id=args.id, name=args.name, version=args.version, makes=args.make,
-                priority=args.priority)
+                priority=args.priority, text_conflicts="note" if args.note_conflicts else "null")
             c = report["counts"]
             print(f"combined {len(args.src)} trees -> {args.out}")
             print(f"  DTCs {c['dtcs']} ({c['dtc_text_conflicts']} descriptions left null where sources disagree); "
@@ -285,6 +297,21 @@ def main(argv: list[str] | None = None) -> int:
                 confidence=args.confidence, platforms=args.platform)
             print(f"imported {report['networks']} network(s), {report['nodes']} node(s) -> {args.into}")
             return _print_section_result(report)
+
+        if args.command == "import-opendbc":
+            reports = opendbc.import_opendbc(args.opendbc, args.out, brands=args.brand, version=args.version,
+                                             priority=args.priority)
+            failed = 0
+            for r in reports:
+                if r["errors"]:
+                    failed += 1
+                    print(f"{r['brand']}: FAILED: " + "; ".join(r["errors"]), file=sys.stderr)
+                    continue
+                print(f"{r['package_id']}: {r['ecus']} ECUs ({r['ecus_with_response']} with a response id, "
+                      f"{r['sub_addressed']} sub-addressed), {r['vehicles']} vehicle rows, makes {', '.join(r['makes'])}")
+                for line in r["conflicts"]:
+                    print(f"  conflict: {line}")
+            return 1 if failed else 0
 
         if args.command == "validate":
             report = validate_path(args.path)

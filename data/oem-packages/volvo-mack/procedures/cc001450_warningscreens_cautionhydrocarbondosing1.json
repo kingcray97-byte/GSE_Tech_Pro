@@ -1,0 +1,13 @@
+{
+  "id": "cc001450_warningscreens_cautionhydrocarbondosing1",
+  "name": "HydrocarbonDosing1",
+  "description": "A significant amount of fuel is released by the Aftertreatment Hydrocarbon Doser during this test. To avoid serious damage to the catalyst, the Aftertreatment Hydrocarbon Doser must be removed. Fuel injected into the \n\t\t\texhaust system can cause damage to the catalyst at the next engine start. During the test, fuel vapors are emitted and can be inhaled.  Protective clothing, safety glasses, gloves and mask must be \n\t\t\tworn when performing this procedure.  Prolonged or excessive exposure may cause serious illness or death.",
+  "steps": [
+    "A significant amount of fuel is released by the Aftertreatment Hydrocarbon Doser during this test.",
+    "To avoid serious damage to the catalyst, the Aftertreatment Hydrocarbon Doser must be removed. Fuel injected into the \n\t\t\texhaust system can cause damage to the catalyst at the next engine start.",
+    "During the test, fuel vapors are emitted and can be inhaled.  Protective clothing, safety glasses, gloves and mask must be \n\t\t\tworn when performing this procedure.  Prolonged or excessive exposure may cause serious illness or death."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001450\\WarningScreens\\CautionHydrocarbonDosing1.html"
+}

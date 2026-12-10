@@ -1,0 +1,19 @@
+{
+  "id": "cc001250_infotext_info_bendix_self_configuration_5",
+  "name": "Bendix Self Configuration",
+  "description": "The Self Configuration function commands the Bendix ECU to rescan for connected hardware, i.e., ABS Sensors, Modulators, and Automatic Traction \n\t\t\t\tControl (ATC).  The current configuration is shown on the test screen. For example, \"4s/4m\" refers to 4 sensors/4 modulators. This test will delete the current configuration in the ECU; the test screen may not clear. The ECU then searches for connected hardware and \n\t\t\t\tdisplays the new configuration. ATC Self Configuration: During self-configuration of the ATC for torque limiting the engine for traction control, the following must be connected to the controller \n\t\t\t\tand be operational:",
+  "steps": [
+    "J1939 or J1922 communication link to the engine.",
+    "ATC Active/Warning lamp.",
+    "ATC Enable/Disable switch (must be toggled prior to self-configuration).",
+    "For self-configuration of differential-braking, the ATC modulator must be connected to the ABS controller.",
+    "On EC-17 and EC-30 modules, self-configuration can be done manually if a magnet is held at the reset location on the module for greater than \n\t\t\t\t\t20 seconds.",
+    "On EC-17 and EC-30 modules, the controller will configure for six sensors if it detects one, or both, MID sensors. If only one MID sensor \n\t\t\t\t\tis detected, the ABS Warning Lamp and appropriate diagnostic LEDs will illuminate following the Self-Configuration."
+  ],
+  "safety_warning_refs": [
+    "ATC Active/Warning lamp.",
+    "On EC-17 and EC-30 modules, the controller will configure for six sensors if it detects one, or both, MID sensors. If only one MID sensor \n\t\t\t\t\tis detected, the ABS Warning Lamp and appropriate diagnostic LEDs will illuminate following the Self-Configuration."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001250\\InfoText\\Info_Bendix_Self_Configuration.html"
+}

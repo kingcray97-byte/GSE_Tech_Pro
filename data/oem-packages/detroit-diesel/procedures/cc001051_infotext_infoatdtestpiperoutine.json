@@ -1,0 +1,14 @@
+{
+  "id": "cc001051_infotext_infoatdtestpiperoutine",
+  "name": "AtdTestPipeRoutine",
+  "description": "This routine enables you to remove the Aftertreatment Device (ATD) and operate the engine for a controlled amount of time while diagnosing \n\t\t\tDiesel Oxidation Catalyst (DOC) / Diesel Particulate Filter (DPF) issues. This routine should be used in conjunction with the ATD Test Pipe tool. Instructions: Select Start to disable the DPF and DOC temperature and pressure sensor faults. This enables you to run the engine. This routine will be discontinued if:",
+  "steps": [
+    "The test is stopped.",
+    "Diagnostic device is disconnected.",
+    "The ignition is cycled.",
+    "The maximum time you can enter for this routine is 120 minutes (2 hours)."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001051\\InfoText\\InfoAtdTestPipeRoutine.html"
+}

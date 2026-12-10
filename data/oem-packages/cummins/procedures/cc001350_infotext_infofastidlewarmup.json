@@ -1,0 +1,22 @@
+{
+  "id": "cc001350_infotext_infofastidlewarmup",
+  "name": "FastIdleWarmup",
+  "description": "The Fast Idle Warmup Test is used to manually engage the Fast Idle warmup Calibration  feature. \n\tThis test functions as a simulator of the Parameter Calibration feature, enabling you to determine \n\tthe most suitable engine speed when the feature is activated. Steps: Test tips:",
+  "steps": [
+    "Enter the desired Fast Idle Warmup Idle Speed in the text entry box by touching anywhere inside \n\tthe box and then typing the new value using the on-screen keyboard. NOTE: The value entered must be within the Min / Max range indicated on the screen.  If you enter a \n\tvalue that is not within the range indicated, an error dialog window will be displayed.",
+    "Select Start.",
+    "The maximum amount of time that the test will run is 15 minutes, at which point the test will \n\tstop automatically.  The currently elapsed test time will be displayed on the screen",
+    "The default Idle Speed value is set to 1200 RPM.  The minimum and maximum values that can be \n\tselected are determined from the Engine Calibration and are displayed on the screen",
+    "If you would like to end the test early, select Stop",
+    "If you would like to enter a different Idle Speed value, select Stop and then enter the new value \n\tby selecting the text entry box and typing the desired new value using the on-screen keyboard",
+    "Select Quit to exit the test. Note:  You must Stop the test before you will be able to Quit the test",
+    "The ECM change is only temporary, lasting only as long as the test is running.  To permanently change \n\tthe Fast Idle Warmup engine speed in the ECM, you must modify the ECM Parameter Calibration"
+  ],
+  "safety_warning_refs": [
+    "sw-engine-state-change",
+    "sw-lockout-tagout",
+    "sw-wheel-chocks"
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001350\\InfoText\\InfoFastIdleWarmup.html"
+}

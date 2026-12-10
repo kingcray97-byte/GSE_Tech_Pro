@@ -1,0 +1,13 @@
+{
+  "id": "cc001475_warningscreens_warninginjcoil",
+  "name": "InjCoil",
+  "description": "This test involves working with electrical devices similar to automotive ignition systems.  \n\t\t\tExercise caution with the ignition coil, igniters, and igniter wires.",
+  "steps": [
+    "This test involves working with electrical devices similar to automotive ignition systems.  \n\t\t\tExercise caution with the ignition coil, igniters, and igniter wires."
+  ],
+  "safety_warning_refs": [
+    "This test involves working with electrical devices similar to automotive ignition systems.  \n\t\t\tExercise caution with the ignition coil, igniters, and igniter wires."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001475\\WarningScreens\\WarningInjCoil.html"
+}

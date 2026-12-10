@@ -1,0 +1,11 @@
+{
+  "id": "cc000006_infotext_info_chrysler_dpf_filter_replace",
+  "name": "Chrysler DPF Filter Replace",
+  "description": "This function should be used whenever the diesel particulate filter has been replaced.  It will reset the diesel particulate filter values learned by the ECM.",
+  "steps": [
+    "This function should be used whenever the diesel particulate filter has been replaced.  It will reset the diesel particulate filter values learned by the ECM."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_Chrysler_DPF_Filter_Replace.html"
+}

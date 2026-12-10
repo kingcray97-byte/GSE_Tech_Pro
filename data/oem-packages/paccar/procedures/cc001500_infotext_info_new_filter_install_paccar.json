@@ -1,0 +1,16 @@
+{
+  "id": "cc001500_infotext_info_new_filter_install_paccar",
+  "name": "New Filter Install Paccar",
+  "description": "The New Filter - DPF De-Greening function places the Electronic Control Module in a de-green mode of operation. WARNING: This function changes onboard diagnostics. DO NOT START this function unless a new DPF has just been installed. Information:",
+  "steps": [
+    "Average DPF temperature",
+    "Exhaust gas mass flow",
+    "The number of successful regenerations"
+  ],
+  "safety_warning_refs": [
+    "WARNING:",
+    "This function changes onboard diagnostics. DO NOT START this function unless a new DPF has just been installed."
+  ],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001500\\InfoText\\Info_New_Filter_Install_Paccar.html"
+}

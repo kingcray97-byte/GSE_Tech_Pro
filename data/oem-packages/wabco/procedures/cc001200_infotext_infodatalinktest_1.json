@@ -1,0 +1,12 @@
+{
+  "id": "cc001200_infotext_infodatalinktest_1",
+  "name": "DataLinkTest",
+  "description": "Data Link \"SAE J1939 Communications\" A Controller Area Network (CAN) data link (SAE J1939) is provided for communication between the ABS module and other vehicle controllers. This link is used for various functions, such as: Special Test Overview This special test enables the user to send a \"limit engine torque\" command to the engine or a \"disable retarder\" command to the retarder.",
+  "steps": [
+    "To disable retarding devices during ABS operation.",
+    "To request that the torque converter disable lock-up during ABS operation."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC001200\\InfoText\\InfoDataLinkTest.html"
+}

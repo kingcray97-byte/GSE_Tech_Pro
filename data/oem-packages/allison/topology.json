@@ -1,0 +1,72 @@
+[
+  {
+    "id": "net_j1939",
+    "name": "J1939 CAN",
+    "kind": "can",
+    "transport": null,
+    "bitrate": null,
+    "is_extended": false,
+    "functional_request_id": null,
+    "gateway_ecu_id": null,
+    "platforms": [],
+    "nodes": [
+      {
+        "ecu_id": "TCM",
+        "request_id": null,
+        "response_id": null,
+        "diag_address": null,
+        "confidence": "unverified",
+        "source": "TCM; measured ECU addressing"
+      },
+      {
+        "ecu_id": "AllisonWTEC",
+        "request_id": null,
+        "response_id": null,
+        "diag_address": null,
+        "confidence": "unverified",
+        "source": "AllisonWTEC; measured ECU addressing"
+      },
+      {
+        "ecu_id": "wteciii",
+        "request_id": null,
+        "response_id": null,
+        "diag_address": null,
+        "confidence": "unverified",
+        "source": "wteciii; measured ECU addressing"
+      }
+    ],
+    "confidence": "unverified",
+    "source": "NEXIQ 26.1.1 extraction for allison; OEM maps / LMTCFG"
+  },
+  {
+    "id": "net_j1708",
+    "name": "J1708",
+    "kind": "j1708",
+    "transport": null,
+    "bitrate": null,
+    "is_extended": false,
+    "functional_request_id": null,
+    "gateway_ecu_id": null,
+    "platforms": [],
+    "nodes": [
+      {
+        "ecu_id": "wtecii",
+        "request_id": null,
+        "response_id": null,
+        "diag_address": null,
+        "confidence": "unverified",
+        "source": "wtecii; measured ECU addressing"
+      },
+      {
+        "ecu_id": "wteciii",
+        "request_id": null,
+        "response_id": null,
+        "diag_address": null,
+        "confidence": "unverified",
+        "source": "wteciii; measured ECU addressing"
+      }
+    ],
+    "confidence": "unverified",
+    "source": "NEXIQ 26.1.1 extraction for allison; OEM maps / LMTCFG"
+  }
+]

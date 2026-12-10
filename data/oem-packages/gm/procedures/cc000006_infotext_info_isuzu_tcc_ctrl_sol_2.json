@@ -1,0 +1,11 @@
+{
+  "id": "cc000006_infotext_info_isuzu_tcc_ctrl_sol_2",
+  "name": "Isuzu TCC Ctrl Sol",
+  "description": "The TCC Control Solenoid is located in the valve body. This pulse-width modulated solenoid valve is energized by the control module. The TCC PWM solenoid valve acts on the TCC Apply valve in order to control the torque converter clutch application. This test allows the user to enable to TCC Control Solenoid.",
+  "steps": [
+    "The TCC Control Solenoid is located in the valve body. This pulse-width modulated solenoid valve is energized by the control module. The TCC PWM solenoid valve acts on the TCC Apply valve in order to control the torque converter clutch application. This test allows the user to enable to TCC Control Solenoid."
+  ],
+  "safety_warning_refs": [],
+  "confidence": "source",
+  "source": "C:\\Program Files (x86)\\NEXIQ\\eTechnician\\OEM\\CC000006\\InfoText\\Info_Isuzu_TCC_Ctrl_Sol.html"
+}
