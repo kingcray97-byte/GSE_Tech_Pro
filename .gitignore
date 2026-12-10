@@ -37,3 +37,6 @@ docs/PROMPT.original.md
 # Installer build outputs (installer/build-installer.ps1)
 installer/build/
 installer/Output/
+
+# Internal automotive (CarOEM) packages: proprietary OEM data for personal testing, never committed or shipped
+oem-packages-automotive/
