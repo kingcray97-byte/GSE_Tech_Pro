@@ -484,7 +484,7 @@ public sealed partial class MainShellViewModel : ObservableObject, IAsyncDisposa
     public bool HasNoSavedRecordings => SavedRecordings.Count == 0;
 
     public bool IsDiagnosticsViewVisible =>
-        ActiveSectionKey is "Diagnostics" or "LiveData" or "DTCs" or "FreezeFrames" or "CurrentData" or "Readiness" or "Monitors" or OnboardTestSectionKey;
+        ActiveSectionKey is "Diagnostics" or "LiveData" or "DTCs" or "FreezeFrames" or "CurrentData" or "Readiness" or "Monitors" or OnboardTestSectionKey or OemOnboardTestSectionKey;
 
     public bool IsWorkOrdersViewVisible => ActiveSectionKey == "WorkOrders";
     public bool IsAssetsViewVisible => ActiveSectionKey == "Assets";
@@ -2642,6 +2642,14 @@ public sealed partial class MainShellViewModel : ObservableObject, IAsyncDisposa
                 BreadcrumbLeaf = "Onboard Test (Mode $08 — EVAP Leak Test)";
                 break;
 
+            case OemOnboardTestSectionKey:
+                ActiveSectionKey = OemOnboardTestSectionKey;
+                BreadcrumbLeaf = "Onboard Test (Special OEM Tests)";
+                // Read every time: the vehicle or its OEM package may have changed since the last visit.
+                if (IsConnected)
+                    await DetectOnboardModulesAsync();
+                break;
+
             case "DataFormat":
                 if (ActiveTool == "Scope")
                 {
@@ -2801,6 +2809,7 @@ public sealed partial class MainShellViewModel : ObservableObject, IAsyncDisposa
         OnPropertyChanged(nameof(FreezeFrameSectionVisibility));
         OnPropertyChanged(nameof(ReadinessSectionVisibility));
         OnPropertyChanged(nameof(OnboardTestSectionVisibility));
+        OnPropertyChanged(nameof(OemOnboardTestSectionVisibility));
         OnPropertyChanged(nameof(MonitorTestsSectionVisibility));
         OnPropertyChanged(nameof(IsLiveDataOnlyPage));
         OnPropertyChanged(nameof(DiagnosticLogSectionVisibility));

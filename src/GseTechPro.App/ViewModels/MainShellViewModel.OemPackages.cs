@@ -192,6 +192,8 @@ public sealed partial class MainShellViewModel
             AppendDiagnosticLog($"OEM package load failed: {ex.Message}");
             ClearActiveOemPackage();
         }
+
+        await RefreshOnboardTestPageIfOpenAsync();
     }
 
     /// <summary>

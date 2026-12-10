@@ -29,6 +29,12 @@ public sealed record OemPackageSession
     public IReadOnlyList<OemServiceTemplate> Services { get; init; } = Array.Empty<OemServiceTemplate>();
     public IReadOnlyList<OemProcedure> Procedures { get; init; } = Array.Empty<OemProcedure>();
 
+    /// <summary>Actuator tests / bi-directional controls (<c>actuators.json</c>); empty when the package has none.</summary>
+    public IReadOnlyList<OemActuatorTest> Actuators { get; init; } = Array.Empty<OemActuatorTest>();
+
+    /// <summary>Reset / relearn functions (<c>resets.json</c>); empty when the package has none.</summary>
+    public IReadOnlyList<OemResetService> Resets { get; init; } = Array.Empty<OemResetService>();
+
     /// <summary>DTC text keyed by display code (case-insensitive).</summary>
     public IReadOnlyDictionary<string, OemDtc> Dtcs { get; init; } =
         new Dictionary<string, OemDtc>(StringComparer.OrdinalIgnoreCase);
@@ -233,6 +239,8 @@ public sealed class PackageOemModule : IOemModule
             Pids = loaded.Pids,
             Services = loaded.Services,
             Procedures = loaded.Procedures,
+            Actuators = loaded.Actuators,
+            Resets = loaded.Resets,
             Dtcs = dtcs,
             ReportedEcuIds = reported,
             MatchedEcuIds = matched,
