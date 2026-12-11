@@ -8,7 +8,7 @@ import re
 import sys
 from pathlib import Path
 
-from . import automotive, families, model, opendbc, pdx_import, reference, source
+from . import automotive, families, model, opendbc, pdx_import, reference, savvycan, source
 from .package import PackageError, build_package, validate_path
 
 SEMVER_TEXT = re.compile(r"^[0-9]+\.[0-9]+\.[0-9]+$")
@@ -142,6 +142,35 @@ def build_parser() -> argparse.ArgumentParser:
     odb.add_argument("--version", type=_semver, default=None, help="package version (default: opendbc's version)")
     odb.add_argument("--priority", type=int, default=opendbc.DEFAULT_PRIORITY,
                      help=f"package priority (default {opendbc.DEFAULT_PRIORITY}, below the OEM packages)")
+
+    svc = sub.add_parser("import-savvycan",
+                         help="add a SavvyCAN staging folder (templates/savvycan/) to a source tree")
+    svc.add_argument("--staging", type=Path, required=True, help="folder laid out like templates/savvycan/")
+    dest = svc.add_mutually_exclusive_group(required=True)
+    dest.add_argument("--into", type=Path, help="existing source tree to update")
+    dest.add_argument("--out", type=Path, help="new source tree to start from the staging package.json")
+    svc.add_argument("--overwrite", action="store_true",
+                     help="let captured values replace different values already in the tree (default: keep, report)")
+    svc.add_argument("--add-missing-ecus", action="store_true",
+                     help="add an unaddressed ECU for every ecu_id the rows reference but neither ecus.csv nor the tree has")
+
+    dbc = sub.add_parser("import-dbc", help="add the broadcast messages of DBC/KCD files to signals.json")
+    dbc.add_argument("--dbc", type=Path, action="append", required=True, help="a .dbc or .kcd file (repeatable)")
+    dbc.add_argument("--into", type=Path, required=True, help="source tree to update")
+    dbc.add_argument("--network", default=None, help="topology.json network id the messages are on")
+    dbc.add_argument("--platform", default=None, help="vehicle platform the file is for")
+    dbc.add_argument("--transmitter", action="append", default=[], metavar="NODE=ECU_ID",
+                     help="map a DBC node name to an ecus.json id (repeatable)")
+    dbc.add_argument("--confidence", default="observed", choices=("observed", "unverified"))
+    dbc.add_argument("--overwrite", action="store_true", help="replace a message already in signals.json")
+
+    gap = sub.add_parser("gaps", help="list what a source tree lacks that a bus capture can supply")
+    gap.add_argument("--tree", type=Path, required=True, help="source tree (read only)")
+    gap.add_argument("--find", default=None, help="only ids/names containing this text")
+    gap.add_argument("--limit", type=int, default=25, help="rows to print per list (default 25; 0 = all)")
+    gap.add_argument("--write-staging", type=Path, default=None,
+                     help="new folder: copy templates/savvycan/ and pre-fill the gap rows")
+    gap.add_argument("--json", action="store_true", help="print the full lists as JSON")
 
     val = sub.add_parser("validate", help="validate a .gseoem file or an unpacked folder")
     val.add_argument("path", type=Path)
@@ -312,6 +341,58 @@ def main(argv: list[str] | None = None) -> int:
                 for line in r["conflicts"]:
                     print(f"  conflict: {line}")
             return 1 if failed else 0
+
+        if args.command == "import-savvycan":
+            report = savvycan.import_savvycan(args.staging, into=args.into, out=args.out, overwrite=args.overwrite,
+                                              add_missing_ecus=args.add_missing_ecus)
+            print(f"imported {args.staging} -> {args.into or args.out}")
+            for s in report["sessions"]:
+                print(f"  session {s['session_id']}: {s['format'] or 'no capture'}, {s['frames']} frames")
+            for name, counts in report["summary"].items():
+                print(f"  {name}: {counts['added']} added, {counts['updated']} updated")
+            for line in report["rejected"]:
+                print(f"  rejected: {line}")
+            for line in report["conflicts"]:
+                print(f"  conflict: {line}")
+            print("  full report in import_report.json (savvycan_imports)")
+            return _print_section_result(report)
+
+        if args.command == "import-dbc":
+            tmap = {}
+            for item in args.transmitter:
+                node, sep, ecu_id = item.partition("=")
+                if not sep or not node.strip() or not ecu_id.strip():
+                    print(f"error: --transmitter '{item}' must be NODE=ECU_ID", file=sys.stderr)
+                    return 2
+                tmap[node.strip()] = ecu_id.strip()
+            report = savvycan.import_dbc(args.dbc, args.into, network_id=args.network, platform=args.platform,
+                                         transmitters=tmap, confidence=args.confidence, overwrite=args.overwrite)
+            for name, info in report["files"].items():
+                print(f"  {name}: {info['messages']} message(s)")
+            for name, counts in report["summary"].items():
+                print(f"  {name}: {counts['added']} added, {counts['replaced']} replaced")
+            for line in report["rejected"] + report["conflicts"]:
+                print(f"  note: {line}")
+            return _print_section_result(report)
+
+        if args.command == "gaps":
+            report = savvycan.gaps(args.tree, find=args.find)
+            if args.json:
+                print(json.dumps(report, indent=2))
+            else:
+                for key in ("ecus_unaddressed", "pids_no_unit", "pids_no_request", "actuators_no_identifier",
+                            "resets_no_identifier"):
+                    rows = report[key]
+                    print(f"{key}: {len(rows)}")
+                    for row in rows[: args.limit or None]:
+                        print("  " + ", ".join(f"{k}={v}" for k, v in row.items() if v is not None))
+                    if args.limit and len(rows) > args.limit:
+                        print(f"  ... {len(rows) - args.limit} more (--limit 0 shows all)")
+            if args.write_staging:
+                template = Path(__file__).resolve().parent.parent / "templates" / "savvycan"
+                savvycan.write_gap_staging(report, template, args.write_staging)
+                print(f"wrote staging folder {args.write_staging} (fill in the values and evidence, then import-savvycan)")
+            return 0
 
         if args.command == "validate":
             report = validate_path(args.path)

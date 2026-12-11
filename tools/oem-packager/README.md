@@ -20,6 +20,9 @@ python -m oem_packager combine --src <tree> --src <tree> [...] --out <dir> --id 
 python -m oem_packager import-extended --staging <dir> --into <tree> [--add-missing-ecus]
 python -m oem_packager import-topology --format ford-ids-ecus|vw-can-topology --csv <file> --into <tree> [--platform <p> ...] [--confidence <c>] [--add-missing-ecus]
 python -m oem_packager import-opendbc --opendbc <opendbc checkout> --out <dir> [--brand <b> ...] [--version <semver>] [--priority <n>]
+python -m oem_packager gaps --tree <tree> [--find <text>] [--limit <n>] [--write-staging <new dir>] [--json]
+python -m oem_packager import-savvycan --staging <dir> (--into <tree> | --out <new tree>) [--overwrite] [--add-missing-ecus]
+python -m oem_packager import-dbc --dbc <file.dbc|.kcd> [--dbc ...] --into <tree> [--network <id>] [--platform <p>] [--transmitter NODE=ECU_ID ...] [--confidence observed|unverified] [--overwrite]
 python -m oem_packager generate-families [--families data/oem-packages/families.json] [--coverage-root <dir>] [--only <id>[,<id>...]] [--out-root data/oem-packages] [--json]
 python scripts/make_allison.py          # regenerates data/oem-packages/allison (0.1.0, frozen) end to end. Do not run for 0.2.0
 python -m pytest                        # the real-data tests skip when Reference/ is absent
@@ -97,7 +100,7 @@ To fill gaps from bus captures (scan tool + SavvyCAN), start from `templates/sav
 
 ## Community CAN data (`oem_packager/canid.py`)
 
-Readers, no CLI command: `parse_dbc` and `parse_kcd` give `signals.json` messages (DBC start-bit numbering; KCD
+Readers: `parse_dbc` and `parse_kcd` (used by `import-dbc`) give `signals.json` messages (DBC start-bit numbering; KCD
 big-endian offsets are converted), `parse_torque_csv` and `analyse_equation` give `pids.json` request fields
 (service, identifier, byte offset, width, sign, scale and offset, only when the Torque equation is linear in
 consecutive bytes; anything else keeps the equation in the description and leaves the position null). Equations are

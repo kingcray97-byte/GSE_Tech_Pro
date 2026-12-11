@@ -5,8 +5,21 @@ addresses, units, scaling, DTC text) can be filled with evidence. Copy the whole
 and fill it in. `_example/` shows one filled-in session built only from published standards (SAE J1979, ISO 15765-4,
 ISO 14229). Delete it from your copy.
 
-**Status:** the `import-savvycan` command that reads this folder is not written yet. This template fixes the input
-layout so the importer can map it directly to the package files.
+Commands (run from `tools/oem-packager`):
+
+```
+python -m oem_packager gaps --tree <tree> [--find <text>]                     # what the package is missing
+python -m oem_packager gaps --tree <tree> --find <text> --write-staging <dir> # copy this template, pre-filled with those rows
+python -m oem_packager import-savvycan --staging <dir> --into <tree>          # add the captured values to the package tree
+python -m oem_packager import-savvycan --staging <dir> --out <new tree>       # or start a new package from package.json
+python -m oem_packager import-dbc --dbc <file.dbc> --into <tree> [--transmitter NODE=ECU_ID]   # broadcast messages
+python -m oem_packager build --src <tree> --out <tree>/<id>-<version>.gseoem
+```
+
+`import-savvycan` fills only values the tree does not have yet. A captured value that differs from the tree is
+listed as a conflict and the tree value is kept, unless you pass `--overwrite`. Running it again on the same
+folder changes nothing. The report goes to the tree's `import_report.json` under `savvycan_imports`.
+Use `--find` with `--write-staging`: without it every gap is pre-filled (Cummins alone has about 22,000 PIDs).
 
 Nothing here ships. Captures stay on the developer machine; only the derived package JSON goes to `data/oem-packages/`.
 
@@ -36,14 +49,15 @@ J2534 VCI ──┘
    prove a scale and offset.
 5. Stop and save the capture as SavvyCAN CSV to `captures/<session_id>.csv` (header
    `Time Stamp,ID,Extended,Dir,Bus,LEN,D1..D8`). If your export has a different header, keep it as it is and note
-   it in `sessions.csv`.
+   it in `sessions.csv`. The importer also reads the GSE Tech Pro app's own `.asc` and CSV exports. A capture the
+   app marked as simulated is refused.
 
 ## Files
 
 | File | One row per | Feeds | Notes |
 |---|---|---|---|
 | `package.json` | package | `manifest.json` | id is lowercase `^[a-z0-9][a-z0-9._-]{0,63}$`, version is SemVer. Tier, capabilities and file hashes are computed by the importer, never typed. |
-| `vehicles.csv` | vehicle | `vehicles.json` | `vin_last8` only, never a full VIN. `ecu_ids` separated by `;`. |
+| `vehicles.csv` | vehicle | `vehicles.json` | `vin_last8` only, never a full VIN. `ecu_ids` separated by `;`. `region` is `domestic`, `asian`, `european` or `heavy_duty`; blank only when the package matches one region. |
 | `sessions.csv` | capture | `import_report.json` | `bitrate` in bit/s, `id_format` 11 or 29, `menu_path` is where you were in the scan tool. |
 | `captures/` | session | evidence | One CSV per session, named `<session_id>.csv`. |
 | `screens/` | photo | evidence | `<session_id>_<time_s>.jpg`. |
@@ -54,6 +68,7 @@ J2534 VCI ──┘
 | `bits/<pid_id>.csv` | bit | `bits` | Needed when `scaling_kind` is `bitfield`. Bits 0-63. |
 | `dtcs.csv` | DTC | `dtcs.json` | `numeric_code_hex` as sent on the bus. `description_on_tool` copied exactly. `severity_on_tool` only if the tool shows one. |
 | `services.csv` | command the tool sends | `services.json` | Optional. `service_id` is `uds.0xNN` or `obd2.<name>`. |
+| `onboard_tests.csv` | existing actuator or reset | `actuators.json`, `resets.json` | Fills the identifier an onboard test needs to run. `file` is `actuators` or `resets`, `record_id` is the id from `gaps`. Give `did` (io_control, did_write), `routine_id` (routine) or `reset_type` (ecu_reset), and `data_hex` for a DID write. The record's confidence becomes `observed`. |
 
 ## Evidence rules (AGENTS.md rule 5)
 
@@ -84,10 +99,12 @@ J2534 VCI ──┘
 - Capabilities.
 - File hashes.
 - Scale and offset fitted from `observations.csv`.
-- `import_report.json`, with the sessions, capture SHA-256 hashes and any rejected rows.
-- `COVERAGE.md`.
+- `import_report.json`, with the sessions, capture SHA-256 hashes, conflicts and any rejected rows.
 
 ## Not covered
 
-Broadcast signals, meaning traffic the ECUs send without a request (DBC files), are not covered yet. `pids.json`
-has no CAN id, start bit or length fields for them, and adding those is a contract change.
+- Broadcast signals are not read from this folder. Decode them in SavvyCAN's DBC editor, save the `.dbc`, and add it
+  with `import-dbc`. That writes `signals.json` with confidence `observed` and makes the package format 2.
+- Readings are matched to ISO 15765-2 responses (single and multi-frame). J1939 broadcast values have no request,
+  so type `raw_hex` in `observations.csv` for them.
+- Vehicle VINs are never imported: `vin_last8` stays in the staging folder.
