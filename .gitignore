@@ -1,6 +1,9 @@
 # Vendor drivers, SDKs, and reference apps: large, third-party, never shipped
 Reference/
 
+# Community CAN-id repos, sheets and opendbc checkout (~11 GB): read by the CarOEM build, never shipped
+Info/
+
 # Seed manual library: large third-party PDFs (use Git LFS or a share if they must be versioned)
 docs/Manuals/
 
