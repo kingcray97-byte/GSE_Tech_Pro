@@ -6,7 +6,7 @@
   "models": ["EXAMPLE"],
   "year_min": 2015,
   "year_max": 2015,
-  "regions": ["NA"],
+  "regions": ["domestic"],
   "protocols": ["obd2", "uds"],
   "notes": "Worked example. Values come from SAE J1979 / ISO 15765-4 / ISO 14229, not from a vehicle."
 }
