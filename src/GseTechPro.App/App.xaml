@@ -219,6 +219,15 @@
             <FontFamily x:Key="MonoFontFamily">Cascadia Mono, Consolas, Courier New</FontFamily>
 
             <x:Double x:Key="MinTouchSize">44</x:Double>
+            <!-- The built-in 32 px field heights, raised to MinTouchSize for every page. MinHeight on a drop-down or
+                 number box is not enough: it counts the header too and leaves the field at 32 px. Dialogs built in
+                 code do not pick these up; MainWindow.UseTouchSizes copies them onto the dialog. -->
+            <x:Double x:Key="ComboBoxMinHeight">44</x:Double>
+            <x:Double x:Key="TextControlThemeMinHeight">44</x:Double>
+            <Thickness x:Key="TextControlThemePadding">10,10,6,11</Thickness> <!-- was 10,5,6,6: keeps the text in the middle -->
+            <Style TargetType="ComboBoxItem" BasedOn="{StaticResource DefaultComboBoxItemStyle}">
+                <Setter Property="MinHeight" Value="48" /> <!-- 44 to touch: the row has a 2 px gap above and below -->
+            </Style>
             <Thickness x:Key="TouchButtonPadding">12,8</Thickness>
             <Thickness x:Key="ToolbarButtonMargin">2,2</Thickness>
             <CornerRadius x:Key="AppCornerRadius">6</CornerRadius>

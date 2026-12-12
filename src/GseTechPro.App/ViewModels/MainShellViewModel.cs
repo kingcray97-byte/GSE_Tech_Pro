@@ -2027,7 +2027,7 @@ public sealed partial class MainShellViewModel : ObservableObject, IAsyncDisposa
             DefaultButton = ContentDialogButton.Close,
             XamlRoot = DialogXamlRoot,
         };
-        MainWindow.UseTouchButtons(dialog);
+        MainWindow.UseTouchSizes(dialog);
 
         return await dialog.ShowAsync() == ContentDialogResult.Primary;
     }
@@ -2068,7 +2068,7 @@ public sealed partial class MainShellViewModel : ObservableObject, IAsyncDisposa
             DefaultButton = ContentDialogButton.Close,
             XamlRoot = DialogXamlRoot,
         };
-        MainWindow.UseTouchButtons(dialog);
+        MainWindow.UseTouchSizes(dialog);
 
         try
         {
@@ -5674,7 +5674,7 @@ public sealed partial class MainShellViewModel : ObservableObject, IAsyncDisposa
             DefaultButton = ContentDialogButton.Close,
             XamlRoot = DialogXamlRoot,
         };
-        MainWindow.UseTouchButtons(dialog);
+        MainWindow.UseTouchSizes(dialog);
 
         return await dialog.ShowAsync() == ContentDialogResult.Primary;
     }
@@ -5691,7 +5691,6 @@ public sealed partial class MainShellViewModel : ObservableObject, IAsyncDisposa
             ItemsSource = AllOutcomeResults,
             PlaceholderText = "Choose an outcome",
         };
-        MainWindow.UseTouchField(outcomeCombo);
 
         var reasonBox = new TextBox
         {
@@ -5729,7 +5728,7 @@ public sealed partial class MainShellViewModel : ObservableObject, IAsyncDisposa
             XamlRoot = DialogXamlRoot,
         };
         outcomeCombo.SelectionChanged += (_, _) => dialog.IsPrimaryButtonEnabled = outcomeCombo.SelectedItem is OutcomeResult;
-        MainWindow.UseTouchButtons(dialog);
+        MainWindow.UseTouchSizes(dialog);
 
         var dialogResult = await dialog.ShowAsync();
         if (dialogResult == ContentDialogResult.Primary)
