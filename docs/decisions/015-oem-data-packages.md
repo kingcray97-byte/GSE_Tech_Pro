@@ -164,9 +164,9 @@ UDS `0x10`, `0x3E`, `0x19`, `0x22`.
 
 **Amended by ADR-017** (`017-real-hardware-state-changing-services.md`, accepted 2026-12-11): `send-request`
 stays read-only as described here, and a separate, host-checked `send-write` path carries writes. So far it
-runs ECU resets (`0x11`) only. It needs `addressing_confidence` (`source` or `observed`) on the ECU in
-`ecus.json`; reset records also accept `engine_state` (`off`, `running`, `either`; missing = `off`) and
-`emissions_related` (`true` = documentation only).
+runs resets (`0x11`, `0x31`) and actuator tests (`0x2F`, `0x31`). It needs `addressing_confidence` (`source` or `observed`) on the ECU in
+`ecus.json`; reset and actuator records also accept `engine_state` (`off`, `running`, `either`; missing = `off`)
+and `emissions_related` (`true` = documentation only), and routine resets accept `max_duration_seconds`.
 
 ### 6. DTC identity
 

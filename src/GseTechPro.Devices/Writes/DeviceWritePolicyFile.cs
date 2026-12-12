@@ -18,7 +18,7 @@ public sealed record DeviceWritePolicyState(DeviceWritePolicy? Policy, string Pr
 public static class DeviceWritePolicyFile
 {
     private const string TurnedOff =
-        "Resets on real vehicles are turned off for this package. An administrator can allow them in Setup › OEM Packages.";
+        "An administrator has not allowed this on real vehicles for this package. The switch is in Setup › OEM Packages.";
 
     [SupportedOSPlatform("windows")]
     private const FileSystemRights ChangeRights =

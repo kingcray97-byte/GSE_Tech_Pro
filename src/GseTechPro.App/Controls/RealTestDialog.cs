@@ -9,11 +9,11 @@ using Microsoft.UI.Xaml.Controls.Primitives;
 namespace GseTechPro.App.Controls;
 
 /// <summary>
-/// Confirmation for a module reset on a real vehicle (ADR-017 §8): full safety text, what the host read on the
+/// Confirmation for a module reset or actuator test on a real vehicle (ADR-017 §8): full safety text, what the host read on the
 /// vehicle, a checklist that must be ticked, the bytes, and a button that has to be held for 2 seconds (finger,
 /// glove, mouse, or the Space key).
 /// </summary>
-internal static class RealResetDialog
+internal static class RealTestDialog
 {
     private static readonly TimeSpan HoldTime = TimeSpan.FromSeconds(2);
 
@@ -22,7 +22,10 @@ internal static class RealResetDialog
     {
         var touch = (double)Application.Current.Resources["MinTouchSize"];
         var content = new StackPanel { Spacing = 10 };
-        content.Children.Add(Text("This changes the state of a real module.", bold: true));
+        var isTest = row.Actuator is not null;
+        content.Children.Add(Text(isTest ? "This moves or switches real parts." : "This changes the state of a real module.", bold: true));
+        if (prepared.MaxDurationSeconds is { } limit)
+            content.Children.Add(Text($"It runs until you press Stop Test, and stops by itself after {limit} seconds at the latest."));
         foreach (var warning in prepared.Warnings)
             content.Children.Add(Text(warning));
 
@@ -50,7 +53,7 @@ internal static class RealResetDialog
         var progress = new ProgressBar { Minimum = 0, Maximum = 1 };
         var hold = new Button
         {
-            Content = "Hold for 2 seconds to reset", MinHeight = touch, IsEnabled = boxes.Count == 0,
+            Content = isTest ? "Hold for 2 seconds to start the test" : "Hold for 2 seconds to reset", MinHeight = touch, IsEnabled = boxes.Count == 0,
             HorizontalAlignment = HorizontalAlignment.Stretch,
         };
         AutomationProperties.SetHelpText(hold, "Tick every point first. Then hold the button, or hold the Space key, for 2 seconds.");
@@ -68,7 +71,7 @@ internal static class RealResetDialog
 
         var dialog = new ContentDialog
         {
-            Title = $"Reset module: {row.Name}{(prepared.IsSimulated ? " (SIMULATED)" : "")}",
+            Title = $"{(isTest ? "Start test" : "Reset module")}: {row.Name}{(prepared.IsSimulated ? " (SIMULATED)" : "")}",
             Content = layout,
             CloseButtonText = "Cancel",
             DefaultButton = ContentDialogButton.Close,

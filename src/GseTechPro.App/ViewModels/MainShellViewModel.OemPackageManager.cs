@@ -40,8 +40,7 @@ public sealed partial class MainShellViewModel
 
     partial void OnSelectedOemPackageChanged(OemPackageRowViewModel? value)
     {
-        _oemRunnableResets = 0; // known once the package is read
-        RefreshOemResetPolicy();
+        CountRunnableWrites(null); // known once the package is read
         _ = LoadOemPackageDetailsAsync(value);
     }
 
@@ -242,8 +241,7 @@ public sealed partial class MainShellViewModel
                 return;
             OemPackageDetails = OemPackageDetailsViewModel.Build(info, package);
             OemPackageDetailsStatus = "";
-            _oemRunnableResets = CountRunnableResets(package);
-            RefreshOemResetPolicy();
+            CountRunnableWrites(package);
         }
         catch (OperationCanceledException)
         {

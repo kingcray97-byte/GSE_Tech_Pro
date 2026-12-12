@@ -27,6 +27,10 @@ public static class WriteServiceAllowList
 {
     public static bool IsAllowed(byte[] payload) => payload is
         [UdsServices.EcuReset, >= 0x01 and <= 0x7F] or
+        // Routine control: start and stop of one routine.
+        [UdsServices.RoutineControl, 0x01 or 0x02, _, _, ..] or
+        // I/O control by DID: return control, reset to default, freeze, short-term adjustment.
+        [UdsServices.InputOutputControlByIdentifier, _, _, <= 0x03, ..] or
         [UdsServices.TesterPresent, 0x00] or
         [UdsServices.DiagnosticSessionControl, 0x01 or (>= 0x03 and <= 0x7F)];
 

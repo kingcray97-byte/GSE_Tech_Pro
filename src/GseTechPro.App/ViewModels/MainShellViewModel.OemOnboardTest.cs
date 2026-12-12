@@ -10,8 +10,8 @@ namespace GseTechPro.App.ViewModels;
 /// Heavy Duty and VCI (OEM) "Onboard Test" page: special OEM tests. The page reads which modules answer on the
 /// bus (ABS, body, door …) and shows each as a button; selecting one lists the actuator tests and reset /
 /// relearn functions the installed OEM packages describe for it (see <see cref="OemOnboardTestCatalog"/>).
-/// Start and Stop are in MainShellViewModel.OemOnboardTestRun.cs (simulator) and OemRealReset.cs (module resets on
-/// a real vehicle, ADR-017); otherwise the page sends nothing beyond the module list request. The OBD II page (service $08) is separate,
+/// Start and Stop are in MainShellViewModel.OemOnboardTestRun.cs (simulator) and OemRealTest.cs (on a real
+/// vehicle, ADR-017); otherwise the page sends nothing beyond the module list request. The OBD II page (service $08) is separate,
 /// in MainShellViewModel.OnboardTest.cs.
 /// </summary>
 public sealed partial class MainShellViewModel
@@ -23,8 +23,8 @@ public sealed partial class MainShellViewModel
         "Special tests move actuators, cycle valves and change module state. Before any test: follow the " +
         "manufacturer's procedure, apply lockout/tagout, release stored hydraulic and air pressure, keep clear of " +
         "moving parts and high-voltage circuits, and never run a test with the equipment near an aircraft. " +
-        "Tests come from the installed OEM packages. On a real vehicle only module resets can run, and only after " +
-        "an administrator allows them for the package; every other test runs on the simulator only.";
+        "Tests come from the installed OEM packages. On a real vehicle a test runs only after an administrator has " +
+        "allowed it for the package. Leaving this page stops a running test.";
 
     /// <summary>Instance accessor for <see cref="OemOnboardTestSafetyText"/> (x:Bind cannot reach a const through ViewModel).</summary>
     public string OemOnboardTestSafetyNotice => OemOnboardTestSafetyText;

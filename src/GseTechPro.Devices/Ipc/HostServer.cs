@@ -242,6 +242,9 @@ internal sealed class HostSession : IAsyncDisposable
 
     private async Task TeardownAsync()
     {
+        // First, while the adapter still works: nothing may keep running on the vehicle (ADR-017 §4).
+        await _writes.EndAllAsync().ConfigureAwait(false);
+
         foreach (var sub in _subscriptions.ToList())
             sub.Stop();
         _subscriptions.Clear();
@@ -321,6 +324,10 @@ internal sealed class HostSession : IAsyncDisposable
                     var p = DeserializeParams<SendWriteParams>(request.Params);
                     return Ok(id, await _writes.SendAsync(RequireAdapter(), RequireWriteChannel(p.ChannelId), p).ConfigureAwait(false));
                 }
+                case HostCommands.WriteStatus when _negotiatedMinor >= HostProtocol.WriteMinorVersion:
+                    return Ok(id, _writes.GetStatus(DeserializeParams<WriteRunParams>(request.Params).RunId));
+                case HostCommands.StopWrite when _negotiatedMinor >= HostProtocol.WriteMinorVersion:
+                    return Ok(id, await _writes.StopAsync(DeserializeParams<WriteRunParams>(request.Params).RunId).ConfigureAwait(false));
                 default:
                     return Error(id, HostErrorCodes.UnknownCommand, $"Unknown command '{request.Command}'.");
             }

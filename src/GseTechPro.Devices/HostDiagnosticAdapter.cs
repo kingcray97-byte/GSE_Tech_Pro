@@ -169,6 +169,18 @@ public sealed class HostDiagnosticAdapter : IDiagnosticAdapter, IRawDiagnosticCh
             limit.Token).ConfigureAwait(false);
     }
 
+    Task<WriteRunStatus> IDeviceWriteClient.GetWriteStatusAsync(string runId, CancellationToken cancellationToken)
+    {
+        EnsureConnected();
+        return _connection.SendTypedAsync<WriteRunStatus>(HostCommands.WriteStatus, new WriteRunParams { RunId = runId }, cancellationToken);
+    }
+
+    Task<WriteRunStatus> IDeviceWriteClient.StopWriteAsync(string runId, CancellationToken cancellationToken)
+    {
+        EnsureConnected();
+        return _connection.SendTypedAsync<WriteRunStatus>(HostCommands.StopWrite, new WriteRunParams { RunId = runId }, cancellationToken);
+    }
+
     private readonly Dictionary<string, DiagnosticChannelHandle> _rawChannels = new(StringComparer.Ordinal);
 
     /// <inheritdoc />

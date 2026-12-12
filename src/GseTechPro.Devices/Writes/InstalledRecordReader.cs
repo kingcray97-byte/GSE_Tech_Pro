@@ -7,8 +7,18 @@ using GseTechPro.Devices.Ipc;
 
 namespace GseTechPro.Devices.Writes;
 
-/// <summary>A reset record and its module, read from a hash-checked installed package.</summary>
-public sealed record InstalledReset(OemPackageManifest Manifest, OemResetService Reset, OemEcu? Ecu);
+/// <summary>A reset or actuator record and its module, read from a hash-checked installed package.</summary>
+public sealed record InstalledRecord(OemPackageManifest Manifest, OemResetService? Reset, OemActuatorTest? Actuator, OemEcu? Ecu)
+{
+    public string Name => Reset?.Name ?? Actuator?.Name ?? "";
+    public IReadOnlyList<string> Preconditions => Reset?.Preconditions ?? Actuator?.Preconditions ?? Array.Empty<string>();
+    public IReadOnlyList<string> SafetyWarningRefs => Reset?.SafetyWarningRefs ?? Actuator?.SafetyWarningRefs ?? Array.Empty<string>();
+
+    /// <summary>Whether the record may run, and the bytes it describes.</summary>
+    public DeviceWritePlan Plan() => Reset is not null
+        ? DeviceWriteRules.ForReset(Reset, Ecu, Manifest.Capabilities)
+        : DeviceWriteRules.ForActuator(Actuator!, Ecu, Manifest.Capabilities);
+}
 
 /// <summary>
 /// The host's own look at an installed package (ADR-017 §2.2). It reads only the files a write needs (the whole
@@ -37,10 +47,10 @@ public sealed partial class InstalledRecordReader
     private static partial Regex SafeName();
 
     /// <exception cref="HostIpcException"><see cref="HostErrorCodes.PolicyRefused"/> when anything does not match.</exception>
-    public InstalledReset ReadReset(OemRecordRef record)
+    public InstalledRecord Read(OemRecordRef record)
     {
-        if (!string.Equals(record.Section, DeviceWriteRules.ResetsSection, StringComparison.Ordinal))
-            throw Refuse("Only resets can run on a real vehicle in this version.");
+        if (DeviceWriteRules.CapabilityOf(record.Section) is null)
+            throw Refuse("Only resets and actuator tests can run on a real vehicle in this version.");
         if (!SafeName().IsMatch(record.PackageId) || !SafeName().IsMatch(record.Version) ||
             record.PackageId.Contains("..") || record.Version.Contains(".."))
             throw Refuse("The package reference is not valid.");
@@ -62,17 +72,27 @@ public sealed partial class InstalledRecordReader
             if (manifest is null || manifest.Id != record.PackageId || manifest.Version.ToString() != record.Version)
                 throw Refuse("The installed package does not match its folder.");
 
-            var resets = OemPackageJson.DeserializeList<OemResetService>(ReadListed(directory, manifest, DeviceWriteRules.ResetsSection));
-            var matches = resets.Where(r => string.Equals(r.Id, record.RecordId, StringComparison.Ordinal)).ToList();
-            if (matches.Count != 1)
-                throw Refuse("The reset is not in the installed package.");
+            var json = ReadListed(directory, manifest, record.Section);
+            var reset = record.Section == DeviceWriteRules.ResetsSection
+                ? One(OemPackageJson.DeserializeList<OemResetService>(json), r => r.Id, record.RecordId)
+                : null;
+            var actuator = record.Section == DeviceWriteRules.ActuatorsSection
+                ? One(OemPackageJson.DeserializeList<OemActuatorTest>(json), t => t.Id, record.RecordId)
+                : null;
+            var ecuId = reset?.EcuId ?? actuator?.EcuId;
             var ecus = OemPackageJson.DeserializeList<OemEcu>(ReadListed(directory, manifest, EcusFile));
-            return new InstalledReset(manifest, matches[0], ecus.SingleOrDefault(e => string.Equals(e.Id, matches[0].EcuId, StringComparison.Ordinal)));
+            return new InstalledRecord(manifest, reset, actuator, ecus.SingleOrDefault(e => string.Equals(e.Id, ecuId, StringComparison.Ordinal)));
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException or InvalidOperationException)
         {
             throw Refuse($"The installed package could not be read: {ex.Message}");
         }
+    }
+
+    private static T One<T>(IReadOnlyList<T> records, Func<T, string> id, string wanted)
+    {
+        var matches = records.Where(r => string.Equals(id(r), wanted, StringComparison.Ordinal)).ToList();
+        return matches.Count == 1 ? matches[0] : throw Refuse("The function is not in the installed package.");
     }
 
     private static string ReadListed(string directory, OemPackageManifest manifest, string file)

@@ -18,7 +18,8 @@ public static class HostProtocol
     /// Additive minor version (ADR-015 §9). Bumped when new commands/fields are added without breaking
     /// the major <see cref="Version"/> hello check. The raw-channel commands (<c>open-channel</c>,
     /// <c>send-request</c>, <c>close-channel</c>) arrived in minor 1; a pre-minor peer advertises 0 and
-    /// replies <c>unknown_command</c> to them. Minor 2 adds <c>prepare-write</c> and <c>send-write</c> (ADR-017).
+    /// replies <c>unknown_command</c> to them. Minor 2 adds <c>prepare-write</c>, <c>send-write</c>,
+    /// <c>write-status</c> and <c>stop-write</c> (ADR-017).
     /// </summary>
     public const int MinorVersion = 2;
 
@@ -80,6 +81,8 @@ public static class HostCommands
     public const string CloseChannel = "close-channel";
     public const string PrepareWrite = "prepare-write";
     public const string SendWrite = "send-write";
+    public const string WriteStatus = "write-status";
+    public const string StopWrite = "stop-write";
 }
 
 /// <summary>Error codes returned in <see cref="HostError.Code"/>.</summary>

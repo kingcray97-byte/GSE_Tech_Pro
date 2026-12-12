@@ -1,6 +1,6 @@
 # ADR-017 — State-changing OEM services on real hardware
 
-- **Status:** Accepted by the project owner, 2026-12-11 (proposed 2026-12-09). Built so far: ECU reset (`0x11`), see "As built"
+- **Status:** Accepted by the project owner, 2026-12-11 (proposed 2026-12-09). Built so far: ECU resets (`0x11`), routine resets (`0x31`) and actuator tests (`0x2F`, `0x31`), see "As built"
 - **Date:** 2026-12-09
 - **Owner:** architect
 - **Amends:** ADR-015 §5 and §5b, ADR-007 (host IPC, new minor version)
@@ -221,8 +221,8 @@ Each phase ships only after its simulator tests and one supervised run on a benc
 ## As built: resets (2026-12-11)
 
 The first slice of phase A covers **ECU reset (`0x11`) from `resets.json`** only. Package `0x14` clears wait;
-the built-in clear-codes function already covers that need. Routine resets (`0x31`) and DID-write resets
-(`0x2E`) are refused and wait for phases B and C. The slice has passed tests against fake adapters only. The
+the built-in clear-codes function already covers that need. DID-write resets (`0x2E`) are
+refused and wait for phase C; routine resets came with phase B below. The slice has passed tests against fake adapters only. The
 supervised bench-ECU run required by §9 has **not** been done.
 
 Choices made where this ADR was open, or where the code is stricter:
@@ -243,6 +243,29 @@ Choices made where this ADR was open, or where the code is stricter:
 - **Technician id** is the technician selected in the app (open question 1, until sign-in exists).
 - Error codes use the existing snake_case style (`policy_refused`, `precondition_failed`, `approval_expired`,
   `approval_reused`).
+
+## As built: routine resets and actuator tests (2026-12-11)
+
+The project owner asked for phase B before the phase A bench run. The code is built and tested against fake
+adapters; **the bench-ECU run of §9 is still owed for both phases**.
+
+- **Watchdog (`WriteRun`, in the host).** A started test is ended with return-control (`0x2F … 00`) or stop routine
+  (`0x31 02`) at the package's `max_duration_seconds` (counted from before the start request), on Stop, after three
+  unanswered TesterPresent requests, and when the app disconnects, closes or dies. The stop goes out before the
+  adapter is released and is tried three times. It needs no approval. If the start gets no valid answer, the host
+  sends the stop at once, because the test may be running.
+- **New commands:** `write-status` (time left, or how the run ended) and `stop-write`. One run at a time.
+- **Time limit required.** An actuator test without `max_duration_seconds` is documentation only. Routine resets
+  accept the same optional field: with it they are followed and stopped like a test; without it the host only starts
+  them, and refuses those that need a non-default session, because the ECU would drop that session within seconds.
+- **Emissions:** a reset with purpose `regeneration` is refused unless a person has set `emissions_related` to `false`.
+- **Parameters** come from the package defaults. A test that needs a value the package does not give is refused.
+- **Separate administrator switch** for `actuator_test`. Allowing resets does not allow tests. `reset_services`
+  now covers `0x31` resets as well as `0x11`.
+- **Leaving the Onboard Test page stops the test**, because Stop is only on that page.
+- **Not covered:** if the host process is killed or the tablet loses power or goes to sleep, no stop request is sent.
+  The ECU then falls back by itself only if it ends the control when its session times out. The bench run must check
+  this for each module.
 
 ## Open questions
 

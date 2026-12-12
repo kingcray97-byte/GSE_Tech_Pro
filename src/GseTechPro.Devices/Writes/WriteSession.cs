@@ -10,7 +10,7 @@ namespace GseTechPro.Devices.Writes;
 public sealed record WriteSessionOptions
 {
     public Func<DeviceWritePolicyState> LoadPolicy { get; init; } = () => DeviceWritePolicyFile.Load();
-    public Func<OemRecordRef, InstalledReset> ReadReset { get; init; } = record => new InstalledRecordReader().ReadReset(record);
+    public Func<OemRecordRef, InstalledRecord> ReadRecord { get; init; } = record => new InstalledRecordReader().Read(record);
     public DeviceWriteAudit Audit { get; init; } = new();
     public TimeProvider Time { get; init; } = TimeProvider.System;
 
@@ -20,6 +20,12 @@ public sealed record WriteSessionOptions
     /// <summary>How long to wait for the ECU to answer again after a reset.</summary>
     public TimeSpan RecoveryTimeout { get; init; } = TimeSpan.FromSeconds(10);
     public TimeSpan RecoveryPollInterval { get; init; } = TimeSpan.FromMilliseconds(500);
+
+    /// <summary>TesterPresent interval while a function runs. ECUs drop a non-default session after about 5 s of silence.</summary>
+    public TimeSpan KeepAliveInterval { get; init; } = TimeSpan.FromSeconds(2);
+
+    /// <summary>Time allowed for each attempt at a stop request.</summary>
+    public int StopTimeoutMs { get; init; } = 2000;
 }
 
 /// <summary>
@@ -38,6 +44,7 @@ public sealed class WriteSession
     private readonly WriteSessionOptions _options;
     private readonly HashSet<string> _usedNonces = new(StringComparer.Ordinal);
     private string? _vin;
+    private WriteRun? _run;
 
     public WriteSession(WriteSessionOptions? options = null) => _options = options ?? new WriteSessionOptions();
 
@@ -45,6 +52,7 @@ public sealed class WriteSession
     public async Task<PrepareWriteResult> PrepareAsync(
         IDiagnosticAdapter adapter, DiagnosticChannelAddressing channel, OemRecordRef record, CancellationToken ct = default)
     {
+        RequireNothingRunning();
         _vin = null; // never carry a VIN over from an earlier vehicle
         var checkedRecord = CheckRecord(record, channel);
         var transport = OpenTransport(adapter, channel);
@@ -55,11 +63,12 @@ public sealed class WriteSession
 
         return new PrepareWriteResult
         {
-            RecordName = checkedRecord.Reset.Name,
+            RecordName = checkedRecord.Installed.Name,
             PayloadBase64 = Convert.ToBase64String(checkedRecord.Plan.Payload),
             Warnings = checkedRecord.Warnings,
             Checklist = state.Checklist,
             Readings = state.Readings,
+            MaxDurationSeconds = checkedRecord.Plan.MaxDurationSeconds,
             Vin = _vin,
             IsSimulated = transport.IsSimulated,
         };
@@ -88,6 +97,7 @@ public sealed class WriteSession
         IVehicleWriteTransport transport;
         try
         {
+            RequireNothingRunning();
             record = CheckRecord(request.Record, channel);
             line = line with { EcuId = record.Ecu.Id };
             CheckPayload(request, record.Plan.Payload);
@@ -120,7 +130,9 @@ public sealed class WriteSession
         SendWriteResult result;
         try
         {
-            result = await ExecuteAsync(transport, record.Plan, ct).ConfigureAwait(false);
+            result = record.Plan.Stop is null
+                ? await ExecuteAsync(transport, record.Plan, ct).ConfigureAwait(false)
+                : await StartRunAsync(transport, record.Plan, line, ct).ConfigureAwait(false);
         }
         catch (Exception ex)
         {
@@ -133,14 +145,79 @@ public sealed class WriteSession
         {
             Event = "result",
             Outcome = result.Outcome,
-            Response = result.DataBase64 is { } data ? Convert.ToHexString(Convert.FromBase64String(data))
-                : result.Negative is { } n ? $"7F{n.ServiceId:X2}{n.Nrc:X2}" : null,
+            Response = ResponseText(result.DataBase64, result.Negative),
             EcuAnsweredAfterwards = result.EcuAnsweredAfterwards,
         });
         return result;
     }
 
-    private async Task<SendWriteResult> ExecuteAsync(IVehicleWriteTransport transport, DeviceWritePlan plan, CancellationToken ct)
+    /// <summary>State of a started function, and how it ended once it has.</summary>
+    public WriteRunStatus GetStatus(string runId) => RequireRun(runId).Status;
+
+    /// <summary>Ends a started function now. Asking again returns how it ended.</summary>
+    public async Task<WriteRunStatus> StopAsync(string runId) =>
+        new() { End = await RequireRun(runId).EndAsync(WriteEndReasons.Technician).ConfigureAwait(false) };
+
+    /// <summary>Ends whatever is running because the app or the connection goes away. Call it before the adapter closes.</summary>
+    public async Task EndAllAsync()
+    {
+        if (_run is { } run)
+            await run.EndAsync(WriteEndReasons.Disconnected).ConfigureAwait(false);
+        _run = null;
+    }
+
+    private WriteRun RequireRun(string runId) => _run is { } run && string.Equals(run.Id, runId, StringComparison.Ordinal)
+        ? run
+        : throw new HostIpcException(HostErrorCodes.InvalidRequest, "That test is not known to the device program. Check the module.");
+
+    private void RequireNothingRunning()
+    {
+        if (_run is { IsRunning: true })
+            throw new HostIpcException(HostErrorCodes.PreconditionFailed, "Another test is still running. Stop it first.");
+    }
+
+    /// <summary>Starts a function that has to be ended again, and puts the watchdog on it.</summary>
+    private async Task<SendWriteResult> StartRunAsync(
+        IVehicleWriteTransport transport, DeviceWritePlan plan, DeviceWriteAuditLine line, CancellationToken ct)
+    {
+        if (await EnterSessionAsync(transport, plan, ct).ConfigureAwait(false) is { } refused)
+            return refused;
+
+        void Ended(WriteRunEnd end) => TryAudit(line with
+        {
+            Event = "ended",
+            Payload = Convert.ToHexString(plan.Stop!),
+            Outcome = end.Outcome,
+            Response = ResponseText(end.DataBase64, end.Negative),
+            Detail = end.Reason,
+        });
+
+        var started = _options.Time.GetTimestamp();
+        SendWriteResult? result = null;
+        try
+        {
+            result = await SendOnceAsync(transport, plan.Payload, ct).ConfigureAwait(false);
+        }
+        finally
+        {
+            // No valid answer, or an error on the way: the function may be running, so end it.
+            if (result is null or { Outcome: WriteOutcomes.NoAnswer })
+            {
+                var end = await WriteRun.StopAsync(transport, plan.Stop!, WriteEndReasons.StartUncertain, _options).ConfigureAwait(false);
+                Ended(end);
+                if (result is not null)
+                    result = result with { End = end };
+            }
+        }
+
+        if (result.Outcome != WriteOutcomes.Accepted)
+            return result;
+        _run = new WriteRun(line.AuditId, transport, plan.Stop!, plan.MaxDurationSeconds!.Value, started, _options, Ended);
+        return result with { RunId = _run.Id };
+    }
+
+    /// <summary>Enters the record's diagnostic session; returns the module's refusal, or null to go on.</summary>
+    private async Task<SendWriteResult?> EnterSessionAsync(IVehicleWriteTransport transport, DeviceWritePlan plan, CancellationToken ct)
     {
         if (plan.Session is { } session)
         {
@@ -152,35 +229,63 @@ public sealed class WriteSession
             }
             catch (TimeoutException)
             {
-                throw new HostIpcException(HostErrorCodes.PreconditionFailed, "The module did not answer the session request. The reset was not sent.", DeviceWriteChecks.Session);
+                throw new HostIpcException(HostErrorCodes.PreconditionFailed, "The module did not answer the session request. Nothing else was sent.", DeviceWriteChecks.Session);
             }
 
             if (answer.IsNegative)
                 return new SendWriteResult { Outcome = WriteOutcomes.Refused, Negative = answer.Negative };
             if (answer.Data is not [0x50, var entered, ..] || entered != session)
-                throw new HostIpcException(HostErrorCodes.PreconditionFailed, "The module gave an unexpected answer to the session request. The reset was not sent.", DeviceWriteChecks.Session);
+                throw new HostIpcException(HostErrorCodes.PreconditionFailed, "The module gave an unexpected answer to the session request. Nothing else was sent.", DeviceWriteChecks.Session);
         }
 
-        // Sent once. A refusal or silence is reported as it is, never retried.
-        SendWriteResult result;
+        return null;
+    }
+
+    /// <summary>Sends the request once. A refusal or silence is reported as it is, never retried.</summary>
+    private async Task<SendWriteResult> SendOnceAsync(IVehicleWriteTransport transport, byte[] payload, CancellationToken ct)
+    {
         try
         {
-            var answer = await transport.RequestAsync(plan.Payload, _options.RequestTimeoutMs, ct).ConfigureAwait(false);
+            var answer = await transport.RequestAsync(payload, _options.RequestTimeoutMs, ct).ConfigureAwait(false);
             // "Response pending" that never resolved: the ECU took the request and gave no final answer.
             if (answer.Negative is { Nrc: UdsNrc.RequestCorrectlyReceivedResponsePending })
-                result = new SendWriteResult { Outcome = WriteOutcomes.NoAnswer, Negative = answer.Negative };
-            else if (answer.IsNegative)
+                return new SendWriteResult { Outcome = WriteOutcomes.NoAnswer, Negative = answer.Negative };
+            if (answer.IsNegative)
                 return new SendWriteResult { Outcome = WriteOutcomes.Refused, Negative = answer.Negative };
-            else if (answer.Data is [0x51, var type, ..] && type == plan.Payload[1])
-                result = new SendWriteResult { Outcome = WriteOutcomes.Accepted, DataBase64 = Convert.ToBase64String(answer.Data) };
-            else
-                result = new SendWriteResult { Outcome = WriteOutcomes.NoAnswer, DataBase64 = Convert.ToBase64String(answer.Data) };
+            return new SendWriteResult
+            {
+                Outcome = IsPositiveAnswer(payload, answer.Data) ? WriteOutcomes.Accepted : WriteOutcomes.NoAnswer,
+                DataBase64 = Convert.ToBase64String(answer.Data),
+            };
         }
         catch (TimeoutException)
         {
-            result = new SendWriteResult { Outcome = WriteOutcomes.NoAnswer };
+            return new SendWriteResult { Outcome = WriteOutcomes.NoAnswer };
         }
+    }
 
+    /// <summary>True when the answer is for exactly this request: service + $40, then the echoed identifier.</summary>
+    internal static bool IsPositiveAnswer(byte[] request, byte[] answer)
+    {
+        // $11 echoes the reset type, $2F the DID, $31 the sub-function and the routine id (ISO 14229-1).
+        var echoed = request[0] switch
+        {
+            UdsServices.InputOutputControlByIdentifier => 2,
+            UdsServices.RoutineControl => 3,
+            _ => 1,
+        };
+        return answer.Length > echoed && answer[0] == request[0] + 0x40 &&
+            answer.AsSpan(1, echoed).SequenceEqual(request.AsSpan(1, echoed));
+    }
+
+    /// <summary>Sends a request with nothing to end afterwards, then waits for the ECU to answer again.</summary>
+    private async Task<SendWriteResult> ExecuteAsync(IVehicleWriteTransport transport, DeviceWritePlan plan, CancellationToken ct)
+    {
+        if (await EnterSessionAsync(transport, plan, ct).ConfigureAwait(false) is { } refused)
+            return refused;
+        var result = await SendOnceAsync(transport, plan.Payload, ct).ConfigureAwait(false);
+        if (result.Outcome == WriteOutcomes.Refused)
+            return result;
         return result with { EcuAnsweredAfterwards = await WaitForEcuAsync(transport, ct).ConfigureAwait(false) };
     }
 
@@ -214,21 +319,21 @@ public sealed class WriteSession
         var policy = _options.LoadPolicy();
         if (policy.Policy is null)
             throw Refuse(DeviceWriteChecks.AdminPolicy, policy.Problem);
-        if (!policy.Policy.Allows(record, DeviceWriteRules.ResetCapability))
+        if (DeviceWriteRules.CapabilityOf(record.Section) is not { } capability || !policy.Policy.Allows(record, capability))
             throw Refuse(DeviceWriteChecks.AdminPolicy, DeviceWritePolicyFile.NotAllowedReason);
 
-        var installed = _options.ReadReset(record);
-        var plan = DeviceWriteRules.ForReset(installed.Reset, installed.Ecu, installed.Manifest.Capabilities);
+        var installed = _options.ReadRecord(record);
+        var plan = installed.Plan();
         if (!plan.Allowed)
             throw Refuse(plan.FailedCheck!, plan.Reason);
 
-        var warnings = SafetyWarningTexts.Resolve(installed.Reset.SafetyWarningRefs);
+        var warnings = SafetyWarningTexts.Resolve(installed.SafetyWarningRefs);
         if (warnings.Count == 0)
-            throw Refuse(DeviceWriteChecks.SafetyWarning, "None of the reset's safety warnings is known to the app.");
+            throw Refuse(DeviceWriteChecks.SafetyWarning, "None of the package's safety warnings for this is known to the app.");
         if (!DeviceWriteRules.ChannelMatches(channel, installed.Ecu!))
-            throw Refuse(DeviceWriteChecks.Channel, "The open channel does not talk to the module this reset is for.");
+            throw Refuse(DeviceWriteChecks.Channel, "The open channel does not talk to the module this function is for.");
 
-        return new CheckedRecord(installed.Reset, installed.Ecu!, plan, warnings);
+        return new CheckedRecord(installed, installed.Ecu!, plan, warnings);
     }
 
     private static void CheckPayload(SendWriteParams request, byte[] expected)
@@ -261,7 +366,7 @@ public sealed class WriteSession
     private static IVehicleWriteTransport OpenTransport(IDiagnosticAdapter adapter, DiagnosticChannelAddressing channel) =>
         adapter is IVehicleWriteTransportSource source
             ? source.OpenWriteTransport(channel)
-            : throw new HostIpcException(HostErrorCodes.Unsupported, "This vehicle interface cannot run resets. Use a J2534 interface.");
+            : throw new HostIpcException(HostErrorCodes.Unsupported, "This vehicle interface cannot run resets or tests. Use a J2534 interface.");
 
     // ---------- vehicle state (ADR-017 §3) ----------
 
@@ -293,7 +398,7 @@ public sealed class WriteSession
         else if (record.Plan.EngineState == OemEngineStates.Running)
         {
             if (engine.Any(v => v.Value <= 0))
-                throw new HostIpcException(HostErrorCodes.PreconditionFailed, "The engine is not running, and this reset needs it running.", EngineItem);
+                throw new HostIpcException(HostErrorCodes.PreconditionFailed, "The engine is not running, and this function needs it running.", EngineItem);
             if (engine.Count == 0)
                 Ask(EngineItem, "The engine is running (the app cannot read engine speed on this connection).");
         }
@@ -307,8 +412,10 @@ public sealed class WriteSession
         Ask("battery_support", "A battery charger or support unit is connected, so the voltage stays steady.");
         Ask("stored_energy", "Lockout/tagout is in place where the procedure requires it, stored hydraulic and air pressure is released, and high voltage is isolated.");
         Ask("aircraft_clear", "The equipment is not coupled to an aircraft or close to one.");
-        for (var i = 0; i < record.Reset.Preconditions.Count; i++)
-            Ask(string.Create(CultureInfo.InvariantCulture, $"package_{i + 1}"), record.Reset.Preconditions[i]);
+        if (record.Installed.Actuator is not null)
+            Ask("clear_of_parts", "Everyone is clear of the parts this test can move, and someone watches the equipment until it ends.");
+        for (var i = 0; i < record.Installed.Preconditions.Count; i++)
+            Ask(string.Create(CultureInfo.InvariantCulture, $"package_{i + 1}"), record.Installed.Preconditions[i]);
 
         return new VehicleState(checklist, engine.Concat(speed).ToList());
     }
@@ -318,6 +425,10 @@ public sealed class WriteSession
 
     private static string Show(List<PidValue> values) =>
         string.Join(", ", values.Select(v => string.Create(CultureInfo.InvariantCulture, $"{v.Name} {v.Value:0.#} {v.Unit}")));
+
+    private static string? ResponseText(string? dataBase64, DiagnosticNegativeResponse? negative) =>
+        dataBase64 is not null ? Convert.ToHexString(Convert.FromBase64String(dataBase64))
+        : negative is not null ? $"7F{negative.ServiceId:X2}{negative.Nrc:X2}" : null;
 
     private static string? Hex(uint? id) => id is { } v ? $"0x{v:X}" : null;
 
@@ -329,6 +440,6 @@ public sealed class WriteSession
 
     private static HostIpcException Refuse(string check, string message) => new(HostErrorCodes.PolicyRefused, message, check);
 
-    private sealed record CheckedRecord(OemResetService Reset, OemEcu Ecu, DeviceWritePlan Plan, IReadOnlyList<string> Warnings);
+    private sealed record CheckedRecord(InstalledRecord Installed, OemEcu Ecu, DeviceWritePlan Plan, IReadOnlyList<string> Warnings);
     private sealed record VehicleState(IReadOnlyList<WriteChecklistItem> Checklist, IReadOnlyList<PidValue> Readings);
 }

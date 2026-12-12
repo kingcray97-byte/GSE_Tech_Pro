@@ -14,7 +14,7 @@ using Xunit;
 namespace GseTechPro.Devices.Tests;
 
 /// <summary>
-/// ADR-017 write path (ECU reset): every gate is checked by the host, and a refused write sends nothing. The
+/// ADR-017 write path (resets, routines, actuator tests): every gate is checked by the host, and a refused write sends nothing. The
 /// package is a real folder on disk and the ECU is a fake that records every request it gets.
 /// </summary>
 public sealed class WriteSessionTests : IDisposable
@@ -49,13 +49,46 @@ public sealed class WriteSessionTests : IDisposable
         SafetyWarningRefs = new[] { "sw-lockout-tagout" }, Preconditions = new[] { "Key on." },
     };
 
+    /// <summary>Fake actuator test: DID and state exist only to exercise the request shape.</summary>
+    private static OemActuatorTest Actuator() => new()
+    {
+        Id = "a1", EcuId = "ecm", Name = "Valve", Method = "io_control", Did = 0x1234,
+        ControlOptions = new[] { "return_control_to_ecu", "short_term_adjustment" },
+        Parameters = new[] { new OemServiceParameter { Name = "state", Type = "byte", Default = "1" } },
+        MaxDurationSeconds = 30, RequiredCapability = "actuator_test", Confidence = OemConfidence.Source,
+        SafetyWarningRefs = new[] { "sw-moving-machinery" },
+    };
+
+    private static readonly byte[] ValveStart = { 0x2F, 0x12, 0x34, 0x03, 0x01 };
+    private const string ValveStop = "2F123400";
+
+    private async Task<SendWriteResult> StartAsync(WriteSession session, OemRecordRef record, byte[] payload)
+    {
+        var prepared = await session.PrepareAsync(_adapter, Channel(), record);
+        Assert.Equal(payload, Convert.FromBase64String(prepared.PayloadBase64));
+        return await session.SendAsync(_adapter, Channel(), Request(record, prepared.Checklist.Select(i => i.Id), payload));
+    }
+
+    private static async Task<WriteRunEnd> WaitForEndAsync(WriteSession session, string runId)
+    {
+        for (var i = 0; i < 500; i++)
+        {
+            if (session.GetStatus(runId).End is { } end)
+                return end;
+            await Task.Delay(20);
+        }
+
+        throw new TimeoutException("The run did not end.");
+    }
+
     private static DiagnosticChannelAddressing Channel() => new()
     {
         Protocol = ProtocolType.UDS, RequestId = 0x7E0, ResponseId = 0x7E8,
     };
 
     /// <summary>Installs a package on disk, allows it in the policy, and returns a reference to its reset.</summary>
-    private OemRecordRef Install(OemResetService? reset = null, OemEcu? ecu = null, bool allow = true, string[]? capabilities = null)
+    private OemRecordRef Install(
+        OemResetService? reset = null, OemEcu? ecu = null, bool allow = true, string[]? capabilities = null, OemActuatorTest? actuator = null)
     {
         var folder = Path.Combine(_root, "oem", "test-pkg", "1.0.0");
         Directory.CreateDirectory(folder);
@@ -63,12 +96,15 @@ public sealed class WriteSessionTests : IDisposable
         var ecus = Encoding.UTF8.GetBytes(OemPackageJson.SerializeList(new[] { ecu ?? Ecu() }));
         File.WriteAllBytes(Path.Combine(folder, "resets.json"), resets);
         File.WriteAllBytes(Path.Combine(folder, "ecus.json"), ecus);
+        var actuators = Encoding.UTF8.GetBytes(OemPackageJson.SerializeList(new[] { actuator ?? Actuator() }));
+        File.WriteAllBytes(Path.Combine(folder, "actuators.json"), actuators);
         var manifest = Encoding.UTF8.GetBytes(OemPackageJson.SerializeManifest(new OemPackageManifest
         {
             Id = "test-pkg", Name = "Test", Version = SemanticVersion.Parse("1.0.0"),
-            Capabilities = capabilities ?? new[] { "reset_services" },
+            Capabilities = capabilities ?? new[] { "reset_services", "actuator_test" },
             Files = new[]
             {
+                new OemFileEntry { Path = "actuators.json", Sha256 = Sha(actuators), SizeBytes = actuators.Length },
                 new OemFileEntry { Path = "resets.json", Sha256 = Sha(resets), SizeBytes = resets.Length },
                 new OemFileEntry { Path = "ecus.json", Sha256 = Sha(ecus), SizeBytes = ecus.Length },
             },
@@ -78,7 +114,8 @@ public sealed class WriteSessionTests : IDisposable
 
         var record = new OemRecordRef
         {
-            PackageId = "test-pkg", Version = "1.0.0", ManifestSha256 = Sha(manifest), Section = "resets.json", RecordId = "r1",
+            PackageId = "test-pkg", Version = "1.0.0", ManifestSha256 = Sha(manifest),
+            Section = actuator is null ? "resets.json" : "actuators.json", RecordId = actuator is null ? "r1" : "a1",
         };
         if (allow)
             _policy = new DeviceWritePolicyState(DeviceWritePolicyFile.Edit(null, "test-pkg", Entry(record)), "");
@@ -88,17 +125,18 @@ public sealed class WriteSessionTests : IDisposable
     private static DeviceWritePolicyEntry Entry(OemRecordRef record) => new()
     {
         PackageId = record.PackageId, Version = record.Version, ManifestSha256 = record.ManifestSha256,
-        Capabilities = new[] { "reset_services" },
+        Capabilities = new[] { "reset_services", "actuator_test" },
     };
 
     private WriteSessionOptions Options() => new()
     {
         LoadPolicy = () => _policy,
-        ReadReset = record => new InstalledRecordReader(Path.Combine(_root, "oem")).ReadReset(record),
+        ReadRecord = record => new InstalledRecordReader(Path.Combine(_root, "oem")).Read(record),
         Audit = new DeviceWriteAudit(AuditPath),
         Time = _clock,
         RecoveryTimeout = TimeSpan.Zero,
         RecoveryPollInterval = TimeSpan.FromMilliseconds(1),
+        KeepAliveInterval = TimeSpan.FromMilliseconds(20),
     };
 
     private WriteSession Session() => new(Options());
@@ -252,15 +290,17 @@ public sealed class WriteSessionTests : IDisposable
         var reader = new InstalledRecordReader(Path.Combine(_root, "oem"));
         foreach (var bad in new[]
         {
-            record with { Section = "coding.json" }, record with { PackageId = "..\\test-pkg" }, record with { PackageId = "..", Version = "oem" },
+            record with { Section = "coding.json" }, record with { Section = "actuators.json" }, record with { PackageId = "..\\test-pkg" }, record with { PackageId = "..", Version = "oem" },
             record with { Version = "2.0.0" }, record with { RecordId = "other" },
         })
-            Assert.Equal(DeviceWriteChecks.Package, Assert.Throws<HostIpcException>(() => reader.ReadReset(bad)).Detail);
+            Assert.Equal(DeviceWriteChecks.Package, Assert.Throws<HostIpcException>(() => reader.Read(bad)).Detail);
     }
 
     public static TheoryData<string, OemResetService> BadRecords() => new()
     {
-        { DeviceWriteChecks.Method, Record() with { Method = "routine", RoutineId = 1 } },
+        { DeviceWriteChecks.Identifier, Record() with { Method = "routine" } },
+        { DeviceWriteChecks.Duration, Record() with { Method = "routine", RoutineId = 1, Session = 3 } },
+        { DeviceWriteChecks.Emissions, Record() with { Method = "routine", RoutineId = 1, Purpose = "regeneration" } },
         { DeviceWriteChecks.Method, Record() with { Method = "did_write", Did = 1, DataHex = "00" } },
         { DeviceWriteChecks.Method, Record() with { Method = "procedure" } },
         { DeviceWriteChecks.Identifier, Record() with { ResetType = null } },
@@ -306,6 +346,192 @@ public sealed class WriteSessionTests : IDisposable
         await AssertRefusedAsync(record, DeviceWriteChecks.Channel, Channel() with { RequestId = 0x7E1 });
         await AssertRefusedAsync(record, DeviceWriteChecks.Channel, Channel() with { RequestId = null, ResponseId = null });
         await AssertRefusedAsync(record, DeviceWriteChecks.Channel, Channel() with { IsExtended = true });
+    }
+
+    // ---------- routines and actuator tests ----------
+
+    [Fact]
+    public async Task RoutineReset_WithoutALimit_IsStartedOnce_AndNotFollowed()
+    {
+        var record = Install(Record() with { Method = "routine", RoutineId = 0x0203, ResetType = null });
+        var result = await StartAsync(Session(), record, new byte[] { 0x31, 0x01, 0x02, 0x03 });
+
+        Assert.Equal(WriteOutcomes.Accepted, result.Outcome);
+        Assert.Null(result.RunId);
+        Assert.Equal(new[] { "31010203", "3E00" }, _adapter.Sent);
+    }
+
+    [Fact]
+    public async Task RoutineReset_WithASessionAndALimit_IsKeptAlive_AndStopped()
+    {
+        var record = Install(Record() with { Method = "routine", RoutineId = 0x0203, ResetType = null, Session = 3, MaxDurationSeconds = 30 });
+        var session = Session();
+        var result = await StartAsync(session, record, new byte[] { 0x31, 0x01, 0x02, 0x03 });
+        var status = await session.StopAsync(result.RunId!);
+
+        Assert.Equal(WriteOutcomes.Accepted, status.End!.Outcome);
+        Assert.Equal(new[] { "1003", "31010203" }, _adapter.Sent.Take(2));
+        Assert.Equal("31020203", _adapter.Sent[^1]);
+    }
+
+    [Fact]
+    public async Task ActuatorTest_RunsUntilStopped_AndReturnsControlOnce()
+    {
+        var record = Install(actuator: Actuator());
+        var session = Session();
+        var prepared = await session.PrepareAsync(_adapter, Channel(), record);
+        Assert.Equal(30, prepared.MaxDurationSeconds);
+        Assert.Contains(prepared.Checklist, i => i.Id == "clear_of_parts");
+
+        var result = await StartAsync(session, record, ValveStart);
+        Assert.Equal(WriteOutcomes.Accepted, result.Outcome);
+        Assert.InRange(session.GetStatus(result.RunId!).SecondsLeft, 25, 30);
+        await Task.Delay(100);
+        var busy = await Assert.ThrowsAsync<HostIpcException>(() => session.PrepareAsync(_adapter, Channel(), record));
+        Assert.Equal(HostErrorCodes.PreconditionFailed, busy.Code);
+
+        var first = await session.StopAsync(result.RunId!);
+        var again = await session.StopAsync(result.RunId!);
+
+        Assert.Equal((WriteEndReasons.Technician, WriteOutcomes.Accepted), (first.End!.Reason, first.End.Outcome));
+        Assert.Equal(first.End, again.End);
+        Assert.Contains("3E00", _adapter.Sent);
+        Assert.Single(_adapter.Sent, s => s == ValveStop);
+        Assert.Equal(ValveStop, _adapter.Sent[^1]);
+        Assert.Contains("\"event\":\"ended\"", File.ReadAllLines(AuditPath)[^1]);
+        Assert.Throws<HostIpcException>(() => session.GetStatus("other"));
+    }
+
+    [Fact]
+    public async Task ActuatorTest_IsStoppedAtTheTimeLimit()
+    {
+        var session = Session();
+        var result = await StartAsync(session, Install(actuator: Actuator() with { MaxDurationSeconds = 1 }), ValveStart);
+
+        var end = await WaitForEndAsync(session, result.RunId!);
+
+        Assert.Equal((WriteEndReasons.TimeLimit, WriteOutcomes.Accepted), (end.Reason, end.Outcome));
+        Assert.Equal(ValveStop, _adapter.Sent[^1]);
+    }
+
+    [Fact]
+    public async Task ActuatorTest_IsStopped_WhenTheModuleGoesSilent_AndTheStopIsRepeated()
+    {
+        var session = Session();
+        var result = await StartAsync(session, Install(actuator: Actuator()), ValveStart);
+        _adapter.Answer = _ => throw new TimeoutException();
+
+        var end = await WaitForEndAsync(session, result.RunId!);
+
+        Assert.Equal((WriteEndReasons.NoContact, WriteOutcomes.NoAnswer), (end.Reason, end.Outcome));
+        Assert.Equal(3, _adapter.Sent.Count(s => s == ValveStop));
+    }
+
+    [Fact]
+    public async Task ActuatorTest_WithAnUncertainStart_IsStoppedAtOnce()
+    {
+        var session = Session();
+        var record = Install(actuator: Actuator());
+        _adapter.Answer = p => p[0] == 0x2F && p[3] == 0x03 ? throw new TimeoutException() : new RawDiagnosticResponse { Data = new byte[] { 0x6F, 0x12, 0x34, 0x00 } };
+
+        var result = await StartAsync(session, record, ValveStart);
+
+        Assert.Equal(WriteOutcomes.NoAnswer, result.Outcome);
+        Assert.Null(result.RunId);
+        Assert.Equal((WriteEndReasons.StartUncertain, WriteOutcomes.Accepted), (result.End!.Reason, result.End.Outcome));
+        Assert.Equal(new[] { "2F12340301", ValveStop }, _adapter.Sent);
+
+        // A transport error leaves the same doubt.
+        _adapter.Sent.Clear();
+        _adapter.Answer = p => p[0] == 0x2F && p[3] == 0x03 ? throw new IOException("bus") : new RawDiagnosticResponse { Data = new byte[] { 0x6F, 0x12, 0x34, 0x00 } };
+        await Assert.ThrowsAsync<IOException>(() => StartAsync(session, record, ValveStart));
+        Assert.Equal(new[] { "2F12340301", ValveStop }, _adapter.Sent);
+    }
+
+    [Fact]
+    public async Task ActuatorTest_RefusedByTheModule_LeavesNothingRunning()
+    {
+        var session = Session();
+        _adapter.Answer = _ => Nrc(0x2F, 0x22);
+        var result = await StartAsync(session, Install(actuator: Actuator()), ValveStart);
+
+        Assert.Equal(WriteOutcomes.Refused, result.Outcome);
+        Assert.Null(result.RunId);
+        Assert.Equal(new[] { "2F12340301" }, _adapter.Sent);
+    }
+
+    public static TheoryData<string, OemActuatorTest> BadActuators() => new()
+    {
+        { DeviceWriteChecks.Duration, Actuator() with { MaxDurationSeconds = null } },
+        { DeviceWriteChecks.Duration, Actuator() with { MaxDurationSeconds = 0 } },
+        { DeviceWriteChecks.Identifier, Actuator() with { Did = null } },
+        { DeviceWriteChecks.Identifier, Actuator() with { ControlOptions = new[] { "return_control_to_ecu" } } },
+        { DeviceWriteChecks.Identifier, Actuator() with { Parameters = Array.Empty<OemServiceParameter>() } },
+        { DeviceWriteChecks.Identifier, Actuator() with { Parameters = new[] { new OemServiceParameter { Name = "state", Type = "byte" } } } },
+        { DeviceWriteChecks.Identifier, Actuator() with { Method = "routine", Did = null } },
+        { DeviceWriteChecks.Emissions, Actuator() with { EmissionsRelated = true } },
+        { DeviceWriteChecks.SecurityAccess, Actuator() with { RequiresSecurityAccess = true } },
+        { DeviceWriteChecks.Session, Actuator() with { Session = 2 } },
+        { DeviceWriteChecks.Confidence, Actuator() with { Confidence = OemConfidence.Derived } },
+        { DeviceWriteChecks.SafetyWarning, Actuator() with { SafetyWarningRefs = Array.Empty<string>() } },
+        { DeviceWriteChecks.Capability, Actuator() with { RequiredCapability = "reset_services" } },
+    };
+
+    [Theory]
+    [MemberData(nameof(BadActuators))]
+    public async Task ActuatorTestThatMayNotRun_IsRefused(string check, OemActuatorTest test) =>
+        await AssertRefusedAsync(Install(actuator: test), check);
+
+    [Fact]
+    public async Task AllowingResets_DoesNotAllowActuatorTests()
+    {
+        var record = Install(actuator: Actuator());
+        _policy = new DeviceWritePolicyState(
+            DeviceWritePolicyFile.Edit(null, "test-pkg", Entry(record) with { Capabilities = new[] { "reset_services" } }), "");
+        await AssertRefusedAsync(record, DeviceWriteChecks.AdminPolicy);
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task ActuatorTest_IsStopped_WhenTheAppDisconnectsOrDies(bool dies)
+    {
+        var record = Install(actuator: Actuator());
+        var (pipe, token) = HostProcess.GenerateSessionIdentity();
+        using var cts = new CancellationTokenSource();
+        var server = new HostServer(pipe, token, new Provider(_adapter), Options() with { Time = TimeProvider.System }).RunAsync(cts.Token);
+        try
+        {
+            var connection = await HostConnection.ConnectAsync(pipe, token);
+            var adapter = new HostDiagnosticAdapter(connection, Provider.Device, ProtocolType.UDS);
+            await adapter.ConnectAsync();
+            var writes = (IDeviceWriteClient)adapter;
+            var handle = await ((IRawDiagnosticChannel)adapter).OpenChannelAsync(Channel());
+            var prepared = await writes.PrepareWriteAsync(handle, record);
+            var approval = Request(record, prepared.Checklist.Select(i => i.Id), ValveStart).Approval! with { ExpiresUtc = DateTimeOffset.UtcNow.AddSeconds(20) };
+            var result = await writes.SendWriteAsync(handle, record, ValveStart, approval);
+            Assert.Null((await writes.GetWriteStatusAsync(result.RunId!)).End);
+            Assert.True(_adapter.IsConnected);
+
+            if (dies)
+                await connection.DisposeAsync(); // the pipe just drops, no disconnect command
+            else
+                await adapter.DisconnectAsync();
+
+            for (var i = 0; i < 200 && _adapter.IsConnected; i++)
+                await Task.Delay(20);
+            Assert.False(_adapter.IsConnected);
+            Assert.Equal(ValveStop, _adapter.Sent[^1]);
+            Assert.True(_adapter.ConnectedAtLastRequest); // stopped before the adapter was let go
+            Assert.Contains("disconnected", File.ReadAllLines(AuditPath)[^1]);
+            await adapter.DisposeAsync();
+            await connection.DisposeAsync();
+        }
+        finally
+        {
+            cts.Cancel();
+            try { await server.WaitAsync(TimeSpan.FromSeconds(5)); } catch { }
+        }
     }
 
     // ---------- approval ----------
@@ -435,12 +661,18 @@ public sealed class WriteSessionTests : IDisposable
     [InlineData("110100", false)]
     [InlineData("14FFFFFF", false)]
     [InlineData("2E123400", false)]
-    [InlineData("2F123403", false)]
-    [InlineData("31010203", false)]
+    [InlineData("2F12340301", true)]
+    [InlineData("2F123400", true)]
+    [InlineData("2F123404", false)]
+    [InlineData("2F1234", false)]
+    [InlineData("31010203", true)]
+    [InlineData("31020203", true)]
+    [InlineData("31030203", false)]
+    [InlineData("310102", false)]
     [InlineData("2701", false)]
     [InlineData("340000", false)]
     [InlineData("", false)]
-    public void TransportAllowList_HoldsOnlyResetSessionAndTesterPresent(string hex, bool allowed) =>
+    public void TransportAllowList_HoldsOnlyTheEnabledServices(string hex, bool allowed) =>
         Assert.Equal(allowed, WriteServiceAllowList.IsAllowed(Convert.FromHexString(hex)));
 
     [Fact]
@@ -484,6 +716,10 @@ public sealed class WriteSessionTests : IDisposable
         Assert.Equal("test-pkg", package);
         Assert.Equal(sha, entry!.ManifestSha256);
         Assert.Null(WritePolicyArguments.Parse(new[] { "--revoke-writes", "--package", "test-pkg" }).Error);
+        var both = WritePolicyArguments.Parse(WritePolicyArguments.Allow(
+            new OemRecordRef { PackageId = "test-pkg", Version = "1.0.0", ManifestSha256 = sha }, new[] { "reset_services", "actuator_test" }));
+        Assert.Equal(new[] { "reset_services", "actuator_test" }, both.Entry!.Capabilities);
+        Assert.NotNull(WritePolicyArguments.Parse(allow.Select(a => a == "reset_services" ? "reset_services,ecu_coding" : a).ToArray()).Error);
 
         Assert.NotNull(WritePolicyArguments.Parse(allow.Select(a => a == "reset_services" ? "ecu_coding" : a).ToArray()).Error);
         Assert.NotNull(WritePolicyArguments.Parse(allow.Select(a => a == "test-pkg" ? "..\\x" : a).ToArray()).Error);
@@ -577,7 +813,8 @@ public sealed class WriteSessionTests : IDisposable
     {
         public List<string> Sent { get; } = new();
         public Func<byte[], RawDiagnosticResponse> Answer { get; set; } =
-            p => new RawDiagnosticResponse { Data = new[] { (byte)(p[0] + 0x40), p[1] } };
+            p => new RawDiagnosticResponse { Data = p.Select((b, i) => i == 0 ? (byte)(b + 0x40) : b).ToArray() };
+        public bool ConnectedAtLastRequest { get; private set; }
         public IReadOnlyList<PidValue> Live { get; set; } = Array.Empty<PidValue>();
 
         public string Name => "Fake";
@@ -594,6 +831,7 @@ public sealed class WriteSessionTests : IDisposable
         {
             WriteServiceAllowList.Require(payload);
             Sent.Add(Convert.ToHexString(payload));
+            ConnectedAtLastRequest = IsConnected;
             return Task.FromResult(Answer(payload));
         }
 

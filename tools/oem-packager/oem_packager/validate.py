@@ -547,6 +547,10 @@ def validate_extended(manifest: dict, content: dict, ecu_ids: set, procedure_ids
         mds = rec.get("max_duration_seconds")
         if mds is not None and (not _is_int(mds) or mds <= 0):
             errors.append(f"{file}: {what} max_duration_seconds must be positive")
+        if rec.get("engine_state") not in (None, "off", "running", "either"):
+            errors.append(f"{file}: {what} has unknown engine_state '{rec.get('engine_state')}'")
+        if rec.get("emissions_related") not in (None, True, False):
+            errors.append(f"{file}: {what} emissions_related must be a boolean or null")
         _check_write_gate(file, what, rec, capabilities, errors)
     if doc_only:
         warnings.append(f"{file}: {doc_only} actuator test(s) have no DID/routine id yet and are documentation only")
@@ -570,6 +574,9 @@ def validate_extended(manifest: dict, content: dict, ecu_ids: set, procedure_ids
             errors.append(f"{file}: {what} has unknown engine_state '{rec.get('engine_state')}'")
         if rec.get("emissions_related") not in (None, True, False):
             errors.append(f"{file}: {what} emissions_related must be a boolean or null")
+        mds = rec.get("max_duration_seconds")
+        if mds is not None and (not _is_int(mds) or mds <= 0 or method != "routine"):
+            errors.append(f"{file}: {what} max_duration_seconds must be positive and is for routines only")
         data_hex = rec.get("data_hex")
         if data_hex is not None and (not isinstance(data_hex, str) or not _HEX_BYTES.match(data_hex)):
             errors.append(f'{file}: {what} data_hex must be hex byte pairs, e.g. "01 A0"')

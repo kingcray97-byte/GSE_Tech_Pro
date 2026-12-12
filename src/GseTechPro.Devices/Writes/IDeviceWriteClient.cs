@@ -9,4 +9,10 @@ public interface IDeviceWriteClient
 
     Task<SendWriteResult> SendWriteAsync(
         DiagnosticChannelHandle channel, OemRecordRef record, byte[] payload, WriteApproval approval, CancellationToken cancellationToken = default);
+
+    /// <summary>Time left for a started function, or how it ended.</summary>
+    Task<WriteRunStatus> GetWriteStatusAsync(string runId, CancellationToken cancellationToken = default);
+
+    /// <summary>Ends a started function; returns how it ended, also when the host ended it first.</summary>
+    Task<WriteRunStatus> StopWriteAsync(string runId, CancellationToken cancellationToken = default);
 }

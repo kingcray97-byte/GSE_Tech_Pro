@@ -7,7 +7,7 @@ namespace GseTechPro.Devices.Writes;
 /// Command line of the elevated policy helper (ADR-017 §2.1), shared by the app that starts it and the host
 /// executable that runs it.
 /// <code>
-/// --allow-writes  --package id --version 1.2.3 --sha256 hex --capability reset_services
+/// --allow-writes  --package id --version 1.2.3 --sha256 hex --capability reset_services,actuator_test
 /// --revoke-writes --package id
 /// </code>
 /// </summary>
@@ -25,10 +25,11 @@ public static partial class WritePolicyArguments
     [GeneratedRegex(@"\A[0-9a-fA-F]{64}\z")]
     private static partial Regex Sha256();
 
-    public static string[] Allow(OemRecordRef package, string capability) => new[]
+    /// <summary>Allows exactly these capabilities; they replace what the package was allowed before.</summary>
+    public static string[] Allow(OemRecordRef package, IEnumerable<string> capabilities) => new[]
     {
         AllowWrites, "--package", package.PackageId, "--version", package.Version,
-        "--sha256", package.ManifestSha256, "--capability", capability,
+        "--sha256", package.ManifestSha256, "--capability", string.Join(',', capabilities),
     };
 
     public static string[] Revoke(string packageId) => new[] { RevokeWrites, "--package", packageId };
@@ -46,8 +47,8 @@ public static partial class WritePolicyArguments
         if (args.Contains(RevokeWrites))
             return args.Contains(AllowWrites) ? ("", null, "Use either --allow-writes or --revoke-writes.") : (package, null, null);
 
-        var capability = Value("--capability");
-        if (!DeviceWritePolicy.SupportedCapabilities.Contains(capability))
+        var capabilities = Value("--capability").Split(',').Distinct(StringComparer.Ordinal).ToArray();
+        if (!capabilities.All(c => DeviceWritePolicy.SupportedCapabilities.Contains(c, StringComparer.Ordinal)))
             return ("", null, "Missing or unsupported --capability.");
         if (!Version().IsMatch(Value("--version")) || !Sha256().IsMatch(Value("--sha256")))
             return ("", null, "Missing or invalid --version or --sha256.");
@@ -56,7 +57,7 @@ public static partial class WritePolicyArguments
             PackageId = package,
             Version = Value("--version"),
             ManifestSha256 = Value("--sha256").ToLowerInvariant(),
-            Capabilities = new[] { capability },
+            Capabilities = capabilities,
         }, null);
     }
 }

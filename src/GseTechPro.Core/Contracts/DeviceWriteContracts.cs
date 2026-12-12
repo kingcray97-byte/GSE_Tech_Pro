@@ -7,8 +7,8 @@ namespace GseTechPro.Core.Contracts;
 
 // ADR-017: the one path on which a state-changing OEM request can reach a real bus. The app names an
 // installed package record; the 32-bit host re-reads that record, checks every gate itself and builds the
-// bytes. Rollout so far: ECU reset (0x11) from resets.json only. Routines (0x31), actuator tests (0x2F) and
-// coding (0x2E) come in later phases and are refused.
+// bytes. Rollout so far: ECU reset (0x11) and routine resets (0x31) from resets.json, and actuator tests (0x2F, 0x31)
+// from actuators.json. Coding (0x2E) comes in a later phase and is refused.
 
 /// <summary>Names of the host's checks, returned in <see cref="HostError.Detail"/> with <see cref="HostErrorCodes.PolicyRefused"/>.</summary>
 public static class DeviceWriteChecks
@@ -25,6 +25,7 @@ public static class DeviceWriteChecks
     public const string Session = "session";
     public const string Addressing = "addressing";
     public const string Channel = "channel";
+    public const string Duration = "duration";
     public const string Payload = "payload";
     public const string Approval = "approval";
     public const string Audit = "audit";
@@ -50,7 +51,7 @@ public sealed record OemRecordRef
     /// <summary>SHA-256 (hex) of the package's <c>manifest.json</c>, which itself lists the hash of every file.</summary>
     public string ManifestSha256 { get; init; } = "";
 
-    /// <summary>Package file the record is in; only <c>resets.json</c> is accepted so far.</summary>
+    /// <summary>Package file the record is in: <c>resets.json</c> or <c>actuators.json</c>.</summary>
     public string Section { get; init; } = "";
 
     public string RecordId { get; init; } = "";
@@ -109,6 +110,9 @@ public sealed record PrepareWriteResult
     /// <summary>Vehicle state the host read on the bus (engine speed, vehicle speed).</summary>
     public IReadOnlyList<PidValue> Readings { get; init; } = Array.Empty<PidValue>();
 
+    /// <summary>For a function that keeps running: the host ends it after this many seconds. Null when there is nothing to end.</summary>
+    public int? MaxDurationSeconds { get; init; }
+
     public string? Vin { get; init; }
     public bool IsSimulated { get; init; }
 }
@@ -145,9 +149,60 @@ public sealed record SendWriteResult
     /// <summary>After a reset: true when the ECU answered again, false when it did not in time, null when not checked.</summary>
     public bool? EcuAnsweredAfterwards { get; init; }
 
+    /// <summary>
+    /// Set when the function keeps running: pass it to <c>write-status</c> and <c>stop-write</c>. The host ends the run
+    /// itself at the time limit, when the module stops answering, and when the app or the connection goes away.
+    /// </summary>
+    public string? RunId { get; init; }
+
+    /// <summary>
+    /// How the stop request went when the host had to end the function at once, because the start got no valid answer.
+    /// </summary>
+    public WriteRunEnd? End { get; init; }
+
     /// <summary>Id of the line in the host's audit record.</summary>
     public string AuditId { get; init; } = "";
     public bool IsSimulated { get; init; }
+}
+
+/// <summary>Why a run ended (<see cref="WriteRunEnd.Reason"/>).</summary>
+public static class WriteEndReasons
+{
+    public const string Technician = "technician";
+    public const string TimeLimit = "time_limit";
+
+    /// <summary>The module stopped answering while the function ran.</summary>
+    public const string NoContact = "no_contact";
+
+    /// <summary>The app, the pipe or the vehicle connection went away.</summary>
+    public const string Disconnected = "disconnected";
+
+    /// <summary>The start request got no valid answer, so the host sent the stop request to be safe.</summary>
+    public const string StartUncertain = "start_uncertain";
+}
+
+/// <summary>How a run ended: why, and what the module said to the stop request.</summary>
+public sealed record WriteRunEnd
+{
+    public string Reason { get; init; } = "";
+
+    /// <summary>A <see cref="WriteOutcomes"/> value for the stop request. Only "accepted" means the module confirmed it.</summary>
+    public string Outcome { get; init; } = WriteOutcomes.NoAnswer;
+    public string? DataBase64 { get; init; }
+    public DiagnosticNegativeResponse? Negative { get; init; }
+}
+
+/// <summary>Parameters for <c>write-status</c> and <c>stop-write</c>.</summary>
+public sealed record WriteRunParams
+{
+    public string RunId { get; init; } = "";
+}
+
+/// <summary>Result of <c>write-status</c> and <c>stop-write</c>. <see cref="End"/> is null while the function runs.</summary>
+public sealed record WriteRunStatus
+{
+    public int SecondsLeft { get; init; }
+    public WriteRunEnd? End { get; init; }
 }
 
 /// <summary>One package an administrator allowed, bound to its exact contents.</summary>
@@ -171,7 +226,7 @@ public sealed record DeviceWritePolicy
     public IReadOnlyList<DeviceWritePolicyEntry> Packages { get; init; } = Array.Empty<DeviceWritePolicyEntry>();
 
     /// <summary>Capabilities an administrator can turn on in this version (ADR-017 rollout).</summary>
-    public static readonly IReadOnlyList<string> SupportedCapabilities = new[] { "reset_services" };
+    public static readonly IReadOnlyList<string> SupportedCapabilities = new[] { "reset_services", "actuator_test" };
 
     public static readonly JsonSerializerOptions Json = new()
     {
@@ -201,6 +256,12 @@ public sealed record DeviceWritePlan
     public byte[] Payload { get; init; } = Array.Empty<byte>();
     public byte? Session { get; init; }
     public string EngineState { get; init; } = OemEngineStates.Off;
+
+    /// <summary>Request that ends the function (return control / stop routine); null when there is nothing to end.</summary>
+    public byte[]? Stop { get; init; }
+
+    /// <summary>Time limit for a function with a <see cref="Stop"/> request.</summary>
+    public int? MaxDurationSeconds { get; init; }
     public bool Allowed => FailedCheck is null;
 }
 
@@ -211,58 +272,125 @@ public sealed record DeviceWritePlan
 public static class DeviceWriteRules
 {
     public const string ResetsSection = "resets.json";
+    public const string ActuatorsSection = "actuators.json";
     public const string ResetCapability = "reset_services";
+    public const string ActuatorCapability = "actuator_test";
+
+    /// <summary>Capability an administrator must allow for a package section; null for a section that can never run.</summary>
+    public static string? CapabilityOf(string section) => section switch
+    {
+        ResetsSection => ResetCapability,
+        ActuatorsSection => ActuatorCapability,
+        _ => null,
+    };
 
     public static DeviceWritePlan ForReset(OemResetService reset, OemEcu? ecu, IReadOnlyList<string> packageCapabilities)
     {
-        if (!string.Equals(reset.RequiredCapability, ResetCapability, StringComparison.Ordinal) ||
-            !packageCapabilities.Contains(ResetCapability, StringComparer.Ordinal))
-            return No(DeviceWriteChecks.Capability, "The package does not declare the reset capability.");
+        if (CommonProblem(new Gates(ResetCapability, reset.RequiredCapability, packageCapabilities, reset.EmissionsRelated,
+                reset.Description, reset.RequiresSecurityAccess, reset.Confidence, reset.Session, reset.EngineState,
+                reset.SafetyWarningRefs)) is { } problem)
+            return problem;
 
-        if (reset.EmissionsRelated == true ||
-            (reset.Description ?? "").Contains("emissions-related", StringComparison.OrdinalIgnoreCase))
-            return No(DeviceWriteChecks.Emissions, "Emissions-related: documentation only, never run (ADR-017 section 6).");
-
-        if (reset.RequiresSecurityAccess == true)
-            return No(DeviceWriteChecks.SecurityAccess, "Needs security access (service $27), which the app does not provide.");
-
+        byte[] payload;
+        byte[]? stop = null;
+        string text;
         switch (reset.Method)
         {
             case "ecu_reset":
+                if (reset.ResetType is not { } type)
+                    return No(DeviceWriteChecks.Identifier, "The package has no reset type for this reset.");
+                // 0x00 is reserved, and bit 7 would ask the ECU not to answer (ISO 14229-1).
+                if (type is < 0x01 or > 0x7F)
+                    return No(DeviceWriteChecks.Identifier, $"Reset type {type} is outside $01-$7F.");
+                payload = new[] { UdsServices.EcuReset, (byte)type };
+                text = string.Create(CultureInfo.InvariantCulture, $"Sends ECU reset $11 (type ${type:X2}).");
                 break;
+
             case "routine":
-                return No(DeviceWriteChecks.Method, "Routine control ($31) is not enabled on real vehicles yet (ADR-017 phase B).");
+                if (reset.RoutineId is not (>= 0 and <= 0xFFFF))
+                    return No(DeviceWriteChecks.Identifier, "The package has no routine id for this reset.");
+                // A regeneration heats the aftertreatment system, so it counts as emissions-related until a person has
+                // reviewed the record and set emissions_related to false (ADR-017 §6).
+                if (reset.Purpose == "regeneration" && reset.EmissionsRelated != false)
+                    return No(DeviceWriteChecks.Emissions, "A regeneration counts as emissions-related until the package says otherwise (ADR-017 section 6).");
+                // The ECU drops any other session after a few seconds without requests, which ends the routine. Keeping
+                // it open needs a limit from the package.
+                if (reset.Session is not (null or 1) && reset.MaxDurationSeconds is null)
+                    return No(DeviceWriteChecks.Duration, "The routine needs a diagnostic session kept open, and the package gives no time limit.");
+                payload = Routine(0x01, reset.RoutineId.Value);
+                if (reset.MaxDurationSeconds is not null)
+                    stop = Routine(0x02, reset.RoutineId.Value);
+                text = string.Create(CultureInfo.InvariantCulture, $"Sends routine control $31 (start) for routine ${reset.RoutineId:X4}.");
+                break;
+
             case "did_write":
                 return No(DeviceWriteChecks.Method, "Writing data ($2E) is not enabled on real vehicles yet (ADR-017 phase C).");
             default:
                 return No(DeviceWriteChecks.Method, "Manual procedure: follow the manufacturer's steps. Nothing is sent to the module.");
         }
 
-        if (!IsTrusted(reset.Confidence))
-            return No(DeviceWriteChecks.Confidence, "The reset data was not read from an OEM source or seen on a vehicle.");
-        if (reset.ResetType is not { } type)
-            return No(DeviceWriteChecks.Identifier, "The package has no reset type for this reset.");
-        // 0x00 is reserved, and bit 7 would ask the ECU not to answer (ISO 14229-1).
-        if (type is < 0x01 or > 0x7F)
-            return No(DeviceWriteChecks.Identifier, $"Reset type {type} is outside $01-$7F.");
-        // 0x02 is the programming session: flashing stays out of scope (ADR-017 §5).
-        if (reset.Session is { } session && session is < 0x01 or > 0x7F or 0x02)
-            return No(DeviceWriteChecks.Session, "The diagnostic session this reset asks for is not allowed.");
-        if (reset.EngineState is { } state && !OemEngineStates.All.Contains(state, StringComparer.Ordinal))
-            return No(DeviceWriteChecks.Package, $"Unknown engine state '{state}'.");
-        if (reset.SafetyWarningRefs.Count == 0)
-            return No(DeviceWriteChecks.SafetyWarning, "The reset has no safety warning.");
-        if (AddressingProblem(ecu) is { } problem)
-            return No(DeviceWriteChecks.Addressing, problem);
-
-        return new DeviceWritePlan
-        {
-            Payload = new[] { UdsServices.EcuReset, (byte)type },
-            Session = reset.Session is { } s ? (byte)s : null,
-            EngineState = reset.EngineState ?? OemEngineStates.Off,
-            Reason = string.Create(CultureInfo.InvariantCulture, $"Sends ECU reset $11 (type ${type:X2})."),
-        };
+        return Finish(payload, stop, reset.MaxDurationSeconds, reset.Session, reset.EngineState, text, ecu);
     }
+
+    public static DeviceWritePlan ForActuator(OemActuatorTest test, OemEcu? ecu, IReadOnlyList<string> packageCapabilities)
+    {
+        if (CommonProblem(new Gates(ActuatorCapability, test.RequiredCapability, packageCapabilities, test.EmissionsRelated,
+                test.Description, test.RequiresSecurityAccess, test.Confidence, test.Session, test.EngineState,
+                test.SafetyWarningRefs)) is { } problem)
+            return problem;
+        if (test.MaxDurationSeconds is null)
+            return No(DeviceWriteChecks.Duration, "The package gives no time limit for this test, so it stays documentation only.");
+
+        byte[] payload;
+        byte[] stop;
+        string text;
+        switch (test.Method)
+        {
+            case "io_control":
+                if (test.Did is not (>= 0 and <= 0xFFFF))
+                    return No(DeviceWriteChecks.Identifier, "The package has no DID for this test.");
+                if (StartOption(test.ControlOptions) is not { } option)
+                    return No(DeviceWriteChecks.Identifier, "The package has no control option that starts this test.");
+                byte[] state = Array.Empty<byte>();
+                if (option == 0x03)
+                {
+                    if (test.Parameters.Count == 0)
+                        return No(DeviceWriteChecks.Identifier, "The package does not say which state to set.");
+                    if (OemParameterEncoder.Encode(test.Parameters, out var why) is not { } encoded)
+                        return No(DeviceWriteChecks.Identifier, why!);
+                    state = encoded;
+                }
+
+                payload = new byte[] { UdsServices.InputOutputControlByIdentifier, Hi(test.Did.Value), Lo(test.Did.Value), option }.Concat(state).ToArray();
+                stop = new byte[] { UdsServices.InputOutputControlByIdentifier, Hi(test.Did.Value), Lo(test.Did.Value), 0x00 };
+                text = string.Create(CultureInfo.InvariantCulture, $"Sends I/O control $2F for DID ${test.Did:X4}.");
+                break;
+
+            case "routine":
+                if (test.RoutineId is not (>= 0 and <= 0xFFFF))
+                    return No(DeviceWriteChecks.Identifier, "The package has no routine id for this test.");
+                if (OemParameterEncoder.Encode(test.Parameters, out var missing) is not { } options)
+                    return No(DeviceWriteChecks.Identifier, missing!);
+                payload = Routine(0x01, test.RoutineId.Value).Concat(options).ToArray();
+                stop = Routine(0x02, test.RoutineId.Value);
+                text = string.Create(CultureInfo.InvariantCulture, $"Sends routine control $31 (start) for routine ${test.RoutineId:X4}.");
+                break;
+
+            default:
+                return No(DeviceWriteChecks.Method, $"Unknown test method '{test.Method}'.");
+        }
+
+        return Finish(payload, stop, test.MaxDurationSeconds, test.Session, test.EngineState, text, ecu);
+    }
+
+    /// <summary>The first listed I/O control option that does something; "return control" only ends a test.</summary>
+    public static byte? StartOption(IReadOnlyList<string> options) => options.Select<string, byte?>(o => o switch
+    {
+        "reset_to_default" => 0x01,
+        "freeze_current_state" => 0x02,
+        "short_term_adjustment" => 0x03,
+        _ => null,
+    }).FirstOrDefault(o => o is not null);
 
     /// <summary>True when an open channel talks to exactly this ECU.</summary>
     public static bool ChannelMatches(DiagnosticChannelAddressing channel, OemEcu ecu) =>
@@ -270,6 +398,53 @@ public static class DeviceWriteRules
         channel.RequestId is not null && channel.RequestId == ecu.RequestId &&
         channel.ResponseId is not null && channel.ResponseId == ecu.ResponseId &&
         channel.IsExtended == ecu.IsExtended;
+
+    private sealed record Gates(
+        string Capability, string RequiredCapability, IReadOnlyList<string> PackageCapabilities, bool? EmissionsRelated,
+        string? Description, bool? RequiresSecurityAccess, string Confidence, int? Session, string? EngineState,
+        IReadOnlyList<string> SafetyWarningRefs);
+
+    /// <summary>The checks every kind of record shares.</summary>
+    private static DeviceWritePlan? CommonProblem(Gates g)
+    {
+        if (!string.Equals(g.RequiredCapability, g.Capability, StringComparison.Ordinal) ||
+            !g.PackageCapabilities.Contains(g.Capability, StringComparer.Ordinal))
+            return No(DeviceWriteChecks.Capability, $"The package does not declare the capability this needs ({g.Capability}).");
+        if (g.EmissionsRelated == true || (g.Description ?? "").Contains("emissions-related", StringComparison.OrdinalIgnoreCase))
+            return No(DeviceWriteChecks.Emissions, "Emissions-related: documentation only, never run (ADR-017 section 6).");
+        if (g.RequiresSecurityAccess == true)
+            return No(DeviceWriteChecks.SecurityAccess, "Needs security access (service $27), which the app does not provide.");
+        if (!IsTrusted(g.Confidence))
+            return No(DeviceWriteChecks.Confidence, "The data was not read from an OEM source or seen on a vehicle.");
+        // 0x02 is the programming session: flashing stays out of scope (ADR-017 §5).
+        if (g.Session is < 0x01 or > 0x7F or 0x02)
+            return No(DeviceWriteChecks.Session, "The diagnostic session this asks for is not allowed.");
+        if (g.EngineState is { } state && !OemEngineStates.All.Contains(state, StringComparer.Ordinal))
+            return No(DeviceWriteChecks.Package, $"Unknown engine state '{state}'.");
+        return g.SafetyWarningRefs.Count == 0 ? No(DeviceWriteChecks.SafetyWarning, "The package gives no safety warning for this.") : null;
+    }
+
+    private static DeviceWritePlan Finish(
+        byte[] payload, byte[]? stop, int? maxDuration, int? session, string? engineState, string text, OemEcu? ecu)
+    {
+        if (stop is not null && maxDuration is not > 0)
+            return No(DeviceWriteChecks.Duration, "The time limit in the package is not valid.");
+        if (AddressingProblem(ecu) is { } problem)
+            return No(DeviceWriteChecks.Addressing, problem);
+        return new DeviceWritePlan
+        {
+            Payload = payload,
+            Stop = stop,
+            MaxDurationSeconds = stop is null ? null : maxDuration,
+            Session = session is { } s ? (byte)s : null,
+            EngineState = engineState ?? OemEngineStates.Off,
+            Reason = stop is null ? text : string.Create(CultureInfo.InvariantCulture, $"{text} It is stopped after {maxDuration} s at the latest."),
+        };
+    }
+
+    private static byte[] Routine(byte subFunction, int id) => new byte[] { UdsServices.RoutineControl, subFunction, Hi(id), Lo(id) };
+    private static byte Hi(int value) => (byte)(value >> 8);
+    private static byte Lo(int value) => (byte)value;
 
     private static string? AddressingProblem(OemEcu? ecu)
     {

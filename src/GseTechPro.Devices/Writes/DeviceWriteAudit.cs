@@ -4,7 +4,7 @@ using GseTechPro.Core.Contracts;
 
 namespace GseTechPro.Devices.Writes;
 
-/// <summary>One line of the audit record. <see cref="Event"/> is "refused", "sending" or "result".</summary>
+/// <summary>One line of the audit record. <see cref="Event"/> is "refused", "sending", "result" or "ended" (a test was stopped).</summary>
 public sealed record DeviceWriteAuditLine
 {
     public string AuditId { get; init; } = "";

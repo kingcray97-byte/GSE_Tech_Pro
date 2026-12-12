@@ -17,16 +17,16 @@ using Xunit;
 namespace GseTechPro.App.Tests;
 
 /// <summary>
-/// Module resets on a real vehicle (ADR-017), app side. The package is fake, and so is the adapter: it records what
+/// Module resets and actuator tests on a real vehicle (ADR-017), app side. The package is fake, and so is the adapter: it records what
 /// the app asks the host for. The host's own checks are tested in WriteSessionTests (GseTechPro.Devices.Tests).
 /// </summary>
-public sealed class OemRealResetTests : IDisposable
+public sealed class OemRealTestTests : IDisposable
 {
     private readonly string _temp = Path.Combine(Path.GetTempPath(), "gse-app-real-reset-tests", Guid.NewGuid().ToString("N"));
     private readonly FakeHostAdapter _adapter = new();
     private DeviceWritePolicyState _policy = new(null, "Turned off.");
 
-    public OemRealResetTests() => Directory.CreateDirectory(_temp);
+    public OemRealTestTests() => Directory.CreateDirectory(_temp);
 
     public void Dispose()
     {
@@ -47,18 +47,54 @@ public sealed class OemRealResetTests : IDisposable
         SafetyWarningRefs = new[] { "sw-lockout-tagout" }, Preconditions = new[] { "Fake precondition." },
     };
 
+    private static OemActuatorTest Actuator() => new()
+    {
+        Id = "a1", EcuId = "ecu-a", Name = "Fake valve", Method = "io_control", Did = 0x1234, MaxDurationSeconds = 20,
+        ControlOptions = new[] { "short_term_adjustment" },
+        Parameters = new[] { new OemServiceParameter { Name = "state", Type = "byte", Default = "1" } },
+        RequiredCapability = "actuator_test", Confidence = OemConfidence.Source, SafetyWarningRefs = new[] { "sw-moving-machinery" },
+    };
+
+    private static OnboardTestRow ActuatorRow() => Row() with { Id = "a1", Name = "Fake valve", Reset = null, Actuator = Actuator() };
+
+    private static async Task UntilAsync(Func<bool> condition)
+    {
+        for (var i = 0; i < 250 && !condition(); i++)
+            await Task.Delay(20);
+        Assert.True(condition());
+    }
+
+    /// <summary>Opens the Onboard Test page with the fake actuator test started.</summary>
+    private async Task StartActuatorAsync(MainShellViewModel vm)
+    {
+        Allow();
+        _adapter.RunId = "run-1";
+        vm.RealTestPollInterval = TimeSpan.FromMilliseconds(10);
+        vm.ActiveSectionKey = MainShellViewModel.OemOnboardTestSectionKey;
+        Connect(vm);
+        vm.SelectedOnboardTest = ActuatorRow();
+        vm.ConfirmRealTestAsync = (_, _) => Task.FromResult<IReadOnlyList<string>?>(Array.Empty<string>());
+        Assert.True(vm.CanStartOnboardTest);
+        await vm.StartOnboardTestAsync();
+        Assert.Equal("actuators.json", _adapter.Sent!.Value.Record.Section);
+        Assert.True(vm.IsOnboardTestRunning);
+        Assert.True(vm.CanStopOnboardTest);
+        Assert.False(vm.CanStartOnboardTest);
+    }
+
     private string BuildPackage(OemResetService reset)
     {
         var files = new Dictionary<string, byte[]>
         {
             ["ecus.json"] = Encoding.UTF8.GetBytes(OemPackageJson.SerializeList(new[] { Ecu() })),
             ["resets.json"] = Encoding.UTF8.GetBytes(OemPackageJson.SerializeList(new[] { reset })),
+            ["actuators.json"] = Encoding.UTF8.GetBytes(OemPackageJson.SerializeList(new[] { Actuator() })),
         };
         var manifest = new OemPackageManifest
         {
             Id = "test.fake", Name = "Fake package", Version = SemanticVersion.Parse("0.1.0"), FormatVersion = 2, Tier = 3,
             EngineApiMin = SemanticVersion.Parse("1.0.0"), EngineApiMax = SemanticVersion.Parse("1.9.0"),
-            Match = new OemMatchRules { Makes = new[] { "FakeMake" } }, Capabilities = new[] { "reset_services" },
+            Match = new OemMatchRules { Makes = new[] { "FakeMake" } }, Capabilities = new[] { "reset_services", "actuator_test" },
             Source = "Fake test data (not a real manual)", CoverageNote = "Fake",
             Files = files.Select(f => new OemFileEntry
             {
@@ -110,16 +146,16 @@ public sealed class OemRealResetTests : IDisposable
         };
     }
 
-    private void Allow() => _policy = new DeviceWritePolicyState(DeviceWritePolicyFile.Edit(null, "test.fake", new DeviceWritePolicyEntry
+    private void Allow(params string[] capabilities) => _policy = new DeviceWritePolicyState(DeviceWritePolicyFile.Edit(null, "test.fake", new DeviceWritePolicyEntry
     {
-        PackageId = "test.fake", Version = "0.1.0", ManifestSha256 = Reference().ManifestSha256, Capabilities = new[] { "reset_services" },
+        PackageId = "test.fake", Version = "0.1.0", ManifestSha256 = Reference().ManifestSha256, Capabilities = capabilities.Length > 0 ? capabilities : new[] { "reset_services", "actuator_test" },
     }), "");
 
     private static OnboardTestRow Row(OemResetService? reset = null) =>
         new OnboardTestRow("r1", "Fake reset", "", "", "", "", "Fake package", "") with
         {
             Reset = reset ?? Reset(), PackageEcu = Ecu(),
-            Package = new OemPackageSession { PackageId = "test.fake", Version = SemanticVersion.Parse("0.1.0"), Capabilities = new[] { "reset_services" } },
+            Package = new OemPackageSession { PackageId = "test.fake", Version = SemanticVersion.Parse("0.1.0"), Capabilities = new[] { "reset_services", "actuator_test" } },
         };
 
     private void Connect(MainShellViewModel vm, IDiagnosticAdapter? adapter = null)
@@ -151,7 +187,7 @@ public sealed class OemRealResetTests : IDisposable
         Allow();
         Connect(f.Vm);
         f.Vm.SelectedOnboardTest = Row();
-        f.Vm.ConfirmRealResetAsync = (_, prepared) =>
+        f.Vm.ConfirmRealTestAsync = (_, prepared) =>
         {
             Assert.Equal(new[] { "open", "prepare" }, _adapter.Calls);
             Assert.Equal("Warning text.", Assert.Single(prepared.Warnings));
@@ -182,7 +218,7 @@ public sealed class OemRealResetTests : IDisposable
         Allow();
         Connect(f.Vm);
         f.Vm.SelectedOnboardTest = Row();
-        f.Vm.ConfirmRealResetAsync = (_, _) => Task.FromResult<IReadOnlyList<string>?>(null);
+        f.Vm.ConfirmRealTestAsync = (_, _) => Task.FromResult<IReadOnlyList<string>?>(null);
 
         await f.Vm.StartOnboardTestAsync();
 
@@ -197,7 +233,7 @@ public sealed class OemRealResetTests : IDisposable
         Allow();
         Connect(f.Vm);
         f.Vm.SelectedOnboardTest = Row();
-        f.Vm.ConfirmRealResetAsync = (_, _) => Task.FromResult<IReadOnlyList<string>?>(Array.Empty<string>());
+        f.Vm.ConfirmRealTestAsync = (_, _) => Task.FromResult<IReadOnlyList<string>?>(Array.Empty<string>());
 
         _adapter.SendError = new HostIpcException(HostErrorCodes.PreconditionFailed, "The engine is running.");
         await f.Vm.StartOnboardTestAsync();
@@ -205,22 +241,19 @@ public sealed class OemRealResetTests : IDisposable
 
         _adapter.SendError = new IOException("Pipe closed.");
         await f.Vm.StartOnboardTestAsync();
-        Assert.Contains("not certain whether the module reset", f.Vm.OemOnboardTestResultText);
+        Assert.Contains("not certain whether the module carried it out", f.Vm.OemOnboardTestResultText);
     }
 
     [Fact]
-    public async Task ActuatorTests_AndUnknownAddressing_StayOffOnARealVehicle()
+    public async Task MissingTimeLimit_AndUnknownAddressing_StayOffOnARealVehicle()
     {
         await using var f = await InstallAsync();
         Allow();
         Connect(f.Vm);
 
-        f.Vm.SelectedOnboardTest = Row() with
-        {
-            Reset = null, Actuator = new OemActuatorTest { Id = "a", Name = "a", Method = "routine", RoutineId = 1 },
-        };
+        f.Vm.SelectedOnboardTest = ActuatorRow() with { Actuator = Actuator() with { MaxDurationSeconds = null } };
         Assert.False(f.Vm.CanStartOnboardTest);
-        Assert.Contains("simulator only", f.Vm.OnboardTestPlanText);
+        Assert.Contains("no time limit", f.Vm.OnboardTestPlanText);
 
         f.Vm.SelectedOnboardTest = Row() with { PackageEcu = Ecu() with { AddressingConfidence = null } };
         Assert.False(f.Vm.CanStartOnboardTest);
@@ -235,16 +268,106 @@ public sealed class OemRealResetTests : IDisposable
 
     [Theory]
     [InlineData(WriteOutcomes.Refused, null, "NRC $22")]
-    [InlineData(WriteOutcomes.NoAnswer, false, "not certain whether it reset. It has not answered since")]
+    [InlineData(WriteOutcomes.NoAnswer, false, "not certain whether it carried out the request. It has not answered since")]
     [InlineData(WriteOutcomes.Accepted, false, "It has not answered since")]
     public void ResultText_SaysWhatIsKnown(string outcome, bool? back, string expected) =>
-        Assert.Contains(expected, MainShellViewModel.RealResetResultText(new SendWriteResult
+        Assert.Contains(expected, MainShellViewModel.RealTestResultText(new SendWriteResult
         {
             Outcome = outcome, EcuAnsweredAfterwards = back, DataBase64 = "UQE=",
             Negative = outcome == WriteOutcomes.Refused ? new DiagnosticNegativeResponse { ServiceId = 0x11, Nrc = 0x22, Name = "conditionsNotCorrect" } : null,
         }));
 
-    // ---------- administrator switch ----------
+    // ---------- running actuator test ----------
+
+    [Fact]
+    public async Task ActuatorTest_ShowsTheTimeLeft_AndStops()
+    {
+        await using var f = await InstallAsync();
+        await StartActuatorAsync(f.Vm);
+        await UntilAsync(() => f.Vm.OnboardTestRunningText.Contains("stops by itself in 12 s"));
+
+        await f.Vm.StopOnboardTestAsync();
+
+        Assert.False(f.Vm.IsOnboardTestRunning);
+        Assert.Equal("", f.Vm.OnboardTestRunningText);
+        Assert.Equal("Stopped. The module confirmed it.", f.Vm.OemOnboardTestResultText);
+        Assert.Single(_adapter.Calls, c => c == "stop");
+    }
+
+    [Fact]
+    public async Task ActuatorTest_EndedByTheHost_IsShown()
+    {
+        await using var f = await InstallAsync();
+        await StartActuatorAsync(f.Vm);
+
+        _adapter.End = new WriteRunEnd { Reason = WriteEndReasons.TimeLimit, Outcome = WriteOutcomes.NoAnswer };
+        await UntilAsync(() => !f.Vm.IsOnboardTestRunning);
+
+        Assert.Contains("time limit", f.Vm.OemOnboardTestResultText);
+        Assert.Contains("did NOT confirm the stop", f.Vm.OemOnboardTestResultText);
+    }
+
+    [Fact]
+    public async Task ActuatorTest_FailedStop_CanBePressedAgain()
+    {
+        await using var f = await InstallAsync();
+        await StartActuatorAsync(f.Vm);
+        _adapter.StopError = new TimeoutException("No answer.");
+
+        await f.Vm.StopOnboardTestAsync();
+        Assert.True(f.Vm.CanStopOnboardTest);
+        Assert.Contains("Press Stop Test again", f.Vm.OemOnboardTestResultText);
+
+        _adapter.StopError = null;
+        await f.Vm.StopOnboardTestAsync();
+        Assert.False(f.Vm.IsOnboardTestRunning);
+    }
+
+    [Fact]
+    public async Task ActuatorTest_StopsWhenLeavingThePage_AndOnDisconnect()
+    {
+        await using var f = await InstallAsync();
+        await StartActuatorAsync(f.Vm);
+        f.Vm.ActiveSectionKey = "Diagnostics";
+        await UntilAsync(() => !f.Vm.IsOnboardTestRunning);
+        Assert.Contains("stop", _adapter.Calls);
+
+        await StartActuatorAsync(f.Vm);
+        f.Vm.IsConnected = false;
+        Assert.False(f.Vm.IsOnboardTestRunning);
+        Assert.Contains("stop request by itself", f.Vm.OemOnboardTestResultText);
+    }
+
+    // ---------- administrator switches ----------
+
+    [Fact]
+    public async Task PackagePage_FlippingOneSwitch_KeepsTheOther()
+    {
+        await using var f = await InstallAsync();
+        Allow("reset_services");
+        string[]? asked = null;
+        f.Vm.RunWritePolicyHelperAsync = args =>
+        {
+            asked = args;
+            var (_, entry, _) = WritePolicyArguments.Parse(args);
+            if (entry is null) _policy = new DeviceWritePolicyState(null, "Turned off."); else Allow(entry.Capabilities.ToArray());
+            return Task.FromResult(0);
+        };
+        f.Vm.SelectedOemPackage = Assert.Single(f.Vm.InstalledOemPackages);
+        await f.Vm.LoadOemPackageDetailsAsync(f.Vm.SelectedOemPackage);
+        Assert.True(f.Vm.ResetSwitch.IsAllowed);
+        Assert.False(f.Vm.ActuatorSwitch.IsAllowed);
+
+        await f.Vm.ChangeActuatorPolicyAsync();
+        Assert.Equal(new[] { "reset_services", "actuator_test" }, WritePolicyArguments.Parse(asked!).Entry!.Capabilities);
+        Assert.True(f.Vm.ActuatorSwitch.IsAllowed);
+
+        await f.Vm.ChangeResetPolicyAsync();
+        Assert.Equal(new[] { "actuator_test" }, WritePolicyArguments.Parse(asked!).Entry!.Capabilities);
+        await f.Vm.ChangeActuatorPolicyAsync();
+        Assert.Contains("--revoke-writes", asked!);
+        Assert.False(f.Vm.ActuatorSwitch.IsAllowed);
+    }
 
     [Fact]
     public async Task PackagePage_OffersTheSwitch_AndPassesTheExactPackageToTheHelper()
@@ -255,20 +378,20 @@ public sealed class OemRealResetTests : IDisposable
         f.Vm.SelectedOemPackage = Assert.Single(f.Vm.InstalledOemPackages);
         await f.Vm.LoadOemPackageDetailsAsync(f.Vm.SelectedOemPackage);
 
-        Assert.Equal(Visibility.Visible, f.Vm.OemResetPolicyVisibility);
-        Assert.Contains("off", f.Vm.OemResetPolicyText);
-        await f.Vm.ChangeOemResetPolicyAsync();
+        Assert.Equal(Visibility.Visible, f.Vm.ResetSwitch.Visibility);
+        Assert.Contains("off", f.Vm.ResetSwitch.Text);
+        await f.Vm.ChangeResetPolicyAsync();
 
         var (package, entry, error) = WritePolicyArguments.Parse(asked!);
         Assert.Null(error);
         Assert.Equal(("test.fake", "0.1.0", Reference().ManifestSha256), (package, entry!.Version, entry.ManifestSha256));
-        Assert.Contains("allowed", f.Vm.OemResetPolicyText);
-        Assert.Equal("Stop allowing resets", f.Vm.OemResetPolicyButtonText);
+        Assert.Contains("allowed", f.Vm.ResetSwitch.Text);
+        Assert.Equal("Stop allowing resets", f.Vm.ResetSwitch.ButtonText);
 
         f.Vm.RunWritePolicyHelperAsync = _ => throw new System.ComponentModel.Win32Exception(1223); // UAC prompt declined
-        await f.Vm.ChangeOemResetPolicyAsync();
+        await f.Vm.ChangeResetPolicyAsync();
         Assert.Contains("not changed", f.Vm.OemPackagesStatusMessage);
-        Assert.True(f.Vm.CanChangeOemResetPolicy);
+        Assert.True(f.Vm.ResetSwitch.CanChange);
     }
 
     [Fact]
@@ -278,7 +401,7 @@ public sealed class OemRealResetTests : IDisposable
         f.Vm.SelectedOemPackage = Assert.Single(f.Vm.InstalledOemPackages);
         await f.Vm.LoadOemPackageDetailsAsync(f.Vm.SelectedOemPackage);
 
-        Assert.Equal(Visibility.Collapsed, f.Vm.OemResetPolicyVisibility);
+        Assert.Equal(Visibility.Collapsed, f.Vm.ResetSwitch.Visibility);
     }
 
     [Fact]
@@ -291,8 +414,8 @@ public sealed class OemRealResetTests : IDisposable
 
         await using var f = await InstallAsync();
         var installed = new InstalledRecordReader(Path.Combine(_temp, "oem"))
-            .ReadReset(Reference() with { Section = "resets.json", RecordId = "r1" });
-        Assert.Equal("Fake reset", installed.Reset.Name);
+            .Read(Reference() with { Section = "resets.json", RecordId = "r1" });
+        Assert.Equal("Fake reset", installed.Name);
         Assert.Equal(0x7E0u, installed.Ecu!.RequestId);
     }
 
@@ -343,8 +466,23 @@ public sealed class OemRealResetTests : IDisposable
             Sent = (record, payload, approval);
             return Task.FromResult(new SendWriteResult
             {
-                Outcome = WriteOutcomes.Accepted, DataBase64 = "UQE=", EcuAnsweredAfterwards = true, AuditId = "audit-1",
+                Outcome = WriteOutcomes.Accepted, DataBase64 = "UQE=", EcuAnsweredAfterwards = true, AuditId = "audit-1", RunId = RunId,
             });
+        }
+
+        public string? RunId { get; set; }
+        public WriteRunEnd? End { get; set; }
+        public Exception? StopError { get; set; }
+
+        public Task<WriteRunStatus> GetWriteStatusAsync(string runId, CancellationToken cancellationToken = default) =>
+            Task.FromResult(new WriteRunStatus { SecondsLeft = 12, End = End });
+
+        public Task<WriteRunStatus> StopWriteAsync(string runId, CancellationToken cancellationToken = default)
+        {
+            Calls.Add("stop");
+            if (StopError is not null)
+                throw StopError;
+            return Task.FromResult(new WriteRunStatus { End = new WriteRunEnd { Reason = WriteEndReasons.Technician, Outcome = WriteOutcomes.Accepted } });
         }
 
         public string Name => "Fake host";

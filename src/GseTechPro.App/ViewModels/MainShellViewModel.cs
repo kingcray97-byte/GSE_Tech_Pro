@@ -5730,6 +5730,9 @@ public sealed partial class MainShellViewModel : ObservableObject, IAsyncDisposa
 
     public async ValueTask DisposeAsync()
     {
+        // Before anything slower: a test on a real vehicle must not run on while the app closes (ADR-017).
+        if (_activeRealTest is not null)
+            await StopOnboardTestAsync();
         // Finish pending preference writes so a change made just before closing is not lost.
         await FlushVoicePreferencesAsync();
         _uiThrottleTimer?.Stop();
