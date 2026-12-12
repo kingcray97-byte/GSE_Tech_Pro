@@ -28,7 +28,18 @@ public sealed partial class MainShellViewModel
     public string DefaultBreadcrumbRoot =>
         ActiveVehicle is null
             ? DefaultBreadcrumbRootText
-            : $"Vehicle: {ActiveVehicle.Vin ?? "<unknown>"}";
+            : $"Vehicle: {VehicleShortName(ActiveVehicle)}";
+
+    /// <summary>The VIN, or for a vehicle picked by hand without one: year, make and model, as far as known.</summary>
+    private static string VehicleShortName(VehicleProfile profile)
+    {
+        if (!string.IsNullOrWhiteSpace(profile.Vin))
+            return profile.Vin;
+        var parts = new[] { profile.Year?.ToString(), profile.Make, profile.Model }
+            .Where(p => !string.IsNullOrWhiteSpace(p) && p != GseTechPro.Oem.PackageVehicleCatalog.ModelNotListedText);
+        var name = string.Join(" ", parts);
+        return name.Length == 0 ? "<unknown>" : name;
+    }
 
     partial void OnActiveVehicleChanged(VehicleProfile? value) =>
         OnPropertyChanged(nameof(DefaultBreadcrumbRoot));

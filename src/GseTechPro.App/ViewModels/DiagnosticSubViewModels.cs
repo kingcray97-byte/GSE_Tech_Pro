@@ -30,9 +30,16 @@ public sealed record SidebarItem(string Key, string Label, string Glyph, string?
     /// <summary>Creates an action entry (runs a command, never navigates) that lives under <paramref name="parentKey"/>.</summary>
     public static SidebarItem Action(string key, string label, string glyph, string parentKey, string? actionKey = null) =>
         new(key, label, glyph, parentKey) { IsAction = true, ActionKey = actionKey ?? key };
+
+    /// <summary>What a screen reader says for this row.</summary>
+    public override string ToString() => Label;
 }
 
-public sealed record OpenWorkOrderTab(string Id, string Title, string AssetNumber, string StatusText);
+public sealed record OpenWorkOrderTab(string Id, string Title, string AssetNumber, string StatusText)
+{
+    /// <summary>What a screen reader says for this row.</summary>
+    public override string ToString() => $"{Title}, {AssetNumber}";
+}
 
 public sealed record DiagnosticLogEntry(string Timestamp, string Message);
 
@@ -296,6 +303,9 @@ public sealed partial class LivePidRowViewModel : ObservableObject
     }
 
     public string Name { get; }
+
+    /// <summary>What a screen reader says for this row.</summary>
+    public override string ToString() => Name;
 
     /// <summary>The value exactly as reported/entered by the adapter (preserved verbatim).</summary>
     public double EnteredValue { get; private set; }

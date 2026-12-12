@@ -73,6 +73,20 @@ public sealed class VciToolbarTests
     }
 
     [Fact]
+    public async Task DiscoverDevices_KeepsTheChosenDevice_WithOrWithoutThe32BitHost()
+    {
+        var (vm, _) = await CreateAsync();
+        await using var _vm = vm;
+        await vm.DiscoverDevicesAsync();
+        vm.SelectedDevice = vm.AvailableDevices.Single(d => d.Id == "inproc-simulator-allison");
+
+        await vm.DiscoverDevicesAsync();
+
+        Assert.Equal("inproc-simulator-allison", vm.SelectedDevice?.Id);
+        Assert.Contains(vm.SelectedDevice, vm.AvailableDevices); // the new list's own item, so a list can highlight it
+    }
+
+    [Fact]
     public async Task DefaultBreadcrumbRoot_NoVehicle_IsEquipmentSelection()
     {
         var (vm, _) = await CreateAsync();

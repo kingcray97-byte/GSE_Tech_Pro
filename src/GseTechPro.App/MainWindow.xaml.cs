@@ -214,19 +214,40 @@ public sealed partial class MainWindow : Window
     /// <summary>
     /// ContentDialog's own buttons are 32 px tall; this makes them at least 44 px (AGENTS.md rule 8, gloves).
     /// A style is not enough: the dialog's template swaps the default button to AccentButtonStyle in a visual
-    /// state, so the height is set locally on the template's buttons once the dialog has opened.
+    /// state, so the height is set locally on the template's buttons once the dialog opens. Opened comes
+    /// before the first layout, when the template has no buttons yet, so the template is applied first.
     /// </summary>
     internal static void UseTouchButtons(ContentDialog dialog)
     {
         var minTouch = (double)Application.Current.Resources["MinTouchSize"];
         dialog.Opened += (sender, _) =>
         {
+            sender.ApplyTemplate();
             foreach (var name in new[] { "PrimaryButton", "SecondaryButton", "CloseButton" })
             {
                 if (FindDescendant<Button>(sender, name) is { } button)
                     button.MinHeight = minTouch;
             }
         };
+    }
+
+    /// <summary>
+    /// Makes the field of a drop-down or number box built in code, and the choices of a drop-down, at least 44 px
+    /// tall. MinHeight on the control is not enough: it counts the header too and leaves the field at 32 px.
+    /// </summary>
+    internal static void UseTouchField(Control field)
+    {
+        var minTouch = Application.Current.Resources["MinTouchSize"];
+        field.Resources["ComboBoxMinHeight"] = minTouch;
+        field.Resources["TextControlThemeMinHeight"] = minTouch;
+        if (field is ComboBox combo)
+        {
+            combo.ItemContainerStyle = new Style(typeof(ComboBoxItem))
+            {
+                BasedOn = (Style)Application.Current.Resources["DefaultComboBoxItemStyle"],
+                Setters = { new Setter(FrameworkElement.MinHeightProperty, minTouch) },
+            };
+        }
     }
 
     /// <summary>First element of type <typeparamref name="T"/> named <paramref name="name"/> under <paramref name="root"/>.</summary>
@@ -277,6 +298,7 @@ public sealed partial class MainWindow : Window
             DefaultButton = ContentDialogButton.Close,
             XamlRoot = RootGrid.XamlRoot,
         };
+        UseTouchButtons(dialog);
         return await dialog.ShowAsync() == ContentDialogResult.Primary;
     }
 
@@ -297,6 +319,7 @@ public sealed partial class MainWindow : Window
             DefaultButton = ContentDialogButton.Close,
             XamlRoot = RootGrid.XamlRoot,
         };
+        UseTouchButtons(dialog);
         return await dialog.ShowAsync() == ContentDialogResult.Primary;
     }
 
@@ -521,11 +544,11 @@ public sealed partial class MainWindow : Window
         var kindCombo = new ComboBox
         {
             Header = "Trigger Mode (Manual / On-DTC / On-PID Threshold)",
-            MinHeight = 44,
             HorizontalAlignment = HorizontalAlignment.Stretch,
             ItemsSource = ViewModel.TriggerKinds,
             SelectedItem = ViewModel.TriggerKind,
         };
+        UseTouchField(kindCombo);
 
         var dtcBox = new TextBox
         {
@@ -538,28 +561,28 @@ public sealed partial class MainWindow : Window
         var pidCombo = new ComboBox
         {
             Header = "Monitored Parameter (OnPidThreshold mode)",
-            MinHeight = 44,
             HorizontalAlignment = HorizontalAlignment.Stretch,
             ItemsSource = ViewModel.AvailablePidNames,
             SelectedItem = ViewModel.TriggerPidName ?? ViewModel.AvailablePidNames.FirstOrDefault(),
         };
+        UseTouchField(pidCombo);
 
         var comparisonCombo = new ComboBox
         {
             Header = "Threshold Comparison",
-            MinHeight = 44,
             HorizontalAlignment = HorizontalAlignment.Stretch,
             ItemsSource = ViewModel.ThresholdComparisons,
             SelectedItem = ViewModel.TriggerComparison,
         };
+        UseTouchField(comparisonCombo);
 
         var thresholdBox = new NumberBox
         {
             Header = "Threshold Value",
-            MinHeight = 44,
             Value = ViewModel.TriggerThresholdValue,
             SpinButtonPlacementMode = NumberBoxSpinButtonPlacementMode.Inline,
         };
+        UseTouchField(thresholdBox);
 
         var unitBox = new TextBox
         {
@@ -621,6 +644,7 @@ public sealed partial class MainWindow : Window
             DefaultButton = ContentDialogButton.Primary,
             XamlRoot = RootGrid.XamlRoot,
         };
+        UseTouchButtons(dialog);
 
         if (await dialog.ShowAsync() == ContentDialogResult.Primary)
         {
@@ -657,7 +681,8 @@ public sealed partial class MainWindow : Window
         var deviceListView = new ListView
         {
             ItemsSource = ViewModel.AvailableDevices,
-            SelectedItem = ViewModel.SelectedDevice,
+            ItemTemplate = (DataTemplate)RootGrid.Resources["DeviceSetupItemTemplate"],
+            ItemContainerStyle = (Style)Application.Current.Resources["VehicleSelectorItemStyle"],
             SelectionMode = ListViewSelectionMode.Single,
             MinHeight = 160,
             MaxHeight = 240,
@@ -667,11 +692,11 @@ public sealed partial class MainWindow : Window
         var protocolCombo = new ComboBox
         {
             Header = "Target Protocol (J1939, J1708/J1587, OBD II)",
-            MinHeight = 44,
             HorizontalAlignment = HorizontalAlignment.Stretch,
             ItemsSource = ViewModel.SimulatorProtocols,
             SelectedItem = ViewModel.SelectedProtocol,
         };
+        UseTouchField(protocolCombo);
 
         var detailsBlock = new TextBlock
         {
@@ -691,6 +716,7 @@ public sealed partial class MainWindow : Window
             }
         }
 
+        deviceListView.SelectedItem = ViewModel.SelectedDevice;
         deviceListView.SelectionChanged += (_, _) => UpdateDetails();
         UpdateDetails();
 
@@ -715,12 +741,13 @@ public sealed partial class MainWindow : Window
         {
             Title = "Scan Tool & J2534 / RP1210 Device Setup (Screens 26 & 28)",
             Content = panel,
-            PrimaryButtonText = "Connect Selected Device",
+            PrimaryButtonText = "Connect",
             SecondaryButtonText = "Select Only",
             CloseButtonText = "Cancel",
             DefaultButton = ContentDialogButton.Primary,
             XamlRoot = RootGrid.XamlRoot,
         };
+        UseTouchButtons(dialog);
 
         var result = await dialog.ShowAsync();
         if (result is ContentDialogResult.Primary or ContentDialogResult.Secondary)
@@ -832,6 +859,7 @@ public sealed partial class MainWindow : Window
             CloseButtonText = "Close",
             XamlRoot = RootGrid.XamlRoot,
         };
+        UseTouchButtons(dialog);
         await dialog.ShowAsync();
     }
 

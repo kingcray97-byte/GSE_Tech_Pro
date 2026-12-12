@@ -24,6 +24,9 @@ public sealed class WorkOrderPhotoRowViewModel(Attachment attachment, string ful
             : "";
     public bool FileExists => File.Exists(FullPath);
 
+    /// <summary>What a screen reader says for this row.</summary>
+    public override string ToString() => $"{Caption}, {TakenAtDisplay}".TrimEnd(' ', ',');
+
     /// <summary>The photo file for the list thumbnail (decoded small by the list), or null when the file is missing.</summary>
     public Uri? ThumbnailUri => FileExists ? new Uri(FullPath) : null;
     public Visibility ThumbnailVisibility => FileExists ? Visibility.Visible : Visibility.Collapsed;

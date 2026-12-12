@@ -15,7 +15,13 @@ public sealed record DeepMeasureRowViewModel(
     string Minimum,
     string PeakToPeak,
     string Rise,
-    string Fall);
+    string Fall)
+{
+    /// <summary>What a screen reader says for this row.</summary>
+    public override string ToString() =>
+        $"Cycle {Number}, start {Start}, period {Period}, frequency {Frequency}, duty {Duty}, maximum {Maximum}, minimum {Minimum}, "
+        + $"peak to peak {PeakToPeak}, rise {Rise}, fall {Fall}";
+}
 
 /// <summary>One statistics row (one measurement over every cycle).</summary>
 public sealed record DeepMeasureStatRowViewModel(

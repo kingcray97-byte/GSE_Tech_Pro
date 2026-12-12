@@ -44,7 +44,7 @@ public sealed partial class MainShellViewModel
             $"Year: {(profile.Year?.ToString() ?? UnknownText)} | " +
             $"Region: {(profile.Region?.ToString() ?? UnknownText)} | " +
             $"Protocol: {(profile.Protocol?.ToString() ?? UnknownText)}";
-        BreadcrumbRoot = $"Vehicle: {vin}";
+        BreadcrumbRoot = DefaultBreadcrumbRoot;
     }
 
     /// <summary>Clears the active vehicle.</summary>

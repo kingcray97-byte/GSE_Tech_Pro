@@ -1062,6 +1062,9 @@ public sealed class WorkOrderBrowserRowViewModel
 
     public WorkOrder WorkOrder { get; }
 
+    /// <summary>What a screen reader says for this row.</summary>
+    public override string ToString() => $"{DisplayNumber}, {AssetDisplay}, {StatusDisplay}, {ComplaintDisplay}";
+
     public Outcome? Outcome { get; }
 
     public string Id => WorkOrder.Id;

@@ -25,6 +25,10 @@ public sealed record ScopeSerialFrameRowViewModel(
 
     public Microsoft.UI.Xaml.Visibility DecodedVisibility =>
         string.IsNullOrEmpty(Decoded) ? Microsoft.UI.Xaml.Visibility.Collapsed : Microsoft.UI.Xaml.Visibility.Visible;
+
+    /// <summary>What a screen reader says for this row.</summary>
+    public override string ToString() =>
+        string.Join(", ", new[] { $"Frame {Number}", Time, Identifier, J1939, $"data {Data}", Decoded, Status }.Where(s => !string.IsNullOrWhiteSpace(s)));
 }
 
 /// <summary>

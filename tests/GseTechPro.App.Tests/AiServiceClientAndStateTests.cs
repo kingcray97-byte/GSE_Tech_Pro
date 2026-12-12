@@ -1841,6 +1841,45 @@ public sealed class AiServiceClientAndStateTests
     }
 
     [Fact]
+    public async Task CloseCard_StartsBlank_AsksForAnOutcome_AndIsBlankForTheNextWorkOrder()
+    {
+        var dbPath = Path.Combine(Path.GetTempPath(), $"gse-close-blank-{Guid.NewGuid():N}.db");
+        var dataServices = new DataServices(new DatabaseOptions { DatabasePath = dbPath });
+        await dataServices.InitializeAsync();
+        await using var vm = new MainShellViewModel(dataServices, new DiagnosticAdapterFactory());
+        await vm.ReloadDatabaseRecordsAsync();
+        await vm.CreateActiveWorkOrderAsync();
+        var first = vm.ActiveWorkOrder!;
+        Assert.Null(vm.SelectedCloseOutcomeResult);
+
+        // Nothing picked: it asks, and cancelling leaves the work order open with no outcome and the reason kept.
+        var asked = 0;
+        vm.OutcomePromptHandler = _ => { asked++; return Task.FromResult<(OutcomeResult, string?)?>(null); };
+        vm.CloseOutcomeReason = "typed first";
+        await vm.CloseActiveWorkOrderFromPanelAsync();
+        Assert.Equal(1, asked);
+        Assert.Empty(await dataServices.Outcomes.FindAsync("work_order_id", first.Id));
+        Assert.NotEqual(WorkOrderStatus.Closed, (await dataServices.WorkOrders.GetByIdAsync(first.Id))!.Status);
+        Assert.Equal("typed first", vm.CloseOutcomeReason);
+
+        // Picked: it closes with that outcome without asking, and the card is blank again.
+        vm.SelectedCloseOutcomeResult = OutcomeResult.NotFixed;
+        await vm.CloseActiveWorkOrderFromPanelAsync();
+        Assert.Equal(1, asked);
+        Assert.Equal(OutcomeResult.NotFixed, Assert.Single(await dataServices.Outcomes.FindAsync("work_order_id", first.Id)).Result);
+        Assert.Null(vm.SelectedCloseOutcomeResult);
+        Assert.Equal("", vm.CloseOutcomeReason);
+
+        // A choice made for one work order is not carried to another.
+        vm.SelectedCloseOutcomeResult = OutcomeResult.Fixed;
+        var second = new WorkOrder { Id = "wo-second", AssetId = first.AssetId, Status = WorkOrderStatus.Open, OpenedAt = Clock.UtcNow };
+        await dataServices.WorkOrders.AddAsync(second);
+        vm.WorkOrders.Insert(0, second);
+        vm.SelectedWorkOrder = second;
+        Assert.Null(vm.SelectedCloseOutcomeResult);
+    }
+
+    [Fact]
     public async Task Phase5_CloseWorkOrder_AssignsNumberIfMissing_RecordsOutcome_DetectsAndConfirmsComebacks()
     {
         var dbPath = Path.Combine(Path.GetTempPath(), $"gse-phase5-close-{Guid.NewGuid():N}.db");

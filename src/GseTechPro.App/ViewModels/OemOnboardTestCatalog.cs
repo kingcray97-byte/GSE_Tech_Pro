@@ -38,6 +38,9 @@ public sealed record OnboardTestRow(
 
     public Microsoft.UI.Xaml.Visibility MatchNoteVisibility =>
         string.IsNullOrWhiteSpace(MatchNote) ? Microsoft.UI.Xaml.Visibility.Collapsed : Microsoft.UI.Xaml.Visibility.Visible;
+
+    /// <summary>What a screen reader says for this row.</summary>
+    public override string ToString() => $"{Name}, {KindText}";
 }
 
 /// <summary>A module the vehicle answered on the bus, shown as a button on the Onboard Test page.</summary>

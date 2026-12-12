@@ -797,13 +797,6 @@ public sealed partial class MainShellViewModel : ObservableObject, IAsyncDisposa
                 AvailableDevices.Add(new SelectableDeviceItem(dev, isInProcessSimulator: false));
             }
 
-            if (previousId is not null)
-            {
-                var match = AvailableDevices.FirstOrDefault(d => d.Id == previousId);
-                if (match is not null)
-                    SelectedDevice = match;
-            }
-
             AppendDiagnosticLog($"Device discovery complete: {AvailableDevices.Count} adapter(s) available (including 32-bit host devices).");
         }
         catch (Exception ex)
@@ -814,6 +807,10 @@ public sealed partial class MainShellViewModel : ObservableObject, IAsyncDisposa
         }
         finally
         {
+            // Keep the technician's device, also when the 32-bit host is not available (simulators and ECOM do not need it).
+            if (AvailableDevices.FirstOrDefault(d => d.Id == previousId) is { } match)
+                SelectedDevice = match;
+
             // Settings > Vehicle interfaces lists are built from the same discovery result.
             RebuildVciChoices();
         }
@@ -2030,6 +2027,7 @@ public sealed partial class MainShellViewModel : ObservableObject, IAsyncDisposa
             DefaultButton = ContentDialogButton.Close,
             XamlRoot = DialogXamlRoot,
         };
+        MainWindow.UseTouchButtons(dialog);
 
         return await dialog.ShowAsync() == ContentDialogResult.Primary;
     }
@@ -2070,6 +2068,7 @@ public sealed partial class MainShellViewModel : ObservableObject, IAsyncDisposa
             DefaultButton = ContentDialogButton.Close,
             XamlRoot = DialogXamlRoot,
         };
+        MainWindow.UseTouchButtons(dialog);
 
         try
         {
@@ -3226,6 +3225,12 @@ public sealed partial class MainShellViewModel : ObservableObject, IAsyncDisposa
 
     private void NotifyActiveWorkOrderChanged()
     {
+        if (ActiveWorkOrder?.Id != _closeOutcomeWorkOrderId)
+        {
+            _closeOutcomeWorkOrderId = ActiveWorkOrder?.Id;
+            ClearCloseOutcomeEntry();
+        }
+
         NotifyAiRoutingChanged();
         OnPropertyChanged(nameof(ActiveWorkOrder));
         OnPropertyChanged(nameof(HasActiveWorkOrder));
@@ -4900,8 +4905,20 @@ public sealed partial class MainShellViewModel : ObservableObject, IAsyncDisposa
         OutcomeResult.Unsure,
     };
 
+    /// <summary>
+    /// Outcome picked on the close card. Blank until the technician picks one, and blank again for every work order:
+    /// outcomes feed the repair recommendations, so none may be recorded that nobody chose.
+    /// </summary>
     [ObservableProperty]
-    private OutcomeResult? _selectedCloseOutcomeResult = OutcomeResult.Fixed;
+    private OutcomeResult? _selectedCloseOutcomeResult;
+
+    private string? _closeOutcomeWorkOrderId;
+
+    private void ClearCloseOutcomeEntry()
+    {
+        SelectedCloseOutcomeResult = null;
+        CloseOutcomeReason = "";
+    }
 
     [ObservableProperty]
     private string _closeOutcomeReason = "";
@@ -5618,7 +5635,8 @@ public sealed partial class MainShellViewModel : ObservableObject, IAsyncDisposa
     {
         var resultToUse = SelectedCloseOutcomeResult;
         var reasonToUse = string.IsNullOrWhiteSpace(CloseOutcomeReason) ? null : CloseOutcomeReason.Trim();
-        await CloseWorkOrderAsync(resultToUse, reasonToUse);
+        if (await CloseWorkOrderAsync(resultToUse, reasonToUse) is not null)
+            ClearCloseOutcomeEntry();
     }
 
     public static string BuildComebackPromptMessage(Data.Services.ComebackMatch match, WorkOrder? originalWo)
@@ -5656,6 +5674,7 @@ public sealed partial class MainShellViewModel : ObservableObject, IAsyncDisposa
             DefaultButton = ContentDialogButton.Close,
             XamlRoot = DialogXamlRoot,
         };
+        MainWindow.UseTouchButtons(dialog);
 
         return await dialog.ShowAsync() == ContentDialogResult.Primary;
     }
@@ -5668,11 +5687,11 @@ public sealed partial class MainShellViewModel : ObservableObject, IAsyncDisposa
         var outcomeCombo = new ComboBox
         {
             Header = "Repair Outcome (Required)",
-            MinHeight = 44,
             HorizontalAlignment = HorizontalAlignment.Stretch,
             ItemsSource = AllOutcomeResults,
-            SelectedItem = SelectedCloseOutcomeResult ?? OutcomeResult.Unsure,
+            PlaceholderText = "Choose an outcome",
         };
+        MainWindow.UseTouchField(outcomeCombo);
 
         var reasonBox = new TextBox
         {
@@ -5706,8 +5725,11 @@ public sealed partial class MainShellViewModel : ObservableObject, IAsyncDisposa
             SecondaryButtonText = "Default to Unsure",
             CloseButtonText = "Cancel",
             DefaultButton = ContentDialogButton.Primary,
+            IsPrimaryButtonEnabled = false, // until an outcome is picked
             XamlRoot = DialogXamlRoot,
         };
+        outcomeCombo.SelectionChanged += (_, _) => dialog.IsPrimaryButtonEnabled = outcomeCombo.SelectedItem is OutcomeResult;
+        MainWindow.UseTouchButtons(dialog);
 
         var dialogResult = await dialog.ShowAsync();
         if (dialogResult == ContentDialogResult.Primary)
