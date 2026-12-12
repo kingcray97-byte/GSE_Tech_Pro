@@ -1,4 +1,3 @@
-using System.Globalization;
 using GseTechPro.Core.Contracts;
 
 namespace GseTechPro.App.ViewModels;
@@ -41,10 +40,11 @@ public static class OemTestRequestPlanner
 
     public static OemTestPlan Plan(OnboardTestRow row)
     {
-        // ADR-017 §6: emissions-related records are documentation only. Packages do not carry the
-        // emissions_related flag yet; the packager states it in the description.
+        // ADR-017 §6: emissions-related records are documentation only. Older packages have no emissions_related
+        // flag; the packager stated it in the description.
         var description = row.Actuator?.Description ?? row.Reset?.Description;
-        if (description is not null && description.Contains("emissions-related", StringComparison.OrdinalIgnoreCase))
+        if (row.Reset?.EmissionsRelated == true || row.Actuator?.EmissionsRelated == true ||
+            description is not null && description.Contains("emissions-related", StringComparison.OrdinalIgnoreCase))
             return OemTestPlan.No("Emissions-related (aftertreatment/EGR): documentation only, never run (ADR-017 section 6).");
 
         if (row.Actuator is { } actuator)
@@ -67,14 +67,16 @@ public static class OemTestRequestPlanner
                 if (test.Did is not { } did)
                     return OemTestPlan.No("No DID recorded for this test." + MissingDataHint);
 
-                var option = test.ControlOptions.Select(IoControlOption).FirstOrDefault(o => o is not null);
+                // "Return control" is how a test ends, so it only counts when nothing else is listed.
+                var option = DeviceWriteRules.StartOption(test.ControlOptions)
+                    ?? (test.ControlOptions.Contains("return_control_to_ecu") ? (byte)0x00 : null);
                 if (option is not { } opt)
                     return OemTestPlan.No("No I/O control option recorded for this test." + MissingDataHint);
 
                 var state = Array.Empty<byte>();
                 if (opt == 0x03)
                 {
-                    var encoded = EncodeParameters(test.Parameters, out var problem);
+                    var encoded = OemParameterEncoder.Encode(test.Parameters, out var problem);
                     if (encoded is null)
                         return OemTestPlan.No(problem!);
                     state = encoded;
@@ -100,7 +102,7 @@ public static class OemTestRequestPlanner
                 if (test.RoutineId is not { } rid)
                     return OemTestPlan.No("No routine id recorded for this test." + MissingDataHint);
 
-                var options = EncodeParameters(test.Parameters, out var problem);
+                var options = OemParameterEncoder.Encode(test.Parameters, out var problem);
                 if (options is null)
                     return OemTestPlan.No(problem!);
 
@@ -148,7 +150,7 @@ public static class OemTestRequestPlanner
             },
             "routine" => OemTestPlan.No("No routine id recorded for this reset." + MissingDataHint),
 
-            "did_write" when reset.Did is { } did && TryParseHex(reset.DataHex, out var data) && data.Length > 0 => new OemTestPlan
+            "did_write" when reset.Did is { } did && OemParameterEncoder.TryParseHex(reset.DataHex, out var data) && data.Length > 0 => new OemTestPlan
             {
                 CanStart = true,
                 Start = new byte[] { UdsServices.WriteDataByIdentifier, Hi(did), Lo(did) }.Concat(data).ToArray(),
@@ -169,15 +171,6 @@ public static class OemTestRequestPlanner
     private static byte? SessionByte(int? session) =>
         session is { } s and >= 1 and <= 0xFF ? (byte)s : null;
 
-    private static byte? IoControlOption(string option) => option switch
-    {
-        "return_control_to_ecu" => 0x00,
-        "reset_to_default" => 0x01,
-        "freeze_current_state" => 0x02,
-        "short_term_adjustment" => 0x03,
-        _ => null,
-    };
-
     private static string OptionName(byte option) => option switch
     {
         0x00 => "return control to module",
@@ -185,71 +178,6 @@ public static class OemTestRequestPlanner
         0x02 => "freeze current state",
         _ => "short-term adjustment",
     };
-
-    /// <summary>Encodes parameters from their package defaults (big-endian); null with a reason when one has no usable value.</summary>
-    public static byte[]? EncodeParameters(IReadOnlyList<OemServiceParameter> parameters, out string? problem)
-    {
-        problem = null;
-        var bytes = new List<byte>();
-        foreach (var p in parameters)
-        {
-            if (string.IsNullOrWhiteSpace(p.Default))
-            {
-                problem = $"Needs a value for '{p.Name}', and the package gives no default. Entering values is not supported yet.";
-                return null;
-            }
-
-            var text = p.Default.Trim();
-            switch (p.Type)
-            {
-                case "byte" or "enum" when TryParseNumber(text, out var v) && v <= 0xFF:
-                    bytes.Add((byte)v);
-                    break;
-                case "uint16" when TryParseNumber(text, out var v) && v <= 0xFFFF:
-                    bytes.Add((byte)(v >> 8));
-                    bytes.Add((byte)v);
-                    break;
-                case "uint32" when TryParseNumber(text, out var v):
-                    bytes.Add((byte)(v >> 24));
-                    bytes.Add((byte)(v >> 16));
-                    bytes.Add((byte)(v >> 8));
-                    bytes.Add((byte)v);
-                    break;
-                case "bytes" when TryParseHex(text, out var raw):
-                    bytes.AddRange(raw);
-                    break;
-                default:
-                    problem = $"Cannot encode '{p.Name}' ({p.Type}) from '{text}'.";
-                    return null;
-            }
-        }
-
-        return bytes.ToArray();
-    }
-
-    private static bool TryParseNumber(string text, out uint value) =>
-        text.StartsWith("0x", StringComparison.OrdinalIgnoreCase)
-            ? uint.TryParse(text[2..], NumberStyles.HexNumber, CultureInfo.InvariantCulture, out value)
-            : uint.TryParse(text, NumberStyles.Integer, CultureInfo.InvariantCulture, out value);
-
-    private static bool TryParseHex(string? text, out byte[] bytes)
-    {
-        bytes = Array.Empty<byte>();
-        if (string.IsNullOrWhiteSpace(text))
-            return false;
-        var clean = text.Replace(" ", "").Replace("-", "");
-        if (clean.StartsWith("0x", StringComparison.OrdinalIgnoreCase))
-            clean = clean[2..];
-        try
-        {
-            bytes = Convert.FromHexString(clean);
-            return true;
-        }
-        catch (FormatException)
-        {
-            return false;
-        }
-    }
 
     private static byte Hi(int value) => (byte)(value >> 8);
     private static byte Lo(int value) => (byte)value;

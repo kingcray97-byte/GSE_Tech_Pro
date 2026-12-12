@@ -18,9 +18,16 @@ public static class HostProtocol
     /// Additive minor version (ADR-015 §9). Bumped when new commands/fields are added without breaking
     /// the major <see cref="Version"/> hello check. The raw-channel commands (<c>open-channel</c>,
     /// <c>send-request</c>, <c>close-channel</c>) arrived in minor 1; a pre-minor peer advertises 0 and
-    /// replies <c>unknown_command</c> to them.
+    /// replies <c>unknown_command</c> to them. Minor 2 adds <c>prepare-write</c>, <c>send-write</c>,
+    /// <c>write-status</c> and <c>stop-write</c> (ADR-017).
     /// </summary>
-    public const int MinorVersion = 1;
+    public const int MinorVersion = 2;
+
+    /// <summary>Minor version that introduced the raw-channel commands.</summary>
+    public const int RawChannelMinorVersion = 1;
+
+    /// <summary>Minor version that introduced <c>prepare-write</c> / <c>send-write</c>.</summary>
+    public const int WriteMinorVersion = 2;
 
     /// <summary>Pipe name prefix; the app appends a per-session GUID (see <see cref="PipeNamePattern"/>).</summary>
     public const string PipeNamePrefix = "GseTechPro.Devices.Host32";
@@ -72,6 +79,10 @@ public static class HostCommands
     public const string OpenChannel = "open-channel";
     public const string SendRequest = "send-request";
     public const string CloseChannel = "close-channel";
+    public const string PrepareWrite = "prepare-write";
+    public const string SendWrite = "send-write";
+    public const string WriteStatus = "write-status";
+    public const string StopWrite = "stop-write";
 }
 
 /// <summary>Error codes returned in <see cref="HostError.Code"/>.</summary>
@@ -86,6 +97,12 @@ public static class HostErrorCodes
     public const string Unsupported = "unsupported";
     /// <summary>A state-changing command (e.g. <c>clear-dtcs</c>) arrived without the technician's confirmation.</summary>
     public const string ConfirmationRequired = "confirmation_required";
+    /// <summary>A write failed one of the host's checks; <see cref="HostError.Detail"/> names it (<see cref="DeviceWriteChecks"/>).</summary>
+    public const string PolicyRefused = "policy_refused";
+    /// <summary>The vehicle is not in the state the write needs, or a checklist item was not confirmed.</summary>
+    public const string PreconditionFailed = "precondition_failed";
+    public const string ApprovalExpired = "approval_expired";
+    public const string ApprovalReused = "approval_reused";
     public const string Timeout = "timeout";
     public const string Internal = "internal";
 }

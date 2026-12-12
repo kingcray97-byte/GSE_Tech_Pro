@@ -1,6 +1,7 @@
 using GseTechPro.Devices.Host32.J2534;
 using GseTechPro.Devices.Host32.Rp1210;
 using GseTechPro.Devices.Ipc;
+using GseTechPro.Devices.Writes;
 
 namespace GseTechPro.Devices.Host32;
 
@@ -17,6 +18,9 @@ public static class Program
 {
     public static async Task<int> Main(string[] args)
     {
+        if (WritePolicyArguments.IsRequested(args))
+            return WritePolicyCommand.Run(args);
+
         var pipeName = ReadArg(args, "--pipe");
         var token = ReadArg(args, "--token");
 

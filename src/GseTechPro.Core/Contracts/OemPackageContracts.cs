@@ -130,6 +130,12 @@ public sealed record OemEcu
     /// <summary>Protocols this ECU speaks; empty when unknown.</summary>
     public IReadOnlyList<ProtocolType> Protocols { get; init; } = Array.Empty<ProtocolType>();
 
+    /// <summary>
+    /// How <see cref="RequestId"/>/<see cref="ResponseId"/> were obtained (<see cref="OemConfidence"/>); null = not
+    /// checked. Writes to real hardware need "source" or "observed" (ADR-017 §2.4).
+    /// </summary>
+    public string? AddressingConfidence { get; init; }
+
     /// <summary>Citation (manual/standard), or null when unrecorded.</summary>
     public string? Source { get; init; }
 }

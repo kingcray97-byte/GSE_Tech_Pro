@@ -223,6 +223,10 @@ Name: "{commonappdata}\GSE Tech Pro"
 ; it: install / remove / roll back and the search index. Users get Modify on this folder only. Uninstall keeps it
 ; (installed packages are tablet data, AGENTS.md rule 10).
 Name: "{commonappdata}\GseTechPro\oem"; Permissions: users-modify; Flags: uninsneveruninstall
+; Record of module resets on real vehicles (ADR-017), written by the device host as the technician. Never deleted.
+; The policy that allows them (%ProgramData%\GseTechPro\policy) is not created here: it is off until an
+; administrator turns it on in the app, and that step creates the folder with administrator-only write access.
+Name: "{commonappdata}\GseTechPro\audit"; Permissions: users-modify; Flags: uninsneveruninstall
 
 [Icons]
 ; Start menu shortcut with the AUMID (required for unpackaged toast notifications, ADR-001)

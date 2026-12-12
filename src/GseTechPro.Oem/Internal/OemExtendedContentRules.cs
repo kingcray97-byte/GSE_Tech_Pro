@@ -214,6 +214,8 @@ internal static partial class OemExtendedContentRules
                     errors.Add($"{file}: {what} enum parameter '{parameter.Name}' has no choices.");
             }
 
+            if (t.EngineState is not null && !OemEngineStates.All.Contains(t.EngineState, StringComparer.Ordinal))
+                errors.Add($"{file}: {what} has unknown engine_state '{t.EngineState}'.");
             if (t.MaxDurationSeconds is <= 0)
                 errors.Add($"{file}: {what} max_duration_seconds must be positive.");
             CheckStrings(file, $"{what} preconditions", t.Preconditions, errors);
@@ -263,6 +265,10 @@ internal static partial class OemExtendedContentRules
             else if (!known)
                 documentationOnly++;
 
+            if (r.MaxDurationSeconds is <= 0 || (r.MaxDurationSeconds is not null && r.Method != "routine"))
+                errors.Add($"{file}: {what} max_duration_seconds must be positive and is for routines only.");
+            if (r.EngineState is not null && !OemEngineStates.All.Contains(r.EngineState, StringComparer.Ordinal))
+                errors.Add($"{file}: {what} has unknown engine_state '{r.EngineState}'.");
             CheckStrings(file, $"{what} preconditions", r.Preconditions, errors);
             CheckStrings(file, $"{what} platforms", r.Platforms, errors);
             CheckSession(file, what, r.Session, errors);

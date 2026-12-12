@@ -421,7 +421,7 @@ public class HostProtocolOemTests
     public void MinorVersion_IsBumpedButMajorUnchanged()
     {
         Assert.Equal(1, HostProtocol.Version);
-        Assert.Equal(1, HostProtocol.MinorVersion);
+        Assert.Equal(2, HostProtocol.MinorVersion);
     }
 
     [Fact]

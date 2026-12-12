@@ -38,7 +38,11 @@ public sealed partial class MainShellViewModel
     [NotifyPropertyChangedFor(nameof(OemPackageNoSelectionVisibility))]
     private OemPackageRowViewModel? _selectedOemPackage;
 
-    partial void OnSelectedOemPackageChanged(OemPackageRowViewModel? value) => _ = LoadOemPackageDetailsAsync(value);
+    partial void OnSelectedOemPackageChanged(OemPackageRowViewModel? value)
+    {
+        CountRunnableWrites(null); // known once the package is read
+        _ = LoadOemPackageDetailsAsync(value);
+    }
 
     /// <summary>Details of the selected package, or null while loading / when nothing is selected.</summary>
     [ObservableProperty]
@@ -237,6 +241,7 @@ public sealed partial class MainShellViewModel
                 return;
             OemPackageDetails = OemPackageDetailsViewModel.Build(info, package);
             OemPackageDetailsStatus = "";
+            CountRunnableWrites(package);
         }
         catch (OperationCanceledException)
         {

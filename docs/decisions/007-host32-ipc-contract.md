@@ -56,6 +56,10 @@ check, J2534 raw channels open only UDS and OBD II, and RP1210 raw channels are 
 State-changing OEM services work only against the in-process simulator. Details and reasons:
 ADR-015 §5b.
 
+**Amendment (2026-12-11) — minor version 2.** `prepare-write`, `send-write`, `write-status` and `stop-write` run a
+state-changing OEM package record, check on it and end it; no other command can. The host checks every gate itself (ADR-017). `open-channel`,
+`send-request` and `close-channel` still need minor version 1 only, and `send-request` stays read-only.
+
 **Amendment (2026-11-28) — `clear-dtcs` needs confirmation.** `clear-dtcs` now takes
 `ClearDTCsParams { confirmed, technician? }` and `IDiagnosticAdapter.ClearDTCsAsync` takes the same record.
 The host, the app-side `HostDiagnosticAdapter`, the simulator and the J2534/RP1210 adapters all run

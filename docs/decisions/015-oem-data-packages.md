@@ -162,9 +162,11 @@ or another pipe client grant itself the capability, and it has to keep §5a (OBD
 raw channels) and the clear-DTCs confirmation. Until then, real-device raw channels are reads only:
 UDS `0x10`, `0x3E`, `0x19`, `0x22`.
 
-Proposed 2026-12-09: ADR-017 (`017-real-hardware-state-changing-services.md`) keeps `send-request`
-read-only and adds a separate, host-checked `send-write` path. Until it is accepted and built, this
-section stands unchanged.
+**Amended by ADR-017** (`017-real-hardware-state-changing-services.md`, accepted 2026-12-11): `send-request`
+stays read-only as described here, and a separate, host-checked `send-write` path carries writes. So far it
+runs resets (`0x11`, `0x31`) and actuator tests (`0x2F`, `0x31`). It needs `addressing_confidence` (`source` or `observed`) on the ECU in
+`ecus.json`; reset and actuator records also accept `engine_state` (`off`, `running`, `either`; missing = `off`)
+and `emissions_related` (`true` = documentation only), and routine resets accept `max_duration_seconds`.
 
 ### 6. DTC identity
 
@@ -258,6 +260,12 @@ that order with a description; when another matching package words the code diff
 cites the package used and names the others. This lets one make span packages (GM GDS 2 is split by
 code range because one `dtcs.json` would exceed the packager's per-file limit) without the packager choosing
 between module-dependent texts. A companion that fails to open is skipped.
+
+Matching cars by region (added 2026-12-11): the selector groups car brands as domestic, asian or european, but a VIN
+only tells where the car was assembled, so a US-built Toyota reads as domestic. For a package that names its makes,
+the three car regions therefore match each other. `heavy_duty` matches only itself, and VINs of heavy-truck
+makers get the `heavy_duty` region, so a Volvo truck uses `volvo-mack` and never Volvo car data. A package
+make that has no vehicles listed is offered in the selector under "Year not specified" as "Model not listed".
 
 Not decided here: how the app presents and runs these sections (topology view, coding editor,
 actuator and reset screens). Those are later features; until then the data is loaded and validated

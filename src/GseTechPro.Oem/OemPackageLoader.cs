@@ -418,6 +418,8 @@ public sealed class OemPackageLoader : IOemPackageLoader
                 errors.Add($"ecus.json: ECU id '{ecu.Id}' is empty or contains unsupported characters.");
             else if (!ecuIds.Add(ecu.Id!))
                 errors.Add($"ecus.json: duplicate ECU id '{ecu.Id}'.");
+            if (ecu.AddressingConfidence is not null && !OemConfidence.All.Contains(ecu.AddressingConfidence, StringComparer.Ordinal))
+                errors.Add($"ecus.json: ECU '{ecu.Id}' has unknown addressing_confidence '{ecu.AddressingConfidence}'.");
         }
 
         var codes = new HashSet<string>(StringComparer.OrdinalIgnoreCase);

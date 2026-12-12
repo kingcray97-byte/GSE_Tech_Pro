@@ -62,7 +62,7 @@ RESERVED_DEVICE_NAMES = frozenset({
     *(f"LPT{i}" for i in range(1, 10)),
 })
 # The engine API the C# loader checks against: CurrentEngineApiVersion = (HostProtocol.Version, MinorVersion, 0).
-ENGINE_API_CHECK = (1, 1, 0)
+ENGINE_API_CHECK = (1, 2, 0)
 SEMVER_RE = re.compile(r"^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$")
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 

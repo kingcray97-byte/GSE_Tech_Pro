@@ -53,7 +53,7 @@ public class VinDecoderTests
     }
 
     [Theory]
-    [InlineData("1HGCM8267AA004352", 2010)] // year code 'A'
+    [InlineData("1HGCM8B67AA004352", 2010)] // year code 'A', letter in position 7
     [InlineData("1HGCM82633A004352", 2003)] // year code '3'
     public void Decode_YearCode_DisambiguatesCorrectly(string vin, int expectedYear)
     {
@@ -97,5 +97,44 @@ public class VinDecoderTests
         Assert.Equal("Kia", result!.Make);
         Assert.Equal(VehicleRegion.Asian, result.Region);
         Assert.Equal(2016, result.Year);
+    }
+
+    [Theory]
+    [InlineData("1J4FF68S0TL123456", "Jeep", 1996)]      // digit in position 7: not 2026
+    [InlineData("1J4FF68S7VL123456", "Jeep", 1997)]
+    [InlineData("1FTFW1ET1XF123456", "Ford", null)]      // letter in position 7 with a 1999 / 2029 code: contradiction
+    [InlineData("5UXWX7C57BA123456", "BMW", 2011)]
+    [InlineData("4T1BF1FK1HU123456", "Toyota", 2017)]
+    public void Decode_LightDutyYear_UsesPosition7(string vin, string make, int? year)
+    {
+        var result = VinDecoder.Decode(vin)!;
+        Assert.Equal(make, result.Make);
+        Assert.Equal(year, result.Year);
+        Assert.Equal(VehicleRegion.Domestic, result.Region);
+    }
+
+    [Theory]
+    [InlineData("1C4RJFAG6FC123456", "Jeep")]
+    [InlineData("2C3CDXBG8CH123456", "Dodge")]
+    [InlineData("1C6RR7LT2DS123456", "Ram")]
+    [InlineData("1C3LC46K89N123456", "Chrysler")] // 2009: the prefix was Chrysler only
+    public void Decode_ChryslerGroup_SeparatesTheBrands(string vin, string make) =>
+        Assert.Equal(make, VinDecoder.Decode(vin)!.Make);
+
+    [Theory]
+    [InlineData("4V4NC9EH7GN123456", "Volvo", VehicleRegion.HeavyDuty)]
+    [InlineData("1XKAD49X87J123456", "Kenworth", VehicleRegion.HeavyDuty)]
+    [InlineData("3AKJGLDRXJS123456", "Freightliner", VehicleRegion.HeavyDuty)]
+    [InlineData("YV1ZZZZZ0E1123456", "Volvo", VehicleRegion.European)]
+    [InlineData("SJAZZZZZ0HC123456", "Bentley", VehicleRegion.European)]
+    [InlineData("6G2ZZZZZ05L123456", "Pontiac", VehicleRegion.Asian)]
+    [InlineData("9BWZZZZZ0ET123456", "Volkswagen", VehicleRegion.Domestic)]
+    [InlineData("KMTZZZZZ0LU123456", "Genesis", VehicleRegion.Asian)]
+    [InlineData("SARZZZZZ0YD123456", null, VehicleRegion.European)] // Rover, not Land Rover
+    public void Decode_MakeAndRegion(string vin, string? make, VehicleRegion region)
+    {
+        var result = VinDecoder.Decode(vin)!;
+        Assert.Equal(make, result.Make);
+        Assert.Equal(region, result.Region);
     }
 }

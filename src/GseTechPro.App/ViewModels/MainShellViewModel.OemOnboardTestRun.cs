@@ -12,8 +12,9 @@ using Microsoft.UI.Xaml.Controls;
 namespace GseTechPro.App.ViewModels;
 
 /// <summary>
-/// Onboard Test page, Start / Stop for the selected OEM test — <b>simulator only</b>. Real hardware stays
-/// read-only until ADR-017 is accepted and built. A start goes through, in order: a request built only from
+/// Onboard Test page, Start / Stop for the selected OEM test on the <b>simulator</b>. On a real vehicle
+/// everything goes through the 32-bit host instead (MainShellViewModel.OemRealTest.cs, ADR-017). A simulator start goes
+/// through, in order: a request built only from
 /// package data (<see cref="OemTestRequestPlanner"/>), the UDS safety gate (<see cref="UdsPolicy"/>: package
 /// capability, app policy = simulator, safety warning, technician confirmation), a confirmation dialog with
 /// the safety notice and the test's preconditions, then a <see cref="PolicyGatedRawChannel"/> on the simulator.
@@ -40,7 +41,6 @@ public sealed partial class MainShellViewModel
     [NotifyPropertyChangedFor(nameof(CanStartOnboardTest))]
     [NotifyPropertyChangedFor(nameof(CanStopOnboardTest))]
     [NotifyPropertyChangedFor(nameof(OnboardTestRunPanelVisibility))]
-    [NotifyPropertyChangedFor(nameof(OnboardTestRunningText))]
     private bool _isOnboardTestRunning;
 
     [ObservableProperty]
@@ -57,34 +57,46 @@ public sealed partial class MainShellViewModel
     private OemTestPlan? _selectedOnboardTestPlan;
     private ActiveOnboardTest? _activeOnboardTest;
 
+    /// <summary>Why the selected test cannot run on the connected real vehicle; null on the simulator or when it can.</summary>
+    private string? _realTestProblem;
+
     /// <summary>Shown for a selected test, and while a test runs (so Stop stays reachable after a search or module change).</summary>
     public Visibility OnboardTestRunPanelVisibility =>
         SelectedOnboardTest is null && !IsOnboardTestRunning ? Visibility.Collapsed : Visibility.Visible;
 
     /// <summary>"Running: Door lock actuator" while a test runs; empty otherwise.</summary>
-    public string OnboardTestRunningText =>
-        _activeOnboardTest is { } active ? $"Running: {active.Row.Name}" : "";
+    [ObservableProperty]
+    private string _onboardTestRunningText = "";
 
     public bool CanStartOnboardTest =>
-        _selectedOnboardTestPlan is { CanStart: true } && !IsOnboardTestRunning && !IsOnboardTestSending;
+        _selectedOnboardTestPlan is { CanStart: true } && _realTestProblem is null && !IsOnboardTestRunning && !IsOnboardTestSending;
 
     public bool CanStopOnboardTest => IsOnboardTestRunning && !IsOnboardTestSending;
 
     partial void OnSelectedOnboardTestChanged(OnboardTestRow? value)
     {
-        _selectedOnboardTestPlan = value is null ? null : OemTestRequestPlanner.Plan(value);
+        RefreshOnboardTestPlan();
+        if (!IsOnboardTestRunning)
+            OemOnboardTestResultText = "";
+    }
+
+    /// <summary>Works out what Start would do for the selected test on the current connection.</summary>
+    private void RefreshOnboardTestPlan()
+    {
+        var row = SelectedOnboardTest;
+        _selectedOnboardTestPlan = row is null ? null : OemTestRequestPlanner.Plan(row);
+        _realTestProblem = row is not null && IsRealVehicleConnected ? RealTestProblem(row) : null;
         OnboardTestPlanText = _selectedOnboardTestPlan switch
         {
             null => "",
-            { CanStart: true } plan => plan.Reason + " Simulator only until ADR-017 is accepted.",
-            var plan => "Cannot start: " + plan.Reason,
+            { CanStart: false } plan => "Cannot start: " + plan.Reason,
+            var plan when _realTestProblem is null => plan.Reason,
+            _ => "Cannot start: " + _realTestProblem,
         };
-        if (!IsOnboardTestRunning)
-            OemOnboardTestResultText = "";
         OnPropertyChanged(nameof(CanStartOnboardTest));
     }
 
-    /// <summary>Starts the selected test on the simulator. Never throws; the outcome is in <see cref="OemOnboardTestResultText"/>.</summary>
+    /// <summary>Starts the selected test. Never throws; the outcome is in <see cref="OemOnboardTestResultText"/>.</summary>
     [RelayCommand]
     public async Task StartOnboardTestAsync()
     {
@@ -104,11 +116,18 @@ public sealed partial class MainShellViewModel
             return;
         }
 
-        if (_activeAdapter is not SimulatedDiagnosticAdapter simulator || !IsConnected)
+        if (_activeAdapter is null || !IsConnected)
         {
-            OemOnboardTestResultText = _activeAdapter is null || !IsConnected
-                ? "Connect to the vehicle first."
-                : "Running OEM tests works on the simulator only until ADR-017 is accepted. Nothing was sent.";
+            OemOnboardTestResultText = "Connect to the vehicle first.";
+            return;
+        }
+
+        if (IsOnboardTestSending)
+            return;
+
+        if (_activeAdapter is not SimulatedDiagnosticAdapter simulator)
+        {
+            await StartRealTestAsync(row);
             return;
         }
 
@@ -195,6 +214,7 @@ public sealed partial class MainShellViewModel
                 if (plan.Stop is not null)
                 {
                     _activeOnboardTest = new ActiveOnboardTest(row, plan, gated, raw, handle);
+                    OnboardTestRunningText = $"Running: {row.Name}";
                     IsOnboardTestRunning = true;
                     keepOpen = true;
                 }
@@ -220,6 +240,12 @@ public sealed partial class MainShellViewModel
     [RelayCommand]
     public async Task StopOnboardTestAsync()
     {
+        if (_activeRealTest is { } real)
+        {
+            await StopRealTestAsync(real);
+            return;
+        }
+
         var active = _activeOnboardTest;
         if (active is null)
             return;
@@ -239,17 +265,28 @@ public sealed partial class MainShellViewModel
             AppendDiagnosticLog($"Onboard test '{active.Row.Name}': {OemOnboardTestResultText}");
             await CloseQuietlyAsync(active.Raw, active.Handle);
             _activeOnboardTest = null;
+            OnboardTestRunningText = "";
             IsOnboardTestRunning = false;
             IsOnboardTestSending = false;
         }
     }
 
-    /// <summary>The adapter went away: the simulator channel is gone with it, so there is nothing left to stop.</summary>
+    /// <summary>
+    /// The adapter went away. The simulator channel is gone with it; on a real vehicle the host sends the stop request
+    /// before it lets go of the adapter.
+    /// </summary>
     private void ForgetRunningOnboardTest()
     {
+        if (_activeRealTest is { } real)
+        {
+            FinishRealTest(real, $"Disconnected while the test was running. The device program sends the stop request by itself. {CheckModuleText}");
+            return;
+        }
+
         if (_activeOnboardTest is not { } active)
             return;
         _activeOnboardTest = null;
+        OnboardTestRunningText = "";
         IsOnboardTestRunning = false;
         OemOnboardTestResultText = $"Disconnected while '{active.Row.Name}' was running. Check the module is back to normal.";
         AppendDiagnosticLog(OemOnboardTestResultText);

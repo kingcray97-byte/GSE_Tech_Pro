@@ -232,6 +232,12 @@ public sealed record OemActuatorTest
     /// <summary>Longest time the engine may hold the control before returning it to the ECU; null = unknown.</summary>
     public int? MaxDurationSeconds { get; init; }
 
+    /// <summary>Engine state needed (<see cref="OemEngineStates"/>); null = engine off.</summary>
+    public string? EngineState { get; init; }
+
+    /// <summary>True when the test affects emissions controls: documentation only, never run (ADR-017 §6).</summary>
+    public bool? EmissionsRelated { get; init; }
+
     /// <summary>Conditions to meet first (engine off, park brake on, …), as written in the source.</summary>
     public IReadOnlyList<string> Preconditions { get; init; } = Array.Empty<string>();
 
@@ -315,6 +321,18 @@ public sealed record OemResetService
 
     /// <summary>True when SecurityAccess (0x27) is needed first; null when unknown.</summary>
     public bool? RequiresSecurityAccess { get; init; }
+
+    /// <summary>
+    /// For a routine: longest time it may run. The engine keeps the diagnostic session open that long, then stops the
+    /// routine. Null = the engine only starts it.
+    /// </summary>
+    public int? MaxDurationSeconds { get; init; }
+
+    /// <summary>Engine state needed (<see cref="OemEngineStates"/>); null = engine off.</summary>
+    public string? EngineState { get; init; }
+
+    /// <summary>True when the function affects emissions controls: documentation only, never run (ADR-017 §6).</summary>
+    public bool? EmissionsRelated { get; init; }
 
     /// <summary>Platforms/vehicle projects this applies to; empty = all.</summary>
     public IReadOnlyList<string> Platforms { get; init; } = Array.Empty<string>();
