@@ -79,7 +79,7 @@ internal static class RealTestDialog
             DefaultButton = ContentDialogButton.Close,
             XamlRoot = root,
         };
-        MainWindow.UseTouchButtons(dialog);
+        MainWindow.UseTouchSizes(dialog);
 
         var confirmed = false;
         var started = 0L;

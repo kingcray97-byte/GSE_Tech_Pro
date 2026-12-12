@@ -207,7 +207,7 @@ public sealed partial class MainWindow : Window
             DefaultButton = ContentDialogButton.Close,
             XamlRoot = RootGrid.XamlRoot,
         };
-        UseTouchButtons(dialog);
+        UseTouchSizes(dialog);
         return await dialog.ShowAsync() == ContentDialogResult.Primary;
     }
 
@@ -216,10 +216,13 @@ public sealed partial class MainWindow : Window
     /// A style is not enough: the dialog's template swaps the default button to AccentButtonStyle in a visual
     /// state, so the height is set locally on the template's buttons once the dialog opens. Opened comes
     /// before the first layout, when the template has no buttons yet, so the template is applied first.
+    /// Fields in a dialog built in code also miss App.xaml's 44 px field sizes, so the dialog carries them itself.
     /// </summary>
-    internal static void UseTouchButtons(ContentDialog dialog)
+    internal static void UseTouchSizes(ContentDialog dialog)
     {
         var minTouch = (double)Application.Current.Resources["MinTouchSize"];
+        foreach (var key in new[] { "ComboBoxMinHeight", "TextControlThemeMinHeight", "TextControlThemePadding" })
+            dialog.Resources[key] = Application.Current.Resources[key];
         dialog.Opened += (sender, _) =>
         {
             sender.ApplyTemplate();
@@ -229,25 +232,6 @@ public sealed partial class MainWindow : Window
                     button.MinHeight = minTouch;
             }
         };
-    }
-
-    /// <summary>
-    /// Makes the field of a drop-down or number box built in code, and the choices of a drop-down, at least 44 px
-    /// tall. MinHeight on the control is not enough: it counts the header too and leaves the field at 32 px.
-    /// </summary>
-    internal static void UseTouchField(Control field)
-    {
-        var minTouch = Application.Current.Resources["MinTouchSize"];
-        field.Resources["ComboBoxMinHeight"] = minTouch;
-        field.Resources["TextControlThemeMinHeight"] = minTouch;
-        if (field is ComboBox combo)
-        {
-            combo.ItemContainerStyle = new Style(typeof(ComboBoxItem))
-            {
-                BasedOn = (Style)Application.Current.Resources["DefaultComboBoxItemStyle"],
-                Setters = { new Setter(FrameworkElement.MinHeightProperty, minTouch) },
-            };
-        }
     }
 
     /// <summary>First element of type <typeparamref name="T"/> named <paramref name="name"/> under <paramref name="root"/>.</summary>
@@ -298,7 +282,7 @@ public sealed partial class MainWindow : Window
             DefaultButton = ContentDialogButton.Close,
             XamlRoot = RootGrid.XamlRoot,
         };
-        UseTouchButtons(dialog);
+        UseTouchSizes(dialog);
         return await dialog.ShowAsync() == ContentDialogResult.Primary;
     }
 
@@ -319,7 +303,7 @@ public sealed partial class MainWindow : Window
             DefaultButton = ContentDialogButton.Close,
             XamlRoot = RootGrid.XamlRoot,
         };
-        UseTouchButtons(dialog);
+        UseTouchSizes(dialog);
         return await dialog.ShowAsync() == ContentDialogResult.Primary;
     }
 
@@ -429,7 +413,7 @@ public sealed partial class MainWindow : Window
             DefaultButton = ContentDialogButton.Primary,
             XamlRoot = RootGrid.XamlRoot,
         };
-        UseTouchButtons(dialog);
+        UseTouchSizes(dialog);
         if (await dialog.ShowAsync() != ContentDialogResult.Primary)
             return false;
 
@@ -548,7 +532,6 @@ public sealed partial class MainWindow : Window
             ItemsSource = ViewModel.TriggerKinds,
             SelectedItem = ViewModel.TriggerKind,
         };
-        UseTouchField(kindCombo);
 
         var dtcBox = new TextBox
         {
@@ -565,7 +548,6 @@ public sealed partial class MainWindow : Window
             ItemsSource = ViewModel.AvailablePidNames,
             SelectedItem = ViewModel.TriggerPidName ?? ViewModel.AvailablePidNames.FirstOrDefault(),
         };
-        UseTouchField(pidCombo);
 
         var comparisonCombo = new ComboBox
         {
@@ -574,7 +556,6 @@ public sealed partial class MainWindow : Window
             ItemsSource = ViewModel.ThresholdComparisons,
             SelectedItem = ViewModel.TriggerComparison,
         };
-        UseTouchField(comparisonCombo);
 
         var thresholdBox = new NumberBox
         {
@@ -582,7 +563,6 @@ public sealed partial class MainWindow : Window
             Value = ViewModel.TriggerThresholdValue,
             SpinButtonPlacementMode = NumberBoxSpinButtonPlacementMode.Inline,
         };
-        UseTouchField(thresholdBox);
 
         var unitBox = new TextBox
         {
@@ -644,7 +624,7 @@ public sealed partial class MainWindow : Window
             DefaultButton = ContentDialogButton.Primary,
             XamlRoot = RootGrid.XamlRoot,
         };
-        UseTouchButtons(dialog);
+        UseTouchSizes(dialog);
 
         if (await dialog.ShowAsync() == ContentDialogResult.Primary)
         {
@@ -696,7 +676,6 @@ public sealed partial class MainWindow : Window
             ItemsSource = ViewModel.SimulatorProtocols,
             SelectedItem = ViewModel.SelectedProtocol,
         };
-        UseTouchField(protocolCombo);
 
         var detailsBlock = new TextBlock
         {
@@ -747,7 +726,7 @@ public sealed partial class MainWindow : Window
             DefaultButton = ContentDialogButton.Primary,
             XamlRoot = RootGrid.XamlRoot,
         };
-        UseTouchButtons(dialog);
+        UseTouchSizes(dialog);
 
         var result = await dialog.ShowAsync();
         if (result is ContentDialogResult.Primary or ContentDialogResult.Secondary)
@@ -859,7 +838,7 @@ public sealed partial class MainWindow : Window
             CloseButtonText = "Close",
             XamlRoot = RootGrid.XamlRoot,
         };
-        UseTouchButtons(dialog);
+        UseTouchSizes(dialog);
         await dialog.ShowAsync();
     }
 

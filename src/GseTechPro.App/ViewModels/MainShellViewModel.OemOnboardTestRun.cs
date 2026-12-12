@@ -339,7 +339,7 @@ public sealed partial class MainShellViewModel
             DefaultButton = ContentDialogButton.Close,
             XamlRoot = DialogXamlRoot,
         };
-        MainWindow.UseTouchButtons(dialog);
+        MainWindow.UseTouchSizes(dialog);
         return await dialog.ShowAsync() == ContentDialogResult.Primary;
     }
 
