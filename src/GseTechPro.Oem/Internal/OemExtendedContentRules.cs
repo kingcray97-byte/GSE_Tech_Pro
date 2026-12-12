@@ -263,6 +263,8 @@ internal static partial class OemExtendedContentRules
             else if (!known)
                 documentationOnly++;
 
+            if (r.EngineState is not null && !OemEngineStates.All.Contains(r.EngineState, StringComparer.Ordinal))
+                errors.Add($"{file}: {what} has unknown engine_state '{r.EngineState}'.");
             CheckStrings(file, $"{what} preconditions", r.Preconditions, errors);
             CheckStrings(file, $"{what} platforms", r.Platforms, errors);
             CheckSession(file, what, r.Session, errors);

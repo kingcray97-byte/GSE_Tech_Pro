@@ -10,6 +10,7 @@ using GseTechPro.Devices.Protocols.J1939;
 using GseTechPro.Devices.Protocols.Obd2;
 using GseTechPro.Devices.Protocols.Uds;
 using GseTechPro.Devices.RawChannels;
+using GseTechPro.Devices.Writes;
 
 namespace GseTechPro.Devices.Host32.J2534;
 
@@ -20,7 +21,7 @@ namespace GseTechPro.Devices.Host32.J2534;
 /// J1979/ISO 15031-5, ISO 15765-2, ISO 14229-1); the exact on-the-wire sequence against a specific
 /// vehicle is verified on hardware (RLink X3), not asserted here.
 /// </summary>
-public sealed class J2534DiagnosticAdapter : IDiagnosticAdapter, IRawChannelSource
+public sealed class J2534DiagnosticAdapter : IDiagnosticAdapter, IRawChannelSource, IVehicleWriteTransportSource
 {
     /// <summary>J1939 source address used by the tool ("Off-Board Diagnostics #1", J1939-81).</summary>
     private const byte ToolSourceAddress = 0xF9;
@@ -818,6 +819,20 @@ public sealed class J2534DiagnosticAdapter : IDiagnosticAdapter, IRawChannelSour
         // services itself as well (two independent layers).
         return Task.FromResult<IRawDiagnosticChannel>(
             new ReadOnlyRawChannel(new J2534RawChannel(_passThru, _channelId, requestId, responseId, isExtended)));
+    }
+
+    /// <summary>
+    /// Write transport for the host's <see cref="WriteSession"/> (ADR-017). Unlike the raw channel it takes no default
+    /// CAN ids: the module must be addressed explicitly.
+    /// </summary>
+    public IVehicleWriteTransport OpenWriteTransport(DiagnosticChannelAddressing addressing)
+    {
+        EnsureConnected();
+        if (addressing.Protocol != ProtocolType.UDS || addressing.RequestId is not { } requestId || addressing.ResponseId is not { } responseId)
+            throw new HostIpcException(HostErrorCodes.Unsupported, "Resets need a UDS module with known CAN ids.");
+        if (_protocol == ProtocolType.J1708 || _obdLink is { IsCan: false })
+            throw new HostIpcException(HostErrorCodes.Unsupported, "Resets need a CAN connection.");
+        return new J2534WriteTransport(_passThru, _channelId, requestId, responseId, addressing.IsExtended, _bus, () => _connected);
     }
 
     private void EnsureConnected()

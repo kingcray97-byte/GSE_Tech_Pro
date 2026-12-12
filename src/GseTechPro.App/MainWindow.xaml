@@ -1547,13 +1547,13 @@
                                             <FontIcon FontFamily="{StaticResource IconFontFamily}" Glyph="&#xE711;" FontSize="16" />
                                         </Button>
                                     </StackPanel>
-                                    <TextBlock Text="Tap a test to select it, then use Start Test. Tests run on the simulator only until ADR-017 is accepted."
+                                    <TextBlock Text="Tap a test to select it, then use Start Test. On a real vehicle only module resets an administrator allowed can run."
                                                Foreground="{ThemeResource AppTextSecondaryBrush}" TextWrapping="Wrap"
                                                Visibility="{x:Bind ViewModel.OnboardTestFilterVisibility, Mode=OneWay}" />
                                     <TextBlock Text="The installed OEM packages describe no special tests for this module."
                                                Foreground="{ThemeResource AppTextSecondaryBrush}" TextWrapping="Wrap"
                                                Visibility="{x:Bind ViewModel.OnboardNoTestsVisibility, Mode=OneWay}" />
-                                    <!-- Start / Stop for the selected test (simulator only until ADR-017) -->
+                                    <!-- Start / Stop for the selected test (a real vehicle takes module resets only, ADR-017) -->
                                     <Border BorderBrush="{ThemeResource AppWarningBrush}" BorderThickness="1" CornerRadius="4" Padding="12,10"
                                             Visibility="{x:Bind ViewModel.OnboardTestRunPanelVisibility, Mode=OneWay}">
                                         <StackPanel Spacing="8">
@@ -7346,6 +7346,19 @@
                                             </Button>
                                         </StackPanel>
                                     </Grid>
+
+                                    <!-- Administrator switch: module resets on real vehicles (ADR-017) -->
+                                    <StackPanel Spacing="8" Visibility="{x:Bind ViewModel.OemResetPolicyVisibility, Mode=OneWay}">
+                                        <TextBlock Text="{x:Bind ViewModel.OemResetPolicyText, Mode=OneWay}" TextWrapping="Wrap" />
+                                        <Button Style="{StaticResource ActionTouchButtonStyle}"
+                                                Command="{x:Bind ViewModel.ChangeOemResetPolicyCommand}"
+                                                IsEnabled="{x:Bind ViewModel.CanChangeOemResetPolicy, Mode=OneWay}">
+                                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                                <FontIcon FontFamily="{StaticResource IconFontFamily}" Glyph="&#xEA18;" FontSize="14" />
+                                                <TextBlock Text="{x:Bind ViewModel.OemResetPolicyButtonText, Mode=OneWay}" />
+                                            </StackPanel>
+                                        </Button>
+                                    </StackPanel>
 
                                     <!-- What the data covers: tier, coverage note, the warning for packages that match everything -->
                                     <StackPanel Spacing="6">

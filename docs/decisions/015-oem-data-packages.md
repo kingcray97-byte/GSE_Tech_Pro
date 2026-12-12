@@ -162,9 +162,11 @@ or another pipe client grant itself the capability, and it has to keep §5a (OBD
 raw channels) and the clear-DTCs confirmation. Until then, real-device raw channels are reads only:
 UDS `0x10`, `0x3E`, `0x19`, `0x22`.
 
-Proposed 2026-12-09: ADR-017 (`017-real-hardware-state-changing-services.md`) keeps `send-request`
-read-only and adds a separate, host-checked `send-write` path. Until it is accepted and built, this
-section stands unchanged.
+**Amended by ADR-017** (`017-real-hardware-state-changing-services.md`, accepted 2026-12-11): `send-request`
+stays read-only as described here, and a separate, host-checked `send-write` path carries writes. So far it
+runs ECU resets (`0x11`) only. It needs `addressing_confidence` (`source` or `observed`) on the ECU in
+`ecus.json`; reset records also accept `engine_state` (`off`, `running`, `either`; missing = `off`) and
+`emissions_related` (`true` = documentation only).
 
 ### 6. DTC identity
 

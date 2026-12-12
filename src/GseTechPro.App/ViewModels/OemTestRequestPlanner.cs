@@ -41,10 +41,11 @@ public static class OemTestRequestPlanner
 
     public static OemTestPlan Plan(OnboardTestRow row)
     {
-        // ADR-017 §6: emissions-related records are documentation only. Packages do not carry the
-        // emissions_related flag yet; the packager states it in the description.
+        // ADR-017 §6: emissions-related records are documentation only. Older packages have no emissions_related
+        // flag; the packager stated it in the description.
         var description = row.Actuator?.Description ?? row.Reset?.Description;
-        if (description is not null && description.Contains("emissions-related", StringComparison.OrdinalIgnoreCase))
+        if (row.Reset?.EmissionsRelated == true ||
+            description is not null && description.Contains("emissions-related", StringComparison.OrdinalIgnoreCase))
             return OemTestPlan.No("Emissions-related (aftertreatment/EGR): documentation only, never run (ADR-017 section 6).");
 
         if (row.Actuator is { } actuator)

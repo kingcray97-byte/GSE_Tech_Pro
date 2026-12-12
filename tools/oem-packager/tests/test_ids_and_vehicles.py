@@ -81,8 +81,8 @@ def test_dtc_code_rules_match_the_loader():
 
 def test_engine_api_range_must_contain_the_engine_version():
     errors, _ = validate_manifest(manifest(engine_api_min="2.0.0", engine_api_max="2.9.0"))
-    assert any("this engine is 1.1.0" in e for e in errors)
-    errors, _ = validate_manifest(manifest(engine_api_min="1.0.0", engine_api_max="1.1.0"))
+    assert any("this engine is 1.2.0" in e for e in errors)
+    errors, _ = validate_manifest(manifest(engine_api_min="1.0.0", engine_api_max="1.2.0"))
     assert not any("this engine" in e for e in errors)
 
 

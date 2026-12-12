@@ -7,6 +7,7 @@ using GseTechPro.Core.Abstractions;
 using GseTechPro.Core.Contracts;
 using GseTechPro.Core.Enums;
 using GseTechPro.Devices.RawChannels;
+using GseTechPro.Devices.Writes;
 
 namespace GseTechPro.Devices.Ipc;
 
@@ -26,15 +27,17 @@ public sealed class HostServer
     private readonly string _pipeName;
     private readonly string _token;
     private readonly IHostDeviceProvider _devices;
+    private readonly WriteSessionOptions _writes;
     private readonly Stopwatch _uptime = Stopwatch.StartNew();
     private readonly object _connectionsLock = new();
     private readonly List<Task> _connections = new();
 
-    public HostServer(string pipeName, string token, IHostDeviceProvider? devices = null)
+    public HostServer(string pipeName, string token, IHostDeviceProvider? devices = null, WriteSessionOptions? writes = null)
     {
         _pipeName = pipeName ?? throw new ArgumentNullException(nameof(pipeName));
         _token = token ?? throw new ArgumentNullException(nameof(token));
         _devices = devices ?? new SimulatorDeviceProvider();
+        _writes = writes ?? new WriteSessionOptions();
     }
 
     public static string HostVersion { get; } = typeof(HostServer).Assembly.GetName().Version?.ToString() ?? "0.0.0";
@@ -120,7 +123,7 @@ public sealed class HostServer
             await writer.WriteJsonAsync(Serialize(new HostHelloAck { Accepted = true, HostVersion = HostVersion, MinorVersion = negotiatedMinor }), ct).ConfigureAwait(false);
             Console.WriteLine($"[Host32] Client authorized (minor version {negotiatedMinor}).");
 
-            session = new HostSession(writer, _devices, _uptime, negotiatedMinor);
+            session = new HostSession(writer, _devices, _uptime, negotiatedMinor, new WriteSession(_writes));
             await session.RunAsync(server, ct).ConfigureAwait(false);
         }
         catch (EndOfStreamException) { }
@@ -194,16 +197,18 @@ internal sealed class HostSession : IAsyncDisposable
     private readonly IHostDeviceProvider _devices;
     private readonly Stopwatch _uptime;
     private readonly int _negotiatedMinor;
+    private readonly WriteSession _writes;
     private readonly List<Subscription> _subscriptions = new();
     private readonly Dictionary<string, OpenChannelEntry> _channels = new(StringComparer.Ordinal);
     private IDiagnosticAdapter? _adapter;
 
-    public HostSession(HostPipeWriter writer, IHostDeviceProvider devices, Stopwatch uptime, int negotiatedMinor)
+    public HostSession(HostPipeWriter writer, IHostDeviceProvider devices, Stopwatch uptime, int negotiatedMinor, WriteSession writes)
     {
         _writer = writer;
         _devices = devices;
         _uptime = uptime;
         _negotiatedMinor = negotiatedMinor;
+        _writes = writes;
     }
 
     public async Task RunAsync(Stream server, CancellationToken ct)
@@ -240,6 +245,7 @@ internal sealed class HostSession : IAsyncDisposable
         foreach (var sub in _subscriptions.ToList())
             sub.Stop();
         _subscriptions.Clear();
+        _channels.Clear(); // they belong to the adapter that goes away
 
         var adapter = _adapter;
         _adapter = null;
@@ -305,13 +311,23 @@ internal sealed class HostSession : IAsyncDisposable
                     return Ok(id, await SendRequestAsync(request.Params).ConfigureAwait(false));
                 case HostCommands.CloseChannel:
                     return Ok(id, await CloseChannelAsync(request.Params).ConfigureAwait(false));
+                case HostCommands.PrepareWrite:
+                {
+                    var p = DeserializeParams<PrepareWriteParams>(request.Params);
+                    return Ok(id, await _writes.PrepareAsync(RequireAdapter(), RequireWriteChannel(p.ChannelId), p.Record).ConfigureAwait(false));
+                }
+                case HostCommands.SendWrite:
+                {
+                    var p = DeserializeParams<SendWriteParams>(request.Params);
+                    return Ok(id, await _writes.SendAsync(RequireAdapter(), RequireWriteChannel(p.ChannelId), p).ConfigureAwait(false));
+                }
                 default:
                     return Error(id, HostErrorCodes.UnknownCommand, $"Unknown command '{request.Command}'.");
             }
         }
         catch (HostIpcException ex)
         {
-            return Error(id, ex.Code, ex.Message);
+            return Error(id, ex.Code, ex.Message, ex.Detail);
         }
         catch (OperationCanceledException)
         {
@@ -492,7 +508,7 @@ internal sealed class HostSession : IAsyncDisposable
 
     private async Task<OpenChannelResult> OpenChannelAsync(object? paramsObj)
     {
-        if (_negotiatedMinor < HostProtocol.MinorVersion)
+        if (_negotiatedMinor < HostProtocol.RawChannelMinorVersion)
             throw new HostIpcException(HostErrorCodes.UnknownCommand, "Raw channels require host minor version 1.");
 
         var p = DeserializeParams<OpenChannelParams>(paramsObj);
@@ -512,13 +528,13 @@ internal sealed class HostSession : IAsyncDisposable
         var handle = await channel.OpenChannelAsync(addressing, CancellationToken.None).ConfigureAwait(false);
 
         var channelId = Guid.NewGuid().ToString("N");
-        _channels[channelId] = new OpenChannelEntry(channel, handle, addressing.Protocol);
+        _channels[channelId] = new OpenChannelEntry(channel, handle, addressing);
         return new OpenChannelResult { ChannelId = channelId, IsSimulated = handle.IsSimulated };
     }
 
     private async Task<SendRequestResult> SendRequestAsync(object? paramsObj)
     {
-        if (_negotiatedMinor < HostProtocol.MinorVersion)
+        if (_negotiatedMinor < HostProtocol.RawChannelMinorVersion)
             throw new HostIpcException(HostErrorCodes.UnknownCommand, "Raw channels require host minor version 1.");
 
         var p = DeserializeParams<SendRequestParams>(paramsObj);
@@ -531,7 +547,7 @@ internal sealed class HostSession : IAsyncDisposable
         // travel over IPC, so only whitelisted read-only UDS/OBD2 services are forwarded and
         // state-changing/unknown services stay fail-closed on every real device. The protocol the
         // client asked for at open-channel and the one the channel reported are both checked.
-        var refusal = RawRequestGuard.TryRefuse(entry.RequestedProtocol, payload, entry.Handle.IsSimulated)
+        var refusal = RawRequestGuard.TryRefuse(entry.Addressing.Protocol, payload, entry.Handle.IsSimulated)
             ?? RawRequestGuard.TryRefuse(entry.Handle.Protocol, payload, entry.Handle.IsSimulated);
         if (refusal is not null)
             return ToSendRequestResult(refusal);
@@ -540,9 +556,18 @@ internal sealed class HostSession : IAsyncDisposable
         return ToSendRequestResult(response);
     }
 
+    private DiagnosticChannelAddressing RequireWriteChannel(string channelId)
+    {
+        if (_negotiatedMinor < HostProtocol.WriteMinorVersion)
+            throw new HostIpcException(HostErrorCodes.UnknownCommand, "Writes require host minor version 2.");
+        return _channels.TryGetValue(channelId, out var entry)
+            ? entry.Addressing
+            : throw new HostIpcException(HostErrorCodes.DeviceNotFound, "Channel is not open.");
+    }
+
     private async Task<HostAck> CloseChannelAsync(object? paramsObj)
     {
-        if (_negotiatedMinor < HostProtocol.MinorVersion)
+        if (_negotiatedMinor < HostProtocol.RawChannelMinorVersion)
             throw new HostIpcException(HostErrorCodes.UnknownCommand, "Raw channels require host minor version 1.");
 
         var p = DeserializeParams<CloseChannelParams>(paramsObj);
@@ -586,8 +611,8 @@ internal sealed class HostSession : IAsyncDisposable
 
     private static HostResponse Ok(string id, object result) => new() { Id = id, Ok = true, Result = result };
 
-    private static HostResponse Error(string id, string code, string message) =>
-        new() { Id = id, Ok = false, Error = new HostError { Code = code, Message = message } };
+    private static HostResponse Error(string id, string code, string message, string? detail = null) =>
+        new() { Id = id, Ok = false, Error = new HostError { Code = code, Message = message, Detail = detail } };
 
     private sealed record Subscription(string StreamId, IDiagnosticAdapter Adapter, EventHandler<LiveDataUpdateEventArgs> Handler, CancellationTokenSource? Poller)
     {
@@ -602,5 +627,5 @@ internal sealed class HostSession : IAsyncDisposable
             }
         }
     }
-    private sealed record OpenChannelEntry(IRawDiagnosticChannel Channel, DiagnosticChannelHandle Handle, ProtocolType RequestedProtocol);
+    private sealed record OpenChannelEntry(IRawDiagnosticChannel Channel, DiagnosticChannelHandle Handle, DiagnosticChannelAddressing Addressing);
 }

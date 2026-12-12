@@ -1,6 +1,6 @@
 # ADR-017 — State-changing OEM services on real hardware
 
-- **Status:** Proposed
+- **Status:** Accepted by the project owner, 2026-12-11 (proposed 2026-12-09). Built so far: ECU reset (`0x11`), see "As built"
 - **Date:** 2026-12-09
 - **Owner:** architect
 - **Amends:** ADR-015 §5 and §5b, ADR-007 (host IPC, new minor version)
@@ -218,11 +218,37 @@ Each phase ships only after its simulator tests and one supervised run on a benc
   fixtures.
 - ADR-015 §5b stays true for `send-request`. Its closing sentence now points here.
 
+## As built: resets (2026-12-11)
+
+The first slice of phase A covers **ECU reset (`0x11`) from `resets.json`** only. Package `0x14` clears wait;
+the built-in clear-codes function already covers that need. Routine resets (`0x31`) and DID-write resets
+(`0x2E`) are refused and wait for phases B and C. The slice has passed tests against fake adapters only. The
+supervised bench-ECU run required by §9 has **not** been done.
+
+Choices made where this ADR was open, or where the code is stricter:
+
+- **Policy entries name exact package contents.** An entry holds package id, version and the SHA-256 of
+  `manifest.json` (which lists every file's hash), because the package store itself is writable by normal
+  users. An updated or altered package needs a new approval. This answers open question 2: the shop
+  administrator approves each package on each tablet.
+- **The host checks who can change the policy file.** If anyone but administrators or the system can, the file
+  is ignored.
+- **`prepare-write`** is a second new command. It runs every check that needs no approval and returns the bytes,
+  the full safety text and the checklist, so the app shows the host's view. `send-write` repeats every check.
+- **`OemEcu.addressing_confidence`** is a new package field. Missing means refused.
+- **Missing audit record means no write.** A "sending" line is flushed to disk before the request goes out, and
+  a "result" line follows.
+- **Always refused:** reset type `0x00` or above `0x7F`, the programming session (`0x02`), and broadcast CAN ids.
+- **Parking brake** is always a checklist item for now: the adapters do not decode SPN 70.
+- **Technician id** is the technician selected in the app (open question 1, until sign-in exists).
+- Error codes use the existing snake_case style (`policy_refused`, `precondition_failed`, `approval_expired`,
+  `approval_reused`).
+
 ## Open questions
 
 1. How technicians are identified (`technician_id`) before per-technician sign-in exists: the shop's
    technician list, or the Windows user?
 2. Who approves each package for writes in the policy file: the shop administrator alone, or a
-   reviewed list shipped with releases?
+   reviewed list shipped with releases? *Answered for resets: the shop administrator, see "As built".*
 3. Whether Phase A also covers J1939 DM3/DM11 clears through the built-in path, since they're public
    standard messages, before the RP1210 raw channel exists.

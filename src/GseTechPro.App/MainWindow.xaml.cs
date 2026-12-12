@@ -216,7 +216,7 @@ public sealed partial class MainWindow : Window
     /// A style is not enough: the dialog's template swaps the default button to AccentButtonStyle in a visual
     /// state, so the height is set locally on the template's buttons once the dialog has opened.
     /// </summary>
-    private static void UseTouchButtons(ContentDialog dialog)
+    internal static void UseTouchButtons(ContentDialog dialog)
     {
         var minTouch = (double)Application.Current.Resources["MinTouchSize"];
         dialog.Opened += (sender, _) =>

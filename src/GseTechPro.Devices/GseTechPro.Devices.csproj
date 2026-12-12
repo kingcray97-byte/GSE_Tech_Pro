@@ -15,6 +15,11 @@
   </ItemGroup>
 
   <ItemGroup>
+    <!-- Full warning text for writes to real vehicles (ADR-017): same file the app seeds its database from. -->
+    <EmbeddedResource Include="..\..\data\troubleshooting\safety_warnings.json" LogicalName="GseTechPro.Devices.safety_warnings.json" />
+  </ItemGroup>
+
+  <ItemGroup>
     <InternalsVisibleTo Include="GseTechPro.Devices.Tests" />
   </ItemGroup>
 

@@ -3,6 +3,7 @@ using GseTechPro.Core.Contracts;
 using GseTechPro.Core.Enums;
 using GseTechPro.Devices.Ipc;
 using GseTechPro.Devices.RawChannels;
+using GseTechPro.Devices.Writes;
 
 namespace GseTechPro.Devices;
 
@@ -21,7 +22,7 @@ namespace GseTechPro.Devices;
 /// host, because no safety-gate inputs travel over IPC. Only <c>SimulatedRawChannel</c> (in-process,
 /// every response flagged simulated) has an explicit opt-in.
 /// </summary>
-public sealed class HostDiagnosticAdapter : IDiagnosticAdapter, IRawDiagnosticChannel, IAsyncDisposable
+public sealed class HostDiagnosticAdapter : IDiagnosticAdapter, IRawDiagnosticChannel, IDeviceWriteClient, IAsyncDisposable
 {
     private readonly HostConnection _connection;
     private readonly DeviceInfo _device;
@@ -140,6 +141,32 @@ public sealed class HostDiagnosticAdapter : IDiagnosticAdapter, IRawDiagnosticCh
         {
             // Best-effort close; the channel will be cleaned up on the host when the connection drops.
         }
+    }
+
+    // ---- IDeviceWriteClient (ADR-017): the host makes every decision; this only carries the request. ----
+
+    /// <summary>Covers the host's own limits (session, reset, wait for the ECU) with room to spare.</summary>
+    private static readonly TimeSpan WriteTimeout = TimeSpan.FromSeconds(60);
+
+    async Task<PrepareWriteResult> IDeviceWriteClient.PrepareWriteAsync(
+        DiagnosticChannelHandle channel, OemRecordRef record, CancellationToken cancellationToken)
+    {
+        EnsureConnected();
+        using var limit = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+        limit.CancelAfter(WriteTimeout);
+        return await _connection.SendTypedAsync<PrepareWriteResult>(HostCommands.PrepareWrite,
+            new PrepareWriteParams { ChannelId = channel.ChannelId, Record = record }, limit.Token).ConfigureAwait(false);
+    }
+
+    async Task<SendWriteResult> IDeviceWriteClient.SendWriteAsync(
+        DiagnosticChannelHandle channel, OemRecordRef record, byte[] payload, WriteApproval approval, CancellationToken cancellationToken)
+    {
+        EnsureConnected();
+        using var limit = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+        limit.CancelAfter(WriteTimeout);
+        return await _connection.SendTypedAsync<SendWriteResult>(HostCommands.SendWrite,
+            new SendWriteParams { ChannelId = channel.ChannelId, Record = record, PayloadBase64 = Convert.ToBase64String(payload), Approval = approval },
+            limit.Token).ConfigureAwait(false);
     }
 
     private readonly Dictionary<string, DiagnosticChannelHandle> _rawChannels = new(StringComparer.Ordinal);
