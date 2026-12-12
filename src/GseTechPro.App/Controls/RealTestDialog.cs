@@ -41,6 +41,8 @@ internal static class RealTestDialog
         var boxes = prepared.Checklist.Select(item => new CheckBox
         {
             Content = Text(item.Text), Tag = item.Id, MinHeight = touch,
+            // The box is centred in the row; by default its text sits at the top.
+            VerticalContentAlignment = VerticalAlignment.Center, Padding = new Thickness(8, 0, 0, 0),
         }).ToList();
         foreach (var box in boxes)
         {

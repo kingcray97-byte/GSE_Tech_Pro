@@ -16,6 +16,12 @@
     </Window.SystemBackdrop>
 
     <Grid x:Name="RootGrid" Background="{ThemeResource AppBackgroundBrush}">
+        <Grid.Resources>
+            <!-- Device setup dialog: the whole name is shown, so the SIMULATED / REAL tag at its end is never cut off -->
+            <DataTemplate x:Key="DeviceSetupItemTemplate" x:DataType="vm:SelectableDeviceItem">
+                <TextBlock Text="{x:Bind DisplayLabel}" TextWrapping="Wrap" VerticalAlignment="Center" />
+            </DataTemplate>
+        </Grid.Resources>
         <Grid.RowDefinitions>
             <!-- Row 0: Menu bar -->
             <RowDefinition Height="Auto" />
@@ -2026,6 +2032,7 @@
                                               HorizontalAlignment="Stretch"
                                               MinHeight="{StaticResource MinTouchSize}"
                                               Header="Repair Outcome (Required)"
+                                              PlaceholderText="Choose an outcome"
                                               ItemsSource="{x:Bind ViewModel.AllOutcomeResults}"
                                               SelectedItem="{x:Bind ViewModel.SelectedCloseOutcomeResult, Mode=TwoWay}" />
 

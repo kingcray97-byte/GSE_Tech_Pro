@@ -39,6 +39,9 @@ public sealed record Asset : EntityBase
     public string CreatedAt { get; init; } = Clock.UtcNow;
     public string UpdatedAt { get; init; } = Clock.UtcNow;
     public string? DeletedAt { get; init; }
+
+    /// <summary>What a screen reader says for this asset in a list.</summary>
+    public override string ToString() => string.Join(", ", new[] { AssetNumber, Name, AssetKind.ToString(), Status.ToString() }.Where(s => !string.IsNullOrWhiteSpace(s)));
 }
 
 /// <summary>1:1 extension for fleet/HD vehicles. Table: vehicles (PK = asset_id).</summary>

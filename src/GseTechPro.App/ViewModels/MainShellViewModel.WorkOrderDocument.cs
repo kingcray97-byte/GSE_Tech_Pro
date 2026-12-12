@@ -27,6 +27,9 @@ public sealed record DiagnosticRecordRow(
     string SortKey)
 {
     public Visibility SimulatedBadgeVisibility => IsSimulated ? Visibility.Visible : Visibility.Collapsed;
+
+    /// <summary>What a screen reader says for this row.</summary>
+    public override string ToString() => $"{RecordType}{(IsSimulated ? ", simulated" : "")}, {Origin}, {DateTime}";
 }
 
 /// <summary>

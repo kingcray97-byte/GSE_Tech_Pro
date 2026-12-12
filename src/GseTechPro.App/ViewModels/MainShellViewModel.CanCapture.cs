@@ -547,6 +547,10 @@ public sealed class CanBusRowViewModel : ObservableObject
 
     public string IdText => Entry.IdText;
 
+    /// <summary>What a screen reader says for this row. Without the data bytes: they change too fast to listen to.</summary>
+    public override string ToString() =>
+        string.Join(", ", new[] { IdText, FrameKind, Entry.Pgn is null ? "" : $"PGN {PgnText}", DecodedText }.Where(s => s.Length > 0));
+
     public string FrameKind => Entry.IsExtended ? "29-bit" : "11-bit";
 
     public string PgnText => Entry.Pgn is { } pgn

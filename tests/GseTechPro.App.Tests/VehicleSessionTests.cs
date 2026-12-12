@@ -85,6 +85,20 @@ public sealed class VehicleSessionTests
         Assert.False(vm.ActiveVehicleHeaderLine.EndsWith(": ", StringComparison.Ordinal));
     }
 
+    [Theory]
+    [InlineData(2015, "Toyota", "Camry", "Vehicle: 2015 Toyota Camry")]
+    [InlineData(null, "Allison", "Gen 3", "Vehicle: Allison Gen 3")]
+    [InlineData(null, "Citroen", "Model not listed", "Vehicle: Citroen")]
+    public async Task VehiclePickedByHand_WithoutVin_IsNamedInTheBreadcrumb(int? year, string make, string model, string expected)
+    {
+        await using var vm = await CreateViewModelAsync();
+        vm.SetActiveVehicle(new VehicleProfile { Year = year, Make = make, Model = model });
+
+        Assert.Equal(expected, vm.BreadcrumbRoot);
+        Assert.Equal(expected, vm.DefaultBreadcrumbRoot);
+        Assert.Equal("VIN: <unknown>", vm.VehicleVinText); // the VIN itself is still not known
+    }
+
     [Fact]
     public async Task ClearActiveVehicle_Clears()
     {
