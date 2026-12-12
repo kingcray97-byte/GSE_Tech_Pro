@@ -261,6 +261,12 @@ cites the package used and names the others. This lets one make span packages (G
 code range because one `dtcs.json` would exceed the packager's per-file limit) without the packager choosing
 between module-dependent texts. A companion that fails to open is skipped.
 
+Matching cars by region (added 2026-12-11): the selector groups car brands as domestic, asian or european, but a VIN
+only tells where the car was assembled, so a US-built Toyota reads as domestic. For a package that names its makes,
+the three car regions therefore match each other. `heavy_duty` matches only itself, and VINs of heavy-truck
+makers get the `heavy_duty` region, so a Volvo truck uses `volvo-mack` and never Volvo car data. A package
+make that has no vehicles listed is offered in the selector under "Year not specified" as "Model not listed".
+
 Not decided here: how the app presents and runs these sections (topology view, coding editor,
 actuator and reset screens). Those are later features; until then the data is loaded and validated
 but not executed.

@@ -64,7 +64,8 @@ shape decisions needed to be made up front so `ui-winui` (settings service, moda
   installed".
 - Matching semantics for the default `CanHandle`: a null profile never matches; a make-specific
   module requires a *known, listed* make; a region-specific module requires a *known, matching*
-  region. So a partial (auto-detection-failed) profile only matches the generic module.
+  region. So a partial (auto-detection-failed) profile only matches the generic module. (OEM packages treat the
+  three car regions as one, see ADR-015.)
 
 ### 5. `IVehicleIdentifier` returns `VehicleProfile?`
 

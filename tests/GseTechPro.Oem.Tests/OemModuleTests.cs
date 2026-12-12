@@ -97,6 +97,13 @@ public class PackageOemModuleTests
         yield return new object?[] { region, Profile(), true };
         yield return new object?[] { region, Profile(region: VehicleRegion.Domestic), false };
         yield return new object?[] { region, Profile(region: null), false };
+        // A Toyota built in the USA has a Domestic VIN: car regions stand in for each other, heavy duty does not.
+        var car = new OemMatchRules { Makes = new[] { "FakeMake" }, Regions = new[] { VehicleRegion.Asian } };
+        yield return new object?[] { car, Profile(region: VehicleRegion.Domestic), true };
+        yield return new object?[] { car, Profile(region: VehicleRegion.European), true };
+        yield return new object?[] { car, Profile(region: VehicleRegion.HeavyDuty), false };
+        yield return new object?[] { car, Profile(make: "Other", region: VehicleRegion.Asian), false };
+        yield return new object?[] { car with { Makes = Array.Empty<string>() }, Profile(region: VehicleRegion.Domestic), false };
         yield return new object?[] { protocols, Profile(protocol: ProtocolType.UDS), true };
         yield return new object?[] { protocols, Profile(protocol: ProtocolType.J1939), false };
         yield return new object?[] { protocols, Profile(protocol: null), true };
@@ -339,6 +346,24 @@ public class PackageVehicleCatalogTests
         Assert.Equal(new[] { "FakeModel" }, catalog.GetModels(VehicleRegion.HeavyDuty, 2020, "fakemake").Select(m => m.Name));
         Assert.Equal(new[] { "A1" }, catalog.GetModels(VehicleRegion.HeavyDuty, 2021, "Alpha").Select(m => m.Name));
         Assert.Empty(catalog.GetMakes(VehicleRegion.Domestic));
+    }
+
+    [Fact]
+    public async Task MakesWithoutVehicles_CanStillBeSelected()
+    {
+        using var dir = new TempDir();
+        var store = new OemPackageStore(dir.File("root"), new OemPackageLoader(PackageBuilder.Engine));
+        var b = PackageBuilder.Default();
+        b.Match = new OemMatchRules { Makes = new[] { "FakeMake", "Bare" }, Regions = new[] { VehicleRegion.HeavyDuty } };
+        await store.InstallAsync(b.BuildZip(dir.File("p.gseoem")));
+        var catalog = new PackageVehicleCatalog(new InnerCatalog(), new OemPackageVehicleProvider(store));
+
+        await catalog.LoadAsync();
+
+        Assert.Equal(new[] { "Alpha", "Bare", "FakeMake" }, catalog.GetMakes(VehicleRegion.HeavyDuty).Select(m => m.Name));
+        Assert.Equal(new[] { PackageVehicleCatalog.ModelNotListedText }, catalog.GetModels(VehicleRegion.HeavyDuty, null, "Bare").Select(m => m.Name));
+        Assert.Equal(new[] { "FakeModel" }, catalog.GetModels(VehicleRegion.HeavyDuty, null, "FakeMake").Select(m => m.Name));
+        Assert.DoesNotContain(catalog.GetMakes(VehicleRegion.HeavyDuty, 2020), m => m.Name == "Bare");
     }
 
     [Fact]

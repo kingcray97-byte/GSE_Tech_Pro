@@ -110,7 +110,7 @@ public sealed record OemDtcMatch(OemDtc Dtc, OemPackageSession Source, IReadOnly
 /// in <see cref="LoadAsync"/>, which re-verifies the package hashes.
 /// <para>Match semantics (same strictness as the shared <see cref="IOemModule"/> rule): a constrained
 /// dimension needs a known profile value — make, year (when a year bound exists) and region must be
-/// present and match. <b>Protocol is the exception:</b> manual selection leaves it unknown until the
+/// present and match (the car regions stand in for each other when makes are listed). <b>Protocol is the exception:</b> manual selection leaves it unknown until the
 /// adapter connects, so a null profile protocol passes and only a known, different protocol rejects.
 /// <c>EcuIds</c> rules need a connected adapter and are evaluated in <see cref="LoadAsync"/>.</para>
 /// </summary>
@@ -147,6 +147,15 @@ public sealed class PackageOemModule : IOemModule
     /// <summary>The session built by the last <see cref="LoadAsync"/>, or null.</summary>
     public OemPackageSession? Session => _session;
 
+    /// <summary>
+    /// Domestic, Asian and European group car brands in the selector, but a VIN gives the place of assembly: a
+    /// Toyota built in the USA reads as Domestic. So for a package that names its makes, any car region matches
+    /// any other. Heavy duty always stays apart (Volvo trucks are not Volvo cars).
+    /// </summary>
+    private static bool RegionMatches(OemMatchRules rules, VehicleRegion region) =>
+        rules.Regions.Contains(region) ||
+        (region != VehicleRegion.HeavyDuty && rules.Makes is { Count: > 0 } && rules.Regions.Any(r => r != VehicleRegion.HeavyDuty));
+
     /// <inheritdoc />
     public bool CanHandle(VehicleProfile? profile)
     {
@@ -175,7 +184,7 @@ public sealed class PackageOemModule : IOemModule
 
         if (rules.Regions is { Count: > 0 })
         {
-            if (profile.Region is not { } region || !rules.Regions.Contains(region))
+            if (profile.Region is not { } region || !RegionMatches(rules, region))
                 return false;
         }
 

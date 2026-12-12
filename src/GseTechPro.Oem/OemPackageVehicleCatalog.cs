@@ -45,6 +45,22 @@ public sealed class OemPackageVehicleProvider
         return result;
     }
 
+    /// <summary>The makes and regions each active package says it is for (manifests only).</summary>
+    public IReadOnlyList<OemMatchRules> GetMatchRules() =>
+        _store.List().Where(i => i.IsActive).Select(i => ReadManifest(i.InstallPath)?.Match).OfType<OemMatchRules>().ToArray();
+
+    private static OemPackageManifest? ReadManifest(string installPath)
+    {
+        try
+        {
+            return OemPackageJson.DeserializeManifest(File.ReadAllText(Path.Combine(installPath, OemPackageLayout.ManifestFile)));
+        }
+        catch (Exception ex) when (ex is JsonException or IOException or UnauthorizedAccessException)
+        {
+            return null;
+        }
+    }
+
     private static IReadOnlyList<OemVehicleEntry> ReadVehicles(string installPath)
     {
         try
@@ -76,6 +92,9 @@ public sealed class OemPackageVehicleProvider
 /// </summary>
 public sealed class PackageVehicleCatalog : IVehicleCatalog
 {
+    /// <summary>The only model offered (under "Year not specified") for a make whose package lists no vehicles.</summary>
+    public const string ModelNotListedText = "Model not listed";
+
     private readonly IVehicleCatalog _inner;
     private readonly OemPackageVehicleProvider _provider;
     private volatile IReadOnlyList<OemVehicleEntry> _entries = Array.Empty<OemVehicleEntry>();
@@ -90,7 +109,20 @@ public sealed class PackageVehicleCatalog : IVehicleCatalog
     public async Task LoadAsync(CancellationToken cancellationToken = default)
     {
         await _inner.LoadAsync(cancellationToken).ConfigureAwait(false);
-        _entries = await _provider.GetVehiclesAsync(cancellationToken).ConfigureAwait(false);
+        var entries = (await _provider.GetVehiclesAsync(cancellationToken).ConfigureAwait(false)).ToList();
+        var rules = await Task.Run(_provider.GetMatchRules, cancellationToken).ConfigureAwait(false);
+
+        // A package that lists no vehicles for one of its makes would be out of reach in the selector.
+        foreach (var (make, region) in rules.SelectMany(r => (r.Makes ?? Array.Empty<string>())
+                     .SelectMany(m => (r.Regions ?? Array.Empty<VehicleRegion>()).Take(1).Select(g => (m.Trim(), g)))))
+        {
+            var known = Enum.GetValues<VehicleRegion>().Where(g => (g == VehicleRegion.HeavyDuty) == (region == VehicleRegion.HeavyDuty))
+                .Any(g => _inner.GetMakes(g).Any(m => Same(m.Name, make)) || entries.Any(e => e.Region == g && Same(e.Make, make)));
+            if (!known)
+                entries.Add(new OemVehicleEntry { Make = make, Model = ModelNotListedText, Region = region });
+        }
+
+        _entries = entries;
     }
 
     /// <inheritdoc />
@@ -123,6 +155,8 @@ public sealed class PackageVehicleCatalog : IVehicleCatalog
             .Select(e => e.Model.Trim());
         return Merge(inner.Select(m => m.Name), extra).Select(n => new VehicleModel { Name = n }).ToArray();
     }
+
+    private static bool Same(string a, string b) => string.Equals(a.Trim(), b, StringComparison.OrdinalIgnoreCase);
 
     private static IEnumerable<string> Merge(IEnumerable<string> inner, IEnumerable<string> extra)
     {
